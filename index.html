@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171713">
+  <title>Пепельный архив · Ранний доступ</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=atlas-e2.2">
+  <script src="content.js?v=atlas-e2.2" defer></script>
+  <script src="engine.js?v=atlas-e2.2" defer></script>
+  <script src="app.js?v=atlas-e2.2" defer></script>
+</head>
+<body>
+<div id="app" class="game-shell">
+  <header class="topbar">
+    <a class="wordmark" href="#" aria-label="Пепельный архив, главный стол"><span class="wordmark-seal" aria-hidden="true">✧</span><span>Пепельный архив<small>АЛХИМИЯ · РАННИЙ ДОСТУП</small></span></a>
+    <button id="album-button" class="album-progress" aria-label="Открыть атлас"><span class="album-progress-icon" aria-hidden="true">✧</span><span class="album-progress-body"><span class="album-progress-top"><b id="album-level-label">Альбом · уровень 1</b><span id="album-xp-label"></span></span><span class="album-progress-track" role="progressbar" aria-label="Опыт до следующего уровня" aria-valuemin="0" aria-valuemax="100"><i id="album-xp-fill"></i></span><span id="album-next-label" class="album-next-label"></span></span><span class="album-open-label">Атлас ↗</span></button>
+    <nav aria-label="Разделы игры"><button id="world-button" class="button world-entry" hidden>Мир · 0/4</button><button id="trade-button" class="button trade-entry" hidden><span aria-hidden="true">⇄</span> Обмен</button><span id="gold-display" class="gold-display" hidden></span><button id="settings-button" class="icon-button" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3 1-1h4l1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 3h-4l-1-3-3-1-3 1-2-4 2-2v-3L1 9l2-4 3 1 3-1Z"/><circle cx="12" cy="12" r="4"/></svg></button></nav>
+  </header>
+
+  <main class="table-board">
+    <section class="source-region" aria-labelledby="source-heading">
+      <div class="section-eyebrow" id="source-heading">Искусство открытия</div>
+      <div id="first-lesson" class="first-lesson"><h1>Мир начинается<br>с двух стихий.</h1><p>Возьми Огонь и Землю внизу.<br>Перенеси их в круг сочетания.</p><span>Неудачная попытка сохраняет карты.</span></div>
+      <div id="sources" class="sources"></div><button id="collect-button" class="button secondary collect-button" hidden>Забрать копии</button><p class="source-note" id="source-note" hidden>Два места. Выбери, что важно сейчас.</p>
+    </section>
+    <section class="ritual-region" aria-label="Сочетание карт">
+      <div class="ritual-orbit" aria-hidden="true"></div><div class="ritual-light" aria-hidden="true"></div>
+      <div class="ritual-slots"><div class="ritual-slot drop-zone" data-slot="0" aria-label="Первое место сочетания"><span class="empty-sigil">✦</span></div><span class="ritual-plus" aria-hidden="true">+</span><div class="ritual-slot drop-zone" data-slot="1" aria-label="Второе место сочетания"><span class="empty-sigil">✦</span></div><span class="ritual-plus" id="third-plus" hidden>+</span><div class="ritual-slot drop-zone" data-slot="2" hidden aria-label="Третье место для жизни"><span class="empty-sigil">✦</span></div></div>
+      <p id="recipe-preview" class="recipe-preview">Два начала. Бесконечные возможности.</p><div class="craft-actions"><button id="craft-button" class="button primary" disabled>Соединить</button><div id="batch-controls" class="quantity-control" hidden><button id="craft-minus" class="button ghost" aria-label="Создать на одну карту меньше">−</button><output id="craft-quantity">1</output><button id="craft-plus" class="button ghost" aria-label="Создать на одну карту больше">+</button><small id="craft-limit"></small></div></div>
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+    </section>
+    <aside class="right-rail"><section id="companion-panel" class="companion-panel" aria-label="Активный спутник" hidden></section><section id="quest-panel" class="quest-panel" aria-label="Задания" aria-live="polite"></section><div id="discovery-region" class="discovery-region" aria-label="Последнее открытие"><span class="section-eyebrow">Ещё не написанная история</span><div class="undiscovered-seal" aria-hidden="true">✧</div><p class="discovery-empty">Каждое сочетание<br>оставляет след.</p></div></aside>
+  </main>
+  <section class="inventory-region" aria-label="Карты в запасе"><div class="shelf-heading"><div><span class="section-eyebrow">Твоя коллекция</span><span id="shelf-hint">Возьми карту и перетащи в центр</span></div><div id="rank-filter" class="rank-filter" hidden aria-label="Ранг карт"></div></div><div id="card-shelf" class="card-shelf" tabindex="0" aria-label="Листайте карты колесом мыши"><div id="card-rail" class="card-rail"></div></div><div class="shelf-bottom"><span id="shelf-position"></span><span class="wheel-hint">Колесо мыши — листать коллекцию</span></div></section>
+  <footer class="bottom-bar"><span>Основная · Атлас</span><span id="save-status">Сохранение на этом устройстве</span><button id="help-button" class="text-button">Как играть</button></footer>
+</div>
+<div id="modal-root"></div><div id="drag-layer" aria-hidden="true"></div><div id="tooltip" class="tooltip" hidden></div><input id="import-input" type="file" accept=".json,application/json" hidden>
+<noscript>Для игры нужен JavaScript. Все файлы работают локально; регистрация и интернет не нужны.</noscript>
+</body></html>

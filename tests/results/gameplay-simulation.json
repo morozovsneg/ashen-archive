@@ -1,0 +1,33 @@
+{
+  "version": "atlas-e2",
+  "method": "Engine invariants and browser UI checks; no measured human retention.",
+  "collection": {
+    "mode": "automatic best obtained rank",
+    "additionalDeposit": false,
+    "repeatXP": false,
+    "migration": "schema5 bound copies refunded once -> schema6"
+  },
+  "navigation": {
+    "entry": "Atlas",
+    "sections": [
+      "Collection",
+      "Story",
+      "Exchange"
+    ],
+    "mastery": "below level",
+    "promotion": "card dossier only",
+    "experiments": "under Exchange"
+  },
+  "story": {
+    "places": 4,
+    "memories": 9,
+    "lanes": 2,
+    "repeatGoldAndXP": false
+  },
+  "remainingRisks": [
+    "Finite first chapter.",
+    "Needs user testing to confirm clarity and interest.",
+    "No live player market."
+  ],
+  "validation": "VALIDATION.json"
+}

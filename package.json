@@ -1,0 +1,19 @@
+{
+  "name": "ash-archive-early-access",
+  "version": "1.0.0-atlas.2.1",
+  "private": true,
+  "description": "Offline-first alchemy collection game",
+  "scripts": {
+    "test": "node test-engine.cjs && node tests/test-main.cjs",
+    "test:browser": "node tests/browser-atlas.cjs && node tests/browser-atlas-flow.cjs",
+    "test:responsive": "node tests/browser-responsive.cjs",
+    "audit:mechanics": "node tests/audit-mechanics.cjs",
+    "test:new-features": "node tests/browser-new-features.cjs",
+    "test:workspace": "node tests/browser-workspace.cjs",
+    "test:main": "node tests/browser-atlas.cjs",
+    "test:layout": "node tests/browser-layout-fix.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

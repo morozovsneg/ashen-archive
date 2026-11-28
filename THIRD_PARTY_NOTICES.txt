@@ -1,0 +1,16 @@
+Early Access 0.4 uses local web standards and bundled open-source assets.
+
+Python 3.13.2, Python Software Foundation License — licenses/PYTHON-LICENSE.txt.
+https://www.python.org/downloads/release/python-3132/
+PyInstaller 6.22.3 bootloader — GPL with exception for bundled applications.
+https://pyinstaller.org/en/stable/license.html
+
+Fonts — individual SIL OFL license files in assets/fonts.
+Music — congusbongus, Cathedral in the forest, CC0. See ASSET_SOURCES.txt.
+Card sound effects — original procedural code in tools/make_sfx.py.
+
+Playwright 1.65.1 is a test dependency only, not needed to run the game.
+https://github.com/microsoft/playwright
+FFmpeg/libmp3lame and Pillow were asset-preparation tools, not bundled dependencies.
+No proprietary Dota 2, Monster Hunter or Elden Ring media are distributed.
+User-provided and generated art sources are listed in ASSET_SOURCES.txt.

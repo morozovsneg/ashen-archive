@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+*.pyc
+*.exe
+*.zip
+_internal/
+tests/results/*.png

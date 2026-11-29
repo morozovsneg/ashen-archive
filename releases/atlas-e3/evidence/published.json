@@ -1,0 +1,35 @@
+{
+  "build": "2cb2ff716eddcce00cb1e5a7112a2f6524b2e79b",
+  "files": [
+    {
+      "file": "game.html",
+      "matches": true,
+      "bytes": 7522
+    },
+    {
+      "file": "engine.js",
+      "matches": true,
+      "bytes": 53263
+    },
+    {
+      "file": "storage.js",
+      "matches": true,
+      "bytes": 2155
+    },
+    {
+      "file": "app.js",
+      "matches": true,
+      "bytes": 99060
+    },
+    {
+      "file": "layout.css",
+      "matches": true,
+      "bytes": 12308
+    },
+    {
+      "file": "content.js",
+      "matches": true,
+      "bytes": 11102
+    }
+  ]
+}

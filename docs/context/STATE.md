@@ -22,3 +22,7 @@ npm run test:browser (GAME_URL полный адрес game.html для layout; 
 Firefox: PLAYWRIGHT_BROWSERS_PATH=<project>/.cache/browsers FIREFOX=1 node tests/regression/browser-layout.cjs.
 Старые E2 сценарии оставлены как история, npm run test:legacy-e2 не является gate E3.
 Физический телефон/Safari и удержание не измерены. Симуляция проверяет достижимость, не удовольствие.
+
+Публикация: игровой код2cb2ff7, GitHub Pages built; game/engine/storage/app/layout/content совпали с локальными файлами.
+Live smoke:390×844 первый крафт/перезаход,1353×729 миграция6→7 с сохранением6543 FireI; JS errors0.
+Доказательства releases/atlas-e3/evidence/live.json и published.json; tests/regression/live.cjs.

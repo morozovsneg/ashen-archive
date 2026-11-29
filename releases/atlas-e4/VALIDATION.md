@@ -43,3 +43,9 @@ Firefox: FIREFOX=1, PLAYWRIGHT_BROWSERS_PATH=<project>/.cache/browsers node test
 Не добавлялись аккаунты/синхронизация или новый баланс. Старые app/styles/layout оставлены как история,
 но не подключаются. Старые E2/E3 DOM-сценарии применимы к своим checkout, не являются gate E4.
 Публикация и финальный smoke на реальном сайте фиксируются в evidence/published.json и live.json.
+
+## Публикация подтверждена
+
+Игровой commit99d4dc1 опубликован в main, Pages built. Восемь основных файлов совпали с локальным кодом.
+На публичном сайте: новый клиент/5разделов,390px крафт и перезаход,сохранение legacy6543копий+1557банка,
+миграция6→7. Ошибок JavaScript0. Данные evidence/published.json и live.json.

@@ -1,0 +1,45 @@
+{
+  "build": "99d4dc1017c853c03c812af83451a375dfe6a5e4",
+  "files": [
+    {
+      "file": "game.html",
+      "matches": true,
+      "bytes": 1210
+    },
+    {
+      "file": "engine.js",
+      "matches": true,
+      "bytes": 53263
+    },
+    {
+      "file": "storage.js",
+      "matches": true,
+      "bytes": 2280
+    },
+    {
+      "file": "client.js",
+      "matches": true,
+      "bytes": 79283
+    },
+    {
+      "file": "client.css",
+      "matches": true,
+      "bytes": 12287
+    },
+    {
+      "file": "ui/kit.js",
+      "matches": true,
+      "bytes": 3631
+    },
+    {
+      "file": "ui/theme.css",
+      "matches": true,
+      "bytes": 52378
+    },
+    {
+      "file": "content.js",
+      "matches": true,
+      "bytes": 11102
+    }
+  ]
+}

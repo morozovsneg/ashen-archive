@@ -12,17 +12,17 @@
     }
   },
   "browser": {
-    "Edge: реальные сценарии": {
+    "Edge: СЂРµР°Р»СЊРЅС‹Рµ СЃС†РµРЅР°СЂРёРё": {
       "passed": 28,
       "total": 28,
       "errors": []
     },
-    "Edge: матрица экранов": {
+    "Edge: РјР°С‚СЂРёС†Р° СЌРєСЂР°РЅРѕРІ": {
       "passed": 17,
       "total": 17,
       "errors": []
     },
-    "Firefox: реальные сценарии": {
+    "Firefox: СЂРµР°Р»СЊРЅС‹Рµ СЃС†РµРЅР°СЂРёРё": {
       "passed": 28,
       "total": 28,
       "errors": []
@@ -36,5 +36,12 @@
     "Local saves, no cloud sync",
     "Legacy E2/E3 DOM suites are not E4 gate"
   ],
-  "publication": "Check evidence/published.json and evidence/live.json after deployment."
+  "publication": {
+    "commit": "99d4dc1017c853c03c812af83451a375dfe6a5e4",
+    "status": "built",
+    "url": "https://morozovsneg.github.io/ashen-archive/game.html",
+    "filesMatched": 8,
+    "liveSmoke": "passed",
+    "liveErrors": []
+  }
 }

@@ -26,3 +26,6 @@ FIREFOX=1 и PLAYWRIGHT_BROWSERS_PATH=<project>/.cache/browsers для browser-e
 Архитектура docs/context/ARCHITECTURE.md. Дизайн docs/UX_DECISIONS.md и design/atlas-next/BRIEF.md.
 Правила docs/MECHANICS.md. Исторические результаты audit/2026-11-29/ и releases/atlas-e3/.
 Не загружать логи/скриншоты в контекст целиком. Не объявлять автотесты доказательством интереса.
+
+Публикация: игровой99d4dc1, Pages built;8файлов совпали, публичный live smoke зелёный.
+Проверены5разделов/мобильныйкрафт/перезаход/legacy6543+1557безпотерь. Следующее — пользовательский фидбэк.

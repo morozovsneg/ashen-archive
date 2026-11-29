@@ -1,0 +1,179 @@
+{
+  "date": "2026-11-29",
+  "scope": {
+    "head_at_freeze": "c85d17c3925e927d2f1270061ad66f172cc9a883",
+    "files": {
+      "index.html": "d62365e09e22790f43220c0eb334054f03a2b7185098895e772f2295daa3631c",
+      "game.html": "cbdc5513bcf8a8bb2c97edd8ad1f8b986c16485e8548c538ffe7be456d7d714c",
+      "website.css": "f6bc45ee55a2d2918f9ea45bdfa9c0ede41b701ff50876c8a2ee8fdd8127d559",
+      "website.js": "1a7bb328f4bf04a647e33ef6eb4ade7b0729dc8ea892110383cf754886954498",
+      "server.py": "9971c760934bd2773060ea00955e0e05e16f18fdad935b4b051511d381985628",
+      "app.js": "4ae65e11d600478bea768483e4b09d6c86e8acec0a6ec2c1c36a060f22ae84b3",
+      "engine.js": "a269428230d77ccc726db849f57aeb98e36a0fe728b0fa36858fc124a12650aa",
+      "content.js": "7518a2e54ea832526fdbadedfa6123229721353de8cd749ecb39cf4d2af31662",
+      "styles.css": "33ad8d628b28d294a045e4e34f5866864f31b140166dac2b11e062724d89495c"
+    },
+    "gameEntry": "game.html",
+    "note": "Frozen source and assets for reproducible audit; concurrent website work preserved."
+  },
+  "sourceUnchangedByAudit": {
+    "app.js": true,
+    "engine.js": true,
+    "content.js": true,
+    "styles.css": true,
+    "index.html": true,
+    "game.html": true,
+    "server.py": true,
+    "website.css": true,
+    "website.js": true
+  },
+  "baselineBeforeWebsiteEntryChange": {
+    "engineChecksPassed": 98,
+    "browserChecksPassed": 124,
+    "head": "d050ada93cbe907283e0c38d2ce7b8be8eaeb345",
+    "note": "Not a current landing-root compatibility claim."
+  },
+  "currentWebsiteChecksPassed": 8,
+  "extended": {
+    "engine": {
+      "fail": 7,
+      "pass": 11
+    },
+    "browser": {
+      "fail": 6,
+      "pass": 5
+    },
+    "boundaries": {
+      "fail": 2
+    },
+    "numeric": {
+      "pass": 26
+    },
+    "compatibility": {
+      "pass": 11
+    }
+  },
+  "accessibility": {
+    "screens": 5,
+    "screensWithViolations": 2,
+    "uniqueRuleIds": [
+      "scrollable-region-focusable"
+    ]
+  },
+  "stressLayout": {
+    "cases": 12,
+    "notClickable": 6
+  },
+  "assetImages": {
+    "decoded": 25,
+    "failed": 0
+  },
+  "live": {
+    "status": "pass",
+    "url": "https://morozovsneg.github.io/ashen-archive/",
+    "entry": "https://morozovsneg.github.io/ashen-archive/game.html",
+    "checks": 6,
+    "persistenceAfterBrowserRestart": true,
+    "launcherRequests": 0,
+    "hashes": {
+      "app.js": {
+        "status": 200,
+        "matchesSnapshot": true
+      },
+      "engine.js": {
+        "status": 200,
+        "matchesSnapshot": true
+      },
+      "styles.css": {
+        "status": 200,
+        "matchesSnapshot": true
+      },
+      "content.js": {
+        "status": 200,
+        "matchesSnapshot": true
+      }
+    },
+    "resources": [
+      {
+        "name": "/ashen-archive/styles.css",
+        "transfer": 26776,
+        "duration": 183.90000000037253
+      },
+      {
+        "name": "/ashen-archive/content.js",
+        "transfer": 4568,
+        "duration": 237.79999999981374
+      },
+      {
+        "name": "/ashen-archive/engine.js",
+        "transfer": 15354,
+        "duration": 240.29999999981374
+      },
+      {
+        "name": "/ashen-archive/app.js",
+        "transfer": 29091,
+        "duration": 249.09999999962747
+      },
+      {
+        "name": "/ashen-archive/assets/art/fire.webp",
+        "transfer": 0,
+        "duration": 0
+      },
+      {
+        "name": "/ashen-archive/assets/art/earth.webp",
+        "transfer": 0,
+        "duration": 0
+      },
+      {
+        "name": "/ashen-archive/assets/art/lava.webp",
+        "transfer": 0,
+        "duration": 0
+      }
+    ],
+    "errors": []
+  },
+  "findings": {
+    "total": 16,
+    "byPriority": {
+      "P1": 6,
+      "P2": 6,
+      "P3": 4
+    },
+    "byKind": {
+      "defect": 12,
+      "technical_debt": 3,
+      "performance_risk": 1
+    }
+  },
+  "coverage": {
+    "pass": 35,
+    "partial": 12,
+    "fail": 19
+  },
+  "contractTransaction": {
+    "status": "fail",
+    "shown": {
+      "id": "earth",
+      "q": 0,
+      "amount": 6,
+      "reward": 11
+    },
+    "future": {
+      "id": "water",
+      "q": 0,
+      "amount": 6,
+      "reward": 11
+    },
+    "displayed": "Земля для каравана",
+    "shownCardSpent": 0,
+    "futureCardSpent": 6,
+    "message": "Поручение выполнено. +11 золота."
+  },
+  "limitations": [
+    "Windows desktop only; Edge and Firefox.",
+    "Touch emulation, not physical Android/iOS; Safari not tested.",
+    "No measured player retention or product analytics.",
+    "Lifecycle sleep is scripted, not real five-hour OS suspend.",
+    "No production player data used; no game changes or deployment in this audit."
+  ]
+}

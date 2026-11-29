@@ -1,0 +1,9 @@
+{
+  "rootStatus": 200,
+  "legacyBrowserRootHasApp": 0,
+  "directIndexGameCards": 0,
+  "loopbackLauncherAdvertisesLAN": true,
+  "phoneLinkCount": 2,
+  "expectedRootIsLanding": true,
+  "testsNeedEntryUpdate": true
+}

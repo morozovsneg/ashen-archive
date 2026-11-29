@@ -1,0 +1,44 @@
+[
+  {
+    "suite": "browser-atlas.cjs",
+    "exit_code": 0,
+    "passed_assertion_groups": 17,
+    "seconds": 4.61,
+    "log": "audit\\2026-11-29\\logs\\baseline-browser-atlas.cjs.log"
+  },
+  {
+    "suite": "browser-atlas-flow.cjs",
+    "exit_code": 0,
+    "passed_assertion_groups": 32,
+    "seconds": 4.24,
+    "log": "audit\\2026-11-29\\logs\\baseline-browser-atlas-flow.cjs.log"
+  },
+  {
+    "suite": "browser-responsive.cjs",
+    "exit_code": 0,
+    "passed_assertion_groups": 15,
+    "seconds": 9.65,
+    "log": "audit\\2026-11-29\\logs\\baseline-browser-responsive.cjs.log"
+  },
+  {
+    "suite": "browser-new-features.cjs",
+    "exit_code": 0,
+    "passed_assertion_groups": 21,
+    "seconds": 4.79,
+    "log": "audit\\2026-11-29\\logs\\baseline-browser-new-features.cjs.log"
+  },
+  {
+    "suite": "browser-workspace.cjs",
+    "exit_code": 0,
+    "passed_assertion_groups": 11,
+    "seconds": 3.7,
+    "log": "audit\\2026-11-29\\logs\\baseline-browser-workspace.cjs.log"
+  },
+  {
+    "suite": "browser-layout-fix.cjs",
+    "exit_code": 0,
+    "passed_assertion_groups": 28,
+    "seconds": 13.07,
+    "log": "audit\\2026-11-29\\logs\\baseline-browser-layout-fix.cjs.log"
+  }
+]

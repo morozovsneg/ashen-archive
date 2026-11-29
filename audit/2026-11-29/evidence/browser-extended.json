@@ -1,0 +1,83 @@
+{
+  "results": [
+    {
+      "id": "SAVE-TABS-01",
+      "name": "Stale tab close cannot overwrite newer progress",
+      "status": "fail",
+      "ms": 5188.8758,
+      "error": "{\"beforeXP\":20,\"beforeLava\":1,\"afterKnown\":[\"fire:0\",\"earth:0\"]}"
+    },
+    {
+      "id": "STORY-CONTRACT-01",
+      "name": "Visible contract countdown ticks in Atlas",
+      "status": "fail",
+      "ms": 1959.5301,
+      "error": "{\"before\":\"80 мин.\",\"after\":\"80 мин.\"}"
+    },
+    {
+      "id": "STORY-CONTRACT-02",
+      "name": "Open contract list refreshes across2h boundary",
+      "status": "fail",
+      "ms": 1301.9206999999997,
+      "error": "{\"beforePeriod\":\"\",\"stillDisplayed\":\"80 мин.\",\"names\":[\"Земля для каравана\",\"Огонь для каравана\",\"Воздух для каравана\"]}"
+    },
+    {
+      "id": "A11Y-FOCUS-01",
+      "name": "Switching Atlas tab retains keyboard focus inside dialog",
+      "status": "pass",
+      "ms": 763.1911
+    },
+    {
+      "id": "A11Y-FOCUS-02",
+      "name": "Memory disclosure is reachable by Tab",
+      "status": "fail",
+      "ms": 1380.4583999999995,
+      "error": "{\"isSummary\":false,\"tag\":\"<button class=\\\"close-button\\\" data-action=\\\"close-modal\\\" aria-label=\\\"Закрыть\\\">×</button>\"}"
+    },
+    {
+      "id": "SAVE-IMPORT-MODAL-01",
+      "name": "Importing fresh save closes no-longer-known card dossier",
+      "status": "fail",
+      "ms": 1006.4166999999998,
+      "error": "Fresh save imported, but unrevealed Dragon remains visible in inspector"
+    },
+    {
+      "id": "SAVE-IMPORT-BAD-01",
+      "name": "Malformed inherited source is rejected without replacing progress",
+      "status": "fail",
+      "ms": 1682.3484000000008,
+      "error": "{\"malformedWasSaved\":true,\"knownBefore\":16,\"knownAfter\":2}\n\n2 !== 16\n"
+    },
+    {
+      "id": "SAVE-DENIED-01",
+      "name": "Blocked storage leaves playable session and explicit warning",
+      "status": "pass",
+      "ms": 280.9150000000009,
+      "detail": {
+        "warning": "Экспортируй прогресс через настройки"
+      }
+    },
+    {
+      "id": "SAVE-QUOTA-01",
+      "name": "Quota exceeded reports unsaved state",
+      "status": "pass",
+      "ms": 308.6432999999997
+    },
+    {
+      "id": "UX-SPOILER-01",
+      "name": "Unknown creature details are not exposed by trading UI",
+      "status": "pass",
+      "ms": 530.3516
+    },
+    {
+      "id": "WEB-LOCAL-01",
+      "name": "Launcher denies root traversal and .git",
+      "status": "pass",
+      "ms": 31.39390000000094
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 6
+  }
+}

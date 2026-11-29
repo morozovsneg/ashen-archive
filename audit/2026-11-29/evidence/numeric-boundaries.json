@@ -1,0 +1,213 @@
+{
+  "results": [
+    {
+      "method": "craft",
+      "input": "NaN",
+      "status": "pass",
+      "rejected": true,
+      "error": "Альбом разрешает до 105 карт за раз."
+    },
+    {
+      "method": "promote",
+      "input": "NaN",
+      "status": "pass",
+      "rejected": true,
+      "error": "Выбери исходный ранг I, II или III."
+    },
+    {
+      "method": "promoteTo",
+      "input": "NaN",
+      "status": "pass",
+      "rejected": true,
+      "error": "Некорректное возвышение."
+    },
+    {
+      "method": "sell",
+      "input": "NaN",
+      "status": "pass",
+      "rejected": true,
+      "error": "Продажа пока недоступна."
+    },
+    {
+      "method": "barter",
+      "input": "NaN",
+      "status": "pass",
+      "rejected": true,
+      "error": "Выбери две разные открытые и пробуждённые карты."
+    },
+    {
+      "method": "craft",
+      "input": "Infinity",
+      "status": "pass",
+      "rejected": true,
+      "error": "Альбом разрешает до 105 карт за раз."
+    },
+    {
+      "method": "promote",
+      "input": "Infinity",
+      "status": "pass",
+      "rejected": true,
+      "error": "Выбери исходный ранг I, II или III."
+    },
+    {
+      "method": "promoteTo",
+      "input": "Infinity",
+      "status": "pass",
+      "rejected": true,
+      "error": "Некорректное возвышение."
+    },
+    {
+      "method": "sell",
+      "input": "Infinity",
+      "status": "pass",
+      "rejected": true,
+      "error": "Продажа пока недоступна."
+    },
+    {
+      "method": "barter",
+      "input": "Infinity",
+      "status": "pass",
+      "rejected": true,
+      "error": "Выбери две разные открытые и пробуждённые карты."
+    },
+    {
+      "method": "craft",
+      "input": "-1",
+      "status": "pass",
+      "rejected": true,
+      "error": "Альбом разрешает до 105 карт за раз."
+    },
+    {
+      "method": "promote",
+      "input": "-1",
+      "status": "pass",
+      "rejected": true,
+      "error": "Выбери исходный ранг I, II или III."
+    },
+    {
+      "method": "promoteTo",
+      "input": "-1",
+      "status": "pass",
+      "rejected": true,
+      "error": "Некорректное возвышение."
+    },
+    {
+      "method": "sell",
+      "input": "-1",
+      "status": "pass",
+      "rejected": true,
+      "error": "Продажа пока недоступна."
+    },
+    {
+      "method": "barter",
+      "input": "-1",
+      "status": "pass",
+      "rejected": true,
+      "error": "Выбери две разные открытые и пробуждённые карты."
+    },
+    {
+      "method": "craft",
+      "input": "0",
+      "status": "pass",
+      "rejected": true,
+      "error": "Альбом разрешает до 105 карт за раз."
+    },
+    {
+      "method": "promote",
+      "input": "0",
+      "status": "pass",
+      "rejected": true,
+      "error": "Выбери исходный ранг I, II или III."
+    },
+    {
+      "method": "promoteTo",
+      "input": "0",
+      "status": "pass",
+      "rejected": true,
+      "error": "Некорректное возвышение."
+    },
+    {
+      "method": "sell",
+      "input": "0",
+      "status": "pass",
+      "rejected": true,
+      "error": "Продажа пока недоступна."
+    },
+    {
+      "method": "barter",
+      "input": "0",
+      "status": "pass",
+      "rejected": true,
+      "error": "Выбери две разные открытые и пробуждённые карты."
+    },
+    {
+      "method": "craft",
+      "input": "1.5",
+      "status": "pass",
+      "rejected": true,
+      "error": "Альбом разрешает до 105 карт за раз."
+    },
+    {
+      "method": "promote",
+      "input": "1.5",
+      "status": "pass",
+      "rejected": true,
+      "error": "Выбери исходный ранг I, II или III."
+    },
+    {
+      "method": "promoteTo",
+      "input": "1.5",
+      "status": "pass",
+      "rejected": true,
+      "error": "Некорректное возвышение."
+    },
+    {
+      "method": "sell",
+      "input": "1.5",
+      "status": "pass",
+      "rejected": true,
+      "error": "Продажа пока недоступна."
+    },
+    {
+      "method": "barter",
+      "input": "1.5",
+      "status": "pass",
+      "rejected": true,
+      "error": "Выбери две разные открытые и пробуждённые карты."
+    },
+    {
+      "method": "importHTMLCardId",
+      "status": "pass"
+    }
+  ],
+  "acceptedAliasBenchmark": [
+    {
+      "aliases": 0,
+      "jsonBytes": 3120,
+      "constructorMs": 0.39270000000000493,
+      "level100CallsMs": 17.318000000000012,
+      "level": 12
+    },
+    {
+      "aliases": 100,
+      "jsonBytes": 4310,
+      "constructorMs": 0.352099999999993,
+      "level100CallsMs": 42.063599999999994,
+      "level": 12
+    },
+    {
+      "aliases": 1000,
+      "jsonBytes": 16010,
+      "constructorMs": 0.7719999999999914,
+      "level100CallsMs": 150.76950000000002,
+      "level": 12
+    },
+    {
+      "aliases": 5000,
+      "jsonBytes": 72010,
+      "constructorMs": 3.1894000000000347,
+      "level100CallsMs": 623.8751,
+      "level": 12
+    }
+  ]
+}

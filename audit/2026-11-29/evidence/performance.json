@@ -1,0 +1,472 @@
+{
+  "environment": {
+    "browser": "148.0.3967.70",
+    "mode": "Headless Edge; local unthrottled network, not physical-device FPS"
+  },
+  "status": 200,
+  "load": {
+    "navigation": [
+      {
+        "duration": 149,
+        "domContentLoaded": 86.70000000018626,
+        "load": 149
+      }
+    ],
+    "resources": [
+      {
+        "name": "/styles.css",
+        "bytes": 113555,
+        "body": 113255,
+        "duration": 3.900000000372529
+      },
+      {
+        "name": "/content.js",
+        "bytes": 11363,
+        "body": 11063,
+        "duration": 3.7999999998137355
+      },
+      {
+        "name": "/engine.js",
+        "bytes": 50769,
+        "body": 50469,
+        "duration": 6.6000000005587935
+      },
+      {
+        "name": "/app.js",
+        "bytes": 96044,
+        "body": 95744,
+        "duration": 6.8999999994412065
+      },
+      {
+        "name": "/assets/table.png",
+        "bytes": 2383919,
+        "body": 2383619,
+        "duration": 53.5
+      },
+      {
+        "name": "/assets/fonts/PT-Root-UI.ttf",
+        "bytes": 162112,
+        "body": 161812,
+        "duration": 60.200000000186265
+      },
+      {
+        "name": "/assets/fonts/Cormorant-Garamond.ttf",
+        "bytes": 1195860,
+        "body": 1195560,
+        "duration": 62.799999999813735
+      },
+      {
+        "name": "/assets/fonts/JetBrains-Mono.ttf",
+        "bytes": 187508,
+        "body": 187208,
+        "duration": 59.59999999962747
+      },
+      {
+        "name": "/assets/fonts/PT-Root-UI-Medium.ttf",
+        "bytes": 161804,
+        "body": 161504,
+        "duration": 60
+      },
+      {
+        "name": "/assets/fonts/Cormorant-SC.ttf",
+        "bytes": 763172,
+        "body": 762872,
+        "duration": 26.299999999813735
+      },
+      {
+        "name": "/_connection",
+        "bytes": 385,
+        "body": 85,
+        "duration": 2.7999999998137355
+      },
+      {
+        "name": "/assets/art/fire.webp",
+        "bytes": 52378,
+        "body": 52078,
+        "duration": 6.300000000745058
+      },
+      {
+        "name": "/assets/art/earth.webp",
+        "bytes": 56366,
+        "body": 56066,
+        "duration": 4.8999999994412065
+      },
+      {
+        "name": "/assets/frames/neutral.png",
+        "bytes": 1770809,
+        "body": 1770509,
+        "duration": 8.799999999813735
+      },
+      {
+        "name": "/assets/icon.svg",
+        "bytes": 628,
+        "body": 328,
+        "duration": 2.7000000001862645
+      }
+    ],
+    "readyImages": 4,
+    "totalImages": 4
+  },
+  "sessions": [
+    {
+      "name": "idle-1366x900",
+      "samples": 599,
+      "p50": 16.699999999999818,
+      "p95": 16.80000000000109,
+      "max": 17,
+      "longTasks": [],
+      "dom": 464,
+      "heap": 1775955
+    },
+    {
+      "name": "atlas-1366x900",
+      "samples": 598,
+      "p50": 16.69999999999891,
+      "p95": 16.80000000000109,
+      "max": 17,
+      "longTasks": [],
+      "dom": 853,
+      "heap": 3618737
+    },
+    {
+      "name": "drag-3840x2160",
+      "samples": 600,
+      "p50": 16.700000000000728,
+      "p95": 16.80000000000291,
+      "max": 17.30000000000291,
+      "longTasks": [],
+      "dom": 477,
+      "heap": 4405899
+    }
+  ],
+  "openClose30": {
+    "before": {
+      "Documents": 2,
+      "JSEventListeners": 56,
+      "Nodes": 882,
+      "JSHeapUsedSize": 2791364
+    },
+    "after": {
+      "Documents": 2,
+      "JSEventListeners": 55,
+      "Nodes": 835,
+      "JSHeapUsedSize": 3140340
+    }
+  },
+  "assets": [
+    {
+      "id": "fire",
+      "ok": true,
+      "w": 294,
+      "h": 421
+    },
+    {
+      "id": "earth",
+      "ok": true,
+      "w": 294,
+      "h": 421
+    },
+    {
+      "id": "water",
+      "ok": true,
+      "w": 294,
+      "h": 421
+    },
+    {
+      "id": "air",
+      "ok": true,
+      "w": 294,
+      "h": 421
+    },
+    {
+      "id": "lava",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "steam",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "energy",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "clay",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "dust",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "mist",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "stone",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "metal",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "lightning",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "brick",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "cloud",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "moss",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "life",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "golem",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "dragon",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "phoenix",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "sylph",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "leviathan",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "dryad",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "chimera",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    },
+    {
+      "id": "wisp",
+      "ok": true,
+      "w": 1024,
+      "h": 1536
+    }
+  ],
+  "matrix": [
+    {
+      "width": 1024,
+      "height": 680,
+      "scale": 1,
+      "button": {
+        "top": 274.515625,
+        "bottom": 313.359375
+      },
+      "inventoryTop": 369.625,
+      "headerBottom": 88,
+      "clickable": true,
+      "rootOverflow": false
+    },
+    {
+      "width": 1366,
+      "height": 680,
+      "scale": 1,
+      "button": {
+        "top": 286.578125,
+        "bottom": 325.421875
+      },
+      "inventoryTop": 339.0625,
+      "headerBottom": 88,
+      "clickable": true,
+      "rootOverflow": false
+    },
+    {
+      "width": 1920,
+      "height": 680,
+      "scale": 1,
+      "button": {
+        "top": 298.859375,
+        "bottom": 341.390625
+      },
+      "inventoryTop": 335.171875,
+      "headerBottom": 96.5,
+      "clickable": true,
+      "rootOverflow": false
+    },
+    {
+      "width": 2560,
+      "height": 720,
+      "scale": 1,
+      "button": {
+        "top": 352.703125,
+        "bottom": 408.84375
+      },
+      "inventoryTop": 341.484375,
+      "headerBottom": 126,
+      "clickable": false,
+      "rootOverflow": false
+    },
+    {
+      "width": 3840,
+      "height": 900,
+      "scale": 1,
+      "button": {
+        "top": 430.0625,
+        "bottom": 501.453125
+      },
+      "inventoryTop": 430.078125,
+      "headerBottom": 157.96875,
+      "clickable": false,
+      "rootOverflow": false
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "scale": 1,
+      "button": {
+        "top": 969.84375,
+        "bottom": 1041.234375
+      },
+      "inventoryTop": 1533.625,
+      "headerBottom": 157.96875,
+      "clickable": true,
+      "rootOverflow": false
+    },
+    {
+      "width": 1024,
+      "height": 680,
+      "scale": 1.15,
+      "button": {
+        "top": 274.453125,
+        "bottom": 318.796875
+      },
+      "inventoryTop": 362.828125,
+      "headerBottom": 98.71875,
+      "clickable": true,
+      "rootOverflow": false
+    },
+    {
+      "width": 1366,
+      "height": 680,
+      "scale": 1.15,
+      "button": {
+        "top": 303.21875,
+        "bottom": 347.5625
+      },
+      "inventoryTop": 332.265625,
+      "headerBottom": 98.71875,
+      "clickable": false,
+      "rootOverflow": false
+    },
+    {
+      "width": 1920,
+      "height": 680,
+      "scale": 1.15,
+      "button": {
+        "top": 319.4375,
+        "bottom": 368.03125
+      },
+      "inventoryTop": 326.75,
+      "headerBottom": 109.90625,
+      "clickable": false,
+      "rootOverflow": false
+    },
+    {
+      "width": 2560,
+      "height": 720,
+      "scale": 1.15,
+      "button": {
+        "top": 379.234375,
+        "bottom": 443.78125
+      },
+      "inventoryTop": 320.84375,
+      "headerBottom": 142.9375,
+      "clickable": false,
+      "rootOverflow": false
+    },
+    {
+      "width": 3840,
+      "height": 900,
+      "scale": 1.15,
+      "button": {
+        "top": 463.15625,
+        "bottom": 545.265625
+      },
+      "inventoryTop": 403.359375,
+      "headerBottom": 180.5625,
+      "clickable": false,
+      "rootOverflow": false
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "scale": 1.15,
+      "button": {
+        "top": 963.765625,
+        "bottom": 1045.875
+      },
+      "inventoryTop": 1506.90625,
+      "headerBottom": 180.5625,
+      "clickable": true,
+      "rootOverflow": false
+    }
+  ],
+  "screenshots": [
+    "overlap-2560x720-1.png",
+    "overlap-3840x900-1.png",
+    "overlap-1366x680-1.15.png"
+  ],
+  "errors": []
+}

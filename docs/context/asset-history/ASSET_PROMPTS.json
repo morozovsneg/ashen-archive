@@ -1,0 +1,67 @@
+{
+  "tool": "built-in image_gen (imagegen skill), not CLI",
+  "reference": "User-supplied fire illustration; original PNG is now optimized as assets/art/fire.webp",
+  "output": "12 individual portrait illustrations, generated as PNG then encoded to WebP quality 92 for mobile delivery",
+  "prompts": [
+    {
+      "id": "lava",
+      "file": "assets/art/lava.webp",
+      "prompt": "Use case: stylized-concept. Generate one portrait 1024x1536 illustration for the element lava. Reference image is ONLY a style reference: aged engraved dark fantasy art, restrained limited palette, rich etched linework and subtle worn stone/paper grain. Subject: A vast river of molten lava winding through shattered medieval basalt ruins, an erupting fissure like a burning crown, ember sparks, deep black and incandescent copper-orange. Composition: one iconic readable central elemental phenomenon occupying the whole portrait, fine environment detail, dramatic scale and deep atmosphere, strong silhouette visible as a small collectible card illustration. Premium antique fantasy print quality, consistent with the reference. Full bleed art only. Absolutely no card frame, no border, no text, no letters, no numbers, no nameplate, no logos, no interface, no watermark. Individual artwork, not a contact sheet."
+    },
+    {
+      "id": "steam",
+      "file": "assets/art/steam.webp",
+      "prompt": "Use case: stylized-concept. Generate one portrait 1024x1536 illustration for the element steam. Reference image is ONLY a style reference: aged engraved dark fantasy art, restrained limited palette, rich etched linework and subtle worn stone/paper grain. Subject: Great white silver steam plumes rising from an ancient hot-water basin among ruined bathhouse arches, mineral encrusted stone, backlit vapor, cool gray and warm ivory. Composition: one iconic readable central elemental phenomenon occupying the whole portrait, fine environment detail, dramatic scale and deep atmosphere, strong silhouette visible as a small collectible card illustration. Premium antique fantasy print quality, consistent with the reference. Full bleed art only. Absolutely no card frame, no border, no text, no letters, no numbers, no nameplate, no logos, no interface, no watermark. Individual artwork, not a contact sheet."
+    },
+    {
+      "id": "energy",
+      "file": "assets/art/energy.webp",
+      "prompt": "Use case: stylized-concept. Generate one portrait 1024x1536 illustration for the element energy. Reference image is ONLY a style reference: aged engraved dark fantasy art, restrained limited palette, rich etched linework and subtle worn stone/paper grain. Subject: A contained brilliant golden orb of pure energy suspended between split ancient standing stones, fine branching luminous filaments, monumental dark ruined sanctuary, restrained amber. Composition: one iconic readable central elemental phenomenon occupying the whole portrait, fine environment detail, dramatic scale and deep atmosphere, strong silhouette visible as a small collectible card illustration. Premium antique fantasy print quality, consistent with the reference. Full bleed art only. Absolutely no card frame, no border, no text, no letters, no numbers, no nameplate, no logos, no interface, no watermark. Individual artwork, not a contact sheet."
+    },
+    {
+      "id": "clay",
+      "file": "assets/art/clay.webp",
+      "prompt": "Use case: stylized-concept. Generate one portrait 1024x1536 illustration for the element clay. Reference image is ONLY a style reference: aged engraved dark fantasy art, restrained limited palette, rich etched linework and subtle worn stone/paper grain. Subject: Wet ochre clay terraces and sculpted earthen folds in an ancient ruined pottery sanctuary, broken unfired vessels half buried in rich earth, deep umber and terracotta, tactile mineral detail. Composition: one iconic readable central elemental phenomenon occupying the whole portrait, fine environment detail, dramatic scale and deep atmosphere, strong silhouette visible as a small collectible card illustration. Premium antique fantasy print quality, consistent with the reference. Full bleed art only. Absolutely no card frame, no border, no text, no letters, no numbers, no nameplate, no logos, no interface, no watermark. Individual artwork, not a contact sheet."
+    },
+    {
+      "id": "dust",
+      "file": "assets/art/dust.webp",
+      "prompt": "Use case: stylized-concept. Generate one portrait 1024x1536 illustration for the element dust. Reference image is ONLY a style reference: aged engraved dark fantasy art, restrained limited palette, rich etched linework and subtle worn stone/paper grain. Subject: A powerful spiral of airborne golden dust among ruined cathedral columns in a barren wasteland, drifting grains catching a narrow light beam, pale sand and dark umber. Composition: one iconic readable central elemental phenomenon occupying the whole portrait, fine environment detail, dramatic scale and deep atmosphere, strong silhouette visible as a small collectible card illustration. Premium antique fantasy print quality, consistent with the reference. Full bleed art only. Absolutely no card frame, no border, no text, no letters, no numbers, no nameplate, no logos, no interface, no watermark. Individual artwork, not a contact sheet."
+    },
+    {
+      "id": "mist",
+      "file": "assets/art/mist.webp",
+      "prompt": "Use case: stylized-concept. Generate one portrait 1024x1536 illustration for the element mist. Reference image is ONLY a style reference: aged engraved dark fantasy art, restrained limited palette, rich etched linework and subtle worn stone/paper grain. Subject: A mysterious cold silver mist rolling across flooded ruined abbey arches in a moonlit marsh, dark silhouettes emerging from fog, desaturated blue-green and pearl. Composition: one iconic readable central elemental phenomenon occupying the whole portrait, fine environment detail, dramatic scale and deep atmosphere, strong silhouette visible as a small collectible card illustration. Premium antique fantasy print quality, consistent with the reference. Full bleed art only. Absolutely no card frame, no border, no text, no letters, no numbers, no nameplate, no logos, no interface, no watermark. Individual artwork, not a contact sheet."
+    },
+    {
+      "id": "stone",
+      "file": "assets/art/stone.webp",
+      "prompt": "Use case: stylized-concept. Generate one portrait 1024x1536 illustration for the element stone. Reference image is ONLY a style reference: aged engraved dark fantasy art, restrained limited palette, rich etched linework and subtle worn stone/paper grain. Subject: A monumental rugged split stone monolith surrounded by ancient fallen arches and a field of weathered boulders, strong carved geological forms, dark graphite and pale limestone. Composition: one iconic readable central elemental phenomenon occupying the whole portrait, fine environment detail, dramatic scale and deep atmosphere, strong silhouette visible as a small collectible card illustration. Premium antique fantasy print quality, consistent with the reference. Full bleed art only. Absolutely no card frame, no border, no text, no letters, no numbers, no nameplate, no logos, no interface, no watermark. Individual artwork, not a contact sheet."
+    },
+    {
+      "id": "metal",
+      "file": "assets/art/metal.webp",
+      "prompt": "Use case: stylized-concept. Generate one portrait 1024x1536 illustration for the element metal. Reference image is ONLY a style reference: aged engraved dark fantasy art, restrained limited palette, rich etched linework and subtle worn stone/paper grain. Subject: A jagged crownlike cluster of raw iron and polished dark steel in the heart of a ruined forge, reflections along sharp metal planes, cold iron gray and restrained warm furnace light. Composition: one iconic readable central elemental phenomenon occupying the whole portrait, fine environment detail, dramatic scale and deep atmosphere, strong silhouette visible as a small collectible card illustration. Premium antique fantasy print quality, consistent with the reference. Full bleed art only. Absolutely no card frame, no border, no text, no letters, no numbers, no nameplate, no logos, no interface, no watermark. Individual artwork, not a contact sheet."
+    },
+    {
+      "id": "lightning",
+      "file": "assets/art/lightning.webp",
+      "prompt": "Use case: stylized-concept. Generate one portrait 1024x1536 illustration for the element lightning. Reference image is ONLY a style reference: aged engraved dark fantasy art, restrained limited palette, rich etched linework and subtle worn stone/paper grain. Subject: A huge branching lightning strike striking the spire of a ruined dark fantasy tower over a stormy chasm, brilliant ivory and faint violet against deep midnight blue. Composition: one iconic readable central elemental phenomenon occupying the whole portrait, fine environment detail, dramatic scale and deep atmosphere, strong silhouette visible as a small collectible card illustration. Premium antique fantasy print quality, consistent with the reference. Full bleed art only. Absolutely no card frame, no border, no text, no letters, no numbers, no nameplate, no logos, no interface, no watermark. Individual artwork, not a contact sheet."
+    },
+    {
+      "id": "brick",
+      "file": "assets/art/brick.webp",
+      "prompt": "Use case: stylized-concept. Generate one portrait 1024x1536 illustration for the element brick. Reference image is ONLY a style reference: aged engraved dark fantasy art, restrained limited palette, rich etched linework and subtle worn stone/paper grain. Subject: An ancient red brick furnace arch and vaulted masonry partly collapsed among cinders, fired terracotta bricks sharply catching warm light, architectural repeating detail, deep rust and charcoal. Composition: one iconic readable central elemental phenomenon occupying the whole portrait, fine environment detail, dramatic scale and deep atmosphere, strong silhouette visible as a small collectible card illustration. Premium antique fantasy print quality, consistent with the reference. Full bleed art only. Absolutely no card frame, no border, no text, no letters, no numbers, no nameplate, no logos, no interface, no watermark. Individual artwork, not a contact sheet."
+    },
+    {
+      "id": "cloud",
+      "file": "assets/art/cloud.webp",
+      "prompt": "Use case: stylized-concept. Generate one portrait 1024x1536 illustration for the element cloud. Reference image is ONLY a style reference: aged engraved dark fantasy art, restrained limited palette, rich etched linework and subtle worn stone/paper grain. Subject: An immense luminous pearlescent storm cloud towering over a tiny ruined bridge and distant gothic towers, clouds as solid sculptural billows, pale ivory and cool slate. Composition: one iconic readable central elemental phenomenon occupying the whole portrait, fine environment detail, dramatic scale and deep atmosphere, strong silhouette visible as a small collectible card illustration. Premium antique fantasy print quality, consistent with the reference. Full bleed art only. Absolutely no card frame, no border, no text, no letters, no numbers, no nameplate, no logos, no interface, no watermark. Individual artwork, not a contact sheet."
+    },
+    {
+      "id": "moss",
+      "file": "assets/art/moss.webp",
+      "prompt": "Use case: stylized-concept. Generate one portrait 1024x1536 illustration for the element moss. Reference image is ONLY a style reference: aged engraved dark fantasy art, restrained limited palette, rich etched linework and subtle worn stone/paper grain. Subject: Lush deep green moss enveloping a sacred broken standing stone in a rain-soaked ruined sanctuary, velvety moss textures and small fern fronds, faint luminous green light, dark olive and emerald. Composition: one iconic readable central elemental phenomenon occupying the whole portrait, fine environment detail, dramatic scale and deep atmosphere, strong silhouette visible as a small collectible card illustration. Premium antique fantasy print quality, consistent with the reference. Full bleed art only. Absolutely no card frame, no border, no text, no letters, no numbers, no nameplate, no logos, no interface, no watermark. Individual artwork, not a contact sheet."
+    }
+  ]
+}

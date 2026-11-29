@@ -1,0 +1,81 @@
+{
+  "assets": {
+    "root": {
+      "files": 3,
+      "bytes": 2410401
+    },
+    "art": {
+      "files": 25,
+      "bytes": 15126478
+    },
+    "audio": {
+      "files": 13,
+      "bytes": 4029400
+    },
+    "backs": {
+      "files": 1,
+      "bytes": 776556
+    },
+    "fonts": {
+      "files": 17,
+      "bytes": 3638186
+    },
+    "frames": {
+      "files": 2,
+      "bytes": 1780187
+    }
+  },
+  "totalAssetBytes": 27761208,
+  "source": {
+    "engine.js": {
+      "bytes": 50469,
+      "lines": 492
+    },
+    "app.js": {
+      "bytes": 95744,
+      "lines": 606
+    },
+    "styles.css": {
+      "bytes": 113255,
+      "lines": 98
+    },
+    "content.js": {
+      "bytes": 11063,
+      "lines": 23
+    }
+  },
+  "repeatedCSSBlocks": {
+    ".atlas-layout": 6,
+    ".mastery-step": 7,
+    ".ritual-region": 10,
+    ".album-grid": 11
+  },
+  "normalizedComparison": [
+    {
+      "file": "content.js",
+      "normalized_equal": true
+    },
+    {
+      "file": "engine.js",
+      "normalized_equal": true
+    },
+    {
+      "file": "app.js",
+      "normalized_equal": true
+    },
+    {
+      "file": "styles.css",
+      "normalized_equal": true
+    },
+    {
+      "file": "index.html",
+      "normalized_equal": false
+    }
+  ],
+  "missingReferencedDocs": [
+    "VALIDATION.json",
+    "ASSET_PROMPTS.json",
+    "tools/make_sfx.py",
+    "START.cmd"
+  ]
+}

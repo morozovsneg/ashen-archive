@@ -1,0 +1,109 @@
+[
+  {
+    "screen": "landing",
+    "passes": 21,
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "nodes": 1
+      },
+      {
+        "id": "color-contrast",
+        "nodes": 22
+      }
+    ],
+    "violations": []
+  },
+  {
+    "screen": "game",
+    "passes": 25,
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "nodes": 6
+      },
+      {
+        "id": "color-contrast",
+        "nodes": 111
+      }
+    ],
+    "violations": []
+  },
+  {
+    "screen": "atlas",
+    "passes": 27,
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "nodes": 6
+      },
+      {
+        "id": "color-contrast",
+        "nodes": 155
+      }
+    ],
+    "violations": [
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "help": "Scrollable region must have keyboard access",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=playwright",
+        "nodes": [
+          {
+            "target": [
+              "ol"
+            ],
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable",
+            "html": "<ol class=\"mastery-path\">"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "screen": "story",
+    "passes": 28,
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "nodes": 6
+      },
+      {
+        "id": "color-contrast",
+        "nodes": 196
+      }
+    ],
+    "violations": [
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "help": "Scrollable region must have keyboard access",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=playwright",
+        "nodes": [
+          {
+            "target": [
+              "ol"
+            ],
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable",
+            "html": "<ol class=\"mastery-path\">"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "screen": "settings",
+    "passes": 28,
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "nodes": 6
+      },
+      {
+        "id": "color-contrast",
+        "nodes": 131
+      }
+    ],
+    "violations": []
+  }
+]

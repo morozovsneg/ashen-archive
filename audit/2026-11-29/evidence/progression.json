@@ -1,0 +1,8735 @@
+{
+  "strategy": "Greedy recursive recipes; only legitimate public Game methods, no debug/grants; sources mainly basic elements; game-time simulation, not observed human pacing.",
+  "error": null,
+  "gameSeconds": 2136,
+  "totalActions": 610,
+  "counts": {
+    "first-craft": 1,
+    "wait": 135,
+    "collect": 135,
+    "craft": 307,
+    "story-start": 4,
+    "story-claim": 4,
+    "barter-recover": 9,
+    "source_set": 9,
+    "companion": 1,
+    "promote": 5
+  },
+  "known": 25,
+  "chapterComplete": true,
+  "level": 8,
+  "gold": 503,
+  "milestones": [
+    {
+      "action": "first-craft",
+      "time": 0,
+      "gold": 13,
+      "xp": 20,
+      "level": 2,
+      "known": 3
+    },
+    {
+      "action": "story-claim",
+      "time": 87,
+      "gold": 63,
+      "xp": 60,
+      "level": 3,
+      "known": 6,
+      "site": "hearth",
+      "route": "embers"
+    },
+    {
+      "action": "story-claim",
+      "time": 448,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "site": "bridge",
+      "route": "masonry"
+    },
+    {
+      "action": "story-claim",
+      "time": 1083,
+      "gold": 353,
+      "xp": 300,
+      "level": 5,
+      "known": 16,
+      "site": "tower",
+      "route": "lens"
+    },
+    {
+      "action": "story-claim",
+      "time": 1683,
+      "gold": 463,
+      "xp": 360,
+      "level": 6,
+      "known": 18,
+      "site": "garden",
+      "route": "channels"
+    },
+    {
+      "action": "promote",
+      "time": 1683,
+      "gold": 474,
+      "xp": 405,
+      "level": 6,
+      "known": 18,
+      "id": "air",
+      "rank": 1,
+      "amount": 1
+    },
+    {
+      "action": "promote",
+      "time": 1683,
+      "gold": 470,
+      "xp": 470,
+      "level": 7,
+      "known": 19,
+      "id": "fire",
+      "rank": 1,
+      "amount": 1
+    },
+    {
+      "action": "promote",
+      "time": 1697,
+      "gold": 471,
+      "xp": 555,
+      "level": 7,
+      "known": 21,
+      "id": "water",
+      "rank": 1,
+      "amount": 1
+    },
+    {
+      "action": "promote",
+      "time": 2058,
+      "gold": 427,
+      "xp": 632,
+      "level": 8,
+      "known": 23,
+      "id": "life",
+      "rank": 1,
+      "amount": 6
+    },
+    {
+      "action": "promote",
+      "time": 2058,
+      "gold": 373,
+      "xp": 717,
+      "level": 8,
+      "known": 23,
+      "id": "life",
+      "rank": 2,
+      "amount": 1
+    }
+  ],
+  "events": [
+    {
+      "action": "first-craft",
+      "time": 0,
+      "gold": 13,
+      "xp": 20,
+      "level": 2,
+      "known": 3
+    },
+    {
+      "action": "wait",
+      "time": 6,
+      "gold": 13,
+      "xp": 20,
+      "level": 2,
+      "known": 3,
+      "seconds": 6
+    },
+    {
+      "action": "collect",
+      "time": 6,
+      "gold": 23,
+      "xp": 20,
+      "level": 2,
+      "known": 5
+    },
+    {
+      "action": "craft",
+      "time": 6,
+      "gold": 43,
+      "xp": 40,
+      "level": 2,
+      "known": 6,
+      "id": "steam",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 27,
+      "gold": 43,
+      "xp": 40,
+      "level": 2,
+      "known": 6,
+      "seconds": 21
+    },
+    {
+      "action": "collect",
+      "time": 27,
+      "gold": 43,
+      "xp": 40,
+      "level": 2,
+      "known": 6
+    },
+    {
+      "action": "story-start",
+      "time": 27,
+      "gold": 43,
+      "xp": 40,
+      "level": 2,
+      "known": 6,
+      "site": "hearth",
+      "route": "embers"
+    },
+    {
+      "action": "wait",
+      "time": 87,
+      "gold": 43,
+      "xp": 40,
+      "level": 2,
+      "known": 6,
+      "seconds": 60
+    },
+    {
+      "action": "collect",
+      "time": 87,
+      "gold": 43,
+      "xp": 40,
+      "level": 2,
+      "known": 6
+    },
+    {
+      "action": "story-claim",
+      "time": 87,
+      "gold": 63,
+      "xp": 60,
+      "level": 3,
+      "known": 6,
+      "site": "hearth",
+      "route": "embers"
+    },
+    {
+      "action": "craft",
+      "time": 87,
+      "gold": 68,
+      "xp": 80,
+      "level": 3,
+      "known": 7,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 87,
+      "gold": 73,
+      "xp": 100,
+      "level": 3,
+      "known": 8,
+      "id": "clay",
+      "inputs": [
+        {
+          "id": "earth",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 87,
+      "gold": 78,
+      "xp": 120,
+      "level": 3,
+      "known": 9,
+      "id": "dust",
+      "inputs": [
+        {
+          "id": "earth",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 87,
+      "gold": 83,
+      "xp": 140,
+      "level": 4,
+      "known": 10,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 87,
+      "gold": 88,
+      "xp": 160,
+      "level": 4,
+      "known": 11,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 87,
+      "gold": 123,
+      "xp": 180,
+      "level": 4,
+      "known": 12,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 87,
+      "gold": 178,
+      "xp": 200,
+      "level": 4,
+      "known": 13,
+      "id": "lightning",
+      "inputs": [
+        {
+          "id": "metal",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 87,
+      "gold": 183,
+      "xp": 220,
+      "level": 4,
+      "known": 14,
+      "id": "brick",
+      "inputs": [
+        {
+          "id": "clay",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 87,
+      "gold": 188,
+      "xp": 240,
+      "level": 5,
+      "known": 15,
+      "id": "cloud",
+      "inputs": [
+        {
+          "id": "steam",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 87,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 87,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 147,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 60
+    },
+    {
+      "action": "collect",
+      "time": 147,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "barter-recover",
+      "time": 147,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "water"
+    },
+    {
+      "action": "source_set",
+      "time": 147,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "water"
+    },
+    {
+      "action": "wait",
+      "time": 151,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 151,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 151,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 151,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 155,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 155,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 155,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 155,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 158,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 158,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 158,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 158,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 162,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 162,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 162,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 162,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 165,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 165,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 165,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 165,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 169,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 169,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 169,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 169,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 173,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 173,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 173,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 173,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 176,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 176,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 176,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 176,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 180,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 180,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 180,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 180,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 183,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 183,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 183,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 183,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 187,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 187,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 187,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 187,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 190,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 190,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 190,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 194,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 194,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 194,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "clay",
+      "inputs": [
+        {
+          "id": "earth",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 194,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "brick",
+      "inputs": [
+        {
+          "id": "clay",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 198,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 198,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 198,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "clay",
+      "inputs": [
+        {
+          "id": "earth",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 198,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "brick",
+      "inputs": [
+        {
+          "id": "clay",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 201,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 201,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 201,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "clay",
+      "inputs": [
+        {
+          "id": "earth",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 201,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "brick",
+      "inputs": [
+        {
+          "id": "clay",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 205,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 205,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 205,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "clay",
+      "inputs": [
+        {
+          "id": "earth",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 205,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "brick",
+      "inputs": [
+        {
+          "id": "clay",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 208,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 208,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 208,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "clay",
+      "inputs": [
+        {
+          "id": "earth",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 208,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "id": "brick",
+      "inputs": [
+        {
+          "id": "clay",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "story-start",
+      "time": 208,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "site": "bridge",
+      "route": "masonry"
+    },
+    {
+      "action": "wait",
+      "time": 448,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16,
+      "seconds": 240
+    },
+    {
+      "action": "collect",
+      "time": 448,
+      "gold": 253,
+      "xp": 260,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "story-claim",
+      "time": 448,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "site": "bridge",
+      "route": "masonry"
+    },
+    {
+      "action": "craft",
+      "time": 448,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 448,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 448,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 448,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 448,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 448,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 448,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 448,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 448,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 448,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 448,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "barter-recover",
+      "time": 448,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "fire"
+    },
+    {
+      "action": "source_set",
+      "time": 448,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "fire"
+    },
+    {
+      "action": "wait",
+      "time": 452,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 452,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 452,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 456,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 456,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 456,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 456,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 459,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 459,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 459,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 463,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 463,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 463,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 463,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 466,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 466,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 466,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 470,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 470,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 470,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 470,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 474,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 474,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 474,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 477,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 477,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 477,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 477,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 481,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 481,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 481,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 484,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 484,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 484,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 484,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 488,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 488,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 488,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 491,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 491,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 491,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 491,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 495,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 495,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 495,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 499,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 499,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 499,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 499,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 502,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 502,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 502,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 506,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 506,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 506,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 506,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 509,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 509,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 509,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 513,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 513,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 513,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 513,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 516,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 516,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 516,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 520,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 520,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 520,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 520,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 524,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 524,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 524,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 527,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 527,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 527,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 527,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 531,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 531,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 531,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 534,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 534,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 534,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 534,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 538,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 538,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 538,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 541,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 541,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 541,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "steam",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 601,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 60
+    },
+    {
+      "action": "collect",
+      "time": 601,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "barter-recover",
+      "time": 601,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "air"
+    },
+    {
+      "action": "source_set",
+      "time": 601,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "air"
+    },
+    {
+      "action": "wait",
+      "time": 605,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 605,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 605,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "cloud",
+      "inputs": [
+        {
+          "id": "steam",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 605,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "steam",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 609,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 609,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 609,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "cloud",
+      "inputs": [
+        {
+          "id": "steam",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 609,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "steam",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 612,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 612,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 612,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "cloud",
+      "inputs": [
+        {
+          "id": "steam",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 612,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "steam",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 616,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 616,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 616,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "cloud",
+      "inputs": [
+        {
+          "id": "steam",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 616,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "steam",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 619,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 619,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 619,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "cloud",
+      "inputs": [
+        {
+          "id": "steam",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 619,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "steam",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 623,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 623,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 623,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "cloud",
+      "inputs": [
+        {
+          "id": "steam",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 623,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "steam",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 627,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 627,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 627,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "cloud",
+      "inputs": [
+        {
+          "id": "steam",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 627,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "steam",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 630,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 630,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 630,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "cloud",
+      "inputs": [
+        {
+          "id": "steam",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 630,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "steam",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 634,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 634,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 634,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "cloud",
+      "inputs": [
+        {
+          "id": "steam",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 637,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 637,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 637,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 641,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 641,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 641,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 644,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 644,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 644,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 648,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 648,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 648,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 652,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 652,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 652,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 655,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 655,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 655,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 659,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 659,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 659,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 719,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 60
+    },
+    {
+      "action": "collect",
+      "time": 719,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "barter-recover",
+      "time": 719,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "fire"
+    },
+    {
+      "action": "source_set",
+      "time": 719,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "fire"
+    },
+    {
+      "action": "wait",
+      "time": 723,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 723,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "craft",
+      "time": 723,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "story-start",
+      "time": 723,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "site": "tower",
+      "route": "lens"
+    },
+    {
+      "action": "wait",
+      "time": 1083,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16,
+      "seconds": 360
+    },
+    {
+      "action": "collect",
+      "time": 1083,
+      "gold": 293,
+      "xp": 280,
+      "level": 5,
+      "known": 16
+    },
+    {
+      "action": "story-claim",
+      "time": 1083,
+      "gold": 353,
+      "xp": 300,
+      "level": 5,
+      "known": 16,
+      "site": "tower",
+      "route": "lens"
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 353,
+      "xp": 300,
+      "level": 5,
+      "known": 16,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 358,
+      "xp": 320,
+      "level": 5,
+      "known": 17,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 358,
+      "xp": 320,
+      "level": 5,
+      "known": 17,
+      "id": "clay",
+      "inputs": [
+        {
+          "id": "earth",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 358,
+      "xp": 320,
+      "level": 5,
+      "known": 17,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 358,
+      "xp": 320,
+      "level": 5,
+      "known": 17,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "golem",
+      "inputs": [
+        {
+          "id": "life",
+          "q": 0
+        },
+        {
+          "id": "clay",
+          "q": 0
+        },
+        {
+          "id": "stone",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "clay",
+      "inputs": [
+        {
+          "id": "earth",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "brick",
+      "inputs": [
+        {
+          "id": "clay",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "clay",
+      "inputs": [
+        {
+          "id": "earth",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "brick",
+      "inputs": [
+        {
+          "id": "clay",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "clay",
+      "inputs": [
+        {
+          "id": "earth",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "brick",
+      "inputs": [
+        {
+          "id": "clay",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "clay",
+      "inputs": [
+        {
+          "id": "earth",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "brick",
+      "inputs": [
+        {
+          "id": "clay",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "clay",
+      "inputs": [
+        {
+          "id": "earth",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "brick",
+      "inputs": [
+        {
+          "id": "clay",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "clay",
+      "inputs": [
+        {
+          "id": "earth",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "brick",
+      "inputs": [
+        {
+          "id": "clay",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "companion",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "id": "golem"
+    },
+    {
+      "action": "story-start",
+      "time": 1083,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "site": "garden",
+      "route": "channels"
+    },
+    {
+      "action": "wait",
+      "time": 1683,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18,
+      "seconds": 600
+    },
+    {
+      "action": "collect",
+      "time": 1683,
+      "gold": 363,
+      "xp": 340,
+      "level": 6,
+      "known": 18
+    },
+    {
+      "action": "story-claim",
+      "time": 1683,
+      "gold": 463,
+      "xp": 360,
+      "level": 6,
+      "known": 18,
+      "site": "garden",
+      "route": "channels"
+    },
+    {
+      "action": "craft",
+      "time": 1683,
+      "gold": 463,
+      "xp": 360,
+      "level": 6,
+      "known": 18,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1683,
+      "gold": 463,
+      "xp": 360,
+      "level": 6,
+      "known": 18,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1683,
+      "gold": 463,
+      "xp": 360,
+      "level": 6,
+      "known": 18,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1683,
+      "gold": 463,
+      "xp": 360,
+      "level": 6,
+      "known": 18,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1683,
+      "gold": 463,
+      "xp": 360,
+      "level": 6,
+      "known": 18,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "promote",
+      "time": 1683,
+      "gold": 474,
+      "xp": 405,
+      "level": 6,
+      "known": 18,
+      "id": "air",
+      "rank": 1,
+      "amount": 1
+    },
+    {
+      "action": "craft",
+      "time": 1683,
+      "gold": 479,
+      "xp": 425,
+      "level": 6,
+      "known": 19,
+      "id": "dragon",
+      "inputs": [
+        {
+          "id": "life",
+          "q": 0
+        },
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 1
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1683,
+      "gold": 479,
+      "xp": 425,
+      "level": 6,
+      "known": 19,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1683,
+      "gold": 479,
+      "xp": 425,
+      "level": 6,
+      "known": 19,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1683,
+      "gold": 479,
+      "xp": 425,
+      "level": 6,
+      "known": 19,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1683,
+      "gold": 479,
+      "xp": 425,
+      "level": 6,
+      "known": 19,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "promote",
+      "time": 1683,
+      "gold": 470,
+      "xp": 470,
+      "level": 7,
+      "known": 19,
+      "id": "fire",
+      "rank": 1,
+      "amount": 1
+    },
+    {
+      "action": "craft",
+      "time": 1683,
+      "gold": 475,
+      "xp": 490,
+      "level": 7,
+      "known": 20,
+      "id": "phoenix",
+      "inputs": [
+        {
+          "id": "life",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 1
+        },
+        {
+          "id": "dust",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1683,
+      "gold": 475,
+      "xp": 490,
+      "level": 7,
+      "known": 20,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1683,
+      "gold": 475,
+      "xp": 490,
+      "level": 7,
+      "known": 20,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1683,
+      "gold": 475,
+      "xp": 490,
+      "level": 7,
+      "known": 20,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1683,
+      "gold": 475,
+      "xp": 490,
+      "level": 7,
+      "known": 20,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "barter-recover",
+      "time": 1683,
+      "gold": 475,
+      "xp": 490,
+      "level": 7,
+      "known": 20,
+      "id": "air"
+    },
+    {
+      "action": "source_set",
+      "time": 1683,
+      "gold": 475,
+      "xp": 490,
+      "level": 7,
+      "known": 20,
+      "id": "air"
+    },
+    {
+      "action": "wait",
+      "time": 1687,
+      "gold": 475,
+      "xp": 490,
+      "level": 7,
+      "known": 20,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 1687,
+      "gold": 475,
+      "xp": 490,
+      "level": 7,
+      "known": 20
+    },
+    {
+      "action": "craft",
+      "time": 1687,
+      "gold": 475,
+      "xp": 490,
+      "level": 7,
+      "known": 20,
+      "id": "steam",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1687,
+      "gold": 475,
+      "xp": 490,
+      "level": 7,
+      "known": 20,
+      "id": "cloud",
+      "inputs": [
+        {
+          "id": "steam",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1690,
+      "gold": 475,
+      "xp": 490,
+      "level": 7,
+      "known": 20,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1690,
+      "gold": 475,
+      "xp": 490,
+      "level": 7,
+      "known": 20
+    },
+    {
+      "action": "craft",
+      "time": 1690,
+      "gold": 480,
+      "xp": 510,
+      "level": 7,
+      "known": 21,
+      "id": "sylph",
+      "inputs": [
+        {
+          "id": "life",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        },
+        {
+          "id": "cloud",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1694,
+      "gold": 480,
+      "xp": 510,
+      "level": 7,
+      "known": 21,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 1694,
+      "gold": 480,
+      "xp": 510,
+      "level": 7,
+      "known": 21
+    },
+    {
+      "action": "craft",
+      "time": 1694,
+      "gold": 480,
+      "xp": 510,
+      "level": 7,
+      "known": 21,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1694,
+      "gold": 480,
+      "xp": 510,
+      "level": 7,
+      "known": 21,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1697,
+      "gold": 480,
+      "xp": 510,
+      "level": 7,
+      "known": 21,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1697,
+      "gold": 480,
+      "xp": 510,
+      "level": 7,
+      "known": 21
+    },
+    {
+      "action": "craft",
+      "time": 1697,
+      "gold": 480,
+      "xp": 510,
+      "level": 7,
+      "known": 21,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1697,
+      "gold": 480,
+      "xp": 510,
+      "level": 7,
+      "known": 21,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "promote",
+      "time": 1697,
+      "gold": 471,
+      "xp": 555,
+      "level": 7,
+      "known": 21,
+      "id": "water",
+      "rank": 1,
+      "amount": 1
+    },
+    {
+      "action": "wait",
+      "time": 1701,
+      "gold": 471,
+      "xp": 555,
+      "level": 7,
+      "known": 21,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 1701,
+      "gold": 471,
+      "xp": 555,
+      "level": 7,
+      "known": 21
+    },
+    {
+      "action": "craft",
+      "time": 1701,
+      "gold": 471,
+      "xp": 555,
+      "level": 7,
+      "known": 21,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1701,
+      "gold": 476,
+      "xp": 575,
+      "level": 7,
+      "known": 22,
+      "id": "leviathan",
+      "inputs": [
+        {
+          "id": "life",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 1
+        },
+        {
+          "id": "mist",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1704,
+      "gold": 476,
+      "xp": 575,
+      "level": 7,
+      "known": 22,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1704,
+      "gold": 476,
+      "xp": 575,
+      "level": 7,
+      "known": 22
+    },
+    {
+      "action": "craft",
+      "time": 1704,
+      "gold": 476,
+      "xp": 575,
+      "level": 7,
+      "known": 22,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1704,
+      "gold": 476,
+      "xp": 575,
+      "level": 7,
+      "known": 22,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1707,
+      "gold": 476,
+      "xp": 575,
+      "level": 7,
+      "known": 22,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1707,
+      "gold": 476,
+      "xp": 575,
+      "level": 7,
+      "known": 22
+    },
+    {
+      "action": "craft",
+      "time": 1707,
+      "gold": 476,
+      "xp": 575,
+      "level": 7,
+      "known": 22,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1707,
+      "gold": 476,
+      "xp": 575,
+      "level": 7,
+      "known": 22,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1767,
+      "gold": 476,
+      "xp": 575,
+      "level": 7,
+      "known": 22,
+      "seconds": 60
+    },
+    {
+      "action": "collect",
+      "time": 1767,
+      "gold": 476,
+      "xp": 575,
+      "level": 7,
+      "known": 22
+    },
+    {
+      "action": "barter-recover",
+      "time": 1767,
+      "gold": 476,
+      "xp": 575,
+      "level": 7,
+      "known": 22,
+      "id": "water"
+    },
+    {
+      "action": "source_set",
+      "time": 1767,
+      "gold": 476,
+      "xp": 575,
+      "level": 7,
+      "known": 22,
+      "id": "water"
+    },
+    {
+      "action": "wait",
+      "time": 1771,
+      "gold": 476,
+      "xp": 575,
+      "level": 7,
+      "known": 22,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 1771,
+      "gold": 476,
+      "xp": 575,
+      "level": 7,
+      "known": 22
+    },
+    {
+      "action": "craft",
+      "time": 1771,
+      "gold": 476,
+      "xp": 575,
+      "level": 7,
+      "known": 22,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1771,
+      "gold": 476,
+      "xp": 575,
+      "level": 7,
+      "known": 22,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1771,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "dryad",
+      "inputs": [
+        {
+          "id": "life",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1774,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1774,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1774,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1774,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1774,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1778,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 1778,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1778,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1781,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1781,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1781,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1781,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1781,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1785,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 1785,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1785,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1788,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1788,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1788,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1788,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1788,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1791,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1791,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1791,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1795,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 1795,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1795,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1795,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1795,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1798,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1798,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1798,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1802,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 1802,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1802,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1802,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1802,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1805,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1805,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1805,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1808,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1808,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1808,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1808,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1808,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1812,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 1812,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1812,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1815,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1815,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1815,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1815,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1815,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1819,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 1819,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1819,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1822,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1822,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1822,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1822,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1882,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 60
+    },
+    {
+      "action": "collect",
+      "time": 1882,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "barter-recover",
+      "time": 1882,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "air"
+    },
+    {
+      "action": "source_set",
+      "time": 1882,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "air"
+    },
+    {
+      "action": "wait",
+      "time": 1886,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 1886,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1886,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1886,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1889,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1889,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1889,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1889,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1893,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 1893,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1893,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1893,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1896,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1896,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1896,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1896,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1900,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 1900,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1900,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1900,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1903,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1903,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1903,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1903,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1906,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1906,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1906,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1906,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1910,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 1910,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1910,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1910,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1913,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1913,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1913,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1913,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1917,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 1917,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1917,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1917,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1920,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1920,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1920,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1920,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1923,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1923,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1923,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1923,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1927,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 1927,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1927,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1927,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1930,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1930,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1930,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1930,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1934,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 1934,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1934,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1934,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1937,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1937,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1937,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 1937,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 1940,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 1940,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 1940,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2000,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 60
+    },
+    {
+      "action": "collect",
+      "time": 2000,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "barter-recover",
+      "time": 2000,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "water"
+    },
+    {
+      "action": "source_set",
+      "time": 2000,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "water"
+    },
+    {
+      "action": "wait",
+      "time": 2004,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 2004,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2004,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2007,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 2007,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2007,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2007,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2007,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2011,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 2011,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2011,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2014,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 2014,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2014,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2014,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2014,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2018,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 2018,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2018,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2021,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 2021,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2021,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2021,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2021,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2024,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 2024,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2024,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2028,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 2028,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2028,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2028,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2028,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2031,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 2031,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2031,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2035,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 2035,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2035,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2035,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2035,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2038,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 2038,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2038,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2041,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 2041,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2041,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2041,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2041,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2045,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 2045,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2045,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2048,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 2048,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2048,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2048,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2048,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2052,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 2052,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2052,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2055,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 2055,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2055,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2055,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2055,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2058,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 2058,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2058,
+      "gold": 481,
+      "xp": 595,
+      "level": 7,
+      "known": 23,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "promote",
+      "time": 2058,
+      "gold": 427,
+      "xp": 632,
+      "level": 8,
+      "known": 23,
+      "id": "life",
+      "rank": 1,
+      "amount": 6
+    },
+    {
+      "action": "promote",
+      "time": 2058,
+      "gold": 373,
+      "xp": 717,
+      "level": 8,
+      "known": 23,
+      "id": "life",
+      "rank": 2,
+      "amount": 1
+    },
+    {
+      "action": "craft",
+      "time": 2058,
+      "gold": 373,
+      "xp": 717,
+      "level": 8,
+      "known": 23,
+      "id": "lava",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2062,
+      "gold": 373,
+      "xp": 717,
+      "level": 8,
+      "known": 23,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 2062,
+      "gold": 373,
+      "xp": 717,
+      "level": 8,
+      "known": 23
+    },
+    {
+      "action": "craft",
+      "time": 2062,
+      "gold": 373,
+      "xp": 717,
+      "level": 8,
+      "known": 23,
+      "id": "stone",
+      "inputs": [
+        {
+          "id": "lava",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2062,
+      "gold": 373,
+      "xp": 717,
+      "level": 8,
+      "known": 23,
+      "id": "metal",
+      "inputs": [
+        {
+          "id": "stone",
+          "q": 0
+        },
+        {
+          "id": "fire",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2062,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24,
+      "id": "chimera",
+      "inputs": [
+        {
+          "id": "life",
+          "q": 2
+        },
+        {
+          "id": "metal",
+          "q": 0
+        },
+        {
+          "id": "lightning",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2065,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 2065,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24
+    },
+    {
+      "action": "wait",
+      "time": 2125,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24,
+      "seconds": 60
+    },
+    {
+      "action": "collect",
+      "time": 2125,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24
+    },
+    {
+      "action": "barter-recover",
+      "time": 2125,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24,
+      "id": "air"
+    },
+    {
+      "action": "source_set",
+      "time": 2125,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24,
+      "id": "air"
+    },
+    {
+      "action": "wait",
+      "time": 2129,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 2129,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24
+    },
+    {
+      "action": "craft",
+      "time": 2129,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24,
+      "id": "mist",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2129,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24,
+      "id": "moss",
+      "inputs": [
+        {
+          "id": "mist",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2132,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24,
+      "seconds": 3
+    },
+    {
+      "action": "collect",
+      "time": 2132,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24
+    },
+    {
+      "action": "craft",
+      "time": 2132,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2132,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24,
+      "id": "life",
+      "inputs": [
+        {
+          "id": "water",
+          "q": 0
+        },
+        {
+          "id": "moss",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "time": 2136,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24,
+      "seconds": 4
+    },
+    {
+      "action": "collect",
+      "time": 2136,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24
+    },
+    {
+      "action": "craft",
+      "time": 2136,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24,
+      "id": "energy",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "air",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2136,
+      "gold": 378,
+      "xp": 737,
+      "level": 8,
+      "known": 24,
+      "id": "steam",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "water",
+          "q": 0
+        }
+      ]
+    },
+    {
+      "action": "craft",
+      "time": 2136,
+      "gold": 503,
+      "xp": 757,
+      "level": 8,
+      "known": 25,
+      "id": "wisp",
+      "inputs": [
+        {
+          "id": "life",
+          "q": 0
+        },
+        {
+          "id": "energy",
+          "q": 0
+        },
+        {
+          "id": "steam",
+          "q": 0
+        }
+      ]
+    }
+  ]
+}

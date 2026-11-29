@@ -1,0 +1,83 @@
+{
+  "results": [
+    {
+      "id": "SAVE-TABS-01",
+      "name": "Stale tab close cannot overwrite newer progress",
+      "status": "pass",
+      "ms": 4637.9965
+    },
+    {
+      "id": "STORY-CONTRACT-01",
+      "name": "Visible contract countdown ticks in Atlas",
+      "status": "pass",
+      "ms": 1201.6508999999996
+    },
+    {
+      "id": "STORY-CONTRACT-02",
+      "name": "Open contract list refreshes across2h boundary",
+      "status": "pass",
+      "ms": 1397.4325
+    },
+    {
+      "id": "A11Y-FOCUS-01",
+      "name": "Switching Atlas tab retains keyboard focus inside dialog",
+      "status": "pass",
+      "ms": 887.1950000000006
+    },
+    {
+      "id": "A11Y-FOCUS-02",
+      "name": "Memory disclosure is reachable by Tab",
+      "status": "pass",
+      "ms": 677.3487000000005
+    },
+    {
+      "id": "SAVE-IMPORT-MODAL-01",
+      "name": "Importing fresh save closes no-longer-known card dossier",
+      "status": "pass",
+      "ms": 1661.886699999999
+    },
+    {
+      "id": "SAVE-IMPORT-BAD-01",
+      "name": "Malformed inherited source is rejected without replacing progress",
+      "status": "pass",
+      "ms": 901.3345000000008
+    },
+    {
+      "id": "SAVE-DENIED-01",
+      "name": "Blocked storage leaves playable session and explicit warning",
+      "status": "pass",
+      "ms": 311.53929999999855,
+      "detail": {
+        "warning": "Не удалось сохранить · сделай экспорт"
+      }
+    },
+    {
+      "id": "SAVE-QUOTA-01",
+      "name": "Quota exceeded reports unsaved state",
+      "status": "pass",
+      "ms": 410.14830000000075
+    },
+    {
+      "id": "UX-SPOILER-01",
+      "name": "Unknown creature details are not exposed by trading UI",
+      "status": "pass",
+      "ms": 628.8248999999996
+    },
+    {
+      "id": "WEB-LOCAL-01",
+      "name": "Launcher denies root traversal and .git",
+      "status": "pass",
+      "ms": 43.04579999999987
+    },
+    {
+      "id": "SAVE-BACKUP-01",
+      "name": "Backup restores through settings without deleting previous save",
+      "status": "pass",
+      "ms": 886.9058000000005
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0
+  }
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "life",
+    "prompt": "Use case: stylized-concept. Portrait 2:3 illustration for the abstract alchemical concept LIFE in an original dark medieval fantasy collectible card game. A mysterious irregular translucent amber-dark living substance, neither animal nor plant, suspended just above a rough ancient stone hollow. Fine capillary-like organic threads curl inward around a soft dull ivory core, dark liquid surface tension and fibrous matter, an impression of slow breathing and potential, without recognizable anatomy. Earthy muted soot, weathered ochre, tarnished bronze, very restrained warm inner light. Ancient master oil painting with fine etched grain, atmospheric ruined stone background receding into shadow, strong centered composition readable small. It must feel like a primal element and a profound discovery, abstract yet material, solemn and enigmatic. NO animal, NO embryo, NO lizard, NO person, NO face, NO heart organ, NO plant, NO seed, NO tree, NO glowing orb sphere, NO ECG heartbeat lines, NO diagrams, NO sacred geometry, NO symbols, NO text, NO borders, NO frame, NO logo. Fill canvas with art.",
+    "path": "assets/art/life.webp",
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "golem",
+    "prompt": "Use case: stylized-concept. Game card illustration, single portrait composition. Subject: A monumental weathered stone golem with moss-filled joints and a tiny warm amber heart, kneeling in ruined archway. Detailed hand-painted dark fantasy illuminated engraving, aged charcoal, muted antique gold, tactile pigment and fine etching, atmospheric epic but contemplative. Art fills entire image, readable centered silhouette, no border, no frame, no text, no logo, no UI. Portrait 2:3. Independent original creature, not a recognizable franchise character. Match a premium medieval alchemy collectible archive.",
+    "path": "assets/art/golem.webp",
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "dragon",
+    "prompt": "Use case: stylized-concept. Game card illustration, single portrait composition. Subject: An ancient dark bronze dragon coiled around a ruined volcanic cathedral, folded wings, ember glow beneath scales. Detailed hand-painted dark fantasy illuminated engraving, aged charcoal, muted antique gold, tactile pigment and fine etching, atmospheric epic but contemplative. Art fills entire image, readable centered silhouette, no border, no frame, no text, no logo, no UI. Portrait 2:3. Independent original creature, not a recognizable franchise character. Match a premium medieval alchemy collectible archive.",
+    "path": "assets/art/dragon.webp",
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "phoenix",
+    "prompt": "Use case: stylized-concept. Game card illustration, single portrait composition. Subject: An ash-white phoenix rising gracefully from a cold funerary brazier with muted copper flames, elegant vast wings. Detailed hand-painted dark fantasy illuminated engraving, aged charcoal, muted antique gold, tactile pigment and fine etching, atmospheric epic but contemplative. Art fills entire image, readable centered silhouette, no border, no frame, no text, no logo, no UI. Portrait 2:3. Independent original creature, not a recognizable franchise character. Match a premium medieval alchemy collectible archive.",
+    "path": "assets/art/phoenix.webp",
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "sylph",
+    "prompt": "Use case: stylized-concept. Game card illustration, single portrait composition. Subject: A translucent wind spirit with a long ribbon-like body and crown of feathers floating between broken sky pillars, pale blue silver. Detailed hand-painted dark fantasy illuminated engraving, aged charcoal, muted antique gold, tactile pigment and fine etching, atmospheric epic but contemplative. Art fills entire image, readable centered silhouette, no border, no frame, no text, no logo, no UI. Portrait 2:3. Independent original creature, not a recognizable franchise character. Match a premium medieval alchemy collectible archive.",
+    "path": "assets/art/sylph.webp",
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "leviathan",
+    "prompt": "Use case: stylized-concept. Game card illustration, single portrait composition. Subject: A gigantic deep-sea leviathan with curling horned silhouette emerging through black teal waves beside ancient drowned spires. Detailed hand-painted dark fantasy illuminated engraving, aged charcoal, muted antique gold, tactile pigment and fine etching, atmospheric epic but contemplative. Art fills entire image, readable centered silhouette, no border, no frame, no text, no logo, no UI. Portrait 2:3. Independent original creature, not a recognizable franchise character. Match a premium medieval alchemy collectible archive.",
+    "path": "assets/art/leviathan.webp",
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "dryad",
+    "prompt": "Use case: stylized-concept. Game card illustration, single portrait composition. Subject: A mysterious antlered forest dryad made of bark and moss with a gentle luminous face in ancient overgrown stone sanctuary. Detailed hand-painted dark fantasy illuminated engraving, aged charcoal, muted antique gold, tactile pigment and fine etching, atmospheric epic but contemplative. Art fills entire image, readable centered silhouette, no border, no frame, no text, no logo, no UI. Portrait 2:3. Independent original creature, not a recognizable franchise character. Match a premium medieval alchemy collectible archive.",
+    "path": "assets/art/dryad.webp",
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "chimera",
+    "prompt": "Use case: stylized-concept. Game card illustration, single portrait composition. Subject: An original strange chimera with leonine stone body, curved ram horns and serpentine tail, mineral armor, moonlit abandoned courtyard. Detailed hand-painted dark fantasy illuminated engraving, aged charcoal, muted antique gold, tactile pigment and fine etching, atmospheric epic but contemplative. Art fills entire image, readable centered silhouette, no border, no frame, no text, no logo, no UI. Portrait 2:3. Independent original creature, not a recognizable franchise character. Match a premium medieval alchemy collectible archive.",
+    "path": "assets/art/chimera.webp",
+    "tool": "built-in image_gen"
+  },
+  {
+    "id": "wisp",
+    "prompt": "Use case: stylized-concept. Original premium dark fantasy alchemy game card art, portrait 2:3. An ancient bog lantern beast, a small stocky quadruped made of weathered black roots and peat with a hollow horned stone skull as its face and a dim amber coal behind the eye sockets, carrying a rusted lantern-like rib cage. It walks through shallow dark marsh water among reeds and broken stones. Clearly tangible physical body, mysterious but calm. NO humanoid face, NO fairies, NO fireflies, NO swirling spirit, NO green energy. Muted soot black, aged parchment, restrained bronze and olive, highly detailed old master oil painting and fine engraved texture. Understated supernatural atmosphere, strong centered readable silhouette, image fills the canvas. No borders, no frame, no text, no logo, no UI. Grounded medieval melancholy, not glossy digital spiritual concept art.",
+    "path": "assets/art/wisp.webp",
+    "tool": "built-in image_gen"
+  }
+]

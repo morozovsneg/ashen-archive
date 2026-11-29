@@ -1,0 +1,16 @@
+{
+  "head_at_freeze": "c85d17c3925e927d2f1270061ad66f172cc9a883",
+  "files": {
+    "index.html": "d62365e09e22790f43220c0eb334054f03a2b7185098895e772f2295daa3631c",
+    "game.html": "cbdc5513bcf8a8bb2c97edd8ad1f8b986c16485e8548c538ffe7be456d7d714c",
+    "website.css": "f6bc45ee55a2d2918f9ea45bdfa9c0ede41b701ff50876c8a2ee8fdd8127d559",
+    "website.js": "1a7bb328f4bf04a647e33ef6eb4ade7b0729dc8ea892110383cf754886954498",
+    "server.py": "9971c760934bd2773060ea00955e0e05e16f18fdad935b4b051511d381985628",
+    "app.js": "4ae65e11d600478bea768483e4b09d6c86e8acec0a6ec2c1c36a060f22ae84b3",
+    "engine.js": "a269428230d77ccc726db849f57aeb98e36a0fe728b0fa36858fc124a12650aa",
+    "content.js": "7518a2e54ea832526fdbadedfa6123229721353de8cd749ecb39cf4d2af31662",
+    "styles.css": "33ad8d628b28d294a045e4e34f5866864f31b140166dac2b11e062724d89495c"
+  },
+  "gameEntry": "game.html",
+  "note": "Frozen source and assets for reproducible audit; concurrent website work preserved."
+}

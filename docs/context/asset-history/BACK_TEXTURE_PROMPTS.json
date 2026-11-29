@@ -1,0 +1,7 @@
+{
+  "version": "0.7",
+  "asset": "assets/backs/scales-shared.webp",
+  "generator": "built-in image_gen (original 0.6 asset, reused without repainting)",
+  "prompt": "Use case: product-mockup. Asset: seamless material texture for the back cover of a premium dark fantasy card, like an ancient book bound in real dragon scale hide. fine long pointed overlapping dragon scales, charcoal blue-grey leather with antique silver edges, restrained cold pearlescent specular highlights. Flat orthographic macro material surface completely fills the whole image, even subtle grazing light from upper left emphasizes embossed slightly raised scales and deep narrow crevices. Beautiful tangible hand-crafted surface, luxurious but understated, crisp fine detail and variable natural scale shapes, seamless repeating tile suitable for a game shader. Square image. NO book object, NO card outline, NO border, NO emblem, NO writing, NO symbols, NO logo, NO creatures, NO vignette. Only the textured material.",
+  "rendering": "One identical pattern for all ranks; slight material hue and foil changes in CSS."
+}

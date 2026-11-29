@@ -1,0 +1,64 @@
+{
+  "status": "pass",
+  "url": "https://morozovsneg.github.io/ashen-archive/",
+  "entry": "https://morozovsneg.github.io/ashen-archive/game.html",
+  "checks": 6,
+  "persistenceAfterBrowserRestart": true,
+  "launcherRequests": 0,
+  "hashes": {
+    "app.js": {
+      "status": 200,
+      "matchesSnapshot": true
+    },
+    "engine.js": {
+      "status": 200,
+      "matchesSnapshot": true
+    },
+    "styles.css": {
+      "status": 200,
+      "matchesSnapshot": true
+    },
+    "content.js": {
+      "status": 200,
+      "matchesSnapshot": true
+    }
+  },
+  "resources": [
+    {
+      "name": "/ashen-archive/styles.css",
+      "transfer": 26776,
+      "duration": 183.90000000037253
+    },
+    {
+      "name": "/ashen-archive/content.js",
+      "transfer": 4568,
+      "duration": 237.79999999981374
+    },
+    {
+      "name": "/ashen-archive/engine.js",
+      "transfer": 15354,
+      "duration": 240.29999999981374
+    },
+    {
+      "name": "/ashen-archive/app.js",
+      "transfer": 29091,
+      "duration": 249.09999999962747
+    },
+    {
+      "name": "/ashen-archive/assets/art/fire.webp",
+      "transfer": 0,
+      "duration": 0
+    },
+    {
+      "name": "/ashen-archive/assets/art/earth.webp",
+      "transfer": 0,
+      "duration": 0
+    },
+    {
+      "name": "/ashen-archive/assets/art/lava.webp",
+      "transfer": 0,
+      "duration": 0
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "name": "390x844 scale 0.85",
+    "status": "pass"
+  },
+  {
+    "name": "1271x674 scale 0.85",
+    "status": "pass"
+  },
+  {
+    "name": "1366x900 scale 0.85",
+    "status": "pass"
+  },
+  {
+    "name": "3840x2160 scale 0.85",
+    "status": "pass"
+  },
+  {
+    "name": "390x844 scale 1.15",
+    "status": "pass"
+  },
+  {
+    "name": "1271x674 scale 1.15",
+    "status": "pass"
+  },
+  {
+    "name": "1366x900 scale 1.15",
+    "status": "pass"
+  },
+  {
+    "name": "3840x2160 scale 1.15",
+    "status": "pass"
+  }
+]

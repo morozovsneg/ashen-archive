@@ -5,3 +5,30 @@ __pycache__/
 *.zip
 _internal/
 tests/results/*.png
+
+# Local audit snapshots and browser artifacts
+audit/**/snapshot/
+audit/**/profiles/
+audit/**/evidence/*.png
+audit/**/evidence/*.zip
+audit/**/logs/
+
+.cache/
+
+# Local release evidence / development scratch
+releases/**/evidence/*.png
+releases/**/*.log
+releases/atlas-e3/*-edit.py
+releases/atlas-e3/*-fix.py
+releases/atlas-e3/*-refine.py
+releases/atlas-e3/refine.py
+releases/atlas-e3/prepare-tests.py
+releases/atlas-e3/final-tests.py
+releases/atlas-e3/finish-ui.py
+releases/atlas-e3/hand-fit.py
+releases/atlas-e3/*smoke.cjs
+releases/atlas-e3/debug-layout.cjs
+releases/atlas-e3/measure.cjs
+work/
+
+releases/atlas-e3/*.py

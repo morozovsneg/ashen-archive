@@ -1,0 +1,27 @@
+{
+  "head": "d050ada93cbe907283e0c38d2ce7b8be8eaeb345",
+  "python": "3.13.2",
+  "node": "v24.22.1",
+  "files": {
+    "app.js": {
+      "sha256": "4ae65e11d600478bea768483e4b09d6c86e8acec0a6ec2c1c36a060f22ae84b3",
+      "matches_previous_local": true
+    },
+    "engine.js": {
+      "sha256": "a269428230d77ccc726db849f57aeb98e36a0fe728b0fa36858fc124a12650aa",
+      "matches_previous_local": true
+    },
+    "content.js": {
+      "sha256": "7518a2e54ea832526fdbadedfa6123229721353de8cd749ecb39cf4d2af31662",
+      "matches_previous_local": false
+    },
+    "styles.css": {
+      "sha256": "33ad8d628b28d294a045e4e34f5866864f31b140166dac2b11e062724d89495c",
+      "matches_previous_local": true
+    },
+    "index.html": {
+      "sha256": "ce15fa5d05d365fcb008cb2e5be8e3c2ada80d88ca53f1c748e9145a567095ad",
+      "matches_previous_local": true
+    }
+  }
+}

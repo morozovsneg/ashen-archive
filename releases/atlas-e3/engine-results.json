@@ -1,0 +1,122 @@
+[
+  {
+    "name": "reject malformed suffix",
+    "status": "pass"
+  },
+  {
+    "name": "reject malformed alias",
+    "status": "pass"
+  },
+  {
+    "name": "reject malformed prototype",
+    "status": "pass"
+  },
+  {
+    "name": "reject malformed world",
+    "status": "pass"
+  },
+  {
+    "name": "reject malformed memory",
+    "status": "pass"
+  },
+  {
+    "name": "reject malformed negative",
+    "status": "pass"
+  },
+  {
+    "name": "reject malformed fraction",
+    "status": "pass"
+  },
+  {
+    "name": "reject malformed timestamp",
+    "status": "pass"
+  },
+  {
+    "name": "reject malformed contracts",
+    "status": "pass"
+  },
+  {
+    "name": "schema 4 migration is idempotent",
+    "status": "pass"
+  },
+  {
+    "name": "schema 5 migration is idempotent",
+    "status": "pass"
+  },
+  {
+    "name": "schema 6 migration is idempotent",
+    "status": "pass"
+  },
+  {
+    "name": "schema 7 migration is idempotent",
+    "status": "pass"
+  },
+  {
+    "name": "fresh zero XP and first craft opens rank II",
+    "status": "pass"
+  },
+  {
+    "name": "all seven late recipes require higher grades",
+    "status": "pass"
+  },
+  {
+    "name": "mixed ranks yield required output rank",
+    "status": "pass"
+  },
+  {
+    "name": "production caps I stock instead of thousands",
+    "status": "pass"
+  },
+  {
+    "name": "upgraded producer outputs selected grade without I byproduct",
+    "status": "pass"
+  },
+  {
+    "name": "one-shot and incremental idle match",
+    "status": "pass"
+  },
+  {
+    "name": "legacy inventory and oversized bank are retained",
+    "status": "pass"
+  },
+  {
+    "name": "awakening uses any rank and retains highest card",
+    "status": "pass"
+  },
+  {
+    "name": "cannot sell last route to a producer",
+    "status": "pass"
+  },
+  {
+    "name": "empty legacy farm can recover without reset",
+    "status": "pass"
+  },
+  {
+    "name": "NPC exchange disabled atomically",
+    "status": "pass"
+  },
+  {
+    "name": "bulk promotion spends exact quote",
+    "status": "pass"
+  },
+  {
+    "name": "failed promotion is atomic",
+    "status": "pass"
+  },
+  {
+    "name": "expired displayed order never spends replacement resources",
+    "status": "pass"
+  },
+  {
+    "name": "matching order settles exactly once",
+    "status": "pass"
+  },
+  {
+    "name": "tower accelerates higher output by advertised ten percent",
+    "status": "pass"
+  },
+  {
+    "name": "all recipe permutations resolve",
+    "status": "pass"
+  }
+]

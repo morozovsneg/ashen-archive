@@ -1,0 +1,151 @@
+{
+  "version": 6,
+  "archive": {
+    "cards": {
+      "fire": 0,
+      "earth": 0,
+      "lava": 0,
+      "water": 0,
+      "air": 0
+    }
+  },
+  "world": {
+    "completed": {},
+    "memories": [],
+    "job": null,
+    "tracked": null
+  },
+  "story": {
+    "seen": [
+      "prologue"
+    ]
+  },
+  "inventory": {
+    "fire:0": 7,
+    "earth:0": 7,
+    "lava:0": 1,
+    "water:0": 4,
+    "air:0": 4
+  },
+  "known": [
+    "fire:0",
+    "earth:0",
+    "lava:0",
+    "water:0",
+    "air:0"
+  ],
+  "awakened": [
+    "fire",
+    "earth",
+    "water",
+    "air"
+  ],
+  "sources": [
+    {
+      "id": "fire",
+      "q": 0,
+      "p": 1.428571428571428,
+      "count": 5,
+      "bank": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "storedSeconds": 0,
+      "rareSeconds": 30
+    },
+    {
+      "id": "earth",
+      "q": 0,
+      "p": 1.428571428571428,
+      "count": 5,
+      "bank": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "storedSeconds": 0,
+      "rareSeconds": 30
+    }
+  ],
+  "gold": 23,
+  "stage": 2,
+  "time": 30,
+  "savedAt": 1795957673481,
+  "stats": {
+    "crafted": 1,
+    "collected": 10,
+    "promoted": 0,
+    "awakened": 0,
+    "sold": 0,
+    "contracts": 0
+  },
+  "milestones": [
+    "spark",
+    "origins-bound"
+  ],
+  "contracts": {
+    "date": "",
+    "offers": [],
+    "done": []
+  },
+  "journal": {
+    "completed": [
+      "spark",
+      "copies",
+      "first-record",
+      "origins"
+    ],
+    "last": "origins"
+  },
+  "experiments": [
+    {
+      "key": "earth:0|fire:0",
+      "inputs": [
+        {
+          "id": "fire",
+          "q": 0
+        },
+        {
+          "id": "earth",
+          "q": 0
+        }
+      ],
+      "result": "lava"
+    }
+  ],
+  "clues": {},
+  "abilityReadyAt": 0,
+  "buffs": {},
+  "lastCraft": {
+    "inputs": [
+      {
+        "id": "fire",
+        "q": 0
+      },
+      {
+        "id": "earth",
+        "q": 0
+      }
+    ],
+    "amount": 1,
+    "stamp": 1
+  },
+  "craftSerial": 1,
+  "lastCommonCraft": {
+    "inputs": [
+      {
+        "id": "fire",
+        "q": 0
+      },
+      {
+        "id": "earth",
+        "q": 0
+      }
+    ],
+    "amount": 1,
+    "stamp": 1
+  }
+}

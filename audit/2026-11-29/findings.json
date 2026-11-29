@@ -1,0 +1,528 @@
+[
+  {
+    "id": "F01",
+    "title": "Старая вкладка затирает новый прогресс",
+    "priority": "P1",
+    "kind": "defect",
+    "impact": "Теряются открытия и запасы, полученные после открытия второй вкладки.",
+    "steps": [
+      "Открыть игру в двух вкладках одного профиля.",
+      "В первой создать Лаву. Закрыть первую, затем вторую.",
+      "Зайти снова."
+    ],
+    "expected": "Новая ревизия сохранения не заменяется устаревшей вкладкой.",
+    "actual": "Лава пропала; known вернулся к fire/earth. Предупреждения о конфликте нет.",
+    "evidence": [
+      "browser-extended.json",
+      "multitab-loss.png"
+    ],
+    "tests": [
+      "SAVE-TABS-01"
+    ],
+    "sources": [
+      {
+        "file": "app.js",
+        "line": 32,
+        "needle": "function save()"
+      },
+      {
+        "file": "app.js",
+        "line": 567,
+        "needle": "window.addEventListener('pagehide',save)"
+      }
+    ],
+    "recommendation": "SaveService с revision/writerId, проверкой устаревшей записи и синхронизацией вкладок; запрет stale-write и конфликтная резервная копия."
+  },
+  {
+    "id": "F02",
+    "title": "Закрытие фоновой вкладки теряет idle-время",
+    "priority": "P1",
+    "kind": "defect",
+    "impact": "Ключевое обещание idle нарушается при остановленном RAF.",
+    "steps": [
+      "Остановить кадровые callbacks как у фоновой страницы.",
+      "Пропустить300сек wall-clock.",
+      "Вызвать pagehide и перезагрузить."
+    ],
+    "expected": "Перед записью учесть ещё не симулированное время либо сохранить прежнюю отметку симуляции.",
+    "actual": "За300сек после reload накоплено0карт; game.time изменился лишь на доли секунды. Это управляемая lifecycle-симуляция, не5мин физического suspend.",
+    "evidence": [
+      "browser-boundaries.json"
+    ],
+    "tests": [
+      "IDLE-BACKGROUND-01"
+    ],
+    "sources": [
+      {
+        "file": "app.js",
+        "line": 571,
+        "needle": "function frame(now)"
+      },
+      {
+        "file": "app.js",
+        "line": 32,
+        "needle": "function save()"
+      },
+      {
+        "file": "engine.js",
+        "line": 489,
+        "needle": "snapshot(now=Date.now())"
+      }
+    ],
+    "recommendation": "Разделить savedAt и lastSimulatedAt; единая catch-up функция перед save/resume/export; проверка идемпотентности."
+  },
+  {
+    "id": "F03",
+    "title": "Валидатор принимает повреждённые ID и состояния",
+    "priority": "P1",
+    "kind": "defect",
+    "impact": "Некорректный импорт способен заменить здоровую игру и вызвать сброс при следующем входе.",
+    "steps": [
+      "Импортировать source constructor:0, добавленный в known/inventory/awakened.",
+      "Подождать один tick и перезагрузить."
+    ],
+    "expected": "Отказать в импорте до замены текущей игры.",
+    "actual": "constructor берётся из прототипа CARDS. В банк попадает NaN, JSON записывает null; следующая загрузка сбрасывает16открытий до2. Приняты также fire:00/fire:0:extra, scalar world.completed и suffix у memory. backup существует, но отдельного UI восстановления нет.",
+    "evidence": [
+      "engine-extended.json",
+      "browser-extended.json"
+    ],
+    "tests": [
+      "SAVE-PROT-01",
+      "SAVE-KEY-01",
+      "SAVE-KEY-02",
+      "SAVE-WORLD-01",
+      "SAVE-WORLD-02",
+      "SAVE-IMPORT-BAD-01"
+    ],
+    "sources": [
+      {
+        "file": "engine.js",
+        "line": 107,
+        "needle": "const parseKey ="
+      },
+      {
+        "file": "engine.js",
+        "line": 119,
+        "needle": "static validate(raw)"
+      },
+      {
+        "file": "app.js",
+        "line": 421,
+        "needle": "$('#import-input').addEventListener"
+      }
+    ],
+    "recommendation": "Строгие enum/own-property/schema, канонические ключи и межполевые инварианты; parse→migrate→advance→validate на копии, затем атомарная замена; UI восстановления backup. Это риск некорректного файла, не произвольное удалённое выполнение кода."
+  },
+  {
+    "id": "F04",
+    "title": "Можно продать всё и необратимо остановить производство",
+    "priority": "P1",
+    "kind": "defect",
+    "impact": "Продолжение обычной игры становится невозможным без reset/import.",
+    "steps": [
+      "Достичь обмена без существ.",
+      "Перетащить источники обратно в запас.",
+      "Продать все свободные карты."
+    ],
+    "expected": "Сохраняется хотя бы один доступный способ получить материалы.",
+    "actual": "Нет карт и источников; золото не позволяет купить стартовую карту;21600сек ничего не производят.",
+    "evidence": [
+      "engine-extended.json"
+    ],
+    "tests": [
+      "IDLE-SOFTLOCK-01"
+    ],
+    "sources": [
+      {
+        "file": "engine.js",
+        "line": 254,
+        "needle": "removeSource(index)"
+      },
+      {
+        "file": "engine.js",
+        "line": 319,
+        "needle": "sell(id,q=0,amount=1)"
+      }
+    ],
+    "recommendation": "Инвариант восстановимости после продажи/расхода: сохранять последнюю производственную возможность либо аварийное восстановление с защитой от фарма; не возвращать стандартную покупку одной карты без отдельного решения."
+  },
+  {
+    "id": "F05",
+    "title": "В широком низком окне перекрыта кнопка крафта",
+    "priority": "P1",
+    "kind": "defect",
+    "impact": "Основное действие недоступно, хотя горизонтального overflow нет.",
+    "steps": [
+      "После крафта открыть игру в2560×720 или3840×900.",
+      "Проверить точку клика на кнопке Соединить."
+    ],
+    "expected": "Карты, источники и кнопка помещаются либо доступен корректный flow/scroll.",
+    "actual": "На100% кнопка закрыта коллекцией в двух окнах; на115% — ещё в1366×680/1920×680.6из12стресс-конфигураций не кликабельны.",
+    "evidence": [
+      "performance.json",
+      "overlap-3840x900-1.png",
+      "overlap-2560x720-1.png"
+    ],
+    "tests": [
+      "PERF-layout-matrix"
+    ],
+    "sources": [
+      {
+        "file": "styles.css",
+        "line": 46,
+        "needle": "@media(min-width:1024px) and (min-height:680px)"
+      },
+      {
+        "file": "styles.css",
+        "line": 93,
+        "needle": ".ritual-region{overflow:clip!important"
+      }
+    ],
+    "recommendation": "Адаптация по ширине И высоте/масштабу; зарезервировать ряд действий, переключать layout при нехватке места; проверять elementFromPoint, а не только isVisible."
+  },
+  {
+    "id": "F06",
+    "title": "РангII показан доступным, но движок отказывает",
+    "priority": "P2",
+    "kind": "defect",
+    "impact": "Новичок нажимает доступную кнопку с достаточной ценой и получает скрытое условие.",
+    "steps": [
+      "Первый крафт,30сек,сбор:5типов,уровень2.",
+      "Атлас→Огонь→Улучшить при7копиях и23золота."
+    ],
+    "expected": "Один и тот же набор условий в quote, кнопке, награде уровня и execute.",
+    "actual": "Кнопка активна; ошибка: Мастерская откроется после шести элементов. maxPromote не проверяет stage.",
+    "evidence": [
+      "browser-boundaries.json",
+      "rank-gate.png"
+    ],
+    "tests": [
+      "UI-RANK-GATE-01"
+    ],
+    "sources": [
+      {
+        "file": "engine.js",
+        "line": 297,
+        "needle": "maxPromote(id,q)"
+      },
+      {
+        "file": "engine.js",
+        "line": 288,
+        "needle": "promote(id,q=0,amount=1)"
+      },
+      {
+        "file": "app.js",
+        "line": 220,
+        "needle": "function promotionPanel"
+      }
+    ],
+    "recommendation": "Общий UnlockPolicy/quote; либо разрешить ранг по уровню, либо явно показывать дополнительное условие. Аналогично сверить NPC-обмен."
+  },
+  {
+    "id": "F07",
+    "title": "Заказы показывают старую цену и списывают другую карту",
+    "priority": "P1",
+    "kind": "defect",
+    "impact": "На границе периода фактически списывается не показанная игроку карта.",
+    "steps": [
+      "Атлас→Обмен→Заказы.",
+      "Пропустить65сек либо границу2часов, не закрывая окно."
+    ],
+    "expected": "Countdown меняется, новый период обновляет карточки и done.",
+    "actual": "Таймер и карточки не меняются. В UI показано6Земли, после подтверждения списано0Земли и6Воды. frame проверяет type trade, но экран нормализован в album; deliver(index) заново выбирает предложение текущего периода.",
+    "evidence": [
+      "browser-extended.json",
+      "stale-contracts.png",
+      "contract-transaction.json"
+    ],
+    "tests": [
+      "STORY-CONTRACT-01",
+      "STORY-CONTRACT-02",
+      "CONTRACT-TRANSACTION-01"
+    ],
+    "sources": [
+      {
+        "file": "app.js",
+        "line": 593,
+        "needle": "if(modal?.type==='trade'&&modal.tab==='contracts')"
+      },
+      {
+        "file": "app.js",
+        "line": 197,
+        "needle": "if(type==='trade')"
+      }
+    ],
+    "recommendation": "Стабильный offerId/period в команде; при несовпадении отказ без списания и refresh. Единый selector активного экрана и обновление countdown/списка."
+  },
+  {
+    "id": "F08",
+    "title": "Импорт оставляет досье неизвестной новой игре карты",
+    "priority": "P2",
+    "kind": "defect",
+    "impact": "Интерфейс показывает устаревшие сведения и спойлеры после переноса прогресса.",
+    "steps": [
+      "Открыть досье Дракона.",
+      "Через input импортировать свежую игру."
+    ],
+    "expected": "Закрыть/нормализовать модальные состояния, невалидные для нового сохранения.",
+    "actual": "После успешного импорта двух базовых карт на экране остаётся Дракон.",
+    "evidence": [
+      "browser-extended.json",
+      "stale-import-dossier.png"
+    ],
+    "tests": [
+      "SAVE-IMPORT-MODAL-01"
+    ],
+    "sources": [
+      {
+        "file": "app.js",
+        "line": 421,
+        "needle": "$('#import-input').addEventListener"
+      },
+      {
+        "file": "app.js",
+        "line": 214,
+        "needle": "function inspectHTML"
+      }
+    ],
+    "recommendation": "После успешного импорта сбрасывать modal/inspector/last и фокус, открывать безопасный экран; проверять доступность id при каждом render."
+  },
+  {
+    "id": "F09",
+    "title": "Клавиатура не достигает частей атласа",
+    "priority": "P2",
+    "kind": "defect",
+    "impact": "Память и часть мастерства недоступны пользователям без мыши.",
+    "steps": [
+      "История→фокус на последней кнопке действий→Tab.",
+      "Попробовать прокрутить список мастерства клавиатурой."
+    ],
+    "expected": "Доступны summary и независимая прокручиваемая область.",
+    "actual": "Tab перескакивает сразу на крестик; summary отсутствует в focus trap. axe находит scrollable-region-focusable у ol.mastery-path в двух экранах.",
+    "evidence": [
+      "browser-extended.json",
+      "accessibility.json"
+    ],
+    "tests": [
+      "A11Y-FOCUS-02",
+      "axe-scrollable-region-focusable"
+    ],
+    "sources": [
+      {
+        "file": "app.js",
+        "line": 557,
+        "needle": "modalRoot.querySelectorAll('button:not(:disabled),select,input,[tabindex=\"0\"]')"
+      },
+      {
+        "file": "app.js",
+        "line": 205,
+        "needle": "<ol class=\"mastery-path\">"
+      }
+    ],
+    "recommendation": "Учесть summary и все реально фокусируемые элементы; tabindex=0 и доступное имя прокручиваемому мастерству. Не возвращать видимые полосы ради исправления."
+  },
+  {
+    "id": "F10",
+    "title": "Мелкие области нажатия на телефоне",
+    "priority": "P2",
+    "kind": "defect",
+    "impact": "Усложняет точное касание действий под картами.",
+    "steps": [
+      "Открыть коллекцию на390px.",
+      "Измерить кнопки Улучшить."
+    ],
+    "expected": "Комфортная сенсорная область независимо от размера надписи.",
+    "actual": "16кнопок примерно46×20px; Как играть примерно42×10px. Это геометрическая оценка, не тест физического пальца.",
+    "evidence": [
+      "compatibility.json"
+    ],
+    "tests": [
+      "smallTargets"
+    ],
+    "sources": [
+      {
+        "file": "styles.css",
+        "line": 73,
+        "needle": ".atlas-layout .album-entry>.text-button"
+      }
+    ],
+    "recommendation": "Увеличить hit-area, целевой дизайн минимум44px по высоте; текст можно оставить компактным. Не выдавать эту цель за выполненный стандарт WCAG."
+  },
+  {
+    "id": "F11",
+    "title": "Старые browser-команды не учитывают новый вход game.html",
+    "priority": "P2",
+    "kind": "technical_debt",
+    "impact": "Автоматизация не является воспроизводимым gate для текущего сайта.",
+    "steps": [
+      "Запустить прежние тесты с корнем нового сайта.",
+      "Открыть index.html в direct-file проверке workspace."
+    ],
+    "expected": "Один явный game entry и отдельный site entry.",
+    "actual": "Старые селекторы ищут игру в лендинге; direct-index содержит0игровыхкарт. Прежние222passed относятся к исходному входу до переноса.",
+    "evidence": [
+      "integration.json",
+      "baseline-suites.json"
+    ],
+    "tests": [
+      "ENV04",
+      "WEB05"
+    ],
+    "sources": [
+      {
+        "file": "tests/browser-workspace.cjs",
+        "line": 8,
+        "needle": "'../index.html'"
+      },
+      {
+        "file": "tests/browser-atlas.cjs",
+        "line": 2,
+        "needle": "GAME_URL"
+      }
+    ],
+    "recommendation": "Настроить SITE_URL/GAME_URL и прямой game.html; runner с readiness, таймаутами и кодом1 при отказе. Добавить реальные риск-сценарии этого аудита."
+  },
+  {
+    "id": "F12",
+    "title": "Большой стартовый payload",
+    "priority": "P2",
+    "kind": "performance_risk",
+    "impact": "Вероятный риск медленного первого входа на мобильной сети; фактический телефон не измерялся.",
+    "steps": [
+      "Холодная локальная загрузка game.html до первого жеста."
+    ],
+    "expected": "Согласованный бюджет загрузки и облегчённые ресурсы для телефона.",
+    "actual": "15resource-запросов ≈7.01MB uncompressed local transfer. table.png2.38MB,frame1.77MB,дваTTF≈1.96MB. Все assets≈27.76MB. Локальная загрузка150.9ms не моделирует сеть телефона.",
+    "evidence": [
+      "performance.json",
+      "inventory.json"
+    ],
+    "tests": [
+      "PERF01"
+    ],
+    "sources": [],
+    "recommendation": "WOFF2/subset, адаптивный фон, оптимизация рамки, отложенные звуки/невидимые карты; предложить бюджет≤2MB до интерактивности и затем измерить, не объявлять задним числом тест проваленным."
+  },
+  {
+    "id": "F13",
+    "title": "Накопленные overrides и устаревшие ветки UI",
+    "priority": "P3",
+    "kind": "technical_debt",
+    "impact": "Повышает риск повторных регрессий и сложность изменения.",
+    "steps": [
+      "Просмотреть CSS и modal routing."
+    ],
+    "expected": "Один источник правил layout/экранов/событий lifecycle.",
+    "actual": "CSS113KB в98строках: atlas-layout6,ritual-region10,album-grid11блоков; pagehide зарегистрирован дважды; ветка type trade устарела.",
+    "evidence": [
+      "inventory.json"
+    ],
+    "tests": [
+      "QA02"
+    ],
+    "sources": [
+      {
+        "file": "app.js",
+        "line": 567,
+        "needle": "window.addEventListener('pagehide',save)"
+      },
+      {
+        "file": "styles.css",
+        "line": 73,
+        "needle": ".atlas-layout"
+      }
+    ],
+    "recommendation": "Разделить storage/clock/modal renderers и CSS-слои, удалить мёртвые ветки после regression gate. Переписывать весь движок/фреймворк пока не обосновано."
+  },
+  {
+    "id": "F14",
+    "title": "Контекст и происхождение ресурсов были неполны",
+    "priority": "P3",
+    "kind": "technical_debt",
+    "impact": "Разработчик не может воспроизвести прежние отчёты/генерацию по опубликованной папке.",
+    "steps": [
+      "Сверить docs/STATUS,ASSET_SOURCES и фактические файлы."
+    ],
+    "expected": "Действительные ссылки и один актуальный контекст.",
+    "actual": "Нет упомянутых VALIDATION.json/ASSET_PROMPTS.json/tools/make_sfx.py/START.cmd; настройки всё ещё подписаны Эксперимент1. Промпты и генератор восстановлены в рамках миграции контекста; игровой срез не изменён.",
+    "evidence": [
+      "inventory.json"
+    ],
+    "tests": [
+      "ENV04"
+    ],
+    "sources": [
+      {
+        "file": "app.js",
+        "line": 270,
+        "needle": "titleBlock('Настройки'"
+      }
+    ],
+    "recommendation": "Поддерживать docs/context/STATE как вход; хранить точные build/test manifest; исправить ссылки и подписи в следующей версии, архивные отчёты явно помечать."
+  },
+  {
+    "id": "F15",
+    "title": "Описание редкого производства не учитывает башню",
+    "priority": "P3",
+    "kind": "defect",
+    "impact": "Обещанный таймер отличается от фактического.",
+    "steps": [
+      "Восстановить башню, поставить источникII.",
+      "Сопоставить sourceDescription и выпуск через540сек."
+    ],
+    "expected": "Описание формируется из тех же интервалов, что advance.",
+    "actual": "ПерваяII выходит через9мин, описание продолжает обещать10мин.",
+    "evidence": [
+      "engine-extended.json"
+    ],
+    "tests": [
+      "DESCRIPTION-01"
+    ],
+    "sources": [
+      {
+        "file": "engine.js",
+        "line": 201,
+        "needle": "sourceDescription(q)"
+      },
+      {
+        "file": "engine.js",
+        "line": 306,
+        "needle": "const period=[0,600,1800,7200]"
+      }
+    ],
+    "recommendation": "Экспортировать реальные периоды из модели и использовать их в досье/tooltip/улучшении."
+  },
+  {
+    "id": "F16",
+    "title": "Loopback-лаунчер предлагает недоступную LAN-ссылку",
+    "priority": "P3",
+    "kind": "defect",
+    "impact": "Локальный режим может дать пользователю неверную инструкцию для телефона.",
+    "steps": [
+      "Запустить server.py --loopback.",
+      "Открыть _connection/настройки."
+    ],
+    "expected": "Для bind127.0.0.1 не рекламировать телефонный LAN URL.",
+    "actual": "API возвращает2LAN-ссылки при loopback bind. В стандартном запуске без --loopback доступ по LAN ожидаем.",
+    "evidence": [
+      "integration.json"
+    ],
+    "tests": [
+      "WEB03-local"
+    ],
+    "sources": [
+      {
+        "file": "server.py",
+        "line": 32,
+        "needle": "if path=='/_connection'"
+      },
+      {
+        "file": "server.py",
+        "line": 43,
+        "needle": "host='127.0.0.1'"
+      }
+    ],
+    "recommendation": "Строить connection response по фактическому bind; показывать подсказку о запуске LAN-режима без обязательного открытия сети."
+  }
+]

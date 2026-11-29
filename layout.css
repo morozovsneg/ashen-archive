@@ -1,0 +1,143 @@
+/* Atlas E3: explicit viewport budget; compact desk has its own navigation. */
+:root { --hand-height: clamp(230px, 34dvh, 430px); }
+.game-shell {
+  display: grid; grid-template-areas: "header" "dock" "board" "hand" "footer";
+  grid-template-rows: auto auto minmax(0, 1fr) var(--hand-height) 26px;
+  height: 100dvh; min-height: 0; overflow: hidden;
+  padding: 0 clamp(16px, 2.3vw, 88px);
+}
+.topbar { grid-area: header; min-height: 72px; height: auto; padding: .4rem 0; }
+.topbar .album-progress { margin: 0; }
+.album-open-label { display: flex; align-items: center; gap: .5rem; padding: .75rem 1rem!important; color: #f6e4ae; font: 600 .95rem var(--body)!important; background: linear-gradient(135deg,#665630,#3e3c27); border: 1px solid #d0ba79!important; border-radius: 6px; box-shadow: 0 0 18px #bdb16a19; }
+.album-open-label svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.4; flex: none; }
+.action-dock { grid-area: dock; display: flex; gap: .7rem; padding: .45rem 0; min-width: 0; align-items: center; }
+.action-dock:has(#collect-button[hidden]):not(:has(#recover-button:not([hidden]))) { display: none; }
+.action-dock .button { min-height: 44px; padding: .55rem 1rem; font-size: .85rem; margin: 0; }
+#collect-button { min-width: 190px; }
+#collect-button:disabled { opacity: .7; }
+.skill-dock { margin-left: auto!important; }
+.table-board { grid-area: board; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.55fr) minmax(0,.9fr); height: 100%; min-height: 0; min-width: 0; padding: 8px 0; align-items: stretch; gap: 1.3vw; overflow: hidden; }
+.source-region { align-self: stretch; overflow: auto; min-height: 0; max-height: none; padding: .4rem 0; }
+.sources { display: flex; justify-content: flex-start; align-items: flex-start; gap: .7rem; flex-wrap: nowrap; margin-top: .6rem; }
+.source-well { width: var(--desk-source-width, 100px); min-width: 0; flex: 0 0 var(--desk-source-width, 100px); }
+.source-well .card-face, .source-well .source-empty { width: 100%!important; }
+.source-empty { aspect-ratio: 1000/1820; height: auto!important; font-size: .7rem; }
+.source-output { display: flex; gap: 3px; justify-content: center; margin-top: .3rem; }
+.source-output button { cursor: pointer; min-height: 28px; min-width: 24px; padding: 2px 4px; font: .7rem var(--body); border: 1px solid #9a925348; background: #151d13; color: #bdb9a4; border-radius: 3px; }
+.source-output button.active { color: #f1daa0; border-color: #c0a866; background: #544c2a; }
+.source-timer,.source-ready { font-size: .68rem; margin-top: .3rem; line-height: 1.3; }
+.source-ready { white-space: normal; }
+.source-note { font-size: .7rem; line-height: 1.4; margin: .7rem 0 0; }
+.ritual-region { min-height: 0; align-self: stretch; max-height: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 0; overflow: visible!important; isolation: isolate; }
+.ritual-slots { flex: none; gap: .5rem; width: 100%; justify-content: center; }
+.ritual-slot, .three-slots .ritual-slot { width: var(--desk-ritual-width, 120px)!important; flex: 0 0 var(--desk-ritual-width, 120px); aspect-ratio: 1000/1820; min-width: 0; }
+.ritual-plus { font-size: 1.2rem; }
+.ritual-light { clip-path: inset(0); contain: strict; inset: 0; }
+.ritual-orbit { max-height: 90%; box-shadow: none; }
+.recipe-preview { font-size: 1.15rem; margin: 0; min-height: 1.3em; line-height: 1.3; max-width: 100%; }
+.craft-actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; align-items: center; margin: 0; min-height: 44px; }
+#craft-button { min-height: 44px; min-width: 165px; padding: .55rem 1rem; font-size: 1rem; }
+#batch-controls { margin: 0; }
+#batch-controls button { min-width: 32px; min-height: 40px; padding: .4rem; }
+#feedback { margin: 0; min-height: 1.2rem; font-size: .73rem; flex: none; }
+.right-rail { min-height: 0; height: 100%; overflow: auto; display: flex; flex-direction: column; align-self: stretch; gap: .5rem; }
+.quest-current h3 { font-size: 1.25rem; }
+.quest-current p { font-size: .74rem; line-height: 1.5; }
+.quest-panel { padding: .5rem 0; margin: 0; }
+.right-rail .discovery-region:has(.card-face) { display: grid; grid-template-columns: 55px minmax(0,1fr); gap: .5rem; padding: .5rem 0; }
+.right-rail .discovery-region>.card-face { width: 55px; }
+.right-rail .discovery-region h2 { font-size: 1.2rem; }
+.right-rail .discovery-description,.right-rail .discovery-benefit { font-size: .65rem; }
+.right-rail .discovery-region>.button,.right-rail .discovery-region>.text-button { font-size: .65rem; min-height: 36px; padding: .4rem; }
+.inventory-region { grid-area: hand; display: flex; flex-direction: column; min-height: 0; height: var(--hand-height); padding: 7px 0 0; margin: 0; overflow: hidden; }
+.shelf-heading { min-height: 30px; flex: none; gap: .5rem; }
+.shelf-heading .section-eyebrow { font-size: .65rem; }
+#shelf-hint { font-size: .65rem; }
+.card-shelf { min-height: 0; flex: 1; padding: 5px 0 2px; }
+.card-rail { gap: clamp(12px, 1.3vw, 36px); padding-bottom: 0; }
+.inventory-item { width: clamp(70px, calc((var(--hand-height) - 85px)*.549), 175px); flex-shrink: 0; }
+.inventory-item .card-face { width: 100%; }
+.inventory-count { min-height: 28px; margin-top: 5px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 8px; font-size: .78rem; }
+.inventory-count .mobile-card-name { display: none; }
+.sleep-seal { min-height: 30px; padding: 3px 7px; font-size: .62rem; }
+.shelf-bottom { min-height: 18px; font-size: .6rem; flex: none; }
+.bottom-bar { grid-area: footer; min-height: 26px; height: 26px; font-size: .6rem; }
+#help-button { min-height: 24px; }
+.mobile-nav { display: none; }
+.promotion-quantity { margin: .65rem 0; }
+.promotion-quantity .button { min-height: 40px; }
+.promotion-panel>small { display: block; margin-top: .65rem; color: var(--muted); font-size: .65rem; }
+.backup-list { display: grid; gap: .7rem; margin: 1rem 0; }
+.mastery-path:focus-visible { outline: 2px solid #a5c48e; outline-offset: 3px; }
+.atlas-layout .album-entry>.text-button { min-height: 44px; padding: .5rem; }
+.atlas-tabs button,.trade-subnav button { min-height: 44px; }
+@media (max-width:1100px), (max-height:759px) {
+  :root { --hand-height: clamp(170px, 36dvh, 300px); }
+  .game-shell { padding: 0 12px; grid-template-areas: "header" "dock" "board" "hand" "nav"; grid-template-rows: 64px auto minmax(0,1fr) var(--hand-height) calc(58px + env(safe-area-inset-bottom)); }
+  .topbar { min-height: 0; height: 64px; padding: 5px 0; display: grid!important; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: 1fr; gap: .6rem; }
+  .topbar .wordmark { font-size: 21px; }
+  .topbar .wordmark small { font-size: 6px; }
+  .topbar>.album-progress { display: none; }
+  .topbar nav { width: auto!important; display: flex; align-items: center; gap: .6rem; }
+  .topbar .gold-display { font-size: .8rem; max-width: none; }
+  .topbar .icon-button { width: 38px; height: 38px; }
+  .action-dock { padding: 3px 0; gap: .4rem; }
+  .action-dock .button { min-height: 40px; font-size: .75rem; padding: .4rem .7rem; min-width: 0; }
+  #collect-button { flex: 1; }
+  .table-board { display: block; padding: 4px 0; overflow: hidden; }
+  .source-region,.right-rail { display: none; }
+  .ritual-region { height: 100%; width: 100%; gap: 4px; }
+  .ritual-region .recipe-preview { font-size: 1rem; }
+  .ritual-region .craft-actions { gap: .4rem; flex-wrap: nowrap; }
+  #craft-button { min-width: 135px; min-height: 44px; font-size: .9rem; }
+  #batch-controls { gap: .15rem; }
+  #batch-controls output { font-size: .85rem; }
+  #craft-limit { display: none; }
+  .first-lesson { display: none; }
+  .inventory-region { padding-top: 3px; }
+  .shelf-heading { min-height: 28px; }
+  #shelf-hint,.wheel-hint,.shelf-bottom,.bottom-bar { display: none; }
+  .inventory-item { width: clamp(65px, calc((var(--hand-height) - 72px)*.549), 145px); }
+  .inventory-count { font-size: .75rem; margin-top: 4px; min-height: 26px; }
+  .sleep-seal { font-size: .6rem; min-height: 28px; }
+  .mobile-nav { grid-area: nav; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-top: 1px solid #c8b87455; background: #172016f2; padding-bottom: env(safe-area-inset-bottom); z-index: 6; }
+  .mobile-nav button { border: 0; background: none; color: #a6ad96; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 54px; cursor: pointer; font-size: 1.2rem; }
+  .mobile-nav button span { font: .72rem var(--body); }
+  .mobile-nav button[aria-selected="true"] { color: #e6d399; background: #c2af6410; }
+  .mobile-nav .atlas-tab { color: #f1daa2; }
+  .mobile-nav .atlas-tab span { font-weight: 600; }
+  body[data-pane="sources"] .inventory-region { visibility: hidden; height: 0; }
+  body[data-pane="sources"] .game-shell { grid-template-rows: 64px auto minmax(0,1fr) 0 calc(58px + env(safe-area-inset-bottom)); }
+  body[data-pane="sources"] .ritual-region { display: none; }
+  body[data-pane="sources"] .source-region { display: flex; flex-direction: column; height: 100%; overflow: auto; max-height: none; align-items: center; padding: .7rem 0; }
+  body[data-pane="sources"] .sources { justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  body[data-pane="sources"] .source-well { flex-basis: auto; width: clamp(80px, 22vw, 165px); }
+  body[data-pane="sources"] .source-output button { min-height: 40px; min-width: 30px; }
+  body[data-pane="sources"] .source-timer,body[data-pane="sources"] .source-ready { font-size: .78rem; }
+  .modal-backdrop { padding: 8px; }
+  .modal { max-height: calc(100dvh - 16px); }
+}
+@media(max-height:540px) {
+ :root { --hand-height: 155px; }
+ .game-shell { grid-template-rows: 48px auto minmax(0,1fr) var(--hand-height) 48px; }
+ .topbar { height: 48px; }
+ .mobile-nav button { min-height: 46px; }
+ .mobile-nav button>span { font-size: .65rem; }
+ .mobile-nav button { font-size: .9rem; }
+ #feedback { display: none; }
+ .recipe-preview { font-size: .8rem!important; }
+}
+
+.inventory-item {width:var(--fit-hand-width,95px)!important;}
+.inventory-count{display:grid;grid-template-columns:1fr;gap:2px;min-height:48px;align-content:start;text-align:center}.inventory-count>span{line-height:18px}.inventory-count .sleep-seal{justify-self:center}.source-output:has(button:only-child){min-height:28px}.source-output button:only-child{border-color:transparent;background:transparent;color:var(--muted);cursor:default}
+
+/* Override the legacy narrow-header named areas explicitly. */
+@media(max-width:1100px),(max-height:759px){.topbar{grid-template-areas:"brand tools"!important}.topbar .wordmark{grid-area:brand!important}.topbar nav{grid-area:tools!important;align-self:center!important;justify-self:end!important;position:static!important;transform:none!important}.topbar .wordmark{font-size:clamp(16px,4.8vw,23px)}.topbar nav .icon-button{min-width:38px!important;width:38px!important;height:44px}.topbar .gold-display{font-size:.7rem}.topbar nav{gap:.3rem!important}}
+
+@media(max-height:540px){.ritual-region{flex-direction:row!important;justify-content:center!important;gap:12px!important}.ritual-slots{width:auto!important;flex:1;justify-content:center}.ritual-region .recipe-preview{display:none}.ritual-region .craft-actions{flex:none;flex-direction:column;justify-content:center}.ritual-region .craft-actions #batch-controls{min-height:30px}.ritual-region #craft-button{min-height:40px}.ritual-slot{flex:none}.inventory-count{font-size:.68rem}.sleep-seal{min-height:28px!important}.inventory-region{margin-top:0!important}}
+
+.inventory-count{min-height:64px}.sleep-seal{min-height:40px;min-width:44px}.inventory-count .sleep-seal{font-size:.65rem;padding:.3rem .45rem}@media(max-height:540px){.inventory-count{min-height:40px}.inventory-count .sleep-seal{min-height:28px}}
+
+.mobile-nav .atlas-tab svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5}.companion-manage{margin:.6rem 0;min-height:44px}
+
+.save-warning{position:fixed;bottom:30px;right:15px;z-index:20;border:1px solid #bc8070;border-radius:5px;padding:.6rem;background:#452c27;color:#ffe4cb;cursor:pointer;font:.85rem var(--body)}@media(max-width:1100px),(max-height:759px){.save-warning{bottom:calc(62px + env(safe-area-inset-bottom));font-size:12px}}

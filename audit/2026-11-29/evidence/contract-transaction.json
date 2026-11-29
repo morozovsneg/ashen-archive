@@ -1,0 +1,19 @@
+{
+  "status": "fail",
+  "shown": {
+    "id": "earth",
+    "q": 0,
+    "amount": 6,
+    "reward": 11
+  },
+  "future": {
+    "id": "water",
+    "q": 0,
+    "amount": 6,
+    "reward": 11
+  },
+  "displayed": "Земля для каравана",
+  "shownCardSpent": 0,
+  "futureCardSpent": 6,
+  "message": "Поручение выполнено. +11 золота."
+}

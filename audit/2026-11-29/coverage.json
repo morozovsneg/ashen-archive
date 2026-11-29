@@ -1,0 +1,332 @@
+[
+  {
+    "id": "ENV01",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "ENV02",
+    "status": "partial",
+    "note": "Node24/Python3.13/Edge148/Firefox159; минимальные поддерживаемые и другие ОС не проверены."
+  },
+  {
+    "id": "ENV03",
+    "status": "partial",
+    "note": "Основные команды/сервер проверены; конфликт порта/автовыход поidle не прогонялись."
+  },
+  {
+    "id": "ENV04",
+    "status": "fail",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "SAVE01",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "SAVE02",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "SAVE03",
+    "status": "fail",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "SAVE04",
+    "status": "partial",
+    "note": "Denied/quota показывают предупреждение; backup есть, UI восстановления отсутствует."
+  },
+  {
+    "id": "SAVE05",
+    "status": "fail",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "SAVE06",
+    "status": "fail",
+    "note": "Пауза RAF/прыжок wall-clock воспроизведены; реальный многочасовой suspend не выполнялся."
+  },
+  {
+    "id": "CRAFT01",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "CRAFT02",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "CRAFT03",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "CRAFT04",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "CRAFT05",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "IDLE01",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "IDLE02",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "IDLE03",
+    "status": "fail",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "IDLE04",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "ECON01",
+    "status": "fail",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "ECON02",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "ECON03",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "ECON04",
+    "status": "fail",
+    "note": "Заказ на смене периода списывает другую карту (F07); общая экономика также измерена симуляцией, не живыми сессиями."
+  },
+  {
+    "id": "ECON05",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "PET01",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "PET02",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "PET03",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "PET04",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "STORY01",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "STORY02",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "STORY03",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "STORY04",
+    "status": "fail",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "STORY05",
+    "status": "fail",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "STORY06",
+    "status": "partial",
+    "note": "NPC-обмен скрывает неизвестных; импорт открытого досье нарушает это на другом экране."
+  },
+  {
+    "id": "UI01",
+    "status": "fail",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "UI02",
+    "status": "fail",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "UI03",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "UI04",
+    "status": "partial",
+    "note": "Edge touch/mouse и Firefox keyboard; физическое касание и потеряpointercapture за окном не проверены полностью."
+  },
+  {
+    "id": "UI05",
+    "status": "fail",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "UI06",
+    "status": "fail",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "UI07",
+    "status": "partial",
+    "note": "Цвета/основные контрасты проверены axe; субъективная читаемость нуждается в пользовательском тесте."
+  },
+  {
+    "id": "A11Y01",
+    "status": "fail",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "A11Y02",
+    "status": "fail",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "A11Y03",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "A11Y04",
+    "status": "fail",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "MEDIA01",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "MEDIA02",
+    "status": "partial",
+    "note": "Жест/загрузка и различие файлов проверены; прослушивание на устройствах и все комбинации mixer не исчерпаны."
+  },
+  {
+    "id": "MEDIA03",
+    "status": "partial",
+    "note": "Геометрия/вращение/drag проверены; субъективное ощущение веса/звука не считается автоматическим результатом."
+  },
+  {
+    "id": "MEDIA04",
+    "status": "partial",
+    "note": "Файлы атрибуции просмотрены; это не юридическая экспертиза."
+  },
+  {
+    "id": "PERF01",
+    "status": "partial",
+    "note": "Измереныlocal unthrottled иpublic smoke; нетmobile throttling,TTI/LCP полного профиля."
+  },
+  {
+    "id": "PERF02",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "PERF03",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "PERF04",
+    "status": "partial",
+    "note": "100каноническихрангов идо5000неканоническихaliases; max2MB ифизическийтелефон не профилировались."
+  },
+  {
+    "id": "WEB01",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "WEB02",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "WEB03",
+    "status": "fail",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "SEC01",
+    "status": "fail",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "SEC02",
+    "status": "partial",
+    "note": "Whitelist/traversal проверены; loopbackLAN-ссылка ошибочна; bindконфликт/idleexit не прогонялись."
+  },
+  {
+    "id": "SEC03",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "METRIC01",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "METRIC02",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "QA01",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "QA02",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "QA03",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "WEB04",
+    "status": "pass",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  },
+  {
+    "id": "WEB05",
+    "status": "fail",
+    "note": "См. PLAN, REPORT и связанные evidence; fail означает найденную проблему, не отказ запуска."
+  }
+]

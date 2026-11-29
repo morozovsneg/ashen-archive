@@ -27,11 +27,11 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         global LAST_ACTIVITY
         LAST_ACTIVITY=time.monotonic();path=urlparse(self.path).path
-        if path=='/_health':return self.reply({'game':'ash-archive','version':'atlas-e2'})
+        if path=='/_health':return self.reply({'game':'ash-archive','version':'atlas-e3'})
         if path=='/_heartbeat':return self.reply({'ok':True})
-        if path=='/_connection':return self.reply({'port':self.server.server_port,'phoneUrls':[f'http://{ip}:{self.server.server_port}' for ip in local_addresses()]})
+        if path=='/_connection':return self.reply({'port':self.server.server_port,'phoneUrls':[] if self.server.server_address[0]=='127.0.0.1' else [f'http://{ip}:{self.server.server_port}' for ip in local_addresses()]})
         if path=='/':self.path='/index.html'
-        if not (path in ('/','/index.html','/game.html','/website.css','/website.js','/engine.js','/app.js','/styles.css','/content.js') or path.startswith('/assets/')):
+        if not (path in ('/','/index.html','/game.html','/website.css','/website.js','/engine.js','/storage.js','/app.js','/styles.css','/layout.css','/content.js') or path.startswith('/assets/')):
             self.send_error(404);return
         # SimpleHTTPRequestHandler normalizes traversal; explicitly restrict served roots too.
         translated=Path(self.translate_path(self.path)).resolve()
@@ -55,7 +55,8 @@ def main():
     server.daemon_threads=True;url=f'http://127.0.0.1:{server.server_port}'
     if not args.no_browser:webbrowser.open(url)
     print('Пепельный архив:',url,flush=True)
-    for ip in local_addresses():print('Телефон в той же Wi-Fi сети:',f'http://{ip}:{server.server_port}',flush=True)
+    if not args.loopback:
+        for ip in local_addresses():print('Телефон в той же Wi-Fi сети:',f'http://{ip}:{server.server_port}',flush=True)
     def idle_exit():
         while True:
             time.sleep(30)

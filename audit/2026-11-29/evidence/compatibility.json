@@ -1,0 +1,153 @@
+{
+  "firefox": "159.0",
+  "results": [
+    {
+      "id": "FF-FRESH-01",
+      "status": "pass"
+    },
+    {
+      "id": "FF-ATLAS-390",
+      "status": "pass"
+    },
+    {
+      "id": "FF-ATLAS-768",
+      "status": "pass"
+    },
+    {
+      "id": "FF-ATLAS-1366",
+      "status": "pass"
+    },
+    {
+      "id": "FF-ATLAS-3840",
+      "status": "pass"
+    },
+    {
+      "id": "FF-INSPECT-01",
+      "status": "pass"
+    },
+    {
+      "id": "FF-ERRORS-01",
+      "status": "pass"
+    },
+    {
+      "id": "SETTINGS-FONTS-01",
+      "status": "pass"
+    },
+    {
+      "id": "SETTINGS-MOTION-01",
+      "status": "pass"
+    },
+    {
+      "id": "IMPORT-BAD-JSON-01",
+      "status": "pass"
+    },
+    {
+      "id": "IMPORT-LARGE-01",
+      "status": "pass"
+    }
+  ],
+  "smallTargets": [
+    {
+      "action": "help-button",
+      "w": 42.203125,
+      "h": 10,
+      "label": "Как играть"
+    },
+    {
+      "action": "card-details",
+      "w": 45.640625,
+      "h": 20,
+      "label": "↑ Улучшить"
+    },
+    {
+      "action": "card-details",
+      "w": 45.640625,
+      "h": 20,
+      "label": "↑ Улучшить"
+    },
+    {
+      "action": "card-details",
+      "w": 45.640625,
+      "h": 20,
+      "label": "↑ Улучшить"
+    },
+    {
+      "action": "card-details",
+      "w": 45.640625,
+      "h": 20,
+      "label": "↑ Улучшить"
+    },
+    {
+      "action": "card-details",
+      "w": 45.640625,
+      "h": 20,
+      "label": "↑ Улучшить"
+    },
+    {
+      "action": "card-details",
+      "w": 45.640625,
+      "h": 20,
+      "label": "↑ Улучшить"
+    },
+    {
+      "action": "card-details",
+      "w": 45.640625,
+      "h": 20,
+      "label": "↑ Улучшить"
+    },
+    {
+      "action": "card-details",
+      "w": 45.640625,
+      "h": 20,
+      "label": "↑ Улучшить"
+    },
+    {
+      "action": "card-details",
+      "w": 45.640625,
+      "h": 20,
+      "label": "↑ Улучшить"
+    },
+    {
+      "action": "card-details",
+      "w": 45.640625,
+      "h": 20,
+      "label": "↑ Улучшить"
+    },
+    {
+      "action": "card-details",
+      "w": 45.640625,
+      "h": 20,
+      "label": "↑ Улучшить"
+    },
+    {
+      "action": "card-details",
+      "w": 45.640625,
+      "h": 20,
+      "label": "↑ Улучшить"
+    },
+    {
+      "action": "card-details",
+      "w": 45.640625,
+      "h": 20,
+      "label": "↑ Улучшить"
+    },
+    {
+      "action": "card-details",
+      "w": 45.640625,
+      "h": 20,
+      "label": "↑ Улучшить"
+    },
+    {
+      "action": "card-details",
+      "w": 45.640625,
+      "h": 20,
+      "label": "↑ Улучшить"
+    },
+    {
+      "action": "card-details",
+      "w": 45.640625,
+      "h": 20,
+      "label": "↑ Улучшить"
+    }
+  ]
+}

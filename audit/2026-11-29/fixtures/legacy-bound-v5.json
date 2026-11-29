@@ -1,0 +1,100 @@
+{
+  "version": 5,
+  "archive": {
+    "cards": {
+      "fire": 0
+    }
+  },
+  "world": {
+    "completed": {},
+    "memories": [],
+    "job": null,
+    "tracked": null
+  },
+  "story": {
+    "seen": [
+      "prologue"
+    ]
+  },
+  "inventory": {
+    "fire:0": 103,
+    "earth:0": 104,
+    "water:0": 103,
+    "air:0": 103,
+    "lava:0": 103,
+    "steam:0": 103,
+    "energy:0": 103,
+    "clay:0": 103,
+    "dust:0": 103,
+    "mist:0": 103,
+    "stone:0": 103,
+    "metal:0": 103,
+    "lightning:0": 103,
+    "brick:0": 103,
+    "cloud:0": 103,
+    "moss:0": 103
+  },
+  "known": [
+    "fire:0",
+    "earth:0",
+    "water:0",
+    "air:0",
+    "lava:0",
+    "steam:0",
+    "energy:0",
+    "clay:0",
+    "dust:0",
+    "mist:0",
+    "stone:0",
+    "metal:0",
+    "lightning:0",
+    "brick:0",
+    "cloud:0",
+    "moss:0"
+  ],
+  "awakened": [
+    "fire",
+    "earth",
+    "water",
+    "air"
+  ],
+  "sources": [],
+  "gold": 10165,
+  "stage": 3,
+  "time": 0,
+  "savedAt": 1795957673483,
+  "stats": {
+    "crafted": 0,
+    "collected": 0,
+    "promoted": 0,
+    "awakened": 0,
+    "sold": 0,
+    "contracts": 0
+  },
+  "milestones": [
+    "origins-bound",
+    "six",
+    "iron",
+    "storm",
+    "archive"
+  ],
+  "contracts": {
+    "date": "",
+    "offers": [],
+    "done": []
+  },
+  "journal": {
+    "completed": [
+      "spark",
+      "copies",
+      "first-record",
+      "origins"
+    ],
+    "last": "origins"
+  },
+  "experiments": [],
+  "clues": {},
+  "abilityReadyAt": 0,
+  "buffs": {},
+  "loreSeen": true
+}

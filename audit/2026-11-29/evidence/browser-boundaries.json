@@ -1,0 +1,16 @@
+{
+  "results": [
+    {
+      "id": "UI-RANK-GATE-01",
+      "name": "Visible unlocked rankII can be promoted or button is disabled",
+      "status": "fail",
+      "error": "{\"stage\":2,\"level\":2,\"wasEnabled\":true,\"message\":\"Мастерская откроется после шести элементов.\"}"
+    },
+    {
+      "id": "IDLE-BACKGROUND-01",
+      "name": "Paused RAF time is not discarded by pagehide save",
+      "status": "fail",
+      "error": "{\"pauseSeconds\":300,\"pendingAfterReload\":0,\"timeBefore\":0.22626799999999997,\"timeAfter\":0.24426799999999996,\"savedAtBefore\":1795956528856,\"savedAtAfter\":1795956528892}"
+    }
+  ]
+}

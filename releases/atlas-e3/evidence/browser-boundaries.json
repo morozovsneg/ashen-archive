@@ -1,0 +1,14 @@
+{
+  "results": [
+    {
+      "id": "UI-RANK-GATE-01",
+      "name": "Visible unlocked rankII can be promoted or button is disabled",
+      "status": "pass"
+    },
+    {
+      "id": "IDLE-BACKGROUND-01",
+      "name": "Paused RAF time is not discarded by pagehide save",
+      "status": "pass"
+    }
+  ]
+}

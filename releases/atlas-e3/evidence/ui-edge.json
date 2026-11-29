@@ -1,0 +1,54 @@
+[
+  {
+    "name": "viewport 320x568",
+    "status": "pass"
+  },
+  {
+    "name": "viewport 390x844",
+    "status": "pass"
+  },
+  {
+    "name": "viewport 768x1024",
+    "status": "pass"
+  },
+  {
+    "name": "viewport 1008x862",
+    "status": "pass"
+  },
+  {
+    "name": "viewport 1271x674",
+    "status": "pass"
+  },
+  {
+    "name": "viewport 1353x729",
+    "status": "pass"
+  },
+  {
+    "name": "viewport 1366x900",
+    "status": "pass"
+  },
+  {
+    "name": "viewport 1920x1080",
+    "status": "pass"
+  },
+  {
+    "name": "viewport 3840x2160",
+    "status": "pass"
+  },
+  {
+    "name": "viewport 844x390",
+    "status": "pass"
+  },
+  {
+    "name": "bulk promotion stays on source rank",
+    "status": "pass"
+  },
+  {
+    "name": "touch selection and craft from adjacent hand",
+    "status": "pass"
+  },
+  {
+    "name": "all card art decodes and crafting never expands page",
+    "status": "pass"
+  }
+]

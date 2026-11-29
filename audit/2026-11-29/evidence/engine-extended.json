@@ -1,0 +1,439 @@
+{
+  "results": [
+    {
+      "id": "SAVE-KEY-01",
+      "name": "Reject noncanonical inventory key fire:0:extra",
+      "status": "fail",
+      "ms": 5.238099999999996,
+      "error": "Malformed save accepted"
+    },
+    {
+      "id": "SAVE-KEY-02",
+      "name": "Reject duplicate rank aliases fire:00",
+      "status": "fail",
+      "ms": 6.543199999999999,
+      "error": "Malformed save accepted"
+    },
+    {
+      "id": "SAVE-PROT-01",
+      "name": "Reject prototype inherited card constructor",
+      "status": "fail",
+      "ms": 1.2237999999999971,
+      "error": "Malformed save accepted"
+    },
+    {
+      "id": "SAVE-WORLD-01",
+      "name": "Reject scalar world.completed",
+      "status": "fail",
+      "ms": 1.3267999999999986,
+      "error": "Malformed save accepted"
+    },
+    {
+      "id": "SAVE-WORLD-02",
+      "name": "Reject malformed memory suffix",
+      "status": "fail",
+      "ms": 0.9708000000000041,
+      "error": "Malformed save accepted"
+    },
+    {
+      "id": "SAVE-NUM-01",
+      "name": "Reject negative inventory",
+      "status": "pass",
+      "ms": 0.7353000000000023
+    },
+    {
+      "id": "SAVE-NUM-02",
+      "name": "Reject fractional bank",
+      "status": "pass",
+      "ms": 0.9121999999999986
+    },
+    {
+      "id": "SAVE-NUM-03",
+      "name": "Reject invalid savedAt",
+      "status": "pass",
+      "ms": 0.9527000000000001
+    },
+    {
+      "id": "SAVE-ROUND-01",
+      "name": "Schema6 roundtrip preserves state",
+      "status": "pass",
+      "ms": 2.007800000000003
+    },
+    {
+      "id": "SAVE-MIG-01",
+      "name": "Schema5 refund is idempotent",
+      "status": "pass",
+      "ms": 1.7119
+    },
+    {
+      "id": "ECON-ROUND-01",
+      "name": "All awakened pair/rank round trips cannot create value",
+      "status": "pass",
+      "ms": 54.16729999999999,
+      "detail": {
+        "pairsAndRanks": 2400
+      }
+    },
+    {
+      "id": "ECON-ATOMIC-01",
+      "name": "Failed promotion/craft/awakening/barter are atomic",
+      "status": "pass",
+      "ms": 1.9757999999999925
+    },
+    {
+      "id": "IDLE-EQUIV-01",
+      "name": "One-shot advance matches small steps within cap",
+      "status": "pass",
+      "ms": 235.13189999999997,
+      "detail": {
+        "bank": [
+          976,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "IDLE-CAP-01",
+      "name": "Production cannot exceed offline work window",
+      "status": "pass",
+      "ms": 0.6908999999999992
+    },
+    {
+      "id": "IDLE-SOFTLOCK-01",
+      "name": "Selling all copies with empty sources has a recovery action",
+      "status": "fail",
+      "ms": 0.7506999999999948,
+      "error": "No cards, no producers, no buy-for-gold or recovery mechanic; reset/import required"
+    },
+    {
+      "id": "STORY-01",
+      "name": "Missing resources do not mutate job or material state",
+      "status": "pass",
+      "ms": 0.8650000000000091
+    },
+    {
+      "id": "CRAFT-PERM-01",
+      "name": "Every recipe resolves for all input permutations",
+      "status": "pass",
+      "ms": 0.8170000000000073,
+      "detail": {
+        "permutations": 78
+      }
+    },
+    {
+      "id": "DESCRIPTION-01",
+      "name": "Tower rare interval matches advertised description",
+      "status": "fail",
+      "ms": 0.6114000000000033,
+      "error": "Actual first rare copy at540s, sourceDescription still says10 minutes"
+    }
+  ],
+  "schemaMatrix": [
+    {
+      "field": "archive",
+      "value": null,
+      "accepted": true,
+      "error": null
+    },
+    {
+      "field": "archive",
+      "value": 42,
+      "accepted": false,
+      "error": "Повреждена коллекция."
+    },
+    {
+      "field": "archive",
+      "value": "bad",
+      "accepted": false,
+      "error": "Повреждена коллекция."
+    },
+    {
+      "field": "archive",
+      "value": [],
+      "accepted": false,
+      "error": "Повреждена коллекция."
+    },
+    {
+      "field": "archive",
+      "value": true,
+      "accepted": false,
+      "error": "Повреждена коллекция."
+    },
+    {
+      "field": "world",
+      "value": null,
+      "accepted": true,
+      "error": null
+    },
+    {
+      "field": "world",
+      "value": 42,
+      "accepted": false,
+      "error": "Повреждена глава."
+    },
+    {
+      "field": "world",
+      "value": "bad",
+      "accepted": false,
+      "error": "Повреждена глава."
+    },
+    {
+      "field": "world",
+      "value": [],
+      "accepted": false,
+      "error": "Повреждена глава."
+    },
+    {
+      "field": "world",
+      "value": true,
+      "accepted": false,
+      "error": "Повреждена глава."
+    },
+    {
+      "field": "inventory",
+      "value": null,
+      "accepted": false,
+      "error": "Повреждён инвентарь."
+    },
+    {
+      "field": "inventory",
+      "value": 42,
+      "accepted": false,
+      "error": "Повреждён инвентарь."
+    },
+    {
+      "field": "inventory",
+      "value": "bad",
+      "accepted": false,
+      "error": "Повреждён инвентарь."
+    },
+    {
+      "field": "inventory",
+      "value": [],
+      "accepted": false,
+      "error": "Повреждён инвентарь."
+    },
+    {
+      "field": "inventory",
+      "value": true,
+      "accepted": false,
+      "error": "Повреждён инвентарь."
+    },
+    {
+      "field": "known",
+      "value": null,
+      "accepted": false,
+      "error": "Повреждён альбом."
+    },
+    {
+      "field": "known",
+      "value": 42,
+      "accepted": false,
+      "error": "Повреждён альбом."
+    },
+    {
+      "field": "known",
+      "value": "bad",
+      "accepted": false,
+      "error": "Повреждён альбом."
+    },
+    {
+      "field": "known",
+      "value": [],
+      "accepted": true,
+      "error": null
+    },
+    {
+      "field": "known",
+      "value": true,
+      "accepted": false,
+      "error": "Повреждён альбом."
+    },
+    {
+      "field": "awakened",
+      "value": null,
+      "accepted": false,
+      "error": "Повреждены пробуждения."
+    },
+    {
+      "field": "awakened",
+      "value": 42,
+      "accepted": false,
+      "error": "Повреждены пробуждения."
+    },
+    {
+      "field": "awakened",
+      "value": "bad",
+      "accepted": false,
+      "error": "Повреждены пробуждения."
+    },
+    {
+      "field": "awakened",
+      "value": [],
+      "accepted": true,
+      "error": null
+    },
+    {
+      "field": "awakened",
+      "value": true,
+      "accepted": false,
+      "error": "Повреждены пробуждения."
+    },
+    {
+      "field": "sources",
+      "value": null,
+      "accepted": false,
+      "error": "Повреждены источники."
+    },
+    {
+      "field": "sources",
+      "value": 42,
+      "accepted": false,
+      "error": "Повреждены источники."
+    },
+    {
+      "field": "sources",
+      "value": "bad",
+      "accepted": false,
+      "error": "Повреждены источники."
+    },
+    {
+      "field": "sources",
+      "value": [],
+      "accepted": true,
+      "error": null
+    },
+    {
+      "field": "sources",
+      "value": true,
+      "accepted": false,
+      "error": "Повреждены источники."
+    },
+    {
+      "field": "stats",
+      "value": null,
+      "accepted": false,
+      "error": "Повреждена статистика."
+    },
+    {
+      "field": "stats",
+      "value": 42,
+      "accepted": true,
+      "error": null
+    },
+    {
+      "field": "stats",
+      "value": "bad",
+      "accepted": false,
+      "error": "Повреждена статистика."
+    },
+    {
+      "field": "stats",
+      "value": [],
+      "accepted": true,
+      "error": null
+    },
+    {
+      "field": "stats",
+      "value": true,
+      "accepted": true,
+      "error": null
+    },
+    {
+      "field": "milestones",
+      "value": null,
+      "accepted": false,
+      "error": "Повреждены достижения."
+    },
+    {
+      "field": "milestones",
+      "value": 42,
+      "accepted": false,
+      "error": "Повреждены достижения."
+    },
+    {
+      "field": "milestones",
+      "value": "bad",
+      "accepted": false,
+      "error": "Повреждены достижения."
+    },
+    {
+      "field": "milestones",
+      "value": [],
+      "accepted": true,
+      "error": null
+    },
+    {
+      "field": "milestones",
+      "value": true,
+      "accepted": false,
+      "error": "Повреждены достижения."
+    },
+    {
+      "field": "contracts",
+      "value": null,
+      "accepted": false,
+      "error": "Повреждены поручения."
+    },
+    {
+      "field": "contracts",
+      "value": 42,
+      "accepted": false,
+      "error": "Повреждены поручения."
+    },
+    {
+      "field": "contracts",
+      "value": "bad",
+      "accepted": false,
+      "error": "Повреждены поручения."
+    },
+    {
+      "field": "contracts",
+      "value": [],
+      "accepted": false,
+      "error": "Повреждены поручения."
+    },
+    {
+      "field": "contracts",
+      "value": true,
+      "accepted": false,
+      "error": "Повреждены поручения."
+    },
+    {
+      "field": "story",
+      "value": null,
+      "accepted": true,
+      "error": null
+    },
+    {
+      "field": "story",
+      "value": 42,
+      "accepted": true,
+      "error": null
+    },
+    {
+      "field": "story",
+      "value": "bad",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "field": "story",
+      "value": [],
+      "accepted": true,
+      "error": null
+    },
+    {
+      "field": "story",
+      "value": true,
+      "accepted": true,
+      "error": null
+    }
+  ],
+  "summary": {
+    "passed": 11,
+    "failed": 7
+  }
+}

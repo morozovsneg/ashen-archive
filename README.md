@@ -5,7 +5,11 @@
 ## Сайт
 
 GitHub Pages: https://morozovsneg.github.io/ashen-archive/
-(адрес заработает после включения Pages и завершения публикации).
+Сайт опубликован через GitHub Pages.
+
+Главная страница — презентация игры; `game.html` — сама игра.
+Прямой запуск: https://morozovsneg.github.io/ashen-archive/game.html
+`website.css` и `website.js` отвечают только за презентационную страницу.
 
 Статические HTML/CSS/JS, без сервера данных. Все пути относительные.
 

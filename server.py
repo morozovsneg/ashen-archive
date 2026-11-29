@@ -31,7 +31,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path=='/_heartbeat':return self.reply({'ok':True})
         if path=='/_connection':return self.reply({'port':self.server.server_port,'phoneUrls':[f'http://{ip}:{self.server.server_port}' for ip in local_addresses()]})
         if path=='/':self.path='/index.html'
-        if not (path in ('/','/index.html','/engine.js','/app.js','/styles.css','/content.js') or path.startswith('/assets/')):
+        if not (path in ('/','/index.html','/game.html','/website.css','/website.js','/engine.js','/app.js','/styles.css','/content.js') or path.startswith('/assets/')):
             self.send_error(404);return
         # SimpleHTTPRequestHandler normalizes traversal; explicitly restrict served roots too.
         translated=Path(self.translate_path(self.path)).resolve()

@@ -1,0 +1,75 @@
+{
+  "results": [
+    {
+      "name": "all screens with IV sources 320",
+      "status": "pass"
+    },
+    {
+      "name": "all screens with IV sources 390",
+      "status": "pass"
+    },
+    {
+      "name": "all screens with IV sources 768",
+      "status": "pass"
+    },
+    {
+      "name": "all screens with IV sources 1440",
+      "status": "pass"
+    },
+    {
+      "name": "scale 0.85 320",
+      "status": "pass"
+    },
+    {
+      "name": "scale 0.85 390",
+      "status": "pass"
+    },
+    {
+      "name": "scale 0.85 1271",
+      "status": "pass"
+    },
+    {
+      "name": "scale 0.85 3840",
+      "status": "pass"
+    },
+    {
+      "name": "scale 1.15 320",
+      "status": "pass"
+    },
+    {
+      "name": "scale 1.15 390",
+      "status": "pass"
+    },
+    {
+      "name": "scale 1.15 1271",
+      "status": "pass"
+    },
+    {
+      "name": "scale 1.15 3840",
+      "status": "pass"
+    },
+    {
+      "name": "320px real Mist discovery remains within dialog width",
+      "status": "pass"
+    },
+    {
+      "name": "direct multi-rank upgrade uses complete quote",
+      "status": "pass"
+    },
+    {
+      "name": "first per-source collection still unlocks Water and Air",
+      "status": "pass"
+    },
+    {
+      "name": "displayed old contract is rejected across refresh boundary",
+      "status": "pass"
+    },
+    {
+      "name": "keyboard focus stays within card dialog through a tab change",
+      "status": "pass"
+    }
+  ],
+  "errors": [],
+  "passed": 17,
+  "total": 17
+}

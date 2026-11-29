@@ -1,0 +1,468 @@
+{
+  "date": "2026-11-29",
+  "results": [
+    {
+      "name": "1440 table",
+      "status": "pass"
+    },
+    {
+      "name": "1440 sources",
+      "status": "pass"
+    },
+    {
+      "name": "1440 companion",
+      "status": "pass"
+    },
+    {
+      "name": "1440 atlas",
+      "status": "pass"
+    },
+    {
+      "name": "1440 mastery",
+      "status": "pass"
+    },
+    {
+      "name": "1440 world",
+      "status": "pass"
+    },
+    {
+      "name": "1440 memories",
+      "status": "pass"
+    },
+    {
+      "name": "1440 orders",
+      "status": "pass"
+    },
+    {
+      "name": "1440 sale",
+      "status": "pass"
+    },
+    {
+      "name": "1440 experiments",
+      "status": "pass"
+    },
+    {
+      "name": "1440 settings",
+      "status": "pass"
+    },
+    {
+      "name": "1440 components",
+      "status": "pass"
+    },
+    {
+      "name": "1440 window intro",
+      "status": "pass"
+    },
+    {
+      "name": "1440 window discovery",
+      "status": "pass"
+    },
+    {
+      "name": "1440 window card",
+      "status": "pass"
+    },
+    {
+      "name": "1440 window awaken",
+      "status": "pass"
+    },
+    {
+      "name": "1440 window level",
+      "status": "pass"
+    },
+    {
+      "name": "1440 window offline",
+      "status": "pass"
+    },
+    {
+      "name": "1440 window replace",
+      "status": "pass"
+    },
+    {
+      "name": "1440 window confirm",
+      "status": "pass"
+    },
+    {
+      "name": "1440 life formula fits",
+      "status": "pass"
+    },
+    {
+      "name": "1440 no game storage",
+      "status": "pass"
+    },
+    {
+      "name": "390 table",
+      "status": "pass"
+    },
+    {
+      "name": "390 sources",
+      "status": "pass"
+    },
+    {
+      "name": "390 companion",
+      "status": "pass"
+    },
+    {
+      "name": "390 atlas",
+      "status": "pass"
+    },
+    {
+      "name": "390 mastery",
+      "status": "pass"
+    },
+    {
+      "name": "390 world",
+      "status": "pass"
+    },
+    {
+      "name": "390 memories",
+      "status": "pass"
+    },
+    {
+      "name": "390 orders",
+      "status": "pass"
+    },
+    {
+      "name": "390 sale",
+      "status": "pass"
+    },
+    {
+      "name": "390 experiments",
+      "status": "pass"
+    },
+    {
+      "name": "390 settings",
+      "status": "pass"
+    },
+    {
+      "name": "390 components",
+      "status": "pass"
+    },
+    {
+      "name": "390 window intro",
+      "status": "pass"
+    },
+    {
+      "name": "390 window discovery",
+      "status": "pass"
+    },
+    {
+      "name": "390 window card",
+      "status": "pass"
+    },
+    {
+      "name": "390 window awaken",
+      "status": "pass"
+    },
+    {
+      "name": "390 window level",
+      "status": "pass"
+    },
+    {
+      "name": "390 window offline",
+      "status": "pass"
+    },
+    {
+      "name": "390 window replace",
+      "status": "pass"
+    },
+    {
+      "name": "390 window confirm",
+      "status": "pass"
+    },
+    {
+      "name": "390 life formula fits",
+      "status": "pass"
+    },
+    {
+      "name": "390 no game storage",
+      "status": "pass"
+    },
+    {
+      "name": "320 table",
+      "status": "pass"
+    },
+    {
+      "name": "320 sources",
+      "status": "pass"
+    },
+    {
+      "name": "320 companion",
+      "status": "pass"
+    },
+    {
+      "name": "320 atlas",
+      "status": "pass"
+    },
+    {
+      "name": "320 mastery",
+      "status": "pass"
+    },
+    {
+      "name": "320 world",
+      "status": "pass"
+    },
+    {
+      "name": "320 memories",
+      "status": "pass"
+    },
+    {
+      "name": "320 orders",
+      "status": "pass"
+    },
+    {
+      "name": "320 sale",
+      "status": "pass"
+    },
+    {
+      "name": "320 experiments",
+      "status": "pass"
+    },
+    {
+      "name": "320 settings",
+      "status": "pass"
+    },
+    {
+      "name": "320 components",
+      "status": "pass"
+    },
+    {
+      "name": "320 window intro",
+      "status": "pass"
+    },
+    {
+      "name": "320 window discovery",
+      "status": "pass"
+    },
+    {
+      "name": "320 window card",
+      "status": "pass"
+    },
+    {
+      "name": "320 window awaken",
+      "status": "pass"
+    },
+    {
+      "name": "320 window level",
+      "status": "pass"
+    },
+    {
+      "name": "320 window offline",
+      "status": "pass"
+    },
+    {
+      "name": "320 window replace",
+      "status": "pass"
+    },
+    {
+      "name": "320 window confirm",
+      "status": "pass"
+    },
+    {
+      "name": "320 life formula fits",
+      "status": "pass"
+    },
+    {
+      "name": "320 no game storage",
+      "status": "pass"
+    },
+    {
+      "name": "1271 table",
+      "status": "pass"
+    },
+    {
+      "name": "1271 sources",
+      "status": "pass"
+    },
+    {
+      "name": "1271 companion",
+      "status": "pass"
+    },
+    {
+      "name": "1271 atlas",
+      "status": "pass"
+    },
+    {
+      "name": "1271 mastery",
+      "status": "pass"
+    },
+    {
+      "name": "1271 world",
+      "status": "pass"
+    },
+    {
+      "name": "1271 memories",
+      "status": "pass"
+    },
+    {
+      "name": "1271 orders",
+      "status": "pass"
+    },
+    {
+      "name": "1271 sale",
+      "status": "pass"
+    },
+    {
+      "name": "1271 experiments",
+      "status": "pass"
+    },
+    {
+      "name": "1271 settings",
+      "status": "pass"
+    },
+    {
+      "name": "1271 components",
+      "status": "pass"
+    },
+    {
+      "name": "1271 window intro",
+      "status": "pass"
+    },
+    {
+      "name": "1271 window discovery",
+      "status": "pass"
+    },
+    {
+      "name": "1271 window card",
+      "status": "pass"
+    },
+    {
+      "name": "1271 window awaken",
+      "status": "pass"
+    },
+    {
+      "name": "1271 window level",
+      "status": "pass"
+    },
+    {
+      "name": "1271 window offline",
+      "status": "pass"
+    },
+    {
+      "name": "1271 window replace",
+      "status": "pass"
+    },
+    {
+      "name": "1271 window confirm",
+      "status": "pass"
+    },
+    {
+      "name": "1271 life formula fits",
+      "status": "pass"
+    },
+    {
+      "name": "1271 no game storage",
+      "status": "pass"
+    },
+    {
+      "name": "768 table",
+      "status": "pass"
+    },
+    {
+      "name": "768 sources",
+      "status": "pass"
+    },
+    {
+      "name": "768 companion",
+      "status": "pass"
+    },
+    {
+      "name": "768 atlas",
+      "status": "pass"
+    },
+    {
+      "name": "768 mastery",
+      "status": "pass"
+    },
+    {
+      "name": "768 world",
+      "status": "pass"
+    },
+    {
+      "name": "768 memories",
+      "status": "pass"
+    },
+    {
+      "name": "768 orders",
+      "status": "pass"
+    },
+    {
+      "name": "768 sale",
+      "status": "pass"
+    },
+    {
+      "name": "768 experiments",
+      "status": "pass"
+    },
+    {
+      "name": "768 settings",
+      "status": "pass"
+    },
+    {
+      "name": "768 components",
+      "status": "pass"
+    },
+    {
+      "name": "768 window intro",
+      "status": "pass"
+    },
+    {
+      "name": "768 window discovery",
+      "status": "pass"
+    },
+    {
+      "name": "768 window card",
+      "status": "pass"
+    },
+    {
+      "name": "768 window awaken",
+      "status": "pass"
+    },
+    {
+      "name": "768 window level",
+      "status": "pass"
+    },
+    {
+      "name": "768 window offline",
+      "status": "pass"
+    },
+    {
+      "name": "768 window replace",
+      "status": "pass"
+    },
+    {
+      "name": "768 window confirm",
+      "status": "pass"
+    },
+    {
+      "name": "768 life formula fits",
+      "status": "pass"
+    },
+    {
+      "name": "768 no game storage",
+      "status": "pass"
+    },
+    {
+      "name": "craft and dismiss discovery",
+      "status": "pass"
+    },
+    {
+      "name": "collection search empty state and reset",
+      "status": "pass"
+    },
+    {
+      "name": "upgrade quantity and back",
+      "status": "pass"
+    },
+    {
+      "name": "settings all three sections",
+      "status": "pass"
+    },
+    {
+      "name": "all artwork loads",
+      "status": "pass"
+    }
+  ],
+  "errors": [],
+  "passed": 115,
+  "total": 115
+}

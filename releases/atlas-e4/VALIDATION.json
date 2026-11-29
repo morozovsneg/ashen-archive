@@ -1,0 +1,40 @@
+{
+  "version": "Atlas E4",
+  "date": "2026-11-29",
+  "node": {
+    "passed": 66,
+    "total": 66,
+    "groups": {
+      "engine": 30,
+      "storage": 8,
+      "collection-and-story": 27,
+      "progression": 1
+    }
+  },
+  "browser": {
+    "Edge: реальные сценарии": {
+      "passed": 28,
+      "total": 28,
+      "errors": []
+    },
+    "Edge: матрица экранов": {
+      "passed": 17,
+      "total": 17,
+      "errors": []
+    },
+    "Firefox: реальные сценарии": {
+      "passed": 28,
+      "total": 28,
+      "errors": []
+    }
+  },
+  "passed": 139,
+  "total": 139,
+  "limits": [
+    "Physical phone and Safari not tested",
+    "No user retention or fun measurement",
+    "Local saves, no cloud sync",
+    "Legacy E2/E3 DOM suites are not E4 gate"
+  ],
+  "publication": "Check evidence/published.json and evidence/live.json after deployment."
+}

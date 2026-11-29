@@ -1,0 +1,38 @@
+[
+  {
+    "path": "/game.html",
+    "status": 200
+  },
+  {
+    "path": "/client.js",
+    "status": 200
+  },
+  {
+    "path": "/client.css",
+    "status": 200
+  },
+  {
+    "path": "/ui/kit.js",
+    "status": 200
+  },
+  {
+    "path": "/ui/theme.css",
+    "status": 200
+  },
+  {
+    "path": "/_connection",
+    "status": 200,
+    "connection": {
+      "port": 18810,
+      "phoneUrls": []
+    }
+  },
+  {
+    "path": "/.git/config",
+    "status": 404
+  },
+  {
+    "path": "/assets/%2e%2e/.git/config",
+    "status": 403
+  }
+]

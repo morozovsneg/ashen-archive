@@ -1,22 +1,28 @@
-# Архитектура Atlas E3
+# Архитектура Atlas E4
 
-index.html + website.css/js — лендинг, не пишет игровой прогресс.
-game.html подключает content.js → engine.js → storage.js → app.js, styles.css → layout.css.
-engine.js UMD — правила/валидатор/миграция/часы производства/мир; state в game.data, без DOM.
-content.js — лор и маршруты. app.js — DOM/drag/modal/audio, wall-clock catch-up Date.now,
-отдельное animation dt performance.now; save до pagehide/visibilityhidden и после операций.
-Generation fence отменяет старую анимацию после импорта/удалённого обновления.
-storage.js — revision/epoch/writer, очередь с Web Locks где доступны; синхронный pagehide,
-защита queued snapshot от перезаписи более позднего, storage-event adoption, backup/damaged UI.
-В браузерах без Web Locks остаются синхронная проверка ревизии и storage events; это не backend.
-layout.css — отдельный адаптивный слой E3. styles.css содержит старые overrides, техдолг остаётся.
-server.py — GET allowlist и статические файлы, _health/_connection; --loopback не рекламирует LAN.
-assets/ — прежние27.76MB, npm зависимости только dev. Картинки/рамки/названия — разные слои.
+index.html + website.css/js — прежний лендинг, не пишет прогресс. game.html — рабочая игра.
+Defer-порядок: content.js → engine.js → storage.js → ui/kit.js → client.js.
+Стили: ui/theme.css (общая утверждённая тема) → client.css (живые состояния/3D/drag/настройки).
 
-Сохранение localStorage ash-archive.main.e1 формат7; prefs ash-archive.preferences.v4.
-Backup key +.backup, повреждённые +.damaged.<timestamp>. Импорт≤2MB, validate перед заменой.
-Ни GH, ни Pages не хранят игроков. Cross-device через JSON. Настоящий live trade потребует backend.
+engine.js UMD — прежние правила E3, Game.data формат7, все операции проверяются движком.
+storage.js — ревизия/писатель/epoch, защита queued snapshot от pagehide, Web Locks, события вкладок,
+backup. Ошибки внутри Web Locks передаются результатом и отклоняются за пределами callback:
+это предотвращает необработанные error events Firefox при запрете хранилища.
+ui/kit.js — чистые иконки/слоёная карточка/кнопки/цены/ранги; не содержит фикстур или игровых данных.
+client.js — единственный живой UI state, renderer, делегированные события, реальный Game,
+wall-clock catch-up перед save, отдельный animation dt, bounded rotation, source/contract timers.
+Сохранения после операций, каждые10секунд, на visibilityhidden/pagehide. Generation fence для крафта.
+client.css — материал сторон/9слоёв толщины/фон рубашки, pointer ghost, реальные notification states.
+Настройки прежние ash-archive.preferences.v4; звуки/музыка прежние assets/audio, без нового backend.
 
-Gate E3: npm test; npm run test:browser; Firefox layout через FIREFOX=1 и cache browser path.
-Исторический audit/2026-11-29/scripts работает против frozen snapshot с ожидаемыми failures.
-Новые регрессии в tests/regression/; результаты releases/atlas-e3/. Не путать baseline с текущим.
+Макет design/atlas-next/index.html+screen.html+ui.js независим от Game/сохранений и использует ту же тему.
+В рабочую игру не загружаются макетные цифры, обработчики и фикстуры. BRIEF.md — правила дизайна.
+
+server.py — статический allowlist, assets и два публичных UI-файла; .git/encoded traversal запрещены.
+Клиент поддерживает heartbeat локального launcher. --loopback не рекламирует неработающие LAN URL.
+Публичный Pages не хранит игроков. Между устройствами экспорт/импорт JSON≤2МБ.
+
+Основные тесты: npm test; python server.py --loopback --no-browser --port 18810, npm run test:browser.
+Firefox: PLAYWRIGHT_BROWSERS_PATH=<project>/.cache/browsers FIREFOX=1 node tests/regression/browser-e4.cjs.
+E4 сценарии: browser-e4.cjs и browser-e4-layout.cjs. Результаты releases/atlas-e4/.
+Исторические app.js/styles.css/layout.css не загружаются; E2/E3 DOM-тесты не gate этой версии.

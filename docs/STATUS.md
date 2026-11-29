@@ -27,3 +27,6 @@
 
 ## Atlas E3
 Текущая версия описана в docs/context/STATE.md и releases/atlas-e3/VALIDATION.md. Формат7, миграция без урезания запасов. Предыдущие записи выше — история.
+
+## Atlas E4 — Кабинет хранителя
+Перенос утверждённого макета в реальную игру: client.js/client.css/ui/. Движок E3 и формат7 сохранены. Текущий отчёт releases/atlas-e4/VALIDATION.md.

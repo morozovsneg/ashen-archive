@@ -1,0 +1,119 @@
+{
+  "results": [
+    {
+      "name": "fresh start, real craft, production and save/reload",
+      "status": "pass"
+    },
+    {
+      "name": "layout 320x568, craft and collection in reach",
+      "status": "pass"
+    },
+    {
+      "name": "layout 390x844, craft and collection in reach",
+      "status": "pass"
+    },
+    {
+      "name": "layout 768x1024, craft and collection in reach",
+      "status": "pass"
+    },
+    {
+      "name": "layout 1008x862, craft and collection in reach",
+      "status": "pass"
+    },
+    {
+      "name": "layout 1271x674, craft and collection in reach",
+      "status": "pass"
+    },
+    {
+      "name": "layout 1353x729, craft and collection in reach",
+      "status": "pass"
+    },
+    {
+      "name": "layout 1440x1000, craft and collection in reach",
+      "status": "pass"
+    },
+    {
+      "name": "layout 1920x1080, craft and collection in reach",
+      "status": "pass"
+    },
+    {
+      "name": "layout 3840x2160, craft and collection in reach",
+      "status": "pass"
+    },
+    {
+      "name": "all eleven real sections show no horizontal overflow",
+      "status": "pass"
+    },
+    {
+      "name": "bulk promotion charges real resources and stays on I",
+      "status": "pass"
+    },
+    {
+      "name": "source output, collect and real companion",
+      "status": "pass"
+    },
+    {
+      "name": "real order settles shown offer once",
+      "status": "pass"
+    },
+    {
+      "name": "malformed import is atomic, valid import clears old dossier",
+      "status": "pass"
+    },
+    {
+      "name": "stale tab cannot erase new discovery",
+      "status": "pass"
+    },
+    {
+      "name": "RAF pause and pagehide preserve elapsed time",
+      "status": "pass"
+    },
+    {
+      "name": "storage denial warns but remains playable",
+      "status": "pass"
+    },
+    {
+      "name": "3D card has depth, rotates slowly, keyboard escapes",
+      "status": "pass"
+    },
+    {
+      "name": "awakening spends exact copies and source replacement returns old bank",
+      "status": "pass"
+    },
+    {
+      "name": "world lore precedes payment, timer and reward persist",
+      "status": "pass"
+    },
+    {
+      "name": "sale removes only free copies and keeps album",
+      "status": "pass"
+    },
+    {
+      "name": "legacy six keeps 6543 copies and oversized source bank",
+      "status": "pass"
+    },
+    {
+      "name": "mouse drag moves both ingredients with no accidental extra click",
+      "status": "pass"
+    },
+    {
+      "name": "three-card Life fits and creates a real third-ingredient card",
+      "status": "pass"
+    },
+    {
+      "name": "settings persist and debug tools are real",
+      "status": "pass"
+    },
+    {
+      "name": "backup restore and reset retain previous history",
+      "status": "pass"
+    },
+    {
+      "name": "high currency and storage totals do not break the phone header",
+      "status": "pass"
+    }
+  ],
+  "errors": [],
+  "passed": 28,
+  "total": 28
+}

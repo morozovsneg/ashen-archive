@@ -1,0 +1,9 @@
+{
+  "deviceSync": true,
+  "all12Screens": true,
+  "overlaySync": true,
+  "threeViewModes": true,
+  "narrowReview": true,
+  "notes": true,
+  "errors": []
+}

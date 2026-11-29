@@ -7,7 +7,7 @@
   accept(d){this.revision=revision(d);this.epoch++;}
   newer(){try{const d=this.read();return d&&revision(d)>this.revision?d:null;}catch{return null;}}
   writeSync(payload,epoch=this.epoch,ticket=++this.issued){if(ticket<this.committed)return true;const latest=this.read();if(epoch!==this.epoch||revision(latest)>this.revision){if(latest)this.onRemote?.(latest);return false;}const d={...payload,_save:{revision:this.revision+1,writer:this.writer,writtenAt:Date.now()}};this.storage.setItem(this.key,JSON.stringify(d));this.revision=d._save.revision;this.committed=ticket;return true;}
-  write(payload){const epoch=this.epoch,ticket=++this.issued;const task=()=>{const fn=()=>this.writeSync(payload,epoch,ticket);return root.navigator?.locks?root.navigator.locks.request(this.key,fn):fn();};this.queue=this.queue.catch(()=>{}).then(task);return this.queue;}
+  write(payload){const epoch=this.epoch,ticket=++this.issued;const task=async()=>{const fn=()=>{try{return {value:this.writeSync(payload,epoch,ticket)};}catch(error){return {error};}};const result=await(root.navigator?.locks?root.navigator.locks.request(this.key,fn):fn());if(result.error)throw result.error;return result.value;};this.queue=this.queue.catch(()=>{}).then(task);return this.queue;}
   backup(payload){this.storage.setItem(this.key+'.backup',JSON.stringify(payload));}
   backups(){const list=[];for(let i=0;i<this.storage.length;i++){const k=this.storage.key(i);if(k===this.key+'.backup'||k.startsWith(this.key+'.damaged.')){try{const data=JSON.parse(this.storage.getItem(k));list.push({key:k,data,date:data.savedAt||0});}catch{}}}return list.sort((a,b)=>b.date-a.date).slice(0,4);}
  }

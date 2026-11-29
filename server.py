@@ -27,15 +27,15 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         global LAST_ACTIVITY
         LAST_ACTIVITY=time.monotonic();path=urlparse(self.path).path
-        if path=='/_health':return self.reply({'game':'ash-archive','version':'atlas-e3'})
+        if path=='/_health':return self.reply({'game':'ash-archive','version':'atlas-e4'})
         if path=='/_heartbeat':return self.reply({'ok':True})
         if path=='/_connection':return self.reply({'port':self.server.server_port,'phoneUrls':[] if self.server.server_address[0]=='127.0.0.1' else [f'http://{ip}:{self.server.server_port}' for ip in local_addresses()]})
         if path=='/':self.path='/index.html'
-        if not (path in ('/','/index.html','/game.html','/website.css','/website.js','/engine.js','/storage.js','/app.js','/styles.css','/layout.css','/content.js') or path.startswith('/assets/')):
+        if not (path in ('/','/index.html','/game.html','/website.css','/website.js','/engine.js','/storage.js','/app.js','/styles.css','/layout.css','/content.js','/client.js','/client.css','/ui/theme.css','/ui/kit.js') or path.startswith('/assets/')):
             self.send_error(404);return
         # SimpleHTTPRequestHandler normalizes traversal; explicitly restrict served roots too.
         translated=Path(self.translate_path(self.path)).resolve()
-        if not translated.is_relative_to(ROOT):self.send_error(403);return
+        if not translated.is_relative_to(ROOT) or (path.startswith('/assets/') and not translated.is_relative_to(ROOT/'assets')):self.send_error(403);return
         super().do_GET()
 
 def main():

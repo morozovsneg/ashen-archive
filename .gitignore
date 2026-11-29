@@ -32,3 +32,12 @@ releases/atlas-e3/measure.cjs
 work/
 
 releases/atlas-e3/*.py
+
+# UI design validation and release scratch (source and compact reports stay tracked)
+design/**/evidence/
+design/**/*.log
+design/**/*.py
+design/**/measure.cjs
+design/**/fit-check.cjs
+releases/atlas-e4/debug.cjs
+releases/atlas-e4/measure.cjs

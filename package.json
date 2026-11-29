@@ -1,17 +1,17 @@
 {
   "name": "ash-archive-early-access",
-  "version": "1.0.0-atlas.3",
+  "version": "1.0.0-atlas.4",
   "private": true,
   "description": "Offline-first alchemy collection game",
   "scripts": {
     "test": "node tests/regression/engine.cjs && node tests/regression/storage.cjs && node tests/test-main.cjs && node tests/regression/progression.cjs",
-    "test:browser": "node tests/regression/browser-stability.cjs && node tests/regression/browser-boundaries.cjs && node tests/regression/browser-layout.cjs && node tests/regression/browser-scale.cjs",
-    "test:responsive": "node tests/regression/browser-layout.cjs",
+    "test:browser": "node tests/regression/browser-e4.cjs && node tests/regression/browser-e4-layout.cjs",
+    "test:responsive": "node tests/regression/browser-e4-layout.cjs",
     "audit:mechanics": "node tests/audit-mechanics.cjs",
     "test:new-features": "node tests/browser-new-features.cjs",
     "test:workspace": "node tests/browser-workspace.cjs",
     "test:main": "npm run test:browser",
-    "test:layout": "node tests/regression/browser-layout.cjs",
+    "test:layout": "node tests/regression/browser-e4-layout.cjs",
     "audit:run": "python audit/2026-11-29/scripts/run.py",
     "audit:engine": "node audit/2026-11-29/scripts/engine-extended.cjs",
     "audit:progression": "node audit/2026-11-29/scripts/progression.cjs",
@@ -20,7 +20,9 @@
     "audit:a11y": "node audit/2026-11-29/scripts/accessibility.cjs",
     "audit:performance": "node audit/2026-11-29/scripts/performance.cjs",
     "audit:live": "node audit/2026-11-29/scripts/live.cjs",
-    "test:legacy-e2": "node test-engine.cjs && node tests/test-main.cjs"
+    "test:legacy-e2": "node test-engine.cjs && node tests/test-main.cjs",
+    "test:browser:e3": "node tests/regression/browser-stability.cjs && node tests/regression/browser-boundaries.cjs && node tests/regression/browser-layout.cjs && node tests/regression/browser-scale.cjs",
+    "test:design": "node design/atlas-next/check.cjs && node design/atlas-next/review-check.cjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

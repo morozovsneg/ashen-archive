@@ -1,28 +1,28 @@
 # Текущий контекст — читать первым
 
-29.11.2026. Рабочий корень E:\-ashen-archive. Реализован Atlas E3 после аудита c85d17c.
-План/решения: releases/atlas-e3/PLAN.md. Результаты: releases/atlas-e3/VALIDATION.md.
-Исторический audit/2026-11-29/ не менять: он воспроизводит прежние ошибки на frozen-срезе.
+29.11.2026. Atlas E4 «Кабинет хранителя» реализован по утверждённому макету.
+Пользователь: «реализуй этот интерфейс и пуль на gh». Публикация — releases/atlas-e4/VALIDATION.md.
+Рабочий корень E:\-ashen-archive. Прежний HEAD перед релизом a2379c2; frozen-аудит не изменять.
 
-Изменено: revisioned storage.js, wall-clock catch-up перед save, строгий импорт, UI резервных копий,
-защита заказа period+offerId, восстановимость фермы, пакетное повышение без смены исходного ранга.
-Новый layout.css: отдельный компактный стол по ширине≤1100 или высоте≤759, нижние вкладки,
-постоянный сбор, спутник в Атласе, компактная кнопка навыка. Старые стили ещё требуют чистки.
+Рабочий клиент client.js/client.css, компоненты ui/kit.js, тема ui/theme.css.
+Макет design/atlas-next/ отдельный, без Game и сохранений; в игру его фикстуры не загружаются.
+Пять разделов: Стол/Источники/Атлас/Мир/Дела. Настройки отдельно.
+Сохранены крафт2/3,пакеты/ранги,источники/выход/склады,пробуждение,спутник,коллекция/мастерство,
+4места/9историй,заказы/продажа/опыты,настройки/аудио/данные/тестировщик,drag и объёмный просмотр.
 
-Экономика E3: NPC barter отключён; продажи/заказы остаются. Конечный склад, более медленный I,
-источник выдаёт одну копию выбранного ранга ≤ своему. Поздние рецепты требуют II/III/IV.
-Старые запасы/открытия/банк НЕ удаляются. Пробуждение любыми рангами с сохранением одной копии.
-Полные правила: docs/MECHANICS.md. Не добавлять новые системы до ручного теста этого баланса.
+engine.js E3 не менялся. ash-archive.main.e1 формат7, чтение4/5/6/7, legacy2 через fromLegacy.
+Старые запасы/открытия/банк не удаляются. Prefs ash-archive.preferences.v4 сохранены.
+storage.js дополнен безопасной передачей ошибок за пределами Web Locks callback для Firefox.
+Сохраняются revision/epoch/очередь/pagehide и подхват времени перед save; UI backup/restore работает.
+Нет аккаунтов/backend/облака. Между устройствами экспорт/импорт. Публикуется та же game.html.
 
-Сохранение прежнее ash-archive.main.e1, формат7, импорт4/5/6/7, legacy2 через fromLegacy.
-Никаких аккаунтов/облака/сервера игроков. Между устройствами JSON экспорт/импорт.
+QA: npm test (66 сценариев включая симуляцию); npm run test:browser (28 игровых+17 матрица Edge),
+Firefox28. Результаты releases/atlas-e4/evidence/, итог VALIDATION.md/json. Макет115 отдельно.
+Локальный запуск: python server.py --loopback --no-browser --port 18810.
+FIREFOX=1 и PLAYWRIGHT_BROWSERS_PATH=<project>/.cache/browsers для browser-e4.cjs.
+Старые app.js/styles.css/layout.css не загружаются; E2/E3 DOM-тесты исторические, не gate E4.
+Не трогать чужие незакоммиченные tests/results. Физический телефон/Safari/удержание не измерены.
 
-Запуск: python server.py --loopback --no-browser --port18810; npm test;
-npm run test:browser (GAME_URL полный адрес game.html для layout; AUDIT_BASE_URL для stability/boundaries).
-Firefox: PLAYWRIGHT_BROWSERS_PATH=<project>/.cache/browsers FIREFOX=1 node tests/regression/browser-layout.cjs.
-Старые E2 сценарии оставлены как история, npm run test:legacy-e2 не является gate E3.
-Физический телефон/Safari и удержание не измерены. Симуляция проверяет достижимость, не удовольствие.
-
-Публикация: игровой код2cb2ff7, GitHub Pages built; game/engine/storage/app/layout/content совпали с локальными файлами.
-Live smoke:390×844 первый крафт/перезаход,1353×729 миграция6→7 с сохранением6543 FireI; JS errors0.
-Доказательства releases/atlas-e3/evidence/live.json и published.json; tests/regression/live.cjs.
+Архитектура docs/context/ARCHITECTURE.md. Дизайн docs/UX_DECISIONS.md и design/atlas-next/BRIEF.md.
+Правила docs/MECHANICS.md. Исторические результаты audit/2026-11-29/ и releases/atlas-e3/.
+Не загружать логи/скриншоты в контекст целиком. Не объявлять автотесты доказательством интереса.

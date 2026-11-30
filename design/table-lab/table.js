@@ -90,6 +90,15 @@
   }
   const qty = (id, q) => model.stock[id][q];
   const pending = () => model.sources.reduce((n, s) => n + s.bank, 0);
+  function artMarkup(id){
+    const a=window.LabArt.cards[id];if(!a)return '<span class="pending-art" aria-hidden="true">✧</span>';
+    if(typeof a==='string')return `<img src="${a}" alt="" draggable="false">`;
+    const [x0,y0,w,h]=a.rect,[width,height]=a.size,camera=a.camera,scale=Math.max(1000/w,1626/h)*camera.zoom;
+    const sw=w*scale/10,sh=h*scale/16.26,left=(100-sw)/2+camera.x*100,top=(100-sh)/2+camera.y*100;
+    const svg=(cls,style='')=>`<svg class="${cls}" viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="${style}"><image href="${a.sheet}" width="${width}" height="${height}"/></svg>`;
+    return svg('art-atmosphere')+svg('art-camera',`left:${left}%;top:${top}%;width:${sw}%;height:${sh}%;filter:brightness(${camera.brightness})`);
+  }
+  function mystery(id){return `<button class="card rank-0 mystery-card" data-hint="${id}" aria-label="Подсказка неизвестной формулы"><span class="card-print"><span class="art unknown-art"><span>✧</span></span><img class="frame" src="../../assets/frames/neutral.png" alt="" draggable="false"></span></button>`;}
   const card = (id, q, attrs = "") =>
     ui
       .card(id, q, attrs)
@@ -99,9 +108,7 @@
       )
       .replace(
         `<img src="../../assets/art/${id}.webp" alt="" draggable="false">`,
-        window.LabArt.cards[id]
-          ? `<img src="${window.LabArt.cards[id]}" alt="" draggable="false">`
-          : `<span class="pending-art" aria-hidden="true">✧</span>`,
+        artMarkup(id),
       )
       .replace(
         '<span class="art">',
@@ -641,7 +648,7 @@
           .map((id) => {
             const found = model.seen.has(id),
               q = model.records[id] ?? 0;
-            return `<div class="atlas-entry ${found ? "" : "unknown"} ${found && q < atlasRank ? "missing-rank" : ""}">${found ? card(id, Math.min(q, atlasRank), `data-atlas-card="${id}" data-q="${Math.min(q, atlasRank)}"`) : `<button class="card back mystery-card" data-hint="${id}" aria-label="Подсказка неизвестной формулы"><span>✧</span></button>`}${found ? `<small class="quantity">${qty(id, Math.min(q, atlasRank))}</small>` : ""}</div>`;
+            return `<div class="atlas-entry ${found ? "" : "unknown"} ${found && q < atlasRank ? "missing-rank" : ""}">${found ? card(id, Math.min(q, atlasRank), `data-atlas-card="${id}" data-q="${Math.min(q, atlasRank)}"`) : mystery(id)}${found ? `<small class="quantity">${qty(id, Math.min(q, atlasRank))}</small>` : ""}</div>`;
           })
           .join(
             "",

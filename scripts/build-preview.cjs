@@ -19,13 +19,18 @@ function readGlobal(file, name) {
   return c.window[name];
 }
 function validateArt(art, catalog) {
-  if (art.version !== 1) throw Error("Unsupported art manifest version");
+  if (![1,2].includes(art.version)) throw Error("Unsupported art manifest version");
   const ids = Object.keys(catalog.names),
     files = [];
   if (Object.keys(art.cards).length !== ids.length)
     throw Error("Art IDs must match catalog");
   for (const id of ids) {
-    const input = art.cards[id];
+    const entry = art.cards[id];
+    const input=typeof entry==='object'&&entry!==null?entry.sheet:entry;
+    if(typeof entry==='object'&&entry!==null){
+      if(!Array.isArray(entry.size)||entry.size.length!==2||entry.size.some(v=>!Number.isFinite(v)||v<=0)||!Array.isArray(entry.rect)||entry.rect.length!==4||entry.rect.some(v=>!Number.isFinite(v))||entry.rect[0]<0||entry.rect[1]<0||entry.rect[2]<=0||entry.rect[3]<=0||entry.rect[0]+entry.rect[2]>entry.size[0]+.01||entry.rect[1]+entry.rect[3]>entry.size[1]+.01)throw Error(`Invalid art crop: ${id}`);
+      if(!entry.camera||![entry.camera.zoom,entry.camera.x,entry.camera.y,entry.camera.brightness].every(Number.isFinite)||entry.camera.zoom<1||entry.camera.zoom>2)throw Error(`Invalid art camera: ${id}`);
+    }
     if (input === null && catalog.newIDs?.includes(id)) continue;
     if (typeof input !== "string") throw Error(`Missing art: ${id}`);
     const p = path.resolve(root, lab, input),

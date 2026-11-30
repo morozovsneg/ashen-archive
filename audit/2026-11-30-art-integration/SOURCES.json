@@ -1,0 +1,42 @@
+[
+  {
+    "file": "assets/art/chapter-one/ember-spirit-v4.png",
+    "source": "design/chapter-one/art/ember-spirit-v4.png",
+    "sha256": "0ff28037e11a70693abd4ae8674e93f018e3c8e3c608929e61148a8946d23514"
+  },
+  {
+    "file": "assets/art/chapter-one/garden.png",
+    "source": "design/chapter-one/art/garden.png",
+    "sha256": "adc54d88431fe152096250d7e16706734dd345fc13864cdd5fbaa57fd49893ce"
+  },
+  {
+    "file": "assets/art/chapter-one/ivy-v4.png",
+    "source": "design/chapter-one/art/ivy-v4.png",
+    "sha256": "1697e486b75747446d09dc2c5d31033cadc8db2cd760b31d9913e3bf5fa9cec0"
+  },
+  {
+    "file": "assets/art/chapter-one/matter.png",
+    "source": "design/chapter-one/art/matter.png",
+    "sha256": "0f792a3d4bd4d0660901029e3feb5940173f745183ee267f5afe381f09fd1505"
+  },
+  {
+    "file": "assets/art/chapter-one/relic-spirits.png",
+    "source": "design/chapter-one/art/relic-spirits.png",
+    "sha256": "d2d0138fc1d3d748b353fe08549bd78e7c165ffe0675a3cf9f6ff314d7eebe62"
+  },
+  {
+    "file": "assets/art/chapter-one/threshold.png",
+    "source": "design/chapter-one/art/threshold.png",
+    "sha256": "9b62453549b0a797699fb295cead704b47968874d68e020a99ce894748c04123"
+  },
+  {
+    "file": "assets/art/chapter-one/wild-spirits.png",
+    "source": "design/chapter-one/art/wild-spirits.png",
+    "sha256": "ed0174cba0bd363daa051bac3497b105e12e68da80f5326123bc497f9b74ab27"
+  },
+  {
+    "file": "assets/art/chapter-one/wind-spirit-v4.png",
+    "source": "design/chapter-one/art/wind-spirit-v4.png",
+    "sha256": "924c273cfc0dede985f4d4e31bec55757a3151a93132055cc17a5b08c81762be"
+  }
+]

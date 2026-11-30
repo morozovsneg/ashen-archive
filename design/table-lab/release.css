@@ -1869,3 +1869,13 @@ input {
 .atlas-pages {
   flex-wrap: wrap;
 }
+
+/* Approved artwork uses the same individual cameras in hand, forge, Atlas and inspection. */
+.card .art-atmosphere,.card .art-camera {display:block;position:absolute;overflow:hidden;pointer-events:none;}
+.card .art-atmosphere {inset:0;width:100%;height:100%;}
+.card .art-camera {max-width:none;max-height:none;}
+.card .unknown-art {display:grid;place-items:center;background:radial-gradient(ellipse,#70664e33,#15140f);color:#b2a16b88;font:clamp(24px,42cqw,110px) Book;}
+.card .engraving {fill:#17150f;stroke:#17150f;stroke-width:.65px;paint-order:stroke fill;}
+.card.rank-0 .frame {filter:brightness(.78) contrast(1.08);}
+.card.rank-2 .frame {filter:brightness(1.28) contrast(1.06) saturate(.65);}
+.card.rank-3 .frame {filter:sepia(.92) saturate(1.7) hue-rotate(350deg) brightness(1.08) contrast(1.06);}

@@ -1,0 +1,36 @@
+{
+  "scope": "Focused art integration checks only; no full regressions",
+  "mystery": {
+    "frame": true,
+    "label": false,
+    "text": "✧",
+    "name": "Подсказка неизвестной формулы"
+  },
+  "metrics": {
+    "newCards": 30,
+    "cameras": 30,
+    "fill": "rgb(23, 21, 15)"
+  },
+  "ranks": [
+    {
+      "rank": "card rank-0",
+      "filter": "brightness(0.78) contrast(1.08)",
+      "fill": "rgb(23, 21, 15)"
+    },
+    {
+      "rank": "card rank-1",
+      "filter": "sepia(0.9) saturate(1.65) hue-rotate(347deg) brightness(0.9)",
+      "fill": "rgb(23, 21, 15)"
+    },
+    {
+      "rank": "card rank-2",
+      "filter": "brightness(1.28) contrast(1.06) saturate(0.65)",
+      "fill": "rgb(23, 21, 15)"
+    },
+    {
+      "rank": "card rank-3",
+      "filter": "sepia(0.92) saturate(1.7) hue-rotate(350deg) brightness(1.08) contrast(1.06)",
+      "fill": "rgb(23, 21, 15)"
+    }
+  ]
+}

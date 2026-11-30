@@ -28,7 +28,7 @@ const { chromium } = require("playwright"),
     await p.locator(".tester-controls summary").click();
     await p.locator("[data-rich]").click();
     assert.equal(await p.evaluate(() => TableLab.snapshot().seen.length), 55);
-    assert.equal(await p.locator("#hand-rail .pending-art").count(), 30);
+    assert.equal(await p.locator("#hand-rail .pending-art").count(), 0);
     await p.locator("#nav-atlas").click();
     for (const page of ["elements", "spirits", "plants", "life"]) {
       await p.locator(`[data-atlas-page="${page}"]`).click();
@@ -49,7 +49,7 @@ const { chromium } = require("playwright"),
       await p.evaluate(() => TableLab.snapshot().catalyst.id),
       "ivy",
     );
-    assert.equal(await p.locator("#catalyst-mount .pending-art").count(), 1);
+    assert.equal(await p.locator("#catalyst-mount .art-camera").count(), 1);
     assert.equal(
       await p.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -61,7 +61,7 @@ const { chromium } = require("playwright"),
       passed: [
         "fresh craft",
         "55 types",
-        "30 neutral placeholders",
+        "30 approved framed illustrations",
         "4 Atlas pages",
         "plant effect/equip",
         "no horizontal page overflow",

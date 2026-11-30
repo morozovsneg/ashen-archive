@@ -16,4 +16,4 @@ replace/equip, quoteWorld/startWorld, serialize/load. Quotes не меняют �
 
 Сборка: npm run test:next; npm run test:next:browser; npm run test:preview-build.
 Баланс: docs/NEXT_BALANCE.md, результаты audit/2026-11-30-balance/.
-Все30новых изображений намеренно null в art-manifest.js — нейтральные заглушки.
+С5.1 все30изображений подключены через art-manifest.js v2 скадрами/камерами листов.

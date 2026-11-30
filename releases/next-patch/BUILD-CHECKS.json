@@ -1,6 +1,6 @@
 {
-  "hash": "b74b2350f39e",
-  "files": 42,
+  "hash": "015c76349fb7",
+  "files": 50,
   "passed": [
     "asset IDs/path validation",
     "missing asset fails closed",

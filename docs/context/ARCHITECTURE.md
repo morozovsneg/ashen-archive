@@ -1,3 +1,19 @@
+# Актуальный локальный кандидат 5.2 — 30.11.2026
+
+Новая модель: next/content.js → next/engine.js → design/table-lab/table.js.
+UI: table.css + release.css + polish.css (общие размеры/дуги/мастерство последних правок).
+Без ?play=1 модель в памяти; с ?play=1 next/storage.js сохраняет в отдельном namespace
+ashen-archive.next.v1. E4 storage/client/engine не изменены. Прежняя архитектура ниже относится к E4.
+Публичный релиз пока закрыт из-за отсутствия проверенной миграции старого формата.
+next/storage.js валидирует core через NextEngine.load, whitelist UI, сохраняет время/RNG/cargo/jobs,
+до6ч catch-up; primary+backup, конфликт старой вкладки, экспорт/импорт с подтверждением.
+Состояние при блокировке не продолжает тратить карты. Открытая модальная панель делает стол inert.
+Сборка scripts/build-preview.cjs включает новое ядро/хранилище/30PNGкропов; корневой entry открывает
+игровой режим. scripts/preview-ready.cjs проверяет артефакт во вложенном пути и reload сохранения.
+Проверки audit/2026-11-30-release/, tests/next/. Детали текущего этапа docs/context/STATE.md.
+
+---
+
 # Архитектура Atlas E4
 
 index.html + website.css/js — прежний лендинг, не пишет прогресс. game.html — рабочая игра.

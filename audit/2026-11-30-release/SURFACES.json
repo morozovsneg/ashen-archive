@@ -1,0 +1,165 @@
+{
+  "rows": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "passed": [
+        "two geometry",
+        "three geometry",
+        "four Atlas pages / hints / aligned arcs",
+        "inspector / keyboard rotation / promotion",
+        "helper equip / return",
+        "world map / confirmation / once-only cost",
+        "orders / sale confirmation",
+        "settings / reduced motion"
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "passed": [
+        "two geometry",
+        "three geometry",
+        "four Atlas pages / hints / aligned arcs",
+        "inspector / keyboard rotation / promotion",
+        "helper equip / return",
+        "world map / confirmation / once-only cost",
+        "orders / sale confirmation",
+        "settings / reduced motion"
+      ]
+    },
+    {
+      "viewport": [
+        509,
+        645
+      ],
+      "passed": [
+        "two geometry",
+        "three geometry",
+        "four Atlas pages / hints / aligned arcs",
+        "inspector / keyboard rotation / promotion",
+        "helper equip / return",
+        "world map / confirmation / once-only cost",
+        "orders / sale confirmation",
+        "settings / reduced motion"
+      ]
+    },
+    {
+      "viewport": [
+        599,
+        1253
+      ],
+      "passed": [
+        "two geometry",
+        "three geometry",
+        "four Atlas pages / hints / aligned arcs",
+        "inspector / keyboard rotation / promotion",
+        "helper equip / return",
+        "world map / confirmation / once-only cost",
+        "orders / sale confirmation",
+        "settings / reduced motion"
+      ]
+    },
+    {
+      "viewport": [
+        731,
+        1253
+      ],
+      "passed": [
+        "two geometry",
+        "three geometry",
+        "four Atlas pages / hints / aligned arcs",
+        "inspector / keyboard rotation / promotion",
+        "helper equip / return",
+        "world map / confirmation / once-only cost",
+        "orders / sale confirmation",
+        "settings / reduced motion"
+      ]
+    },
+    {
+      "viewport": [
+        907,
+        1253
+      ],
+      "passed": [
+        "two geometry",
+        "three geometry",
+        "four Atlas pages / hints / aligned arcs",
+        "inspector / keyboard rotation / promotion",
+        "helper equip / return",
+        "world map / confirmation / once-only cost",
+        "orders / sale confirmation",
+        "settings / reduced motion"
+      ]
+    },
+    {
+      "viewport": [
+        1228,
+        1253
+      ],
+      "passed": [
+        "two geometry",
+        "three geometry",
+        "four Atlas pages / hints / aligned arcs",
+        "inspector / keyboard rotation / promotion",
+        "helper equip / return",
+        "world map / confirmation / once-only cost",
+        "orders / sale confirmation",
+        "settings / reduced motion"
+      ]
+    },
+    {
+      "viewport": [
+        1479,
+        1253
+      ],
+      "passed": [
+        "two geometry",
+        "three geometry",
+        "four Atlas pages / hints / aligned arcs",
+        "inspector / keyboard rotation / promotion",
+        "helper equip / return",
+        "world map / confirmation / once-only cost",
+        "orders / sale confirmation",
+        "settings / reduced motion"
+      ]
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "passed": [
+        "two geometry",
+        "three geometry",
+        "four Atlas pages / hints / aligned arcs",
+        "inspector / keyboard rotation / promotion",
+        "helper equip / return",
+        "world map / confirmation / once-only cost",
+        "orders / sale confirmation",
+        "settings / reduced motion"
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "passed": [
+        "two geometry",
+        "three geometry",
+        "four Atlas pages / hints / aligned arcs",
+        "inspector / keyboard rotation / promotion",
+        "helper equip / return",
+        "world map / confirmation / once-only cost",
+        "orders / sale confirmation",
+        "settings / reduced motion"
+      ]
+    }
+  ],
+  "errors": []
+}

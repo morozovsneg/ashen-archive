@@ -1,0 +1,104 @@
+[
+  {
+    "width": 390,
+    "surface": "table",
+    "violations": [],
+    "incomplete": [
+      "aria-prohibited-attr",
+      "color-contrast",
+      "label-content-name-mismatch"
+    ]
+  },
+  {
+    "width": 390,
+    "surface": "atlas",
+    "violations": [],
+    "incomplete": [
+      "color-contrast",
+      "label-content-name-mismatch",
+      "skip-link"
+    ]
+  },
+  {
+    "width": 390,
+    "surface": "mastery",
+    "violations": [],
+    "incomplete": [
+      "color-contrast",
+      "label-content-name-mismatch",
+      "skip-link"
+    ]
+  },
+  {
+    "width": 390,
+    "surface": "world",
+    "violations": [],
+    "incomplete": [
+      "aria-prohibited-attr",
+      "color-contrast",
+      "label-content-name-mismatch",
+      "skip-link"
+    ]
+  },
+  {
+    "width": 390,
+    "surface": "settings",
+    "violations": [],
+    "incomplete": [
+      "color-contrast",
+      "label-content-name-mismatch",
+      "skip-link"
+    ]
+  },
+  {
+    "width": 1479,
+    "surface": "table",
+    "violations": [],
+    "incomplete": [
+      "aria-prohibited-attr",
+      "color-contrast",
+      "label-content-name-mismatch"
+    ]
+  },
+  {
+    "width": 1479,
+    "surface": "atlas",
+    "violations": [],
+    "incomplete": [
+      "color-contrast",
+      "label-content-name-mismatch",
+      "skip-link"
+    ]
+  },
+  {
+    "width": 1479,
+    "surface": "mastery",
+    "violations": [],
+    "incomplete": [
+      "color-contrast",
+      "label-content-name-mismatch",
+      "skip-link"
+    ]
+  },
+  {
+    "width": 1479,
+    "surface": "world",
+    "violations": [],
+    "incomplete": [
+      "aria-prohibited-attr",
+      "color-contrast",
+      "label-content-name-mismatch",
+      "skip-link"
+    ]
+  },
+  {
+    "width": 1479,
+    "surface": "settings",
+    "violations": [],
+    "incomplete": [
+      "color-contrast",
+      "label-content-name-mismatch",
+      "skip-link"
+    ]
+  }
+]

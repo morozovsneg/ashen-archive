@@ -95,6 +95,31 @@ test("invalid count, duplicate inventory and unknown cards cannot overdraw", () 
     ]).ok,
   );
 });
+test("orders aggregate duplicate costs, reject stale delivery and settle once", () => {
+  const s = E.create();
+  s.seen.add("gold");
+  s.stock.earth[0] = 4;
+  s.offers = [
+    {
+      id: "0-0",
+      gold: 20,
+      cost: [
+        ["earth", 4],
+        ["earth", 3],
+      ],
+    },
+  ];
+  const before = E.serialize(s);
+  assert(!E.deliverOffer(s, "0-0").ok);
+  assert.equal(E.serialize(s), before);
+  s.stock.earth[0] = 7;
+  assert(E.deliverOffer(s, "0-0").ok);
+  assert.equal(s.stock.earth[0], 0);
+  assert.equal(s.gold, 20);
+  assert(!E.deliverOffer(s, "0-0").ok);
+  assert.equal(s.gold, 20);
+  assert(!E.quoteOffer(s, { gold: 4, cost: [["missing", 1]] }).ok);
+});
 test("promotion uses same quote as deduction, gold is late and never material currency", () => {
   const s = E.create();
   let q = E.promotion(s, "fire", 0);
@@ -165,7 +190,7 @@ test("world quote/start costs once, elapsed completion and exact next-state roun
     loaded = E.load(saved);
   E.tick(loaded, 30);
   assert(loaded.worldDone.includes("hearth"));
-  assert.equal(loaded.capacity, 660);
+  assert.equal(loaded.capacity, 1500);
   assert(!E.startWorld(loaded, "hearth").ok);
   assert.deepEqual(
     JSON.parse(E.serialize(E.load(E.serialize(loaded)))),

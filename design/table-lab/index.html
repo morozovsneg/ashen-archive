@@ -8,23 +8,27 @@
     />
     <meta name="theme-color" content="#10150f" />
     <title>Пепельный архив · пробный стол</title>
-    <link rel="stylesheet" href="table.css?build=5.1" />
-    <link rel="stylesheet" href="release.css?build=5.1" />
+    <link rel="stylesheet" href="table.css?build=5.2" />
+    <link rel="stylesheet" href="release.css?build=5.2" />
     <script defer src="../../ui/kit.js"></script>
     <script defer src="../../next/content.js"></script>
     <script defer src="../../next/engine.js"></script>
-    <script defer src="catalog.js?build=5.1"></script>
-    <script defer src="art-manifest.js?build=5.1"></script>
-    <script defer src="table.js?build=5.1"></script>
+    <script defer src="../../next/storage.js"></script>
+    <script defer src="catalog.js?build=5.2"></script>
+    <script defer src="art-manifest.js?build=5.2"></script>
+    <link rel="stylesheet" href="polish.css?build=5.2" />
+    <script defer src="table.js?build=5.2"></script>
   </head>
   <body>
+    <a class="skip-link" href="#table">К столу</a>
+    <div id="save-notice" class="save-notice" role="status" hidden></div>
     <div class="workbench">
       <header class="topbar">
         <div class="brand">
           <span class="seal">✧</span
           ><span
             >Пепельный архив<small
-              >Макет 5.1 · баланс · без сохранения</small
+              >Макет 5.2 · баланс · без сохранения</small
             ></span
           >
         </div>
@@ -43,7 +47,7 @@
           ☷
         </button>
       </header>
-      <main id="table">
+      <main id="table" tabindex="-1">
         <section class="production" aria-label="Кузня">
           <div class="production-plinth">
             <span class="forge-mark">Кузня</span>
@@ -54,7 +58,6 @@
           </button>
         </section>
         <section class="ritual" aria-label="Соединение карт">
-          <div class="ritual-rings" aria-hidden="true"></div>
           <p id="goal" class="goal" role="status"></p>
           <button
             id="tracked-quest"

@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "craft / discovery / journal survive reload; no tester controls in game",
+    "keyboard forge replacement reserves card and survives reload",
+    "paid world job / remaining time survive reload",
+    "downloaded save validates",
+    "confirmed import survives pagehide/reload",
+    "corrupt import leaves progress intact",
+    "second tab freezes stale writer",
+    "offline world completes exactly once",
+    "damaged primary preserved; explicit backup restore succeeds",
+    "five awakened types generate distinct order pairs; persistent game fits320px"
+  ],
+  "errors": []
+}

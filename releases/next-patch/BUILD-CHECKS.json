@@ -1,6 +1,6 @@
 {
-  "hash": "015c76349fb7",
-  "files": 50,
+  "hash": "21a39d9dc1f7",
+  "files": 52,
   "passed": [
     "asset IDs/path validation",
     "missing asset fails closed",
@@ -9,7 +9,8 @@
     "keyboard forge placement",
     "Life artwork decode",
     "world artwork decode",
-    "no JS or HTTP errors"
+    "no JS or HTTP errors",
+    "packaged local game save/reload"
   ],
   "productionReady": false
 }

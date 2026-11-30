@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "Escape cancels drag without spending",
+    "replacement warning cancelled atomically",
+    "drag collect-and-replace reserves one card",
+    "real craft / lore / journal replay",
+    "native touch taps enter exactly one ingredient each",
+    "stationary touch hold opens inspector without formula insertion"
+  ],
+  "movement": {
+    "pixels": 7169,
+    "pointerDowns": 11
+  },
+  "method": "Controlled Edge mouse path at1479x1253, includes two cancelled operations; not human efficiency or comparable to the prior29-click route. Touch is CDP emulation, not physical hardware."
+}

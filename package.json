@@ -26,8 +26,9 @@
     "build:preview": "node scripts/build-preview.cjs",
     "test:preview-build": "node scripts/preview-ready.cjs",
     "test:table": "node tests/next/browser.cjs",
-    "test:next": "node tests/next/engine.cjs && node tests/next/balance.cjs",
-    "test:next:browser": "node tests/next/browser.cjs"
+    "test:next": "node tests/next/engine.cjs && node tests/next/storage.cjs && node tests/next/balance.cjs",
+    "test:next:browser": "node tests/next/browser.cjs",
+    "test:release:ui": "node audit/2026-11-30-release/surfaces.cjs && node audit/2026-11-30-release/game.cjs && node audit/2026-11-30-release/accessibility.cjs && node audit/2026-11-30-release/gestures.cjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

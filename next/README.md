@@ -17,3 +17,10 @@ replace/equip, quoteWorld/startWorld, serialize/load. Quotes не меняют �
 Сборка: npm run test:next; npm run test:next:browser; npm run test:preview-build.
 Баланс: docs/NEXT_BALANCE.md, результаты audit/2026-11-30-balance/.
 С5.1 все30изображений подключены через art-manifest.js v2 скадрами/камерами листов.
+
+## Локальная игра5.2
+
+design/table-lab/index.html?play=1 использует storage.js с отдельным namespace.
+Без play=1 это демонстрация без сохранения. E4 записи не читаются/не изменяются.
+tests/next/storage.cjs и audit/2026-11-30-release/game.cjs проверяют резерв/конфликты/
+импорт/перезагрузку/offline. Склад1440, ранние5сек неизменны. Публичная миграция E4 пока gate.

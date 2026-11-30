@@ -1,4 +1,4 @@
-/* Isolated interaction prototype. No Game, Storage, cookies or network API. */
+/* Shared table UI: isolated demo or opt-in local game (?play=1). */
 (() => {
   "use strict";
   const { names, recipes, lore, hints } = window.LabCatalog;
@@ -9,6 +9,11 @@
   const ui = window.ArchiveUI.create({ assets: "../../assets/", cards: names }),
     $ = (s) => document.querySelector(s),
     R = ["I", "II", "III", "IV"];
+  const playing = new URLSearchParams(location.search).get("play") === "1";
+  let saveSession = null,
+    saveReady = false,
+    saveBlocked = false,
+    saveInvalid = false;
   let model,
     inputs = [null, null],
     batch = 1,
@@ -50,7 +55,7 @@
       worldJob: null,
       pendingStory: null,
       trackedWorld: null,
-      capacity: 600,
+      capacity: 1440,
       seed: 12345,
       records: {},
       xp: 0,
@@ -90,18 +95,39 @@
   }
   const qty = (id, q) => model.stock[id][q];
   const pending = () => model.sources.reduce((n, s) => n + s.bank, 0);
-  function artMarkup(id){
-    const a=window.LabArt.cards[id];if(!a)return '<span class="pending-art" aria-hidden="true">✧</span>';
-    if(typeof a==='string')return `<img src="${a}" alt="" draggable="false">`;
-    const [x0,y0,w,h]=a.rect,[width,height]=a.size,camera=a.camera,scale=Math.max(1000/w,1626/h)*camera.zoom;
-    const sw=w*scale/10,sh=h*scale/16.26,left=(100-sw)/2+camera.x*100,top=(100-sh)/2+camera.y*100;
-    const svg=(cls,style='')=>`<svg class="${cls}" viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="${style}"><image href="${a.sheet}" width="${width}" height="${height}"/></svg>`;
-    return svg('art-atmosphere')+svg('art-camera',`left:${left}%;top:${top}%;width:${sw}%;height:${sh}%;filter:brightness(${camera.brightness})`);
+  function artMarkup(id) {
+    const a = window.LabArt.cards[id];
+    if (!a) return '<span class="pending-art" aria-hidden="true">✧</span>';
+    if (typeof a === "string")
+      return `<img src="${a}" alt="" draggable="false">`;
+    const [x0, y0, w, h] = a.rect,
+      [width, height] = a.size,
+      camera = a.camera,
+      scale = Math.max(1000 / w, 1626 / h) * camera.zoom;
+    const sw = (w * scale) / 10,
+      sh = (h * scale) / 16.26,
+      left = (100 - sw) / 2 + camera.x * 100,
+      top = (100 - sh) / 2 + camera.y * 100;
+    const svg = (cls, style = "") =>
+      `<svg class="${cls}" viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="${style}"><image href="${a.sheet}" width="${width}" height="${height}"/></svg>`;
+    return (
+      svg("art-atmosphere") +
+      svg(
+        "art-camera",
+        `left:${left}%;top:${top}%;width:${sw}%;height:${sh}%;filter:brightness(${camera.brightness})`,
+      )
+    );
   }
-  function mystery(id){return `<button class="card rank-0 mystery-card" data-hint="${id}" aria-label="Подсказка неизвестной формулы"><span class="card-print"><span class="art unknown-art"><span>✧</span></span><img class="frame" src="../../assets/frames/neutral.png" alt="" draggable="false"></span></button>`;}
+  function mystery(id) {
+    return `<button class="card rank-0 mystery-card" data-hint="${id}" aria-label="Подсказка неизвестной формулы"><span class="card-print"><span class="art unknown-art"><span>✧</span></span><img class="frame" src="../../assets/frames/neutral.png" alt="" draggable="false"></span></button>`;
+  }
   const card = (id, q, attrs = "") =>
     ui
       .card(id, q, attrs)
+      .replace(
+        `aria-label="${names[id]}, ранг ${R[q]}"`,
+        `aria-label="${names[id]} ${R[q]}, карта"`,
+      )
       .replace(
         "font-size:68px",
         names[id].length > 16 ? "font-size:49px" : "font-size:68px",
@@ -114,7 +140,7 @@
         '<span class="art">',
         '<span class="card-print"><span class="art">',
       )
-      .replace('<span class="rank-mark">', '</span><span class="rank-mark">');
+      .replace('<span class="rank-mark">', '</span> <span class="rank-mark">');
   function toast(text) {
     clearTimeout(toastTimer);
     $("#toast").textContent = text;
@@ -151,7 +177,7 @@
     $("#sources").innerHTML = model.sources
       .map(
         (s, i) =>
-          `<div class="source ${s.bank >= sourceCap() ? "full" : ""}" data-source="${i}" aria-label="Кузня ${names[s.id]}"><div class="source-visual">${card(s.id, s.q, `data-inspect="${s.id}" data-q="${s.q}"`)}<b class="quantity source-quantity" data-bank="${i}">${s.bank}</b></div><div class="source-progress" aria-label="Прогресс производства"><i data-progress="${i}" style="width:${s.bank >= sourceCap() ? 100 : s.progress * 100}%"></i></div><small data-time="${i}"></small>${s.id === "lava" && model.catalyst?.id === "phoenix" ? `<button class="source-mode ${s.origins ? "active" : ""}" data-source-mode="${i}" aria-label="Выход Лавы: ${s.origins ? "Огонь и Земля" : "Лава"}" title="Изменить выход Кузни">⇄</button>` : ""}</div>`,
+          `<div class="source ${s.bank >= sourceCap() ? "full" : ""}" data-source="${i}" aria-label="Кузня ${names[s.id]}"><div class="source-visual">${card(s.id, s.q, `data-inspect="${s.id}" data-q="${s.q}"`)}<b class="quantity source-quantity" data-digits="${String(s.bank).length}" data-bank="${i}">${s.bank}</b></div><div class="source-progress" role="progressbar" aria-label="Прогресс производства" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(s.progress * 100)}"><i data-progress="${i}" style="width:${s.bank >= sourceCap() ? 100 : s.progress * 100}%"></i></div><small data-time="${i}"></small>${s.id === "lava" && model.catalyst?.id === "phoenix" ? `<button class="source-mode ${s.origins ? "active" : ""}" data-source-mode="${i}" aria-label="Выход Лавы: ${s.origins ? "Огонь и Земля" : "Лава"}" title="Изменить выход Кузни">⇄</button>` : ""}</div>`,
       )
       .join("");
     if (model.sources.length < 3)
@@ -171,7 +197,7 @@
     $("#ingredients").innerHTML = inputs
       .map(
         (x, i) =>
-          `${i ? '<span class="ingredient-plus" aria-hidden="true">+</span>' : ""}<div class="ingredient" data-slot="${i}" aria-label="Ингредиент ${i + 1}">${x ? card(x.id, x.q, `data-inspect="${x.id}" data-q="${x.q}"`) + `<button class="remove" data-remove="${i}" aria-label="Убрать ингредиент">×</button>` : ""}</div>`,
+          `${i ? '<span class="ingredient-plus" aria-hidden="true">+</span>' : ""}<div class="ingredient" role="group" data-slot="${i}" aria-label="Ингредиент ${i + 1}">${x ? card(x.id, x.q, `data-inspect="${x.id}" data-q="${x.q}"`) + `<button class="remove" data-remove="${i}" aria-label="Убрать ингредиент">×</button>` : ""}</div>`,
       )
       .join("");
     $("#hand-rail").innerHTML = Object.keys(names)
@@ -183,15 +209,17 @@
           model.q[id] = q;
         }
         const n = qty(id, q);
-        return `<div class="stack ${n === 1 ? "last" : n === 2 ? "low" : ""}" style="--stack:${Math.min(10, n)}"><span class="stock-aura" aria-hidden="true"></span>${card(id, q, `data-hand="${id}" data-q="${q}"`)}<span class="quantity">${n}</span>${!model.awake.has(id) && LabCatalog.elements.includes(id) ? `<button class="moon-awaken" data-awake-open="${id}" data-q="${q}" aria-label="Пробудить ${names[id]}" title="Пробудить карту для Кузни">${ui.icon("moon")}</button>` : ""}<div class="rank-switch" style="${model.stock[id].filter((n) => n > 0).length === 1 ? "display:none" : ""}" aria-label="Ранг ${names[id]}">${R.map((r, v) => `<button data-rank="${id}" data-q="${v}" aria-label="${names[id]}, ранг ${r}, ${qty(id, v)} карт" aria-pressed="${v === q}" ${qty(id, v) ? "" : "disabled"}>${r}</button>`).join("")}</div></div>`;
+        return `<div class="stack ${n === 1 ? "last" : n === 2 ? "low" : ""}" style="--stack:${Math.min(10, n)}"><span class="stock-aura" aria-hidden="true"></span>${card(id, q, `data-hand="${id}" data-q="${q}"`)}<span class="quantity" data-digits="${String(n).length}">${n}</span>${!model.awake.has(id) && LabCatalog.elements.includes(id) ? `<button class="moon-awaken" data-awake-open="${id}" data-q="${q}" aria-label="Пробудить ${names[id]}" title="Пробудить карту для Кузни">${ui.icon("moon")}</button>` : ""}<div class="rank-switch" style="${model.stock[id].filter((n) => n > 0).length === 1 ? "display:none" : ""}" aria-label="Ранг ${names[id]}">${R.map((r, v) => `<button data-rank="${id}" data-q="${v}" aria-label="${names[id]}, ранг ${r}, ${qty(id, v)} карт" aria-pressed="${v === q}" ${qty(id, v) ? "" : "disabled"}>${r}</button>`).join("")}</div></div>`;
       })
       .join("");
     $("#hand-rail").scrollLeft = scroll;
+    $("#progress-open").removeAttribute("aria-label");
     $("#progress-open").innerHTML =
       arc(model.seen.size, totalCards, "Атлас") +
       `<span class="desktop-atlas"><strong>Атлас</strong><span>${model.seen.size} из ${totalCards} открытий</span><i class="collection-meter" aria-hidden="true"><em style="width:${(model.seen.size / totalCards) * 100}%"></em></i></span>`;
     update();
     requestAnimationFrame(updateScroll);
+    persist();
   }
   function formula() {
     const a = inputs.filter(Boolean);
@@ -219,9 +247,14 @@
       const t = $(`[data-time="${i}"]`);
       if (t) {
         $(`[data-bank="${i}"]`).textContent = s.bank;
+        $(`[data-bank="${i}"]`).dataset.digits = String(s.bank).length;
         $(`[data-source="${i}"]`).setAttribute(
           "aria-label",
           `Кузня ${names[s.id]}, готово ${s.bank} из ${sourceCap()} карт`,
+        );
+        $(`[data-progress="${i}"]`).parentElement.setAttribute(
+          "aria-valuenow",
+          Math.round(s.bank >= sourceCap() ? 100 : s.progress * 100),
         );
         $(`[data-progress="${i}"]`).style.width =
           (s.bank >= sourceCap() ? 100 : s.progress * 100) + "%";
@@ -408,11 +441,12 @@
     }
   }
   function craft() {
-    if (busy || !maxBatch()) return;
+    if (saveBlocked || busy || !maxBatch()) return;
     const used = inputs.map((x) => ({ ...x })),
       count = batch,
       result = E.craft(model, used, count);
     if (!result.ok) return toast(result.reason);
+    persist();
     busy = true;
     const ticket = generation;
     emit("craft-start", { inputs: used, count, success: !!result.id });
@@ -449,6 +483,7 @@
     restoreFocus = document.activeElement;
     $("#overlay").innerHTML = html;
     $("#overlay").hidden = false;
+    $(".workbench").inert = true;
     modal = true;
     $("#overlay button")?.focus({ preventScroll: true });
   }
@@ -461,6 +496,7 @@
   function close() {
     if (!modal) return;
     $("#overlay").hidden = true;
+    if (!saveBlocked) $(".workbench").inert = false;
     $("#overlay").innerHTML = "";
     viewer = null;
     modal = null;
@@ -567,7 +603,7 @@
   }
   function arc(done, total, label = "") {
     const pct = Math.min(100, Math.max(0, (done / Math.max(1, total)) * 100));
-    return `<span class="arc-progress ${pct === 100 ? "complete" : ""}" role="img" aria-label="${label}: ${done} из ${total}" style="--arc:${100 - pct}"><svg viewBox="0 0 100 90" aria-hidden="true"><path class="arc-track" d="M18 72A40 40 0 1 1 82 72" pathLength="100"/><path class="arc-fill" d="M18 72A40 40 0 1 1 82 72" pathLength="100"/></svg><b>${done}<small>/${total}</small></b>${label ? `<em>${label}</em>` : ""}</span>`;
+    return `<span class="arc-progress ${pct === 100 ? "complete" : ""}" role="img" aria-label="${done} / ${total} ${label}" style="--arc:${100 - pct}"><svg viewBox="0 0 100 90" aria-hidden="true"><path class="arc-track" d="M18 72A40 40 0 1 1 82 72" pathLength="100"/><path class="arc-fill" d="M18 72A40 40 0 1 1 82 72" pathLength="100"/></svg><b>${done}<small> / ${total}</small></b>${label ? `<em>${label}</em>` : ""}</span>`;
   }
   function level() {
     return 1 + Math.min(7, Math.floor(Math.sqrt(model.xp / 12)));
@@ -581,7 +617,7 @@
   function catalystSeat() {
     const c = model.catalyst;
     const locked = !LabCatalog.helperIDs.some((id) => model.seen.has(id));
-    return `<div class="catalyst-seat ${c ? "occupied" : locked ? "locked" : ""}" data-catalyst="true" aria-label="Место катализатора">${c ? card(c.id, c.q, `data-inspect="${c.id}" data-q="${c.q}"`) + `<button data-dismiss-catalyst class="remove" aria-label="Вернуть катализатор в руку">×</button>` : `<button data-catalyst-help aria-label="Выбрать катализатор">${ui.icon(locked ? "lock" : "companion")}<span>${locked ? "Нужно существо" : "Катализатор"}</span></button>`}</div>`;
+    return `<div class="catalyst-seat ${c ? "occupied" : locked ? "locked" : ""}" data-catalyst="true" role="group" aria-label="Место катализатора">${c ? card(c.id, c.q, `data-inspect="${c.id}" data-q="${c.q}"`) + `<button data-dismiss-catalyst class="remove" aria-label="Вернуть катализатор в руку">×</button>` : `<button data-catalyst-help aria-label="${locked ? "Нужно существо" : "Катализатор"}, выбрать помощника">${ui.icon(locked ? "lock" : "companion")}<span>${locked ? "Нужно существо" : "Катализатор"}</span></button>`}</div>`;
   }
   function setCatalyst(id, q) {
     if (busy || qty(id, q) < 1 || !LabCatalog.helperIDs.includes(id)) return;
@@ -638,7 +674,7 @@
       : LabCatalog.sets.filter((s) => s.group === page.id);
     const coach =
       !model.atlasCoachSeen && ids.some((id) => !model.seen.has(id));
-    const tabs = `<div class="atlas-toolbar"><div class="atlas-pages">${LabCatalog.pages.map((p) => `<button data-atlas-page="${p.id}" class="${p.id === atlasPage ? "active" : ""}">${p.name}</button>`).join("")}</div><div class="atlas-rank">${R.map((r, q) => `<button data-atlas-rank="${q}" class="${atlasRank === q ? "active" : ""}">${r}</button>`).join("")}</div><button class="text-link" data-mastery>Мастерство · ${level()}</button></div>`;
+    const tabs = `<div class="atlas-toolbar"><div class="atlas-pages">${LabCatalog.pages.map((p) => `<button data-atlas-page="${p.id}" class="${p.id === atlasPage ? "active" : ""}">${p.name}</button>`).join("")}</div><div class="atlas-rank">${R.map((r, q) => `<button data-atlas-rank="${q}" class="${atlasRank === q ? "active" : ""}">${r}</button>`).join("")}</div><button class="mastery-badge" data-mastery><span class="mastery-seal">${level()}</span><span><b>Мастерство</b><small>${model.xp} опыта</small></span><span aria-hidden="true">›</span></button></div>`;
     const content = groups
       .map((g) => {
         const n = g.cards.filter(
@@ -696,19 +732,15 @@
   }
   function mastery() {
     const l = level(),
-      milestones = [
-        "Первая запись",
-        "Пакет из пяти",
-        "Запас времени",
-        "Третье место",
-        "Прямая работа",
-        "Редкое сочетание",
-        "Живой мир",
-        "Мастерская",
-      ];
+      floor = (l - 1) ** 2 * 12,
+      ceiling = l * l * 12,
+      capped = l === 8,
+      earned = Math.max(0, model.xp - floor),
+      span = ceiling - floor;
+    const bonuses = E.bonuses(model);
     openPanel(
       "Мастерство",
-      `<div class="mastery-preview">${arc(model.xp, l * l * 12, "Опыт")}<strong>Уровень ${l}</strong></div><ol class="milestone-list">${milestones.map((t, i) => `<li class="${l > i ? "reached" : ""}"><span>${i + 1}</span><div><b>${t}</b><small>${i === 0 ? "Каждое открытие остаётся в Атласе" : i === 1 ? "Изготавливай несколько карт за один опыт" : i === 2 ? "Развивай запас Кузни" : i === 3 ? "Третье место открывает обсерватория" : "Следующая возможность мастерской"}</small></div>${ui.icon(l > i ? "check" : "lock")}</li>`).join("")}</ol><p class="smallprint">Награды ступеней здесь показывают структуру развития. Их окончательная связь с балансом ещё согласуется.</p>`,
+      `<div class="mastery-summary"><div class="mastery-medallion">${l}</div><div><h3>Уровень ${l}</h3><p>${capped ? "Высшая ступень мастерства" : `${ceiling - model.xp} опыта до следующего уровня`}</p><div class="mastery-meter" role="progressbar" aria-label="Опыт мастерства" aria-valuemin="0" aria-valuemax="${span}" aria-valuenow="${capped ? span : Math.min(span, earned)}"><i style="width:${capped ? 100 : Math.min(100, (earned / span) * 100)}%"></i></div><small>${model.xp} опыта · +12 за первое открытие</small></div></div><div class="mastery-facts"><div><strong>${model.seen.size} / ${totalCards}</strong><span>карт открыто</span></div><div><strong>${model.worldDone.length} / ${places.length}</strong><span>мест создано</span></div><div><strong>+${Math.round((bonuses.speed || 0) * 100)}%</strong><span>скорость от наборов</span></div></div><p>Мастерство отмечает твои открытия. Производство усиливают собранные наборы и помощники, а третье место Кузни открывает Обсерватория.</p><div class="panel-actions"><button class="primary" data-back-atlas>Вернуться в Атлас</button></div>`,
       "mastery-panel",
     );
   }
@@ -747,14 +779,14 @@
     if (!economy()) {
       openPanel(
         "Дела",
-        `<p>Продажа излишков и поручения появятся после набора шестнадцати стихий.</p>`,
+        `<p>Продажа излишков и поручения появятся после открытия карты Золото.</p>`,
       );
       return;
     }
     ensureOffers();
     openPanel(
       "Дела",
-      `<div class="business-heading"><b class="gold">${ui.icon("gold")} ${model.gold}</b><span>Обновление через <b data-offer-clock>${Math.ceil(model.offerTime)}</b> сек.</span></div><div class="orders-preview">${model.offers.map((o) => `<article><div class="order-cards">${o.cost.map(([id, n]) => `<div>${card(id, 0)}<span class="${qty(id, 0) >= n ? "enough" : "missing"}">${qty(id, 0)} / ${n}</span></div>`).join("")}</div><button class="primary" data-deliver-offer="${o.id}" ${o.cost.every(([id, n]) => qty(id, 0) >= n) ? "" : "disabled"}>Получить ${o.gold} золота</button></article>`).join("")}</div><div class="panel-actions"><button class="secondary" data-sale-open>Продать карты</button><button class="secondary" data-journal>Журнал опытов</button></div>`,
+      `<div class="business-heading"><b class="gold">${ui.icon("gold")} ${model.gold}</b><span>Обновление через <b data-offer-clock>${Math.ceil(model.offerTime)}</b> сек.</span></div><div class="orders-preview">${model.offers.map((o) => `<article><div class="order-cards">${o.cost.map(([id, n]) => `<div>${card(id, 0)}<span class="${qty(id, 0) >= n ? "enough" : "missing"}">${qty(id, 0)} / ${n}</span></div>`).join("")}</div><button class="primary" data-deliver-offer="${o.id}" ${E.quoteOffer(model, o).ok ? "" : "disabled"}>Получить ${o.gold} золота</button></article>`).join("")}</div><div class="panel-actions"><button class="secondary" data-sale-open>Продать карты</button><button class="secondary" data-journal>Журнал опытов</button></div>`,
       "business-panel",
     );
   }
@@ -764,13 +796,14 @@
     const ids = LabCatalog.elements.filter(
       (id) => model.seen.has(id) && model.awake.has(id),
     );
-    model.offers = ids.slice(-4).reduce((a, id, i) => {
+    const selected = ids.slice(-4);
+    model.offers = selected.reduce((a, id, i) => {
       if (i % 2 === 0)
         a.push({
           id: `${model.offerEpoch}-${i}`,
           cost: [
             [id, 4],
-            [ids[i + 1] || "water", 3],
+            [selected[i + 1] || (id === "water" ? "earth" : "water"), 3],
           ],
           gold: 20 + i * 5,
         });
@@ -802,7 +835,7 @@
   function settings() {
     openPanel(
       "Настройки",
-      `<div class="settings-row"><span>Управление рукой</span><div class="mode-options"><button data-mode="lane" class="${mode === "lane" ? "active" : ""}">Свободный перенос</button><button data-mode="direction" class="${mode === "direction" ? "active" : ""}">Свайп и перенос</button></div><small>${mode === "lane" ? "Перенос с карты, листание дорожкой." : "Свайп вбок листает, вверх берёт карту."} Удержание открывает осмотр.</small></div><div class="settings-row"><span>Шрифт</span><div class="mode-options"><button data-font="Root">PT Root UI</button><button data-font="Golos">Golos Text</button></div></div><div class="settings-row"><span>Узоры стола</span><button class="secondary" data-table-motion>${document.body.classList.contains("still-table") ? "Включить мерцание" : "Остановить мерцание"}</button></div><div class="settings-row"><span>Звук и музыка</span><div class="panel-actions"><button class="secondary" data-sound>${sound ? "Выключить" : "Включить"} звук</button><button class="secondary" data-music>${music && !music.paused ? "Выключить" : "Включить"} музыку</button></div><input data-volume type="range" min="0" max="1" step=".05" value="${volume}" aria-label="Громкость" /></div><div class="settings-row"><span>Экран · ${innerWidth} × ${innerHeight}</span><button class="secondary" data-fullscreen>Во весь экран</button></div><details class="tester-controls"><summary>Тестовые состояния</summary><div class="panel-actions"><button class="secondary" data-reset>Начало</button><button class="secondary" data-rich>Все карты и ранги</button><button class="secondary" data-debug-world>Глава I завершена</button><button class="secondary" data-debug-low>Мало карт</button><button class="secondary" data-export>Журнал действий</button></div><p class="smallprint">Макет работает в памяти вкладки и не меняет сохранения игры. Цены и темп демонстрационные.</p></details>`,
+      `<div class="settings-row"><span>Управление рукой</span><div class="mode-options"><button data-mode="lane" class="${mode === "lane" ? "active" : ""}">Свободный перенос</button><button data-mode="direction" class="${mode === "direction" ? "active" : ""}">Свайп и перенос</button></div><small>${mode === "lane" ? "Перенос с карты, листание дорожкой." : "Свайп вбок листает, вверх берёт карту."} Удержание открывает осмотр.</small></div><div class="settings-row"><span>Шрифт</span><div class="mode-options"><button data-font="Root">PT Root UI</button><button data-font="Golos">Golos Text</button></div></div><div class="settings-row"><span>Узоры стола</span><button class="secondary" data-table-motion>${document.body.classList.contains("still-table") ? "Включить мерцание" : "Остановить мерцание"}</button></div><div class="settings-row"><span>Звук и музыка</span><div class="panel-actions"><button class="secondary" data-sound>${sound ? "Выключить" : "Включить"} звук</button><button class="secondary" data-music>${music && !music.paused ? "Выключить" : "Включить"} музыку</button></div><input data-volume type="range" min="0" max="1" step=".05" value="${volume}" aria-label="Громкость" /></div><div class="settings-row"><span>Экран · ${innerWidth} × ${innerHeight}</span><button class="secondary" data-fullscreen>Во весь экран</button></div>${playing ? saveControls() : `<details class="tester-controls"><summary>Тестовые состояния</summary><div class="panel-actions"><button class="secondary" data-reset>Начало</button><button class="secondary" data-rich>Все карты и ранги</button><button class="secondary" data-debug-world>Глава I завершена</button><button class="secondary" data-debug-low>Мало карт</button><button class="secondary" data-export>Журнал действий</button></div><p class="smallprint">Макет работает в памяти вкладки и не меняет сохранения игры. Баланс общего игрового ядра.</p></details>`}`,
       "settings-panel",
     );
   }
@@ -810,7 +843,7 @@
   function help() {
     openPanel(
       "Попробуй один круг",
-      `<ol class="help-steps"><li>Забери карты из Кузни сверху.</li><li>Перетащи Воду на Огонь: изменится производство.</li><li>Нажми Огонь и Землю в руке, затем «Соединить».</li><li>Повращай новую карту и вернись к столу.</li><li>На клавиатуре: Enter добавляет карту в формулу, Shift+Enter выбирает место Кузни.</li></ol><p>Удержание карты открывает её в Атласе. Ранг выбирается рядом со стопкой. После повышения новый ранг появляется там же.</p><p class="smallprint">А/Б управления переключаются в настройках. Таймеры, цены и восстановление ускорены для проверки; это не экономика следующего релиза.</p><div class="panel-actions"><button class="primary" data-close>Попробовать</button></div>`,
+      `<ol class="help-steps"><li>Забери карты из Кузни сверху.</li><li>Перетащи Воду на Огонь: изменится производство.</li><li>Нажми Огонь и Землю в руке, затем «Соединить».</li><li>Повращай новую карту и вернись к столу.</li><li>На клавиатуре: Enter добавляет карту в формулу, Shift+Enter выбирает место Кузни.</li></ol><p>Удержание карты открывает её в Атласе. Ранг выбирается рядом со стопкой. После повышения новый ранг появляется там же.</p><p class="smallprint">Управление переключается в настройках. Игра сохраняется только в игровом запуске. Резервную копию можно скачать в настройках.</p><div class="panel-actions"><button class="primary" data-close>Попробовать</button></div>`,
     );
   }
   function updateScroll() {
@@ -1181,14 +1214,11 @@
       return sale();
     }
     if (b.dataset.deliverOffer) {
-      const o = model.offers.find((o) => o.id === b.dataset.deliverOffer);
-      if (!o || !o.cost.every(([id, n]) => qty(id, 0) >= n)) {
-        toast("Заказ обновился");
+      const result = E.deliverOffer(model, b.dataset.deliverOffer);
+      if (!result.ok) {
+        toast(result.reason);
         return business();
       }
-      for (const [id, n] of o.cost) model.stock[id][0] -= n;
-      model.gold += o.gold;
-      model.offers = model.offers.filter((x) => x !== o);
       checkLast();
       render();
       return business();
@@ -1209,7 +1239,7 @@
     if (b.hasAttribute("data-debug-world")) {
       model.worldDone = places.map((p) => p.id);
       model.thirdUnlocked = true;
-      model.capacity = 624;
+      model.capacity = 1500;
       close();
       return render();
     }
@@ -1250,6 +1280,20 @@
     if (b.id === "plus") {
       batch++;
       return update();
+    }
+    if (b.hasAttribute("data-back-atlas")) return atlas();
+    if (b.hasAttribute("data-save-download")) return downloadSave();
+    if (b.hasAttribute("data-save-restore")) return restoreBackup();
+    if (b.hasAttribute("data-game-reset")) return confirmNewGame();
+    if (b.hasAttribute("data-game-reset-confirm")) {
+      downloadSave();
+      saveSession.reset();
+      saveReady = false;
+      fresh();
+      saveReady = true;
+      persist();
+      close();
+      return;
     }
     if (b.id === "settings-open") return settings();
     if (b.id === "help") return help();
@@ -1560,26 +1604,12 @@
         stage.style.setProperty("--shadow-blur", `${7 + (1 - c) * 5}px`);
       }
     }
-    if (now - lastTick >= 100) {
+    if (!saveBlocked && now - lastTick >= 100) {
       const seconds = Math.min(21600, (now - lastTick) / 1000);
       lastTick = now;
       const wasRecovering = Object.keys(model.recovery).length;
-      E.tick(model, seconds);
+      advanceClock(seconds);
       if (wasRecovering !== Object.keys(model.recovery).length) render();
-      if (economy()) {
-        model.offerTime -= seconds;
-        document
-          .querySelectorAll("[data-offer-clock]")
-          .forEach(
-            (n) => (n.textContent = Math.max(0, Math.ceil(model.offerTime))),
-          );
-        if (model.offerTime <= 0) {
-          model.offerEpoch++;
-          model.offerTime = 120;
-          model.offers = [];
-          if ($(".business-panel")) business();
-        }
-      }
       if (model.worldJob)
         document
           .querySelectorAll(".world-countdown")
@@ -1602,6 +1632,188 @@
     }
     requestAnimationFrame(animate);
   }
+  function advanceClock(seconds) {
+    E.tick(model, seconds);
+    if (!economy()) return;
+    model.offerTime -= Math.min(21600, seconds);
+    if (model.offerTime <= 0) {
+      const periods = 1 + Math.floor(-model.offerTime / 120);
+      model.offerEpoch += periods;
+      model.offerTime += periods * 120;
+      model.offers = [];
+      if ($(".business-panel")) business();
+    }
+    document
+      .querySelectorAll("[data-offer-clock]")
+      .forEach(
+        (n) => (n.textContent = Math.max(0, Math.ceil(model.offerTime))),
+      );
+  }
+  function saveControls() {
+    return `<div class="settings-row"><span>Прогресс на этом устройстве</span><p class="smallprint">Сохраняется автоматически. Старые сохранения версии E4 не изменяются.</p><div class="panel-actions"><button class="secondary" data-save-download>Скачать сохранение</button><button class="secondary" data-save-restore>Восстановить резервную копию</button><button class="secondary" data-game-reset>Новая игра</button></div><label class="save-import">Загрузить сохранение <input type="file" accept=".json,application/json" data-save-import /></label></div>`;
+  }
+  function hydrate(loaded) {
+    const { state, ui: extras, preferences } = loaded;
+    Object.assign(model, state, extras);
+    model.q = Object.fromEntries(
+      Object.keys(names).map((id) => [id, extras.q?.[id] ?? 0]),
+    );
+    mode = preferences.mode;
+    sound = preferences.sound;
+    volume = preferences.volume;
+    document.body.classList.toggle("still-table", preferences.still);
+    document.documentElement.style.setProperty("--ui-font", preferences.font);
+    advanceClock(loaded.elapsed);
+    lastTick = performance.now();
+    render();
+  }
+  function saveProblem(message, blocking = false) {
+    saveBlocked = blocking;
+    const n = $("#save-notice");
+    n.hidden = false;
+    n.textContent = message + " ";
+    const button = document.createElement("button");
+    button.textContent = "Скачать прогресс";
+    button.onclick = downloadSave;
+    n.append(button);
+    if (playing && saveSession) {
+      const restore = document.createElement("button");
+      restore.textContent = "Восстановить резерв";
+      restore.onclick = restoreBackup;
+      n.append(restore);
+      const input = document.createElement("input");
+      input.type = "file";
+      input.accept = ".json,application/json";
+      input.setAttribute("aria-label", "Загрузить сохранение из файла");
+      input.onchange = () => importSave(input.files[0]);
+      n.append(input);
+    }
+    if (blocking) {
+      const reload = document.createElement("button");
+      reload.textContent = "Перезагрузить";
+      reload.onclick = () => location.reload();
+      n.append(reload);
+      $(".workbench").inert = true;
+      $("#overlay").inert = true;
+    }
+  }
+  function persist() {
+    if (!playing || !saveReady || saveBlocked) return;
+    try {
+      const now = performance.now();
+      const elapsed = Math.max(0, (now - lastTick) / 1000);
+      advanceClock(elapsed);
+      lastTick = now;
+      saveSession.save(model, {
+        mode,
+        sound,
+        volume,
+        still: document.body.classList.contains("still-table"),
+        font:
+          getComputedStyle(document.documentElement)
+            .getPropertyValue("--ui-font")
+            .trim() === "Golos"
+            ? "Golos"
+            : "Root",
+      });
+    } catch (e) {
+      saveProblem(
+        e.code === "conflict"
+          ? "Игра открыта в другой вкладке. Здесь прогресс остановлен, чтобы не перезаписать сохранение."
+          : "Не удалось сохранить прогресс. Скачай его перед закрытием вкладки.",
+        true,
+      );
+    }
+  }
+  function downloadSave() {
+    const text =
+      saveInvalid && saveSession?.raw
+        ? saveSession.raw
+        : window.NextStorage.encode(model, { mode, sound, volume });
+    const a = document.createElement("a"),
+      u = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    a.href = u;
+    a.download = "ashen-archive-save.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 1000);
+  }
+  function restoreBackup() {
+    if (
+      !confirm(
+        "Вернуть предыдущую резервную копию? Текущий прогресс будет скачан отдельно.",
+      )
+    )
+      return;
+    try {
+      const backup = saveSession.backup();
+      if (!backup) return toast("Резервная копия пока не создана");
+      downloadSave();
+      saveSession.replace(backup);
+      saveReady = false;
+      location.reload();
+    } catch {
+      toast("Резервная копия повреждена. Текущий прогресс сохранён.");
+    }
+  }
+  function confirmNewGame() {
+    openPanel(
+      "Начать заново?",
+      `<p>Текущий прогресс будет скачан перед началом новой игры.</p><div class="panel-actions"><button class="secondary" data-close>Продолжить игру</button><button class="primary" data-game-reset-confirm>Скачать и начать заново</button></div>`,
+    );
+  }
+  async function importSave(file) {
+    if (!file || file.size > 2000000)
+      return toast("Выбери JSON сохранение размером до 2 МБ");
+    try {
+      const text = await file.text();
+      NextStorage.decode(text);
+      if (
+        !confirm(
+          "Заменить прогресс сохранением из файла? Текущий будет скачан отдельно.",
+        )
+      )
+        return;
+      downloadSave();
+      saveSession.replace(text);
+      saveReady = false;
+      location.reload();
+    } catch {
+      toast("Файл не является сохранением этой версии. Прогресс не изменён.");
+    }
+  }
+  function boot() {
+    fresh();
+    if (!playing) return;
+    $(".brand small").textContent = "Игра · автосохранение";
+    document.title = "Пепельный архив";
+    try {
+      saveSession = NextStorage.open(localStorage);
+      const loaded = saveSession.read();
+      if (loaded) hydrate(loaded);
+      saveReady = true;
+      persist();
+      window.addEventListener("storage", (e) => {
+        if (e.key === NextStorage.key && e.newValue !== saveSession.raw)
+          saveProblem(
+            "Прогресс изменён другой вкладкой. Перезагрузи игру, чтобы продолжить с актуальным сохранением.",
+            true,
+          );
+      });
+    } catch {
+      saveInvalid = true;
+      saveProblem(
+        "Сохранение недоступно или повреждено. Оно не перезаписано. Скачай файл и сохрани резервную копию перед восстановлением.",
+        true,
+      );
+    }
+  }
+  document.addEventListener("change", (e) => {
+    if (e.target.hasAttribute("data-save-import"))
+      importSave(e.target.files[0]);
+  });
+  document.addEventListener("click", () => {
+    queueMicrotask(() => persist());
+  });
   window.TableLab = Object.freeze({
     engineVersion: "next/1",
     snapshot: () =>
@@ -1624,7 +1836,12 @@
       if (music) music.volume = volume * 0.3;
     }
   });
-  fresh();
+  boot();
+  setInterval(() => persist(), 2000);
+  window.addEventListener("pagehide", () => persist());
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) persist();
+  });
   requestAnimationFrame(animate);
   emit("start", { width: innerWidth, height: innerHeight });
 })();

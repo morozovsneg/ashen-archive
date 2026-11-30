@@ -17,7 +17,7 @@
       awake: new Set(["fire", "earth", "water", "air"]),
       sources: [],
       catalyst: null,
-      capacity: 600,
+      capacity: 1440,
       xp: 0,
       gold: 0,
       seed: seed >>> 0,
@@ -116,6 +116,41 @@
       if (first) s.xp += 12;
     }
     return { ...q, first: !!first };
+  }
+  function quoteOffer(s, offer) {
+    if (
+      !offer ||
+      !integer(offer.gold) ||
+      !Array.isArray(offer.cost) ||
+      offer.cost.length < 1 ||
+      offer.cost.length > 3
+    )
+      return { ok: false, reason: "Повреждён заказ" };
+    const cost = {};
+    for (const pair of offer.cost) {
+      if (
+        !Array.isArray(pair) ||
+        !ids.includes(pair[0]) ||
+        !integer(pair[1]) ||
+        pair[1] < 1 ||
+        pair[1] > 1000
+      )
+        return { ok: false, reason: "Повреждён заказ" };
+      cost[pair[0]] = (cost[pair[0]] || 0) + pair[1];
+    }
+    if (!Object.entries(cost).every(([id, n]) => s.stock[id][0] >= n))
+      return { ok: false, reason: "Недостаточно карт" };
+    return { ok: true, cost, gold: offer.gold };
+  }
+  function deliverOffer(s, id) {
+    const offer = s.offers?.find((x) => x.id === id),
+      result = quoteOffer(s, offer);
+    if (!s.seen.has("gold") || !result.ok)
+      return { ok: false, reason: result.reason || "Золото ещё не открыто" };
+    for (const [card, n] of Object.entries(result.cost)) s.stock[card][0] -= n;
+    s.gold += result.gold;
+    s.offers = s.offers.filter((x) => x.id !== id);
+    return result;
   }
   function promotion(s, id, q, count = 1, apply = false) {
     if (
@@ -446,6 +481,8 @@
     quote,
     craft,
     promotion,
+    quoteOffer,
+    deliverOffer,
     cycle,
     cap,
     bonuses,

@@ -1,10 +1,11 @@
 {
-  "passed": 11,
+  "passed": 12,
   "checks": [
     "55 IDs, exactly 30 approved additions, recipes acyclic and unique",
     "rank gate rejects atomically and real requirement makes new tier I",
     "base matching ranks produce same-rank output and discovery XP once",
     "invalid count, duplicate inventory and unknown cards cannot overdraw",
+    "orders aggregate duplicate costs, reject stale delivery and settle once",
     "promotion uses same quote as deduction, gold is late and never material currency",
     "production caps, seeded replay and upper-rank drought guarantee",
     "all new spirit and plant effects equip, reserve, improve real production and return",

@@ -41,3 +41,6 @@ design/**/measure.cjs
 design/**/fit-check.cjs
 releases/atlas-e4/debug.cjs
 releases/atlas-e4/measure.cjs
+
+# Reproducible standalone UI preview artifacts
+/build/preview-*/

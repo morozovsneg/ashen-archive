@@ -72,3 +72,9 @@ SPATIAL-CHECKS.json хранит фактические размеры объе�
 не законченные механики. Баланс30минут не измерен. Публикация/постоянные сейвы не часть макета.
 Проверки: node design/table-lab/check.cjs и node design/table-lab/release-check.cjs.
 review-release.cjs снимает35состояний, но не заменяет просмотр и ручной тест.
+
+## Сборка макетаv4.4
+
+npm run build:preview → build/preview-<hash>/. npm run test:preview-build проверяет
+собранный артефакт. План переноса releases/next-patch/PLAN.md; артART-HANDOFF.md тамже.
+Shift+Enter на карте руки открывает выбор местаКузни. Сохранения/публикация не включены.

@@ -1,0 +1,15 @@
+{
+  "hash": "086787690be8",
+  "files": 40,
+  "passed": [
+    "asset IDs/path validation",
+    "missing asset fails closed",
+    "subdirectory hosting",
+    "craft/discovery",
+    "keyboard forge placement",
+    "Life artwork decode",
+    "world artwork decode",
+    "no JS or HTTP errors"
+  ],
+  "productionReady": false
+}

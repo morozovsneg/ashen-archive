@@ -18,7 +18,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_header('Location', LAB + 'index.html')
             self.end_headers()
             return
-        allowed = route in (LAB+'index.html', LAB+'table.css', LAB+'table.js', LAB+'catalog.js', LAB+'release.css', '/ui/kit.js') or route.startswith('/assets/')
+        allowed = route in (LAB+'index.html', LAB+'table.css', LAB+'table.js', LAB+'art-manifest.js', LAB+'catalog.js', LAB+'release.css', '/ui/kit.js') or route.startswith('/assets/')
         p = (ROOT / route.lstrip('/')).resolve()
         inside = p.is_relative_to(ROOT)
         if route.startswith('/assets/'):

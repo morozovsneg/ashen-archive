@@ -156,6 +156,7 @@
   const card = (id, q, attrs = "") =>
     ui
       .card(id, q, attrs)
+      .replace(`../../assets/art/${id}.webp`, window.LabArt.cards[id])
       .replace(
         '<span class="art">',
         '<span class="card-print"><span class="art">',
@@ -889,7 +890,7 @@
   function help() {
     openPanel(
       "Попробуй один круг",
-      `<ol class="help-steps"><li>Забери карты из Кузни сверху.</li><li>Перетащи Воду на Огонь: изменится производство.</li><li>Нажми Огонь и Землю в руке, затем «Соединить».</li><li>Повращай новую карту и вернись к столу.</li></ol><p>Удержание карты открывает её в Атласе. Ранг выбирается рядом со стопкой. После повышения новый ранг появляется там же.</p><p class="smallprint">А/Б управления переключаются в настройках. Таймеры, цены и восстановление ускорены для проверки; это не экономика следующего релиза.</p><div class="panel-actions"><button class="primary" data-close>Попробовать</button></div>`,
+      `<ol class="help-steps"><li>Забери карты из Кузни сверху.</li><li>Перетащи Воду на Огонь: изменится производство.</li><li>Нажми Огонь и Землю в руке, затем «Соединить».</li><li>Повращай новую карту и вернись к столу.</li><li>На клавиатуре: Enter добавляет карту в формулу, Shift+Enter выбирает место Кузни.</li></ol><p>Удержание карты открывает её в Атласе. Ранг выбирается рядом со стопкой. После повышения новый ранг появляется там же.</p><p class="smallprint">А/Б управления переключаются в настройках. Таймеры, цены и восстановление ускорены для проверки; это не экономика следующего релиза.</p><div class="panel-actions"><button class="primary" data-close>Попробовать</button></div>`,
     );
   }
   function updateScroll() {
@@ -1174,6 +1175,13 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
+    if (b.hasAttribute("data-key-place")) {
+      const { id, q, index } = b.dataset;
+      close();
+      replaceSource(+index, id, +q);
+      return;
+    }
+
     if (b.id === "tracked-quest") {
       selectedSite = model.trackedWorld || "hearth";
       return world();
@@ -1504,6 +1512,29 @@
     }
   });
   document.addEventListener("keydown", (e) => {
+    const hand = e.target.closest("[data-hand]");
+    if (!modal && !busy && hand && e.key === "Enter" && e.shiftKey) {
+      e.preventDefault();
+      const id = hand.dataset.hand,
+        q = +hand.dataset.q;
+      if (!LabCatalog.elements.includes(id) && id !== "life") {
+        toast("В Кузню можно поставить карту стихии");
+        return;
+      }
+      if (!model.awake.has(id)) return showAwakening(-1, id, q);
+      openPanel(
+        "Кузня",
+        `<div class="keyboard-places">${[0, 1, 2]
+          .filter((i) => i < 2 || model.thirdUnlocked)
+          .map(
+            (i) =>
+              `<button class="secondary" data-key-place data-id="${id}" data-q="${q}" data-index="${i}">${i + 1} · ${model.sources[i] ? names[model.sources[i].id] + " " + R[model.sources[i].q] : "Свободное место"}</button>`,
+          )
+          .join("")}</div>`,
+      );
+      return;
+    }
+
     if (e.key === "Escape") {
       if (drag) {
         endDrag({}, true);

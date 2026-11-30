@@ -1836,3 +1836,18 @@ input {
 .hand-rail .stack {
   max-height: 100%;
 }
+
+.keyboard-places {
+  display: grid;
+  gap: 12px;
+}
+@media (pointer: coarse) {
+  .rank-switch button {
+    min-width: 32px;
+    min-height: 34px;
+  }
+  .moon-awaken {
+    width: 34px;
+    height: 34px;
+  }
+}

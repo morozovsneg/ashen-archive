@@ -22,7 +22,10 @@
     "audit:live": "node audit/2026-11-29/scripts/live.cjs",
     "test:legacy-e2": "node test-engine.cjs && node tests/test-main.cjs",
     "test:browser:e3": "node tests/regression/browser-stability.cjs && node tests/regression/browser-boundaries.cjs && node tests/regression/browser-layout.cjs && node tests/regression/browser-scale.cjs",
-    "test:design": "node design/atlas-next/check.cjs && node design/atlas-next/review-check.cjs"
+    "test:design": "node design/atlas-next/check.cjs && node design/atlas-next/review-check.cjs",
+    "build:preview": "node scripts/build-preview.cjs",
+    "test:preview-build": "node scripts/preview-ready.cjs",
+    "test:table": "node design/table-lab/check.cjs && node design/table-lab/release-check.cjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

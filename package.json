@@ -25,7 +25,9 @@
     "test:design": "node design/atlas-next/check.cjs && node design/atlas-next/review-check.cjs",
     "build:preview": "node scripts/build-preview.cjs",
     "test:preview-build": "node scripts/preview-ready.cjs",
-    "test:table": "node design/table-lab/check.cjs && node design/table-lab/release-check.cjs"
+    "test:table": "node tests/next/browser.cjs",
+    "test:next": "node tests/next/engine.cjs && node tests/next/balance.cjs",
+    "test:next:browser": "node tests/next/browser.cjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

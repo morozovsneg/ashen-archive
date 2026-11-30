@@ -1,0 +1,2745 @@
+{
+  "method": "3-second action heuristic, seeded deterministic RNG; not measured human retention or duration",
+  "rows": [
+    {
+      "seed": 1,
+      "seconds": 5319,
+      "waitSeconds": 4530,
+      "crafts": 143,
+      "promotions": 34,
+      "recoveries": 3,
+      "stock": {
+        "fire": [
+          29,
+          24,
+          0,
+          0
+        ],
+        "earth": [
+          53,
+          0,
+          0,
+          0
+        ],
+        "water": [
+          105,
+          24,
+          0,
+          0
+        ],
+        "air": [
+          56,
+          0,
+          0,
+          0
+        ],
+        "lava": [
+          103,
+          41,
+          0,
+          0
+        ],
+        "steam": [
+          52,
+          11,
+          0,
+          0
+        ],
+        "energy": [
+          2,
+          10,
+          11,
+          0
+        ],
+        "clay": [
+          21,
+          16,
+          26,
+          0
+        ],
+        "dust": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mist": [
+          34,
+          16,
+          17,
+          0
+        ],
+        "stone": [
+          37,
+          8,
+          33,
+          0
+        ],
+        "metal": [
+          26,
+          6,
+          1,
+          2
+        ],
+        "lightning": [
+          15,
+          3,
+          0,
+          0
+        ],
+        "brick": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "cloud": [
+          25,
+          8,
+          0,
+          0
+        ],
+        "moss": [
+          22,
+          9,
+          0,
+          0
+        ],
+        "life": [
+          23,
+          1,
+          0,
+          0
+        ],
+        "golem": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dragon": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "phoenix": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "sylph": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "leviathan": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dryad": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "chimera": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "wisp": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "crystal": [
+          26,
+          9,
+          0,
+          0
+        ],
+        "coal": [
+          20,
+          17,
+          0,
+          0
+        ],
+        "sulfur": [
+          8,
+          1,
+          0,
+          0
+        ],
+        "copper": [
+          12,
+          4,
+          0,
+          0
+        ],
+        "magnet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gold": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "acid": [
+          14,
+          1,
+          0,
+          0
+        ],
+        "ice": [
+          23,
+          2,
+          0,
+          0
+        ],
+        "salt": [
+          53,
+          19,
+          4,
+          0
+        ],
+        "sea": [
+          7,
+          1,
+          0,
+          0
+        ],
+        "silver": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "moon": [
+          13,
+          3,
+          0,
+          0
+        ],
+        "poison": [
+          22,
+          4,
+          0,
+          0
+        ],
+        "death": [
+          24,
+          4,
+          1,
+          0
+        ],
+        "ember-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dust-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "wind-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "ice-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "thunder-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "drowned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "salt-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "rust-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "star-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "aurora-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "ivy": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "moonflower": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "fireflower": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "orchid": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "saltplant": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "mandrake": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "events": [
+        {
+          "id": "lava",
+          "seconds": 3
+        },
+        {
+          "id": "steam",
+          "seconds": 6
+        },
+        {
+          "id": "energy",
+          "seconds": 23
+        },
+        {
+          "id": "clay",
+          "seconds": 26
+        },
+        {
+          "id": "dust",
+          "seconds": 29
+        },
+        {
+          "id": "mist",
+          "seconds": 32
+        },
+        {
+          "id": "stone",
+          "seconds": 92
+        },
+        {
+          "id": "metal",
+          "seconds": 466
+        },
+        {
+          "id": "lightning",
+          "seconds": 1306
+        },
+        {
+          "id": "brick",
+          "seconds": 1505
+        },
+        {
+          "id": "cloud",
+          "seconds": 1621
+        },
+        {
+          "id": "moss",
+          "seconds": 1879
+        },
+        {
+          "id": "crystal",
+          "seconds": 2110
+        },
+        {
+          "id": "coal",
+          "seconds": 2113
+        },
+        {
+          "id": "sulfur",
+          "seconds": 2116
+        },
+        {
+          "id": "copper",
+          "seconds": 2119
+        },
+        {
+          "id": "magnet",
+          "seconds": 2122
+        },
+        {
+          "id": "gold",
+          "seconds": 2480
+        },
+        {
+          "id": "acid",
+          "seconds": 2483
+        },
+        {
+          "id": "ice",
+          "seconds": 2500
+        },
+        {
+          "id": "salt",
+          "seconds": 2503
+        },
+        {
+          "id": "sea",
+          "seconds": 2603
+        },
+        {
+          "id": "silver",
+          "seconds": 2734
+        },
+        {
+          "id": "moon",
+          "seconds": 3165
+        },
+        {
+          "id": "poison",
+          "seconds": 3444
+        },
+        {
+          "id": "life",
+          "seconds": 3447
+        },
+        {
+          "id": "death",
+          "seconds": 3826
+        },
+        {
+          "id": "golem",
+          "seconds": 3829
+        },
+        {
+          "id": "dragon",
+          "seconds": 3832
+        },
+        {
+          "id": "phoenix",
+          "seconds": 3838
+        },
+        {
+          "id": "sylph",
+          "seconds": 3844
+        },
+        {
+          "id": "leviathan",
+          "seconds": 3847
+        },
+        {
+          "id": "dryad",
+          "seconds": 3850
+        },
+        {
+          "id": "chimera",
+          "seconds": 3856
+        },
+        {
+          "id": "wisp",
+          "seconds": 3859
+        },
+        {
+          "id": "ivy",
+          "seconds": 3862
+        },
+        {
+          "id": "moonflower",
+          "seconds": 4099
+        },
+        {
+          "id": "fireflower",
+          "seconds": 4231
+        },
+        {
+          "id": "orchid",
+          "seconds": 4352
+        },
+        {
+          "id": "saltplant",
+          "seconds": 4355
+        },
+        {
+          "id": "mandrake",
+          "seconds": 4358
+        },
+        {
+          "id": "ember-spirit",
+          "seconds": 4518
+        },
+        {
+          "id": "dust-spirit",
+          "seconds": 4602
+        },
+        {
+          "id": "wind-spirit",
+          "seconds": 4831
+        },
+        {
+          "id": "ice-spirit",
+          "seconds": 4834
+        },
+        {
+          "id": "thunder-spirit",
+          "seconds": 4943
+        },
+        {
+          "id": "drowned",
+          "seconds": 5223
+        },
+        {
+          "id": "salt-spirit",
+          "seconds": 5238
+        },
+        {
+          "id": "rust-spirit",
+          "seconds": 5241
+        },
+        {
+          "id": "star-spirit",
+          "seconds": 5244
+        },
+        {
+          "id": "aurora-spirit",
+          "seconds": 5319
+        }
+      ],
+      "base16Seconds": 1879,
+      "new30Seconds": 5319
+    },
+    {
+      "seed": 12345,
+      "seconds": 5135,
+      "waitSeconds": 4346,
+      "crafts": 143,
+      "promotions": 34,
+      "recoveries": 3,
+      "stock": {
+        "fire": [
+          26,
+          16,
+          0,
+          0
+        ],
+        "earth": [
+          33,
+          0,
+          0,
+          0
+        ],
+        "water": [
+          116,
+          34,
+          0,
+          0
+        ],
+        "air": [
+          37,
+          0,
+          0,
+          0
+        ],
+        "lava": [
+          86,
+          30,
+          0,
+          0
+        ],
+        "steam": [
+          37,
+          9,
+          0,
+          0
+        ],
+        "energy": [
+          12,
+          11,
+          4,
+          0
+        ],
+        "clay": [
+          16,
+          14,
+          20,
+          0
+        ],
+        "dust": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mist": [
+          19,
+          15,
+          10,
+          0
+        ],
+        "stone": [
+          28,
+          11,
+          18,
+          0
+        ],
+        "metal": [
+          16,
+          9,
+          0,
+          1
+        ],
+        "lightning": [
+          24,
+          10,
+          0,
+          0
+        ],
+        "brick": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "cloud": [
+          38,
+          19,
+          0,
+          0
+        ],
+        "moss": [
+          15,
+          4,
+          0,
+          0
+        ],
+        "life": [
+          9,
+          1,
+          0,
+          0
+        ],
+        "golem": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dragon": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "phoenix": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "sylph": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "leviathan": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dryad": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "chimera": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "wisp": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "crystal": [
+          38,
+          7,
+          0,
+          0
+        ],
+        "coal": [
+          31,
+          8,
+          0,
+          0
+        ],
+        "sulfur": [
+          12,
+          0,
+          0,
+          0
+        ],
+        "copper": [
+          7,
+          4,
+          0,
+          0
+        ],
+        "magnet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gold": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "acid": [
+          13,
+          0,
+          0,
+          0
+        ],
+        "ice": [
+          27,
+          2,
+          0,
+          0
+        ],
+        "salt": [
+          71,
+          11,
+          3,
+          0
+        ],
+        "sea": [
+          9,
+          2,
+          0,
+          0
+        ],
+        "silver": [
+          11,
+          1,
+          0,
+          0
+        ],
+        "moon": [
+          7,
+          8,
+          0,
+          0
+        ],
+        "poison": [
+          14,
+          4,
+          0,
+          0
+        ],
+        "death": [
+          37,
+          3,
+          2,
+          0
+        ],
+        "ember-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dust-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "wind-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "ice-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "thunder-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "drowned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "salt-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "rust-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "star-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "aurora-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "ivy": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "moonflower": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "fireflower": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "orchid": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "saltplant": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "mandrake": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "events": [
+        {
+          "id": "lava",
+          "seconds": 3
+        },
+        {
+          "id": "steam",
+          "seconds": 6
+        },
+        {
+          "id": "energy",
+          "seconds": 37
+        },
+        {
+          "id": "clay",
+          "seconds": 40
+        },
+        {
+          "id": "dust",
+          "seconds": 43
+        },
+        {
+          "id": "mist",
+          "seconds": 46
+        },
+        {
+          "id": "stone",
+          "seconds": 114
+        },
+        {
+          "id": "metal",
+          "seconds": 448
+        },
+        {
+          "id": "lightning",
+          "seconds": 1094
+        },
+        {
+          "id": "brick",
+          "seconds": 1327
+        },
+        {
+          "id": "cloud",
+          "seconds": 1403
+        },
+        {
+          "id": "moss",
+          "seconds": 1563
+        },
+        {
+          "id": "crystal",
+          "seconds": 1794
+        },
+        {
+          "id": "coal",
+          "seconds": 1797
+        },
+        {
+          "id": "sulfur",
+          "seconds": 1800
+        },
+        {
+          "id": "copper",
+          "seconds": 1803
+        },
+        {
+          "id": "magnet",
+          "seconds": 1806
+        },
+        {
+          "id": "gold",
+          "seconds": 2082
+        },
+        {
+          "id": "acid",
+          "seconds": 2085
+        },
+        {
+          "id": "ice",
+          "seconds": 2132
+        },
+        {
+          "id": "salt",
+          "seconds": 2135
+        },
+        {
+          "id": "sea",
+          "seconds": 2247
+        },
+        {
+          "id": "silver",
+          "seconds": 2446
+        },
+        {
+          "id": "moon",
+          "seconds": 2887
+        },
+        {
+          "id": "poison",
+          "seconds": 3156
+        },
+        {
+          "id": "life",
+          "seconds": 3159
+        },
+        {
+          "id": "death",
+          "seconds": 3384
+        },
+        {
+          "id": "golem",
+          "seconds": 3387
+        },
+        {
+          "id": "dragon",
+          "seconds": 3390
+        },
+        {
+          "id": "phoenix",
+          "seconds": 3396
+        },
+        {
+          "id": "sylph",
+          "seconds": 3402
+        },
+        {
+          "id": "leviathan",
+          "seconds": 3405
+        },
+        {
+          "id": "dryad",
+          "seconds": 3408
+        },
+        {
+          "id": "chimera",
+          "seconds": 3414
+        },
+        {
+          "id": "wisp",
+          "seconds": 3417
+        },
+        {
+          "id": "ivy",
+          "seconds": 3420
+        },
+        {
+          "id": "moonflower",
+          "seconds": 3587
+        },
+        {
+          "id": "fireflower",
+          "seconds": 3677
+        },
+        {
+          "id": "orchid",
+          "seconds": 3868
+        },
+        {
+          "id": "saltplant",
+          "seconds": 3871
+        },
+        {
+          "id": "mandrake",
+          "seconds": 3874
+        },
+        {
+          "id": "ember-spirit",
+          "seconds": 4134
+        },
+        {
+          "id": "dust-spirit",
+          "seconds": 4178
+        },
+        {
+          "id": "wind-spirit",
+          "seconds": 4269
+        },
+        {
+          "id": "ice-spirit",
+          "seconds": 4274
+        },
+        {
+          "id": "thunder-spirit",
+          "seconds": 4499
+        },
+        {
+          "id": "drowned",
+          "seconds": 5043
+        },
+        {
+          "id": "salt-spirit",
+          "seconds": 5066
+        },
+        {
+          "id": "rust-spirit",
+          "seconds": 5069
+        },
+        {
+          "id": "star-spirit",
+          "seconds": 5072
+        },
+        {
+          "id": "aurora-spirit",
+          "seconds": 5135
+        }
+      ],
+      "base16Seconds": 1563,
+      "new30Seconds": 5135
+    },
+    {
+      "seed": 998877,
+      "seconds": 5374,
+      "waitSeconds": 4564,
+      "crafts": 143,
+      "promotions": 37,
+      "recoveries": 3,
+      "stock": {
+        "fire": [
+          45,
+          22,
+          0,
+          0
+        ],
+        "earth": [
+          41,
+          0,
+          0,
+          0
+        ],
+        "water": [
+          80,
+          12,
+          0,
+          0
+        ],
+        "air": [
+          56,
+          0,
+          0,
+          0
+        ],
+        "lava": [
+          120,
+          32,
+          0,
+          0
+        ],
+        "steam": [
+          43,
+          11,
+          0,
+          0
+        ],
+        "energy": [
+          6,
+          7,
+          6,
+          0
+        ],
+        "clay": [
+          32,
+          13,
+          13,
+          0
+        ],
+        "dust": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mist": [
+          29,
+          10,
+          15,
+          0
+        ],
+        "stone": [
+          50,
+          8,
+          23,
+          0
+        ],
+        "metal": [
+          37,
+          7,
+          10,
+          9
+        ],
+        "lightning": [
+          8,
+          9,
+          0,
+          0
+        ],
+        "brick": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "cloud": [
+          12,
+          9,
+          0,
+          0
+        ],
+        "moss": [
+          11,
+          7,
+          0,
+          0
+        ],
+        "life": [
+          38,
+          7,
+          0,
+          0
+        ],
+        "golem": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dragon": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "phoenix": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "sylph": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "leviathan": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dryad": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "chimera": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "wisp": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "crystal": [
+          24,
+          6,
+          0,
+          0
+        ],
+        "coal": [
+          16,
+          6,
+          0,
+          0
+        ],
+        "sulfur": [
+          25,
+          4,
+          0,
+          0
+        ],
+        "copper": [
+          11,
+          4,
+          0,
+          0
+        ],
+        "magnet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gold": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "acid": [
+          11,
+          0,
+          0,
+          0
+        ],
+        "ice": [
+          18,
+          5,
+          0,
+          0
+        ],
+        "salt": [
+          28,
+          5,
+          2,
+          0
+        ],
+        "sea": [
+          11,
+          1,
+          0,
+          0
+        ],
+        "silver": [
+          26,
+          10,
+          0,
+          0
+        ],
+        "moon": [
+          14,
+          3,
+          0,
+          0
+        ],
+        "poison": [
+          23,
+          4,
+          0,
+          0
+        ],
+        "death": [
+          17,
+          2,
+          2,
+          0
+        ],
+        "ember-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dust-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "wind-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "ice-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "thunder-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "drowned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "salt-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "rust-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "star-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "aurora-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "ivy": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "moonflower": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "fireflower": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "orchid": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "saltplant": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "mandrake": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "events": [
+        {
+          "id": "lava",
+          "seconds": 3
+        },
+        {
+          "id": "steam",
+          "seconds": 6
+        },
+        {
+          "id": "energy",
+          "seconds": 27
+        },
+        {
+          "id": "clay",
+          "seconds": 30
+        },
+        {
+          "id": "dust",
+          "seconds": 33
+        },
+        {
+          "id": "mist",
+          "seconds": 36
+        },
+        {
+          "id": "stone",
+          "seconds": 104
+        },
+        {
+          "id": "metal",
+          "seconds": 560
+        },
+        {
+          "id": "lightning",
+          "seconds": 1376
+        },
+        {
+          "id": "brick",
+          "seconds": 1611
+        },
+        {
+          "id": "cloud",
+          "seconds": 1695
+        },
+        {
+          "id": "moss",
+          "seconds": 1911
+        },
+        {
+          "id": "crystal",
+          "seconds": 2142
+        },
+        {
+          "id": "coal",
+          "seconds": 2145
+        },
+        {
+          "id": "sulfur",
+          "seconds": 2148
+        },
+        {
+          "id": "copper",
+          "seconds": 2151
+        },
+        {
+          "id": "magnet",
+          "seconds": 2154
+        },
+        {
+          "id": "gold",
+          "seconds": 2494
+        },
+        {
+          "id": "acid",
+          "seconds": 2497
+        },
+        {
+          "id": "ice",
+          "seconds": 2518
+        },
+        {
+          "id": "salt",
+          "seconds": 2521
+        },
+        {
+          "id": "sea",
+          "seconds": 2581
+        },
+        {
+          "id": "silver",
+          "seconds": 2694
+        },
+        {
+          "id": "moon",
+          "seconds": 3188
+        },
+        {
+          "id": "poison",
+          "seconds": 3471
+        },
+        {
+          "id": "life",
+          "seconds": 3474
+        },
+        {
+          "id": "death",
+          "seconds": 3717
+        },
+        {
+          "id": "golem",
+          "seconds": 3720
+        },
+        {
+          "id": "dragon",
+          "seconds": 3723
+        },
+        {
+          "id": "phoenix",
+          "seconds": 3729
+        },
+        {
+          "id": "sylph",
+          "seconds": 3735
+        },
+        {
+          "id": "leviathan",
+          "seconds": 3738
+        },
+        {
+          "id": "dryad",
+          "seconds": 3741
+        },
+        {
+          "id": "chimera",
+          "seconds": 3747
+        },
+        {
+          "id": "wisp",
+          "seconds": 3750
+        },
+        {
+          "id": "ivy",
+          "seconds": 3753
+        },
+        {
+          "id": "moonflower",
+          "seconds": 4196
+        },
+        {
+          "id": "fireflower",
+          "seconds": 4300
+        },
+        {
+          "id": "orchid",
+          "seconds": 4393
+        },
+        {
+          "id": "saltplant",
+          "seconds": 4396
+        },
+        {
+          "id": "mandrake",
+          "seconds": 4399
+        },
+        {
+          "id": "ember-spirit",
+          "seconds": 4705
+        },
+        {
+          "id": "dust-spirit",
+          "seconds": 4729
+        },
+        {
+          "id": "wind-spirit",
+          "seconds": 4900
+        },
+        {
+          "id": "ice-spirit",
+          "seconds": 4903
+        },
+        {
+          "id": "thunder-spirit",
+          "seconds": 5068
+        },
+        {
+          "id": "drowned",
+          "seconds": 5310
+        },
+        {
+          "id": "salt-spirit",
+          "seconds": 5333
+        },
+        {
+          "id": "rust-spirit",
+          "seconds": 5336
+        },
+        {
+          "id": "star-spirit",
+          "seconds": 5339
+        },
+        {
+          "id": "aurora-spirit",
+          "seconds": 5374
+        }
+      ],
+      "base16Seconds": 1911,
+      "new30Seconds": 5374
+    },
+    {
+      "seed": 420,
+      "seconds": 5098,
+      "waitSeconds": 4300,
+      "crafts": 143,
+      "promotions": 35,
+      "recoveries": 3,
+      "stock": {
+        "fire": [
+          24,
+          23,
+          0,
+          0
+        ],
+        "earth": [
+          66,
+          0,
+          0,
+          0
+        ],
+        "water": [
+          101,
+          22,
+          0,
+          0
+        ],
+        "air": [
+          47,
+          0,
+          0,
+          0
+        ],
+        "lava": [
+          82,
+          35,
+          0,
+          0
+        ],
+        "steam": [
+          37,
+          10,
+          0,
+          0
+        ],
+        "energy": [
+          10,
+          7,
+          10,
+          0
+        ],
+        "clay": [
+          17,
+          14,
+          17,
+          0
+        ],
+        "dust": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mist": [
+          21,
+          17,
+          13,
+          0
+        ],
+        "stone": [
+          30,
+          12,
+          21,
+          0
+        ],
+        "metal": [
+          13,
+          7,
+          0,
+          3
+        ],
+        "lightning": [
+          26,
+          8,
+          0,
+          0
+        ],
+        "brick": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "cloud": [
+          44,
+          15,
+          0,
+          0
+        ],
+        "moss": [
+          11,
+          3,
+          0,
+          0
+        ],
+        "life": [
+          30,
+          17,
+          0,
+          0
+        ],
+        "golem": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dragon": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "phoenix": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "sylph": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "leviathan": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dryad": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "chimera": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "wisp": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "crystal": [
+          29,
+          8,
+          0,
+          0
+        ],
+        "coal": [
+          18,
+          4,
+          0,
+          0
+        ],
+        "sulfur": [
+          11,
+          0,
+          0,
+          0
+        ],
+        "copper": [
+          11,
+          2,
+          0,
+          0
+        ],
+        "magnet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gold": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "acid": [
+          11,
+          5,
+          0,
+          0
+        ],
+        "ice": [
+          19,
+          3,
+          0,
+          0
+        ],
+        "salt": [
+          55,
+          10,
+          1,
+          0
+        ],
+        "sea": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "silver": [
+          10,
+          0,
+          0,
+          0
+        ],
+        "moon": [
+          10,
+          2,
+          0,
+          0
+        ],
+        "poison": [
+          12,
+          2,
+          0,
+          0
+        ],
+        "death": [
+          42,
+          0,
+          2,
+          0
+        ],
+        "ember-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dust-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "wind-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "ice-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "thunder-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "drowned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "salt-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "rust-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "star-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "aurora-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "ivy": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "moonflower": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "fireflower": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "orchid": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "saltplant": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "mandrake": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "events": [
+        {
+          "id": "lava",
+          "seconds": 3
+        },
+        {
+          "id": "steam",
+          "seconds": 6
+        },
+        {
+          "id": "energy",
+          "seconds": 43
+        },
+        {
+          "id": "clay",
+          "seconds": 46
+        },
+        {
+          "id": "dust",
+          "seconds": 49
+        },
+        {
+          "id": "mist",
+          "seconds": 52
+        },
+        {
+          "id": "stone",
+          "seconds": 120
+        },
+        {
+          "id": "metal",
+          "seconds": 490
+        },
+        {
+          "id": "lightning",
+          "seconds": 1106
+        },
+        {
+          "id": "brick",
+          "seconds": 1313
+        },
+        {
+          "id": "cloud",
+          "seconds": 1397
+        },
+        {
+          "id": "moss",
+          "seconds": 1557
+        },
+        {
+          "id": "crystal",
+          "seconds": 1788
+        },
+        {
+          "id": "coal",
+          "seconds": 1791
+        },
+        {
+          "id": "sulfur",
+          "seconds": 1794
+        },
+        {
+          "id": "copper",
+          "seconds": 1797
+        },
+        {
+          "id": "magnet",
+          "seconds": 1800
+        },
+        {
+          "id": "gold",
+          "seconds": 2104
+        },
+        {
+          "id": "acid",
+          "seconds": 2107
+        },
+        {
+          "id": "ice",
+          "seconds": 2154
+        },
+        {
+          "id": "salt",
+          "seconds": 2157
+        },
+        {
+          "id": "sea",
+          "seconds": 2249
+        },
+        {
+          "id": "silver",
+          "seconds": 2396
+        },
+        {
+          "id": "moon",
+          "seconds": 2769
+        },
+        {
+          "id": "poison",
+          "seconds": 2997
+        },
+        {
+          "id": "life",
+          "seconds": 3000
+        },
+        {
+          "id": "death",
+          "seconds": 3209
+        },
+        {
+          "id": "golem",
+          "seconds": 3212
+        },
+        {
+          "id": "dragon",
+          "seconds": 3215
+        },
+        {
+          "id": "phoenix",
+          "seconds": 3246
+        },
+        {
+          "id": "sylph",
+          "seconds": 3252
+        },
+        {
+          "id": "leviathan",
+          "seconds": 3255
+        },
+        {
+          "id": "dryad",
+          "seconds": 3258
+        },
+        {
+          "id": "chimera",
+          "seconds": 3264
+        },
+        {
+          "id": "wisp",
+          "seconds": 3267
+        },
+        {
+          "id": "ivy",
+          "seconds": 3270
+        },
+        {
+          "id": "moonflower",
+          "seconds": 3461
+        },
+        {
+          "id": "fireflower",
+          "seconds": 3579
+        },
+        {
+          "id": "orchid",
+          "seconds": 3672
+        },
+        {
+          "id": "saltplant",
+          "seconds": 3675
+        },
+        {
+          "id": "mandrake",
+          "seconds": 3725
+        },
+        {
+          "id": "ember-spirit",
+          "seconds": 4043
+        },
+        {
+          "id": "dust-spirit",
+          "seconds": 4187
+        },
+        {
+          "id": "wind-spirit",
+          "seconds": 4364
+        },
+        {
+          "id": "ice-spirit",
+          "seconds": 4367
+        },
+        {
+          "id": "thunder-spirit",
+          "seconds": 4506
+        },
+        {
+          "id": "drowned",
+          "seconds": 5038
+        },
+        {
+          "id": "salt-spirit",
+          "seconds": 5053
+        },
+        {
+          "id": "rust-spirit",
+          "seconds": 5074
+        },
+        {
+          "id": "star-spirit",
+          "seconds": 5077
+        },
+        {
+          "id": "aurora-spirit",
+          "seconds": 5098
+        }
+      ],
+      "base16Seconds": 1557,
+      "new30Seconds": 5098
+    },
+    {
+      "seed": 2026,
+      "seconds": 5278,
+      "waitSeconds": 4480,
+      "crafts": 143,
+      "promotions": 35,
+      "recoveries": 3,
+      "stock": {
+        "fire": [
+          43,
+          28,
+          0,
+          0
+        ],
+        "earth": [
+          59,
+          0,
+          0,
+          0
+        ],
+        "water": [
+          69,
+          12,
+          0,
+          0
+        ],
+        "air": [
+          40,
+          0,
+          0,
+          0
+        ],
+        "lava": [
+          107,
+          49,
+          0,
+          0
+        ],
+        "steam": [
+          50,
+          8,
+          0,
+          0
+        ],
+        "energy": [
+          3,
+          4,
+          3,
+          0
+        ],
+        "clay": [
+          16,
+          20,
+          18,
+          0
+        ],
+        "dust": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mist": [
+          33,
+          12,
+          14,
+          0
+        ],
+        "stone": [
+          53,
+          16,
+          19,
+          0
+        ],
+        "metal": [
+          35,
+          9,
+          4,
+          7
+        ],
+        "lightning": [
+          13,
+          11,
+          0,
+          0
+        ],
+        "brick": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "cloud": [
+          39,
+          18,
+          0,
+          0
+        ],
+        "moss": [
+          23,
+          4,
+          0,
+          0
+        ],
+        "life": [
+          9,
+          2,
+          0,
+          0
+        ],
+        "golem": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dragon": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "phoenix": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "sylph": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "leviathan": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dryad": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "chimera": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "wisp": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "crystal": [
+          35,
+          6,
+          0,
+          0
+        ],
+        "coal": [
+          24,
+          7,
+          0,
+          0
+        ],
+        "sulfur": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "copper": [
+          5,
+          5,
+          0,
+          0
+        ],
+        "magnet": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "gold": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "acid": [
+          10,
+          0,
+          0,
+          0
+        ],
+        "ice": [
+          20,
+          2,
+          0,
+          0
+        ],
+        "salt": [
+          40,
+          4,
+          0,
+          0
+        ],
+        "sea": [
+          3,
+          1,
+          0,
+          0
+        ],
+        "silver": [
+          19,
+          7,
+          0,
+          0
+        ],
+        "moon": [
+          12,
+          2,
+          0,
+          0
+        ],
+        "poison": [
+          10,
+          6,
+          0,
+          0
+        ],
+        "death": [
+          34,
+          0,
+          1,
+          0
+        ],
+        "ember-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "dust-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "wind-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "ice-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "thunder-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "drowned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "salt-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "rust-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "star-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "aurora-spirit": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "ivy": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "moonflower": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "fireflower": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "orchid": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "saltplant": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "mandrake": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "events": [
+        {
+          "id": "lava",
+          "seconds": 3
+        },
+        {
+          "id": "steam",
+          "seconds": 6
+        },
+        {
+          "id": "energy",
+          "seconds": 27
+        },
+        {
+          "id": "clay",
+          "seconds": 30
+        },
+        {
+          "id": "dust",
+          "seconds": 33
+        },
+        {
+          "id": "mist",
+          "seconds": 36
+        },
+        {
+          "id": "stone",
+          "seconds": 96
+        },
+        {
+          "id": "metal",
+          "seconds": 444
+        },
+        {
+          "id": "lightning",
+          "seconds": 1404
+        },
+        {
+          "id": "brick",
+          "seconds": 1571
+        },
+        {
+          "id": "cloud",
+          "seconds": 1647
+        },
+        {
+          "id": "moss",
+          "seconds": 1905
+        },
+        {
+          "id": "crystal",
+          "seconds": 2136
+        },
+        {
+          "id": "coal",
+          "seconds": 2139
+        },
+        {
+          "id": "sulfur",
+          "seconds": 2142
+        },
+        {
+          "id": "copper",
+          "seconds": 2145
+        },
+        {
+          "id": "magnet",
+          "seconds": 2148
+        },
+        {
+          "id": "gold",
+          "seconds": 2410
+        },
+        {
+          "id": "acid",
+          "seconds": 2413
+        },
+        {
+          "id": "ice",
+          "seconds": 2444
+        },
+        {
+          "id": "salt",
+          "seconds": 2447
+        },
+        {
+          "id": "sea",
+          "seconds": 2515
+        },
+        {
+          "id": "silver",
+          "seconds": 2714
+        },
+        {
+          "id": "moon",
+          "seconds": 3068
+        },
+        {
+          "id": "poison",
+          "seconds": 3299
+        },
+        {
+          "id": "life",
+          "seconds": 3302
+        },
+        {
+          "id": "death",
+          "seconds": 3625
+        },
+        {
+          "id": "golem",
+          "seconds": 3628
+        },
+        {
+          "id": "dragon",
+          "seconds": 3631
+        },
+        {
+          "id": "phoenix",
+          "seconds": 3637
+        },
+        {
+          "id": "sylph",
+          "seconds": 3643
+        },
+        {
+          "id": "leviathan",
+          "seconds": 3646
+        },
+        {
+          "id": "dryad",
+          "seconds": 3649
+        },
+        {
+          "id": "chimera",
+          "seconds": 3655
+        },
+        {
+          "id": "wisp",
+          "seconds": 3658
+        },
+        {
+          "id": "ivy",
+          "seconds": 3661
+        },
+        {
+          "id": "moonflower",
+          "seconds": 3930
+        },
+        {
+          "id": "fireflower",
+          "seconds": 4062
+        },
+        {
+          "id": "orchid",
+          "seconds": 4183
+        },
+        {
+          "id": "saltplant",
+          "seconds": 4186
+        },
+        {
+          "id": "mandrake",
+          "seconds": 4189
+        },
+        {
+          "id": "ember-spirit",
+          "seconds": 4309
+        },
+        {
+          "id": "dust-spirit",
+          "seconds": 4353
+        },
+        {
+          "id": "wind-spirit",
+          "seconds": 4504
+        },
+        {
+          "id": "ice-spirit",
+          "seconds": 4589
+        },
+        {
+          "id": "thunder-spirit",
+          "seconds": 4888
+        },
+        {
+          "id": "drowned",
+          "seconds": 5222
+        },
+        {
+          "id": "salt-spirit",
+          "seconds": 5237
+        },
+        {
+          "id": "rust-spirit",
+          "seconds": 5240
+        },
+        {
+          "id": "star-spirit",
+          "seconds": 5243
+        },
+        {
+          "id": "aurora-spirit",
+          "seconds": 5278
+        }
+      ],
+      "base16Seconds": 1905,
+      "new30Seconds": 5278
+    }
+  ]
+}

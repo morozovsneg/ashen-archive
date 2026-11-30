@@ -5,7 +5,14 @@ const fs = require("node:fs"),
 const root = path.resolve(__dirname, "..");
 const lab = "design/table-lab";
 function readGlobal(file, name) {
-  const c = { window: {} };
+  const c = {};
+  c.window = c;
+  if (file.endsWith("catalog.js"))
+    vm.runInNewContext(
+      fs.readFileSync(path.join(root, "next/content.js"), "utf8"),
+      c,
+      { timeout: 1000 },
+    );
   vm.runInNewContext(fs.readFileSync(path.join(root, file), "utf8"), c, {
     timeout: 1000,
   });
@@ -19,6 +26,7 @@ function validateArt(art, catalog) {
     throw Error("Art IDs must match catalog");
   for (const id of ids) {
     const input = art.cards[id];
+    if (input === null && catalog.newIDs?.includes(id)) continue;
     if (typeof input !== "string") throw Error(`Missing art: ${id}`);
     const p = path.resolve(root, lab, input),
       base = path.resolve(root, "assets");
@@ -43,10 +51,14 @@ function build() {
     lab + "/art-manifest.js",
     lab + "/table.js",
     "ui/kit.js",
+    "next/content.js",
+    "next/engine.js",
     "assets/frames/neutral.png",
     "assets/audio/forest.mp3",
     ...validateArt(art, catalog),
-    ...Object.keys(catalog.names).map((id) => "assets/art/" + id + ".webp"),
+    ...Object.keys(catalog.names)
+      .filter((id) => !catalog.newIDs.includes(id))
+      .map((id) => "assets/art/" + id + ".webp"),
   ]);
   for (const style of ["table.css", "release.css"]) {
     const css = fs.readFileSync(path.join(root, lab, style), "utf8");
@@ -89,7 +101,7 @@ function build() {
   );
   const info = {
     kind: "isolated-ui-preview",
-    version: "4.4",
+    version: "5.0",
     hash,
     entry: lab + "/index.html",
     persistentSave: false,

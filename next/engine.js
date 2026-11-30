@@ -1,0 +1,463 @@
+(function (root, factory) {
+  const content =
+    typeof module === "object" ? require("./content.js") : root.NextContent;
+  const api = factory(content);
+  if (typeof module === "object") module.exports = api;
+  else root.NextEngine = api;
+})(typeof globalThis === "object" ? globalThis : this, function (C) {
+  "use strict";
+  const ids = Object.keys(C.names),
+    validQ = (q) => Number.isInteger(q) && q >= 0 && q <= 3;
+  const integer = (n) => Number.isSafeInteger(n) && n >= 0;
+  function create(seed = 12345) {
+    const s = {
+      stock: {},
+      seen: new Set(["fire", "earth", "water", "air"]),
+      records: {},
+      awake: new Set(["fire", "earth", "water", "air"]),
+      sources: [],
+      catalyst: null,
+      capacity: 600,
+      xp: 0,
+      gold: 0,
+      seed: seed >>> 0,
+      recovery: {},
+      rescued: false,
+      worldDone: [],
+      thirdUnlocked: false,
+      worldJob: null,
+      world: false,
+      pendingStory: null,
+    };
+    for (const id of ids) s.stock[id] = [0, 0, 0, 0];
+    for (const id of s.seen) {
+      s.stock[id][0] = 8;
+      s.records[id] = 0;
+    }
+    s.sources = [
+      { id: "fire", q: 0, bank: 3, progress: 0 },
+      { id: "earth", q: 0, bank: 3, progress: 0.4 },
+    ];
+    return s;
+  }
+  function recipe(inputs) {
+    if (!Array.isArray(inputs) || inputs.some((x) => !x)) return null;
+    const key = inputs
+      .map((x) => x.id)
+      .sort()
+      .join("|");
+    return (
+      C.recipes.find((r) => r.slice(0, -1).sort().join("|") === key) || null
+    );
+  }
+  function quote(s, inputs, count = 1) {
+    if (!integer(count) || count < 1 || count > 100)
+      return { ok: false, reason: "Недопустимое количество" };
+    if (
+      !Array.isArray(inputs) ||
+      ![2, 3].includes(inputs.length) ||
+      inputs.some(
+        (x) =>
+          !x ||
+          (!C.elements.includes(x.id) && x.id !== "life") ||
+          (x.drought !== undefined && (!integer(x.drought) || x.drought > 7)) ||
+          !validQ(x.q),
+      )
+    )
+      return { ok: false, reason: "Выбери две или три карты" };
+    const cost = {};
+    for (const x of inputs) {
+      const k = x.id + ":" + x.q;
+      cost[k] = (cost[k] || 0) + count;
+    }
+    for (const [k, n] of Object.entries(cost)) {
+      const [id, q] = k.split(":");
+      if ((s.stock[id]?.[q] || 0) < n)
+        return { ok: false, reason: "Не хватает свободных карт" };
+    }
+    const r = recipe(inputs),
+      id = r?.at(-1),
+      rule = C.rules[id];
+    if (r) {
+      if (Math.max(...inputs.map((x) => x.q)) < (C.recipeRanks[id] || 0))
+        return {
+          ok: false,
+          reason:
+            "Нужен ингредиент ранга " +
+            ["I", "II", "III", "IV"][C.recipeRanks[id]],
+        };
+      for (const [x, q] of Object.entries(rule?.requires || {}))
+        if (!inputs.some((i) => i.id === x && i.q >= q))
+          return {
+            ok: false,
+            reason: `Нужна ${C.names[x]} ${["I", "II", "III", "IV"][q]}`,
+          };
+    }
+    return {
+      ok: true,
+      id: id || null,
+      q: Math.min(...inputs.map((x) => x.q - (rule?.requires?.[x.id] || 0))),
+      count,
+      cost,
+    };
+  }
+  function craft(s, inputs, count = 1) {
+    const q = quote(s, inputs, count);
+    if (!q.ok) return q;
+    const first = q.id && !s.seen.has(q.id);
+    for (const [k, n] of Object.entries(q.cost)) {
+      const [id, r] = k.split(":");
+      s.stock[id][r] -= n;
+    }
+    if (q.id) {
+      s.stock[q.id][q.q] += count;
+      s.seen.add(q.id);
+      s.records[q.id] = Math.max(s.records[q.id] ?? -1, q.q);
+      if (first) s.xp += 12;
+    }
+    return { ...q, first: !!first };
+  }
+  function promotion(s, id, q, count = 1, apply = false) {
+    if (
+      !ids.includes(id) ||
+      !validQ(q) ||
+      q === 3 ||
+      !integer(count) ||
+      count < 1 ||
+      count > 100
+    )
+      return { ok: false, reason: "Нельзя повысить этот ранг" };
+    const cards = [4, 5, 6][q] * count,
+      gold = s.seen.has("gold") ? [1, 4, 12][q] * count : 0;
+    if (s.stock[id][q] < cards || s.gold < gold)
+      return {
+        ok: false,
+        cards,
+        gold,
+        reason: `Стоимость: ${cards} карт ${["I", "II", "III"][q]}${gold ? " + " + gold + " золота" : ""}`,
+      };
+    if (apply) {
+      s.stock[id][q] -= cards;
+      s.gold -= gold;
+      s.stock[id][q + 1] += count;
+      s.records[id] = Math.max(s.records[id] ?? -1, q + 1);
+      s.xp += 8 * count;
+    }
+    return { ok: true, cards, gold, q: q + 1, count };
+  }
+  function bonuses(s) {
+    let speed = 0,
+      capacity = 0;
+    for (const set of C.sets) {
+      if (set.cards.every((id) => (s.records[id] ?? -1) >= 1)) speed += 0.05;
+      if (set.cards.every((id) => (s.records[id] ?? -1) >= 3)) capacity += 48;
+    }
+    return { speed, capacity };
+  }
+  function helper(s) {
+    return C.helpers[s.catalyst?.id] || {};
+  }
+  function cap(s) {
+    return (
+      (s.capacity || 180) +
+      bonuses(s).capacity +
+      (helper(s).capacity || 0) * (1 + (s.catalyst?.q || 0))
+    );
+  }
+  function cycle(s, source) {
+    const base = C.rules[source.id]?.cycle || 6;
+    const h = helper(s),
+      boost =
+        (h.targets?.includes(source.id) ? h.speed || 0 : 0) *
+        (1 + (s.catalyst?.q || 0) * 0.15);
+    return (
+      (base * [1, 1, 1.05, 1.1][source.q]) / (1 + bonuses(s).speed + boost)
+    );
+  }
+  const weights = [
+    [1],
+    [0.72, 0.28],
+    [0.4, 0.25, 0.35],
+    [0.2, 0.22, 0.25, 0.33],
+  ];
+  function random(s) {
+    s.seed = ((s.seed ?? 12345) * 1664525 + 1013904223) >>> 0;
+    return s.seed / 4294967296;
+  }
+  function outputRank(s, q) {
+    let v = random(s);
+    for (let i = 0; i <= q; i++) {
+      v -= weights[q][i];
+      if (v < 0) return i;
+    }
+    return q;
+  }
+  function tick(s, seconds) {
+    if (!Number.isFinite(seconds) || seconds < 0)
+      throw Error("Invalid elapsed time");
+    seconds = Math.min(seconds, 6 * 3600);
+    let made = 0;
+    const limit = cap(s);
+    for (const source of s.sources) {
+      if (source.bank >= limit) continue;
+      source.progress += seconds / cycle(s, source);
+      while (source.progress >= 1 && source.bank < limit) {
+        source.progress--;
+        let q = outputRank(s, source.q);
+        source.drought = q === source.q ? 0 : (source.drought || 0) + 1;
+        if (source.drought >= 8) {
+          q = source.q;
+          source.drought = 0;
+        }
+        const outs =
+          source.origins && source.id === "lava" && s.catalyst?.id === "phoenix"
+            ? ["fire", "earth"]
+            : [source.id];
+        source.cargo ??= {};
+        for (const id of outs) {
+          if (source.bank >= limit) break;
+          const k = id + ":" + q;
+          source.cargo[k] = (source.cargo[k] || 0) + 1;
+          source.bank++;
+          made++;
+        }
+      }
+      if (source.bank >= limit) source.progress = 0;
+    }
+    advanceRecovery(s, seconds);
+    advanceWorld(s, seconds);
+    return made;
+  }
+  function collect(s) {
+    let n = 0;
+    for (const source of s.sources) {
+      if (source.cargo) {
+        const cargo = Object.entries(source.cargo).reduce(
+          (a, [k, v]) => a + v,
+          0,
+        );
+        if (cargo < source.bank)
+          s.stock[source.id][source.q] += source.bank - cargo;
+        for (const [k, v] of Object.entries(source.cargo)) {
+          const [id, q] = k.split(":");
+          s.stock[id][q] += v;
+        }
+        source.cargo = {};
+      } else s.stock[source.id][source.q] += source.bank;
+      n += source.bank;
+      source.bank = 0;
+    }
+    return n;
+  }
+  function replace(s, i, id, q) {
+    if (
+      !ids.includes(id) ||
+      !validQ(q) ||
+      !Number.isInteger(i) ||
+      i < 0 ||
+      i > 2 ||
+      s.stock[id][q] < 1 ||
+      !s.awake.has(id) ||
+      (!C.elements.includes(id) && id !== "life")
+    )
+      return { ok: false };
+    if (i === 2 && !s.thirdUnlocked) return { ok: false };
+    const old = s.sources[i];
+    if (old) s.stock[old.id][old.q]++;
+    s.stock[id][q]--;
+    s.sources[i] = { id, q, bank: 0, progress: 0 };
+    return { ok: true, lost: old?.bank || 0 };
+  }
+  function equip(s, id, q) {
+    if (!C.helpers[id] || !validQ(q) || s.stock[id][q] < 1) return false;
+    if (s.catalyst) s.stock[s.catalyst.id][s.catalyst.q]++;
+    s.stock[id][q]--;
+    s.catalyst = { id, q };
+    return true;
+  }
+  function quoteWorld(s, id) {
+    const i = C.world.findIndex((x) => x.id === id),
+      site = C.world[i];
+    if (
+      !site ||
+      s.worldJob ||
+      s.worldDone.includes(id) ||
+      (i > 0 && !s.worldDone.includes(C.world[i - 1].id))
+    )
+      return { ok: false, reason: "Место ещё недоступно" };
+    if (site.cost.some(([id, n]) => s.stock[id][0] < n))
+      return { ok: false, reason: "Не хватает карт" };
+    return { ok: true, site };
+  }
+  function startWorld(s, id) {
+    const quote = quoteWorld(s, id);
+    if (!quote.ok) return quote;
+    for (const [id, n] of quote.site.cost) s.stock[id][0] -= n;
+    s.worldJob = { id, remaining: quote.site.seconds };
+    return { ok: true };
+  }
+  function advanceWorld(s, seconds) {
+    if (!s.worldJob) return;
+    s.worldJob.remaining -= seconds;
+    if (s.worldJob.remaining <= 0) {
+      const id = s.worldJob.id;
+      if (!s.worldDone.includes(id)) {
+        s.worldDone.push(id);
+        s.xp += 20;
+        if (id === "hearth") {
+          s.capacity += 60;
+          s.world = true;
+        }
+        if (id === "tower") s.thirdUnlocked = true;
+      }
+      s.worldJob = null;
+      s.pendingStory = id;
+    }
+  }
+  function recoverMissing(s) {
+    s.recovery ??= {};
+    const events = [];
+    for (const id of ["fire", "earth", "water", "air"]) {
+      if (s.stock[id].some((n) => n > 0) || s.sources.some((x) => x.id === id))
+        continue;
+      if (!s.rescued) {
+        s.stock[id][0]++;
+        s.rescued = true;
+        events.push({ id, kind: "rescued" });
+      } else if (!s.recovery[id]) {
+        s.recovery[id] = 20;
+        events.push({ id, kind: "recovery-start" });
+      }
+    }
+    return events;
+  }
+  function advanceRecovery(s, seconds) {
+    for (const id of Object.keys(s.recovery || {})) {
+      s.recovery[id] -= seconds;
+      if (s.recovery[id] <= 0) {
+        delete s.recovery[id];
+        s.stock[id][0]++;
+      }
+    }
+  }
+  function serialize(s) {
+    return JSON.stringify({
+      format: "ashen-next/1",
+      data: { ...s, seen: [...s.seen], awake: [...s.awake] },
+    });
+  }
+  function load(input) {
+    if (typeof input === "string" && input.length > 2 * 1024 * 1024)
+      throw Error("Save too large");
+    const v = typeof input === "string" ? JSON.parse(input) : input;
+    if (v.format !== "ashen-next/1")
+      throw Error("Unsupported next-engine save");
+    const d = v.data,
+      s = create();
+    for (const id of ids) {
+      const a = d.stock[id] || [0, 0, 0, 0];
+      if (!Array.isArray(a) || a.length !== 4 || a.some((n) => !integer(n)))
+        throw Error("Invalid stock " + id);
+      s.stock[id] = a.slice();
+    }
+    for (const k of ["xp", "gold", "capacity", "seed"]) {
+      if (!integer(d[k])) throw Error("Invalid " + k);
+      s[k] = d[k];
+    }
+    if (
+      !Array.isArray(d.seen) ||
+      !Array.isArray(d.awake) ||
+      [...d.seen, ...d.awake].some((id) => !ids.includes(id))
+    )
+      throw Error("Invalid known card");
+    s.seen = new Set(d.seen);
+    s.awake = new Set(d.awake.filter((id) => ids.includes(id)));
+    s.records = {};
+    for (const [id, q] of Object.entries(d.records || {})) {
+      if (!ids.includes(id) || !validQ(q)) throw Error("Invalid record");
+      s.records[id] = q;
+    }
+    s.sources = (d.sources || []).map((x) => {
+      if (
+        (!C.elements.includes(x.id) && x.id !== "life") ||
+        (x.drought !== undefined && (!integer(x.drought) || x.drought > 7)) ||
+        !validQ(x.q) ||
+        !integer(x.bank) ||
+        !Number.isFinite(x.progress) ||
+        x.progress < 0 ||
+        x.progress > 1
+      )
+        throw Error("Invalid source");
+      for (const [k, n] of Object.entries(x.cargo || {})) {
+        const [id, q] = k.split(":");
+        if (!ids.includes(id) || !validQ(+q) || !integer(n))
+          throw Error("Invalid cargo");
+      }
+      if (Object.values(x.cargo || {}).reduce((a, b) => a + b, 0) > x.bank)
+        throw Error("Cargo exceeds bank");
+      return JSON.parse(JSON.stringify(x));
+    });
+    if (s.sources.length > 3) throw Error("Too many sources");
+    s.thirdUnlocked = !!d.thirdUnlocked;
+    if (d.catalyst) {
+      if (!C.helpers[d.catalyst.id] || !validQ(d.catalyst.q))
+        throw Error("Invalid catalyst");
+      s.catalyst = { ...d.catalyst };
+    }
+    s.worldDone = Array.isArray(d.worldDone) ? d.worldDone.slice() : [];
+    if (s.worldDone.some((id, i) => C.world[i]?.id !== id))
+      throw Error("Invalid world progression");
+    if (d.worldJob) {
+      const site = C.world.find((x) => x.id === d.worldJob.id);
+      if (
+        !site ||
+        s.worldDone.includes(site.id) ||
+        (C.world.indexOf(site) > 0 &&
+          !s.worldDone.includes(C.world[C.world.indexOf(site) - 1].id)) ||
+        !Number.isFinite(d.worldJob.remaining) ||
+        d.worldJob.remaining <= 0 ||
+        d.worldJob.remaining > site.seconds
+      )
+        throw Error("Invalid world job");
+      s.worldJob = { ...d.worldJob };
+    }
+    s.rescued = !!d.rescued;
+    s.recovery = {};
+    for (const [id, n] of Object.entries(d.recovery || {})) {
+      if (
+        !["fire", "earth", "water", "air"].includes(id) ||
+        !Number.isFinite(n) ||
+        n <= 0 ||
+        n > 20
+      )
+        throw Error("Invalid recovery");
+      s.recovery[id] = n;
+    }
+    s.world = s.worldDone.includes("hearth");
+    s.pendingStory = d.pendingStory || null;
+    if (s.pendingStory && !s.worldDone.includes(s.pendingStory))
+      throw Error("Invalid pending story");
+    return s;
+  }
+  return {
+    content: C,
+    create,
+    recipe,
+    quote,
+    craft,
+    promotion,
+    cycle,
+    cap,
+    bonuses,
+    weights,
+    tick,
+    collect,
+    replace,
+    equip,
+    serialize,
+    load,
+    recoverMissing,
+    quoteWorld,
+    startWorld,
+  };
+});

@@ -42,3 +42,10 @@ index.html → catalog.js (25статических типов/рецепты/ч
 Общая отрисовка ui/kit.js, существующие assets; engine/storage не импортируются.
 serve.py ограничивает выдачу макетом/kit/assets. check.cjs — базовые сценарии,
 release-check.cjs —18группv4; review-release.cjs — снимки, сам по себе не визуальная приёмка.
+
+## Следующее ядро5.0
+
+next/content.js — единые55типов/рецепты/ранги/помощники/мир. next/engine.js — UMDоперации
+с quote/атомарным списанием, seedпроизводством, гарантиейранга, boundedcatch-up, новымформатомсостояния.
+Макет загружает next/content→next/engine→catalogadapter→artmanifest→table. Нет новыхPNG/SVGиллюстраций.
+Опубликованный engine.js не импортирует next/. Тесты next отдельно от E4; мост к storage ещё не подключён.

@@ -78,3 +78,9 @@ review-release.cjs снимает35состояний, но не заменяе�
 npm run build:preview → build/preview-<hash>/. npm run test:preview-build проверяет
 собранный артефакт. План переноса releases/next-patch/PLAN.md; артART-HANDOFF.md тамже.
 Shift+Enter на карте руки открывает выбор местаКузни. Сохранения/публикация не включены.
+
+## Модель5.0
+
+Общее ядро next/content.js/engine.js,55типов. Новые30иллюстраций пока не подключены.
+Для четырёх страницАтласа и нового баланса: npm run test:next и npm run test:next:browser.
+Старые проверки25типов больше не являются актуальным balancegate. Правила docs/NEXT_BALANCE.md.

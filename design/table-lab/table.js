@@ -2,73 +2,9 @@
 (() => {
   "use strict";
   const { names, recipes, lore, hints } = window.LabCatalog;
-  const places = [
-    {
-      id: "hearth",
-      name: "Первый очаг",
-      icon: "fire",
-      art: "fire",
-      cost: [
-        ["fire", 3],
-        ["earth", 3],
-      ],
-      x: 22,
-      y: 76,
-      intro: "Без тепла пустота останется чужой. Дай первому пламени место.",
-      reward: "Склад каждого места Кузни: +4 карты",
-      story:
-        "Пламя больше не висит в пустоте. У него появилось место. Ты садишься рядом — впервые с тех пор, как открыл глаза.",
-    },
-    {
-      id: "bridge",
-      name: "Немой мост",
-      icon: "bridge",
-      art: "mist",
-      cost: [
-        ["clay", 3],
-        ["lava", 2],
-      ],
-      x: 67,
-      y: 57,
-      intro:
-        "Созданный берег заканчивается туманом. Мост позволит продолжить путь.",
-      reward: "Откроется путь к обсерватории",
-      story:
-        "Ты делаешь первый шаг. По ту сторону возникает берег, которому ещё не успели дать имя.",
-    },
-    {
-      id: "tower",
-      name: "Обсерватория",
-      icon: "tower",
-      art: "cloud",
-      cost: [
-        ["energy", 3],
-        ["mist", 2],
-      ],
-      x: 31,
-      y: 30,
-      intro: "Над миром есть место для неба. Найди для него точку опоры.",
-      reward: "Откроется последний участок карты",
-      story:
-        "Вместо воспоминаний на небе загораются новые созвездия. Одно из них похоже на твою ладонь.",
-    },
-    {
-      id: "garden",
-      name: "Сад без имени",
-      icon: "leaf",
-      art: "moss",
-      cost: [
-        ["earth", 4],
-        ["water", 4],
-      ],
-      x: 76,
-      y: 13,
-      intro: "Земля и вода ждут первого зелёного следа.",
-      reward: "Первая карта мира завершена",
-      story:
-        "В пустоте появился сад. Ты не вспоминаешь его название. На этот раз имя придётся придумать самому.",
-    },
-  ];
+  const E = window.NextEngine,
+    totalCards = Object.keys(names).length;
+  const places = E.content.world;
   let selectedSite = "hearth";
   const ui = window.ArchiveUI.create({ assets: "../../assets/", cards: names }),
     $ = (s) => document.querySelector(s),
@@ -114,7 +50,8 @@
       worldJob: null,
       pendingStory: null,
       trackedWorld: null,
-      capacity: 12,
+      capacity: 600,
+      seed: 12345,
       records: {},
       xp: 0,
       atlasCoachSeen: false,
@@ -156,7 +93,16 @@
   const card = (id, q, attrs = "") =>
     ui
       .card(id, q, attrs)
-      .replace(`../../assets/art/${id}.webp`, window.LabArt.cards[id])
+      .replace(
+        "font-size:68px",
+        names[id].length > 16 ? "font-size:49px" : "font-size:68px",
+      )
+      .replace(
+        `<img src="../../assets/art/${id}.webp" alt="" draggable="false">`,
+        window.LabArt.cards[id]
+          ? `<img src="${window.LabArt.cards[id]}" alt="" draggable="false">`
+          : `<span class="pending-art" aria-hidden="true">✧</span>`,
+      )
       .replace(
         '<span class="art">',
         '<span class="card-print"><span class="art">',
@@ -235,8 +181,8 @@
       .join("");
     $("#hand-rail").scrollLeft = scroll;
     $("#progress-open").innerHTML =
-      arc(model.seen.size, 25, "Атлас") +
-      `<span class="desktop-atlas"><strong>Атлас</strong><span>${model.seen.size} из 25 открытий</span><i class="collection-meter" aria-hidden="true"><em style="width:${(model.seen.size / 25) * 100}%"></em></i></span>`;
+      arc(model.seen.size, totalCards, "Атлас") +
+      `<span class="desktop-atlas"><strong>Атлас</strong><span>${model.seen.size} из ${totalCards} открытий</span><i class="collection-meter" aria-hidden="true"><em style="width:${(model.seen.size / totalCards) * 100}%"></em></i></span>`;
     update();
     requestAnimationFrame(updateScroll);
   }
@@ -254,25 +200,8 @@
   }
   function maxBatch() {
     if (inputs.some((x) => !x)) return 0;
-    const f = formula();
-    if (
-      f &&
-      Math.max(...inputs.map((x) => x.q)) <
-        (LabCatalog.recipeRanks[f.at(-1)] || 0)
-    )
-      return 0;
-    const needed = {};
-    for (const x of inputs) {
-      const k = x.id + ":" + x.q;
-      needed[k] = (needed[k] || 0) + 1;
-    }
-    return Math.min(
-      25,
-      ...Object.entries(needed).map(([k, n]) => {
-        const [id, q] = k.split(":");
-        return Math.floor(qty(id, +q) / n);
-      }),
-    );
+    for (let n = 25; n > 0; n--) if (E.quote(model, inputs, n).ok) return n;
+    return 0;
   }
   function update() {
     const n = pending();
@@ -310,14 +239,17 @@
       : batch > 1
         ? "Соединить · " + batch
         : "Соединить";
-    const f = formula();
+    const f = formula(),
+      quote = inputs.every(Boolean) ? E.quote(model, inputs) : null;
     $("#recipe-hint").textContent = inputs.some((x) => !x)
       ? "Что родится между двумя началами?"
-      : f
-        ? model.seen.has(f.at(-1))
-          ? names[f.at(-1)] + " · " + R[Math.min(...inputs.map((x) => x.q))]
-          : "Пустота готова обрести новую форму."
-        : "Неизведанное сочетание · карты будут потрачены";
+      : quote && !quote.ok
+        ? quote.reason
+        : f
+          ? model.seen.has(f.at(-1))
+            ? names[f.at(-1)] + " · " + R[quote.q]
+            : "Пустота готова обрести новую форму."
+          : "Неизведанное сочетание · карты будут потрачены";
     const g = $("#goal");
     g.textContent = !model.collected
       ? "Забери первые карты из Кузни"
@@ -364,21 +296,11 @@
     }
   }
   function cycle(s) {
-    return 4 + s.q * 2;
+    return E.cycle(model, s);
   }
   function collect() {
     if (busy || !pending()) return;
-    const n = pending();
-    for (const s of model.sources) {
-      if (s.cargo) {
-        for (const [k, n] of Object.entries(s.cargo)) {
-          const [id, q] = k.split(":");
-          model.stock[id][+q] += n;
-        }
-        s.cargo = {};
-      } else model.stock[s.id][s.q] += s.bank;
-      s.bank = 0;
-    }
+    const n = E.collect(model);
     model.collected = true;
     emit("collect", { count: n });
     tone(0);
@@ -387,7 +309,7 @@
   }
   function choose(id, q) {
     if (busy || modal) return;
-    if (LabCatalog.creatures.includes(id)) return setCatalyst(id, q);
+    if (LabCatalog.helperIDs.includes(id)) return setCatalyst(id, q);
     const at = inputs.findIndex((x) => !x);
     if (at < 0) {
       toast("Убери одну карту из формулы");
@@ -468,50 +390,36 @@
     );
   }
   function checkLast() {
-    const lost = recoverable();
-    for (const id of lost) {
-      if (!model.rescued) {
-        model.stock[id][0]++;
-        model.rescued = true;
-        toast(
-          "Последний " +
-            names[id] +
-            " возвращён. В следующий раз потребуется время.",
-        );
-        emit("rescue", { id });
-      } else if (!model.recovery[id]) {
-        model.recovery[id] = 20;
-        emit("recovery-start", { id });
-        toast(names[id] + ": восстановление за20секунд.");
-      }
+    for (const event of E.recoverMissing(model)) {
+      emit(event.kind, { id: event.id });
+      toast(
+        event.kind === "rescued"
+          ? names[event.id] +
+              " возвращён. В следующий раз восстановление займёт20секунд."
+          : names[event.id] + ": восстановление20секунд.",
+      );
     }
   }
   function craft() {
     if (busy || !maxBatch()) return;
-    busy = true;
-    const ticket = generation;
     const used = inputs.map((x) => ({ ...x })),
       count = batch,
-      f = formula();
-    for (const x of used) model.stock[x.id][x.q] -= count;
-    emit("craft-start", { inputs: used, count, success: !!f });
+      result = E.craft(model, used, count);
+    if (!result.ok) return toast(result.reason);
+    busy = true;
+    const ticket = generation;
+    emit("craft-start", { inputs: used, count, success: !!result.id });
     $(".ritual").classList.add("forging");
     update();
-    tone(Math.min(...used.map((x) => x.q)));
+    tone(result.q);
     setTimeout(() => {
       if (ticket !== generation) return;
       busy = false;
       $(".ritual").classList.remove("forging");
       inputs = used.map(() => null);
       batch = 1;
-      if (f) {
-        const id = f.at(-1),
-          q = Math.min(...used.map((x) => x.q)),
-          first = !model.seen.has(id);
-        model.stock[id][q] += count;
-        model.seen.add(id);
-        model.records[id] = Math.max(model.records[id] ?? -1, q);
-        if (first) model.xp += 12;
+      if (result.id) {
+        const { id, q, first } = result;
         model.experiments.push({ inputs: used, id, q });
         model.q[id] = q;
         model.crafted = true;
@@ -524,7 +432,7 @@
       } else {
         checkLast();
         render();
-        toast("Сочетание распалось. Карты потрачены. Попробуй Огонь + Вода.");
+        toast("Сочетание распалось. Карты потрачены.");
         model.experiments.push({ inputs: used, id: null });
         emit("craft-failed");
       }
@@ -554,6 +462,7 @@
     else $("#nav-table").focus({ preventScroll: true });
   }
   function inspect(id, q, discovery = false) {
+    const price = E.promotion(model, id, q);
     const known = model.stock[id].map(
       (n, i) =>
         n > 0 ||
@@ -571,8 +480,8 @@
         <div class="face front">${card(id, q)}</div><div class="face back" aria-label="Чешуйчатая рубашка"></div>
       </div></div><svg class="rotate-cue" viewBox="0 0 110 25" aria-hidden="true"><path d="M7 7C20 25 90 25 103 7M7 7l1 9M7 7l9 1M103 7l-1 9M103 7l-9 1"/></svg></div>
       <div class="inspect-details">${ranks}
-        <p class="lore">${lore[id]}</p>${LabCatalog.creatures.includes(id) ? `<button class="secondary" data-use-catalyst="${id}" data-q="${q}" ${qty(id, q) ? "" : "disabled"}>Помочь мастерской</button>` : ""}
-        <div class="panel-actions">${discovery ? '<button class="primary listen-action" data-listen>Прислушаться</button>' : q < 3 ? `<button class="secondary promote-action" data-promote="${id}" data-q="${q}" ${qty(id, q) >= 4 ? "" : "disabled"}><span>Повысить до ${R[q + 1]}</span><span class="promotion-price">Стоимость: 4 × ${names[id]} ${R[q]}</span></button>` : ""}
+        <p class="lore">${lore[id]}</p>${LabCatalog.helperIDs.includes(id) ? `<p class="helper-effect">${helperDescription(id)}</p>` : ""}${LabCatalog.helperIDs.includes(id) ? `<button class="secondary" data-use-catalyst="${id}" data-q="${q}" ${qty(id, q) ? "" : "disabled"}>Помочь мастерской</button>` : ""}
+        <div class="panel-actions">${discovery ? '<button class="primary listen-action" data-listen>Прислушаться</button>' : q < 3 ? `<button class="secondary promote-action" data-promote="${id}" data-q="${q}" ${price.ok ? "" : "disabled"}><span>Повысить до ${R[q + 1]}</span><span class="promotion-price">Стоимость: ${price.cards} × ${names[id]} ${R[q]}${price.gold ? " + " + price.gold + " золота" : ""}</span></button>` : ""}
           <button class="secondary" data-close>К столу</button></div>
       </div></section>`);
     viewer = { id, q, discovery, x: -5, y: -12, tx: -5, ty: -12, point: null };
@@ -625,7 +534,7 @@
           )}<p class="map-motto">Мир начинается с твоих рук.</p></section>
       <section class="site-detail"><img class="site-hero" src="../../assets/art/${site.art}.webp" alt="" /><h3>${site.name}</h3><p class="site-intro">${site.intro}</p>
       ${unlocked ? `<div class="site-recipe" aria-label="Рецепт создания">${site.cost.map(([id, n]) => `<div class="recipe-card ${qty(id, 0) >= n ? "enough" : "missing"}">${model.seen.has(id) ? card(id, 0, `data-inspect="${id}" data-q="0"`) : `<button class="card back mystery-card" data-hint="${id}" aria-label="Подсказка неизвестного ингредиента">✧</button>`}<span><b>${qty(id, 0)}</b> / ${n}</span></div>`).join('<span class="cost-plus">+</span>')}</div><div class="site-reward">${ui.icon("star")}<span>${site.reward}</span></div>` : `<p class="site-lock">Сначала создай: ${places[Math.max(0, index - 1)].name}</p>`}
-      <div class="site-command">${done ? `<button class="secondary" data-site-story="${site.id}">Прислушаться</button>` : running ? `<button class="primary" disabled>Создаётся…</button><span class="world-countdown">${Math.ceil(model.worldJob.remaining)} сек.</span>` : `<button class="primary" data-world-start="${site.id}" ${can ? "" : "disabled"}>Создать · ${site.name}</button><span class="site-duration">4 сек.</span>`}</div>
+      <div class="site-command">${done ? `<button class="secondary" data-site-story="${site.id}">Прислушаться</button>` : running ? `<button class="primary" disabled>Создаётся…</button><span class="world-countdown">${Math.ceil(model.worldJob.remaining)} сек.</span>` : `<button class="primary" data-world-start="${site.id}" ${can ? "" : "disabled"}>Создать · ${site.name}</button><span class="site-duration">${[30, 60, 90, 120][index]} сек.</span>`}</div>
       ${!done && !running && unlocked && !can ? `<button class="text-link" data-world-goal="${site.id}">Отметить цель</button>` : ""}</section></div>`,
       "world-panel world-map-panel",
     );
@@ -657,32 +566,19 @@
     return 1 + Math.min(7, Math.floor(Math.sqrt(model.xp / 12)));
   }
   function sourceCap() {
-    return (
-      model.capacity +
-      (model.catalyst?.id === "golem" ? 8 * (model.catalyst.q + 1) : 0)
-    );
+    return E.cap(model);
   }
   function economy() {
-    return LabCatalog.elements.every((id) => model.seen.has(id));
+    return model.seen.has("gold");
   }
   function catalystSeat() {
     const c = model.catalyst;
-    const locked = !LabCatalog.creatures.some((id) => model.seen.has(id));
+    const locked = !LabCatalog.helperIDs.some((id) => model.seen.has(id));
     return `<div class="catalyst-seat ${c ? "occupied" : locked ? "locked" : ""}" data-catalyst="true" aria-label="Место катализатора">${c ? card(c.id, c.q, `data-inspect="${c.id}" data-q="${c.q}"`) + `<button data-dismiss-catalyst class="remove" aria-label="Вернуть катализатор в руку">×</button>` : `<button data-catalyst-help aria-label="Выбрать катализатор">${ui.icon(locked ? "lock" : "companion")}<span>${locked ? "Нужно существо" : "Катализатор"}</span></button>`}</div>`;
   }
   function setCatalyst(id, q) {
-    if (busy || qty(id, q) < 1 || !LabCatalog.creatures.includes(id)) return;
-    if (!["golem", "phoenix"].includes(id)) {
-      openPanel(
-        names[id],
-        '<p>Умение этого катализатора ещё проектируется. Сейчас можно примерить помощь Голема и Феникса.</p><div class="panel-actions"><button class="primary" data-close>К столу</button></div>',
-      );
-      return;
-    }
-    const old = model.catalyst;
-    if (old) model.stock[old.id][old.q]++;
-    model.stock[id][q]--;
-    model.catalyst = { id, q };
+    if (busy || qty(id, q) < 1 || !LabCatalog.helperIDs.includes(id)) return;
+    if (!E.equip(model, id, q)) return;
     emit("catalyst", { id, q });
     render();
     toast(
@@ -693,13 +589,28 @@
           : "Катализатор выбран",
     );
   }
+  function helperDescription(id) {
+    const h = LabCatalog.helpers[id];
+    return [
+      h.capacity ? "Склад +" + h.capacity : "",
+      h.speed
+        ? "Скорость +" +
+          Math.round(h.speed * 100) +
+          "%: " +
+          h.targets.map((id) => names[id]).join(", ")
+        : "",
+      id === "phoenix" ? "Лава → Огонь + Земля" : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  }
   function catalystHelp() {
-    const candidates = LabCatalog.creatures.filter((id) =>
+    const candidates = LabCatalog.helperIDs.filter((id) =>
       model.stock[id].some((n) => n > 0),
     );
     openPanel(
       "Катализатор",
-      `<p>Одна карта существа помогает мастерской и остаётся в этом месте.</p><div class="catalyst-choices">${candidates.map((id) => `<div>${card(id, model.q[id], `data-use-catalyst="${id}" data-q="${model.q[id]}"`)}<small>${id === "golem" ? "Склад +8" : id === "phoenix" ? "Лава → Огонь + Земля" : "Особый приём"}</small></div>`).join("") || "<p>Открой Жизнь и создай первого помощника.</p>"}</div><p class="smallprint">Голем и Феникс показывают два варианта помощи. Остальные ветки ещё предстоит согласовать.</p>`,
+      `<p>Одна карта существа помогает мастерской и остаётся в этом месте.</p><div class="catalyst-choices">${candidates.map((id) => `<div>${card(id, model.q[id], `data-use-catalyst="${id}" data-q="${model.q[id]}"`)}<small>${helperDescription(id)}</small></div>`).join("") || "<p>Открой Жизнь и создай первого помощника.</p>"}</div><p class="smallprint">Один помощник резервируется. Смена возвращает его в руку; накопленные карты сохраняются.</p>`,
     );
   }
   let atlasPage = "elements",
@@ -708,17 +619,19 @@
     music = null,
     volume = 0.5;
   function atlas() {
-    const living = atlasPage === "life",
-      ids = living ? ["life", ...LabCatalog.creatures] : LabCatalog.elements;
+    const page =
+        LabCatalog.pages.find((p) => p.id === atlasPage) || LabCatalog.pages[0],
+      living = page.id === "life",
+      ids = page.cards;
     const groups = living
       ? [
           { id: "spark", name: "Начало жизни", cards: ["life"] },
-          { id: "beings", name: "Живые существа", cards: LabCatalog.creatures },
+          { id: "beings", name: "Существа", cards: LabCatalog.creatures },
         ]
-      : LabCatalog.sets;
+      : LabCatalog.sets.filter((s) => s.group === page.id);
     const coach =
       !model.atlasCoachSeen && ids.some((id) => !model.seen.has(id));
-    const tabs = `<div class="atlas-toolbar"><div class="atlas-pages"><button data-atlas-page="elements" class="${!living ? "active" : ""}">Стихии</button><button data-atlas-page="life" class="${living ? "active" : ""}">Жизнь</button></div><div class="atlas-rank">${R.map((r, q) => `<button data-atlas-rank="${q}" class="${atlasRank === q ? "active" : ""}">${r}</button>`).join("")}</div><button class="text-link" data-mastery>Мастерство · ${level()}</button></div>`;
+    const tabs = `<div class="atlas-toolbar"><div class="atlas-pages">${LabCatalog.pages.map((p) => `<button data-atlas-page="${p.id}" class="${p.id === atlasPage ? "active" : ""}">${p.name}</button>`).join("")}</div><div class="atlas-rank">${R.map((r, q) => `<button data-atlas-rank="${q}" class="${atlasRank === q ? "active" : ""}">${r}</button>`).join("")}</div><button class="text-link" data-mastery>Мастерство · ${level()}</button></div>`;
     const content = groups
       .map((g) => {
         const n = g.cards.filter(
@@ -732,7 +645,7 @@
           })
           .join(
             "",
-          )}</div><input class="set-scroll" type="range" min="0" max="1000" value="0" step="1" aria-label="Листать набор ${g.name}" /></div><div class="set-progress">${arc(n, g.cards.length, n === g.cards.length ? "Собрано" : "Открыто")}<small>${atlasRank === 1 ? "Бонус набора" : atlasRank === 3 ? "Особый приём" : R[atlasRank] + " ранг"}</small></div></div></section>`;
+          )}</div><input class="set-scroll" type="range" min="0" max="1000" value="0" step="1" aria-label="Листать набор ${g.name}" /></div><div class="set-progress">${arc(n, g.cards.length, n === g.cards.length ? "Собрано" : "Открыто")}<small>${atlasRank === 1 ? "+5% скорости" : atlasRank === 3 ? "+48 склада" : R[atlasRank] + " ранг"}</small></div></div></section>`;
       })
       .join("");
     openPanel(
@@ -1203,7 +1116,7 @@
     if (b.dataset.specialization)
       return openPanel(
         b.dataset.specialization,
-        `<p>${b.dataset.specialization === "Существа" ? "Меняют работу Кузни. Голем и Феникс уже доступны для примерки." : b.dataset.specialization === "Флора" ? "Будут развивать накопление и длительные связи." : "Будут менять свойства сочетаний."}</p><p class="smallprint">Направление показано для проектирования; эффекты этой ветки ещё обсуждаются.</p>`,
+        `<p>${b.dataset.specialization === "Существа" ? "Каждое существо ускоряет подходящие карты. Голем расширяет склад, Феникс позволяет разложить Лаву." : b.dataset.specialization === "Флора" ? "Каждое растение расширяет склад и ускоряет связанные с ним карты." : "Каждый дух ускоряет производство стихий из своей формулы."}</p><p class="smallprint">Выбранный помощник остаётся у стола; при смене его карта возвращается в руку.</p>`,
       );
     if (b.id === "formula-size") {
       if (b.disabled) return;
@@ -1289,7 +1202,7 @@
     if (b.hasAttribute("data-debug-world")) {
       model.worldDone = places.map((p) => p.id);
       model.thirdUnlocked = true;
-      model.capacity = 16;
+      model.capacity = 624;
       close();
       return render();
     }
@@ -1443,11 +1356,8 @@
     if (b.dataset.promote) {
       const id = b.dataset.promote,
         q = +b.dataset.q;
-      if (q >= 3 || qty(id, q) < 4) return;
-      model.stock[id][q] -= 4;
-      model.stock[id][q + 1]++;
-      model.records[id] = Math.max(model.records[id] ?? -1, q + 1);
-      model.xp += 8;
+      const result = E.promotion(model, id, q, 1, true);
+      if (!result.ok) return toast(result.reason);
       model.q[id] = q + 1;
       emit("promote", { id, from: q, to: q + 1 });
       render();
@@ -1502,8 +1412,7 @@
         toast("Недостаточно карт для создания");
         return;
       }
-      for (const [id, n] of site.cost) model.stock[id][0] -= n;
-      model.worldJob = { id: site.id, remaining: 4 };
+      if (!E.startWorld(model, site.id).ok) return;
       model.trackedWorld = null;
       emit("world-start", { id: site.id });
       checkLast();
@@ -1645,34 +1554,11 @@
       }
     }
     if (now - lastTick >= 100) {
-      const seconds = Math.min(2, (now - lastTick) / 1000);
+      const seconds = Math.min(21600, (now - lastTick) / 1000);
       lastTick = now;
-      for (const s of model.sources) {
-        if (s.bank >= sourceCap()) continue;
-        s.progress += seconds / cycle(s);
-        while (s.progress >= 1 && s.bank < sourceCap()) {
-          const split =
-              s.id === "lava" && s.origins && model.catalyst?.id === "phoenix",
-            n = split ? 2 : 1;
-          if (s.bank + n > sourceCap()) {
-            s.progress = 1;
-            break;
-          }
-          s.progress--;
-          s.bank += n;
-          if (split) {
-            s.cargo ??= {};
-            for (const id of ["fire", "earth"]) {
-              const k = id + ":" + s.q;
-              s.cargo[k] = (s.cargo[k] || 0) + 1;
-            }
-          } else if (s.cargo) {
-            const k = s.id + ":" + s.q;
-            s.cargo[k] = (s.cargo[k] || 0) + 1;
-          }
-        }
-        if (s.bank >= sourceCap()) s.progress = 0;
-      }
+      const wasRecovering = Object.keys(model.recovery).length;
+      E.tick(model, seconds);
+      if (wasRecovering !== Object.keys(model.recovery).length) render();
       if (economy()) {
         model.offerTime -= seconds;
         document
@@ -1687,8 +1573,7 @@
           if ($(".business-panel")) business();
         }
       }
-      if (model.worldJob) {
-        model.worldJob.remaining -= seconds;
+      if (model.worldJob)
         document
           .querySelectorAll(".world-countdown")
           .forEach(
@@ -1696,20 +1581,6 @@
               (n.textContent =
                 Math.max(0, Math.ceil(model.worldJob.remaining)) + " сек."),
           );
-        if (model.worldJob.remaining <= 0) {
-          const id = model.worldJob.id;
-          model.worldDone.push(id);
-          model.xp += 20;
-          if (id === "tower") model.thirdUnlocked = true;
-          model.worldJob = null;
-          if (id === "hearth") {
-            model.capacity += 4;
-            model.world = true;
-          }
-          model.pendingStory = id;
-          emit("world-complete", { id });
-        }
-      }
       if (
         model.pendingStory &&
         !busy &&
@@ -1720,22 +1591,12 @@
         model.pendingStory = null;
         siteStory(id);
       }
-      for (const id of Object.keys(model.recovery)) {
-        model.recovery[id] -= seconds;
-        if (model.recovery[id] <= 0) {
-          delete model.recovery[id];
-          model.stock[id][0]++;
-          model.q[id] = 0;
-          emit("recovered", { id });
-          render();
-          toast(names[id] + " восстановлен");
-        }
-      }
       update();
     }
     requestAnimationFrame(animate);
   }
   window.TableLab = Object.freeze({
+    engineVersion: "next/1",
     snapshot: () =>
       JSON.parse(
         JSON.stringify({

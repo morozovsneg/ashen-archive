@@ -25,3 +25,9 @@ GitHub: morozovsneg/ashen-archive, main; Pages https://morozovsneg.github.io/ash
 без облачной синхронизации. Актуальные решения/гипотезы: docs/design-alignment/DECISIONS.md;
 docs/NEXT_EXPERIMENT.md — прежние предложения, не актуальный план. После содержательной сессии
 обновлять решения, STATE.md и этап; не накапливать противоречащие вступления.
+
+Текущая реализация следующего патча: next/content.js и next/engine.js,55типов.
+Макет5.0 использует это ядро. Новые30изображений намеренно не вставлены.
+Правила/числа docs/NEXT_BALANCE.md; тесты npm run test:next / test:next:browser.
+Старые table-lab/check.cjs и release-check.cjs относятся к25типам, не gate новых правил.
+Не заменять опубликованный engine.js до адаптации сохранений/клиента.

@@ -1851,3 +1851,21 @@ input {
     height: 34px;
   }
 }
+
+.pending-art {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse, #8e80622a, #181813);
+  color: #ac9c7055;
+  font: 72px Book;
+}
+.helper-effect {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #c6bc9f;
+}
+.atlas-pages {
+  flex-wrap: wrap;
+}

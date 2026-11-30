@@ -1,0 +1,218 @@
+[
+  {
+    "name": "help",
+    "viewport": [
+      320,
+      568
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "mastery",
+    "viewport": [
+      320,
+      568
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "journal-empty",
+    "viewport": [
+      320,
+      568
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "sale",
+    "viewport": [
+      320,
+      568
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "sale-confirm",
+    "viewport": [
+      320,
+      568
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "world",
+    "viewport": [
+      320,
+      568
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "world-confirm",
+    "viewport": [
+      320,
+      568
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "catalysts",
+    "viewport": [
+      320,
+      568
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "settings-paused",
+    "viewport": [
+      320,
+      568
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "help",
+    "viewport": [
+      789,
+      911
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "mastery",
+    "viewport": [
+      789,
+      911
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "journal-empty",
+    "viewport": [
+      789,
+      911
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "sale",
+    "viewport": [
+      789,
+      911
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "sale-confirm",
+    "viewport": [
+      789,
+      911
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "world",
+    "viewport": [
+      789,
+      911
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "world-confirm",
+    "viewport": [
+      789,
+      911
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "catalysts",
+    "viewport": [
+      789,
+      911
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "settings-paused",
+    "viewport": [
+      789,
+      911
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "help",
+    "viewport": [
+      1479,
+      1253
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "mastery",
+    "viewport": [
+      1479,
+      1253
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "journal-empty",
+    "viewport": [
+      1479,
+      1253
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "sale",
+    "viewport": [
+      1479,
+      1253
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "sale-confirm",
+    "viewport": [
+      1479,
+      1253
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "world",
+    "viewport": [
+      1479,
+      1253
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "world-confirm",
+    "viewport": [
+      1479,
+      1253
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "catalysts",
+    "viewport": [
+      1479,
+      1253
+    ],
+    "unlabelled": []
+  },
+  {
+    "name": "settings-paused",
+    "viewport": [
+      1479,
+      1253
+    ],
+    "unlabelled": []
+  }
+]

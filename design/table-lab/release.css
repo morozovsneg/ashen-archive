@@ -1549,10 +1549,9 @@ input {
     --desktop-card-h: clamp(90px, calc((100dvh - 320px) / 2.7), 470px);
   }
   #table {
-    grid-template-rows: calc(var(--desktop-card-h) * 0.7 + 72px) minmax(
-        0,
-        1fr
-      ) calc(var(--desktop-card-h) + 44px);
+    grid-template-rows:
+      calc(var(--desktop-card-h) * 0.7 + 72px) minmax(0, 1fr)
+      calc(var(--desktop-card-h) + 44px);
   }
   .production-plinth {
     padding: 25px 18px 0;
@@ -1653,11 +1652,187 @@ input {
     animation: none;
   }
 }
-@media (min-width:1000px) and (min-height:481px) { .hand { padding:0;gap:0; } .hand-rail { padding-block:0;align-items:center; } .scroll-lane { height:12px; } }
-@media (min-width:1000px) and (min-height:481px) { .ingredient { max-height:none; } }
+@media (min-width: 1000px) and (min-height: 481px) {
+  .hand {
+    padding: 0;
+    gap: 0;
+  }
+  .hand-rail {
+    padding-block: 0;
+    align-items: center;
+  }
+  .scroll-lane {
+    height: 12px;
+  }
+}
+@media (min-width: 1000px) and (min-height: 481px) {
+  .ingredient {
+    max-height: none;
+  }
+}
 
-@media (min-width:1000px) and (min-height:481px) {
- .production-plinth { display:grid;grid-template-rows:18px auto;gap:4px;height:auto;padding:6px 18px 4px; }
- .production-plinth .forge-mark { position:static;transform:none;line-height:18px; }
- .production-plinth .sources { grid-row:2; }
+@media (min-width: 1000px) and (min-height: 481px) {
+  .production-plinth {
+    display: grid;
+    grid-template-rows: 18px auto;
+    gap: 4px;
+    height: auto;
+    padding: 6px 18px 4px;
+  }
+  .production-plinth .forge-mark {
+    position: static;
+    transform: none;
+    line-height: 18px;
+  }
+  .production-plinth .sources {
+    grid-row: 2;
+  }
+}
+
+/* v4.3 shared primary axis + independent auxiliary column. */
+@media (min-width: 701px) {
+  #table {
+    --aux-space: clamp(118px, 12vw, 180px);
+  }
+  .production {
+    padding-right: var(--aux-space);
+  }
+  .production-plinth {
+    margin: 0;
+  }
+  .ingredients {
+    width: calc(100% - var(--aux-space));
+    padding: 0;
+    margin-right: auto;
+    justify-content: center;
+  }
+  .craft-bottom {
+    width: calc(100% - var(--aux-space));
+    margin-right: auto;
+    align-self: flex-start;
+  }
+  .production > .collect {
+    right: 0;
+    width: calc(var(--aux-space) - 20px);
+    min-width: 0;
+  }
+  #catalyst-mount {
+    right: calc((var(--aux-space) - 80px) / 2);
+    width: 80px;
+    height: 146px;
+  }
+  .ritual-rings {
+    left: 10%;
+    right: calc(var(--aux-space) + 10%);
+  }
+}
+.stock-aura {
+  inset: -4px;
+  border-radius: var(--card-radius);
+  filter: none;
+  z-index: -2;
+}
+.stack.last .stock-aura {
+  display: block;
+  background: linear-gradient(135deg, #d852383b, #e7442226);
+  border: 2px solid #f46b45;
+  box-shadow:
+    0 0 12px #e3472977,
+    0 0 28px #e3472944;
+}
+.stack.low .stock-aura {
+  display: block;
+  background: linear-gradient(135deg, #d9ab3a33, #e1b74322);
+  border: 2px solid #e5b950;
+  box-shadow:
+    0 0 12px #d6a83477,
+    0 0 28px #d6a83444;
+}
+.hand-rail {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+.hand-rail .stack {
+  max-height: calc(100% - 10px);
+}
+.workbench::before {
+  opacity: 0.3;
+  animation: table-ornament-breathe 7s ease-in-out infinite alternate;
+}
+@keyframes table-ornament-breathe {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.43;
+  }
+}
+.ritual-rings {
+  animation: ritual-ornament-breathe 8s ease-in-out infinite alternate;
+}
+@keyframes ritual-ornament-breathe {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+:root {
+  color-scheme: dark;
+}
+.panel {
+  overscroll-behavior: contain;
+}
+.set-scroll:focus-visible {
+  outline: 2px solid #ead28b;
+  outline-offset: 3px;
+}
+@media (max-height: 480px) and (min-width: 701px) {
+  .production {
+    padding-right: 0;
+  }
+  .production > .collect {
+    width: auto;
+    min-width: 100px;
+  }
+  .ingredients,
+  .craft-bottom {
+    width: 100%;
+  }
+}
+.production > .collect {
+  white-space: nowrap;
+}
+
+.still-table .workbench::before,
+.still-table .ritual-rings {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .workbench::before,
+  .ritual-rings {
+    animation: none !important;
+  }
+}
+@media (min-width: 1000px) {
+  .inspector {
+    padding-bottom: 90px;
+  }
+  .inspector .inspect-details > .panel-actions {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 40px);
+    justify-content: center;
+  }
+}
+.hand-rail {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.hand-rail .stack {
+  max-height: 100%;
 }

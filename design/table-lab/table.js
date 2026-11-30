@@ -881,7 +881,7 @@
   function settings() {
     openPanel(
       "Настройки",
-      `<div class="settings-row"><span>Управление рукой</span><div class="mode-options"><button data-mode="lane" class="${mode === "lane" ? "active" : ""}">Свободный перенос</button><button data-mode="direction" class="${mode === "direction" ? "active" : ""}">Свайп и перенос</button></div><small>${mode === "lane" ? "Перенос с карты, листание дорожкой." : "Свайп вбок листает, вверх берёт карту."} Удержание открывает осмотр.</small></div><div class="settings-row"><span>Шрифт</span><div class="mode-options"><button data-font="Root">PT Root UI</button><button data-font="Golos">Golos Text</button></div></div><div class="settings-row"><span>Звук и музыка</span><div class="panel-actions"><button class="secondary" data-sound>${sound ? "Выключить" : "Включить"} звук</button><button class="secondary" data-music>${music && !music.paused ? "Выключить" : "Включить"} музыку</button></div><input data-volume type="range" min="0" max="1" step=".05" value="${volume}" aria-label="Громкость" /></div><div class="settings-row"><span>Экран · ${innerWidth} × ${innerHeight}</span><button class="secondary" data-fullscreen>Во весь экран</button></div><details class="tester-controls"><summary>Тестовые состояния</summary><div class="panel-actions"><button class="secondary" data-reset>Начало</button><button class="secondary" data-rich>Все карты и ранги</button><button class="secondary" data-debug-world>Глава I завершена</button><button class="secondary" data-debug-low>Мало карт</button><button class="secondary" data-export>Журнал действий</button></div><p class="smallprint">Макет работает в памяти вкладки и не меняет сохранения игры. Цены и темп демонстрационные.</p></details>`,
+      `<div class="settings-row"><span>Управление рукой</span><div class="mode-options"><button data-mode="lane" class="${mode === "lane" ? "active" : ""}">Свободный перенос</button><button data-mode="direction" class="${mode === "direction" ? "active" : ""}">Свайп и перенос</button></div><small>${mode === "lane" ? "Перенос с карты, листание дорожкой." : "Свайп вбок листает, вверх берёт карту."} Удержание открывает осмотр.</small></div><div class="settings-row"><span>Шрифт</span><div class="mode-options"><button data-font="Root">PT Root UI</button><button data-font="Golos">Golos Text</button></div></div><div class="settings-row"><span>Узоры стола</span><button class="secondary" data-table-motion>${document.body.classList.contains("still-table") ? "Включить мерцание" : "Остановить мерцание"}</button></div><div class="settings-row"><span>Звук и музыка</span><div class="panel-actions"><button class="secondary" data-sound>${sound ? "Выключить" : "Включить"} звук</button><button class="secondary" data-music>${music && !music.paused ? "Выключить" : "Включить"} музыку</button></div><input data-volume type="range" min="0" max="1" step=".05" value="${volume}" aria-label="Громкость" /></div><div class="settings-row"><span>Экран · ${innerWidth} × ${innerHeight}</span><button class="secondary" data-fullscreen>Во весь экран</button></div><details class="tester-controls"><summary>Тестовые состояния</summary><div class="panel-actions"><button class="secondary" data-reset>Начало</button><button class="secondary" data-rich>Все карты и ранги</button><button class="secondary" data-debug-world>Глава I завершена</button><button class="secondary" data-debug-low>Мало карт</button><button class="secondary" data-export>Журнал действий</button></div><p class="smallprint">Макет работает в памяти вкладки и не меняет сохранения игры. Цены и темп демонстрационные.</p></details>`,
       "settings-panel",
     );
   }
@@ -1448,6 +1448,13 @@
       toast("Новый ранг " + R[q + 1] + " появился в твоей руке");
       return;
     }
+    if (b.hasAttribute("data-table-motion")) {
+      document.body.classList.toggle("still-table");
+      b.textContent = document.body.classList.contains("still-table")
+        ? "Включить мерцание"
+        : "Остановить мерцание";
+      return;
+    }
     if (b.hasAttribute("data-listen")) {
       $(".inspector").classList.toggle("long-story");
       $(".inspector .lore").textContent =
@@ -1508,7 +1515,7 @@
     if (modal && e.key === "Tab") {
       const els = [
           ...$("#overlay").querySelectorAll(
-            'button:not(:disabled),[tabindex="0"]',
+            'button:not(:disabled),input:not(:disabled),[tabindex="0"]',
           ),
         ],
         first = els[0],

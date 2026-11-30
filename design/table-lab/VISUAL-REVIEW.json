@@ -1,6 +1,6 @@
 {
   "date": "2026-11-30",
-  "scope": "Edge viewport screenshots captured; selected screens visually inspected; not physical phone",
+  "scope": "Edge viewport screenshots captured; manual visual review separate; not physical phone",
   "checks": [
     {
       "viewport": [

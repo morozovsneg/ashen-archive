@@ -1,0 +1,101 @@
+{
+  "date": "2026-11-30",
+  "scope": "Isolated prototype, Edge viewport/touch emulation; not human UX approval",
+  "passed": 23,
+  "total": 23,
+  "results": [
+    {
+      "name": "layout 320x568",
+      "status": "pass"
+    },
+    {
+      "name": "layout 360x640",
+      "status": "pass"
+    },
+    {
+      "name": "layout 390x844",
+      "status": "pass"
+    },
+    {
+      "name": "layout 430x740",
+      "status": "pass"
+    },
+    {
+      "name": "layout 768x1024",
+      "status": "pass"
+    },
+    {
+      "name": "layout 1008x600",
+      "status": "pass"
+    },
+    {
+      "name": "layout 1271x674",
+      "status": "pass"
+    },
+    {
+      "name": "layout 1440x900",
+      "status": "pass"
+    },
+    {
+      "name": "layout 1920x1080",
+      "status": "pass"
+    },
+    {
+      "name": "layout 3840x2160",
+      "status": "pass"
+    },
+    {
+      "name": "layout 844x390",
+      "status": "pass"
+    },
+    {
+      "name": "collect → drag replacement → craft → discovery and 360° inspection",
+      "status": "pass"
+    },
+    {
+      "name": "first replacement warning offers collect-all and cancel without loss",
+      "status": "pass"
+    },
+    {
+      "name": "holding still opens card; moving/cancelling does not consume it",
+      "status": "pass"
+    },
+    {
+      "name": "promotion chooses new rank in hand, no money or tab detour",
+      "status": "pass"
+    },
+    {
+      "name": "production continues while inspecting and bank caps at12",
+      "status": "pass"
+    },
+    {
+      "name": "invalid confirmed formula consumes cards; empty formula cannot craft",
+      "status": "pass"
+    },
+    {
+      "name": "touch mode A drag and mode B horizontal scroll are distinct",
+      "status": "pass"
+    },
+    {
+      "name": "isolated page does not read/write storage, reload resets demo",
+      "status": "pass"
+    },
+    {
+      "name": "rich state, settings and inspector fit320px with accessible actions",
+      "status": "pass"
+    },
+    {
+      "name": "reset during card manifestation cancels stale result",
+      "status": "pass"
+    },
+    {
+      "name": "viewer can turn beyond360deg by touch, no uncontrolled inertia",
+      "status": "pass"
+    },
+    {
+      "name": "preview server does not expose game or context files",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

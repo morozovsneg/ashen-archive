@@ -26,3 +26,11 @@ server.py — статический allowlist, assets и два публичн�
 Firefox: PLAYWRIGHT_BROWSERS_PATH=<project>/.cache/browsers FIREFOX=1 node tests/regression/browser-e4.cjs.
 E4 сценарии: browser-e4.cjs и browser-e4-layout.cjs. Результаты releases/atlas-e4/.
 Исторические app.js/styles.css/layout.css не загружаются; E2/E3 DOM-тесты не gate этой версии.
+
+## Изолированный макет стола30.11.2026
+
+design/table-lab/index.html + table.css/table.js используют ui/kit.js и существующие assets.
+Без content/engine/storage, localStorage/cookies/API. Модель только в памяти, после reload сброс.
+serve.py отдаёт только макет/kit/assets, loopback18820; --lan только для явного локального теста.
+check.cjs — Edge viewport/touch-регрессии, CHECKS.json — компактный отчёт; evidence/ игнорируется.
+Пять вкладок E4 в этом макете не воспроизводятся. README.md перечисляет условные правила/значения.

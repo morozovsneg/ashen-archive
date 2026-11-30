@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#10150f" />
+    <title>Пепельный архив · пробный стол</title>
+    <link rel="stylesheet" href="table.css" />
+    <script defer src="../../ui/kit.js"></script>
+    <script defer src="table.js"></script>
+  </head>
+  <body>
+    <div class="workbench">
+      <header class="topbar">
+        <div class="brand">
+          <span class="seal">✧</span
+          ><span
+            >Пепельный архив<small>Пробный стол · без сохранения</small></span
+          >
+        </div>
+        <button
+          id="progress-open"
+          class="album-progress"
+          aria-label="Атлас и прогресс коллекции"
+        >
+          <span>Атлас <b id="discovered">4 / 10</b></span
+          ><i><em id="album-fill"></em></i></button
+        ><button
+          id="settings-open"
+          class="icon-button"
+          aria-label="Управление и настройки"
+        >
+          ☷
+        </button>
+      </header>
+      <main id="table">
+        <section class="production" aria-label="Источники карт">
+          <div id="sources" class="sources"></div>
+          <button id="collect" class="collect" disabled>
+            <span>Забрать всё</span><b id="ready-total">0</b>
+          </button>
+        </section>
+        <section class="ritual" aria-label="Соединение карт">
+          <div class="ritual-rings" aria-hidden="true"></div>
+          <p id="goal" class="goal" role="status"></p>
+          <div id="ingredients" class="ingredients"></div>
+          <div class="craft-bottom">
+            <p id="recipe-hint">Здесь встречаются начала.</p>
+            <div class="craft-actions">
+              <button id="craft" class="primary" disabled>Соединить</button>
+              <div class="stepper">
+                <button id="minus" aria-label="На одну карту меньше">−</button
+                ><output id="batch">1</output
+                ><button id="plus" aria-label="На одну карту больше">+</button>
+              </div>
+            </div>
+          </div>
+          <div id="craft-flash" aria-hidden="true"></div>
+        </section>
+        <section class="hand" aria-label="Твои карты">
+          <div class="hand-heading">
+            <h1>Твои карты</h1>
+            <span id="hand-instruction"
+              >Перетащи карту на стол или к источнику</span
+            ><button
+              id="help"
+              class="text-button"
+              aria-label="Подсказка управления"
+            >
+              ?
+            </button>
+          </div>
+          <div
+            id="hand-rail"
+            class="hand-rail"
+            tabindex="0"
+            aria-label="Карты, горизонтальный список"
+          ></div>
+          <div
+            id="scroll-lane"
+            class="scroll-lane"
+            tabindex="0"
+            role="slider"
+            aria-label="Листать карты"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <i id="scroll-thumb"></i><span>Листать карты</span>
+          </div>
+        </section>
+      </main>
+      <nav class="navigation" aria-label="Разделы">
+        <button class="active" id="nav-table"><span>⌂</span>Стол</button
+        ><button id="nav-atlas"><span>▥</span>Атлас</button
+        ><button id="nav-world"><span>◇</span>Мир</button
+        ><span class="lab-note">Макет взаимодействий · темп ускорен</span>
+      </nav>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="overlay" hidden></div>
+  </body>
+</html>

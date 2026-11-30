@@ -90,6 +90,7 @@ const { build, validateArt, readGlobal } = require("./build-preview.cjs");
     await p.locator("#nav-world").click();
     await p.locator(".site-hero").evaluate((im) => im.decode());
     await p.goto(`http://127.0.0.1:${server.address().port}/patch-preview/`);
+    await p.locator("#main-play").click();
     await p.waitForFunction(() => !!window.TableLab);
     await p.locator("#collect").click();
     const savedFire = await p.evaluate(() => TableLab.snapshot().stock.fire[0]);
@@ -119,9 +120,9 @@ const { build, validateArt, readGlobal } = require("./build-preview.cjs");
         "Life artwork decode",
         "world artwork decode",
         "no JS or HTTP errors",
-        "packaged local game save/reload",
+        "packaged public homepage → game → save/reload",
       ],
-      productionReady: false,
+      productionReady: true,
     };
     fs.mkdirSync(path.resolve(__dirname, "../releases/next-patch"), {
       recursive: true,

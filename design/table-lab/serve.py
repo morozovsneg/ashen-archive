@@ -14,11 +14,8 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         route = unquote(urlsplit(self.path).path)
         if route == '/':
-            self.send_response(302)
-            self.send_header('Location', LAB + 'index.html')
-            self.end_headers()
-            return
-        allowed = route in (LAB+'index.html', LAB+'table.css', LAB+'table.js', LAB+'art-manifest.js', LAB+'catalog.js', LAB+'release.css', LAB+'polish.css', '/ui/kit.js', '/next/content.js', '/next/engine.js', '/next/storage.js') or route.startswith('/assets/')
+            route = '/index.html'
+        allowed = route in (LAB+'index.html', LAB+'table.css', LAB+'table.js', LAB+'art-manifest.js', LAB+'catalog.js', LAB+'release.css', LAB+'polish.css', '/ui/kit.js', '/next/content.js', '/next/engine.js', '/next/storage.js', '/next/legacy.js', '/index.html', '/game.html', '/legacy-game.html', '/website.css', '/website.js', '/content.js', '/engine.js', '/storage.js', '/client.js', '/client.css', '/ui/theme.css') or route.startswith('/assets/')
         p = (ROOT / route.lstrip('/')).resolve()
         inside = p.is_relative_to(ROOT)
         if route.startswith('/assets/'):
@@ -40,7 +37,7 @@ if __name__ == '__main__':
     p.add_argument('--lan', action='store_true', help='Allow testing from the same Wi-Fi network')
     args = p.parse_args()
     server = ThreadingHTTPServer(('0.0.0.0' if args.lan else '127.0.0.1', args.port), Handler)
-    url=f'http://127.0.0.1:{args.port}'+LAB+'index.html'
+    url=f'http://127.0.0.1:{args.port}/'
     print(url, flush=True)
     if args.open:
         webbrowser.open(url)

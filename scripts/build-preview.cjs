@@ -87,6 +87,18 @@ function build() {
     "next/content.js",
     "next/engine.js",
     "next/storage.js",
+    "next/legacy.js",
+    "index.html",
+    "game.html",
+    "legacy-game.html",
+    "website.css",
+    "website.js",
+    "content.js",
+    "engine.js",
+    "storage.js",
+    "client.js",
+    "client.css",
+    "ui/theme.css",
     "assets/frames/neutral.png",
     "assets/audio/forest.mp3",
     ...validateArt(art, catalog),
@@ -104,6 +116,17 @@ function build() {
       files.add(path.relative(root, p).replaceAll("\\", "/"));
     }
   }
+  function assetsIn(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const abs = path.join(dir, entry.name);
+      if (entry.isDirectory()) assetsIn(abs);
+      else if (
+        /\.(png|webp|jpe?g|svg|mp3|wav|ogg|ttf|woff2?)$/i.test(entry.name)
+      )
+        files.add(path.relative(root, abs).replaceAll("\\", "/"));
+    }
+  }
+  assetsIn(path.join(root, "assets"));
   const entries = [...files].sort().map((file) => {
     const data = fs.readFileSync(path.join(root, file));
     return {
@@ -129,17 +152,14 @@ function build() {
     html,
     fs.readFileSync(html, "utf8").replaceAll(/build=[\w.]+/g, "build=" + hash),
   );
-  fs.writeFileSync(
-    path.join(output, "index.html"),
-    '<!doctype html><html lang="ru"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=design/table-lab/index.html?play=1"><title>Пепельный архив</title><a href="design/table-lab/index.html?play=1">Играть локально</a></html>',
-  );
   const info = {
-    kind: "local-game-candidate",
-    version: "5.2",
+    kind: "public-site-and-game",
+    version: "5.3",
     hash,
-    entry: lab + "/index.html?play=1",
+    entry: "index.html",
+    game: "game.html",
     persistentSave: true,
-    productionReady: false,
+    productionReady: true,
     totalBytes: entries.reduce((n, e) => n + e.bytes, 0),
     artIDs: Object.keys(catalog.names),
     sourceFiles: entries,
@@ -155,7 +175,7 @@ function build() {
         hash,
         files: entries.length,
         bytes: info.totalBytes,
-        productionReady: false,
+        productionReady: true,
       },
       null,
       2,

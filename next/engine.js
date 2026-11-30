@@ -305,7 +305,9 @@
   }
   function equip(s, id, q) {
     if (!C.helpers[id] || !validQ(q) || s.stock[id][q] < 1) return false;
-    if (s.catalyst) s.stock[s.catalyst.id][s.catalyst.q]++;
+    if (s.catalyst && !s.virtualCatalyst)
+      s.stock[s.catalyst.id][s.catalyst.q]++;
+    s.virtualCatalyst = false;
     s.stock[id][q]--;
     s.catalyst = { id, q };
     return true;
@@ -439,6 +441,20 @@
         throw Error("Invalid catalyst");
       s.catalyst = { ...d.catalyst };
     }
+    s.virtualCatalyst = d.virtualCatalyst === true && !!s.catalyst;
+    if (
+      d.migration &&
+      d.migration.version === 7 &&
+      Number.isSafeInteger(d.migration.at)
+    )
+      s.migration = {
+        version: 7,
+        at: d.migration.at,
+        starterGifts: (d.migration.starterGifts || []).filter((id) =>
+          ["fire", "earth", "water", "air"].includes(id),
+        ),
+        virtualCompanion: d.migration.virtualCompanion === true,
+      };
     s.worldDone = Array.isArray(d.worldDone) ? d.worldDone.slice() : [];
     if (s.worldDone.some((id, i) => C.world[i]?.id !== id))
       throw Error("Invalid world progression");

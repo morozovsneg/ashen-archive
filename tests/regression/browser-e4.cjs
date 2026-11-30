@@ -1,5 +1,5 @@
 const {chromium,firefox}=require('playwright'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path'),A=require('../../engine.js');
-const URL=process.env.GAME_URL||'http://127.0.0.1:18810/game.html',KEY='ash-archive.main.e1',dir='releases/atlas-e4/evidence';fs.mkdirSync(dir,{recursive:true});
+const URL=process.env.GAME_URL||'http://127.0.0.1:18820/legacy-game.html',KEY='ash-archive.main.e1',dir='releases/atlas-e4/evidence';fs.mkdirSync(dir,{recursive:true});
 const results=[],errors=[];const ff=!!process.env.FIREFOX;
 function fixture(){const g=new A.Game();g.debug('page-one');g.debug('supplies');g.data.story.seen=['prologue'];g.data.loreSeen=true;g.place(0,'fire');g.place(1,'earth');g.place(2,'water');g.advance(60);return g;}
 async function test(name,f){try{await f();results.push({name,status:'pass'});}catch(e){results.push({name,status:'fail',error:e.message});}console.log(results.at(-1));fs.writeFileSync(path.join(dir,'browser-'+(ff?'firefox':'edge')+'.json'),JSON.stringify({results,errors},null,2));}

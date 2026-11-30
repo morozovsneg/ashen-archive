@@ -6,10 +6,15 @@
     totalCards = Object.keys(names).length;
   const places = E.content.world;
   let selectedSite = "hearth";
-  const ui = window.ArchiveUI.create({ assets: "../../assets/", cards: names }),
+  const sceneBase = new URL(".", document.currentScript.src),
+    assets = new URL("../../assets/", sceneBase).href,
+    assetURL = (path) => new URL(path, sceneBase).href;
+  const ui = window.ArchiveUI.create({ assets, cards: names }),
     $ = (s) => document.querySelector(s),
     R = ["I", "II", "III", "IV"];
-  const playing = new URLSearchParams(location.search).get("play") === "1";
+  const playing =
+    document.body.dataset.play === "true" ||
+    new URLSearchParams(location.search).get("play") === "1";
   let saveSession = null,
     saveReady = false,
     saveBlocked = false,
@@ -99,7 +104,7 @@
     const a = window.LabArt.cards[id];
     if (!a) return '<span class="pending-art" aria-hidden="true">✧</span>';
     if (typeof a === "string")
-      return `<img src="${a}" alt="" draggable="false">`;
+      return `<img src="${assetURL(a)}" alt="" draggable="false">`;
     const [x0, y0, w, h] = a.rect,
       [width, height] = a.size,
       camera = a.camera,
@@ -109,7 +114,7 @@
       left = (100 - sw) / 2 + camera.x * 100,
       top = (100 - sh) / 2 + camera.y * 100;
     const svg = (cls, style = "") =>
-      `<svg class="${cls}" viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="${style}"><image href="${a.sheet}" width="${width}" height="${height}"/></svg>`;
+      `<svg class="${cls}" viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="${style}"><image href="${assetURL(a.sheet)}" width="${width}" height="${height}"/></svg>`;
     return (
       svg("art-atmosphere") +
       svg(
@@ -119,7 +124,7 @@
     );
   }
   function mystery(id) {
-    return `<button class="card rank-0 mystery-card" data-hint="${id}" aria-label="Подсказка неизвестной формулы"><span class="card-print"><span class="art unknown-art"><span>✧</span></span><img class="frame" src="../../assets/frames/neutral.png" alt="" draggable="false"></span></button>`;
+    return `<button class="card rank-0 mystery-card" data-hint="${id}" aria-label="Подсказка неизвестной формулы"><span class="card-print"><span class="art unknown-art"><span>✧</span></span><img class="frame" src="${assets}frames/neutral.png" alt="" draggable="false"></span></button>`;
   }
   const card = (id, q, attrs = "") =>
     ui
@@ -133,7 +138,7 @@
         names[id].length > 16 ? "font-size:49px" : "font-size:68px",
       )
       .replace(
-        `<img src="../../assets/art/${id}.webp" alt="" draggable="false">`,
+        `<img src="${assets}art/${id}.webp" alt="" draggable="false">`,
         artMarkup(id),
       )
       .replace(
@@ -575,7 +580,7 @@
           .join(
             "",
           )}<p class="map-motto">Мир начинается с твоих рук.</p></section>
-      <section class="site-detail"><img class="site-hero" src="../../assets/art/${site.art}.webp" alt="" /><h3>${site.name}</h3><p class="site-intro">${site.intro}</p>
+      <section class="site-detail"><img class="site-hero" src="${assets}art/${site.art}.webp" alt="" /><h3>${site.name}</h3><p class="site-intro">${site.intro}</p>
       ${unlocked ? `<div class="site-recipe" aria-label="Рецепт создания">${site.cost.map(([id, n]) => `<div class="recipe-card ${qty(id, 0) >= n ? "enough" : "missing"}">${model.seen.has(id) ? card(id, 0, `data-inspect="${id}" data-q="0"`) : `<button class="card back mystery-card" data-hint="${id}" aria-label="Подсказка неизвестного ингредиента">✧</button>`}<span><b>${qty(id, 0)}</b> / ${n}</span></div>`).join('<span class="cost-plus">+</span>')}</div><div class="site-reward">${ui.icon("star")}<span>${site.reward}</span></div>` : `<p class="site-lock">Сначала создай: ${places[Math.max(0, index - 1)].name}</p>`}
       <div class="site-command">${done ? `<button class="secondary" data-site-story="${site.id}">Прислушаться</button>` : running ? `<button class="primary" disabled>Создаётся…</button><span class="world-countdown">${Math.ceil(model.worldJob.remaining)} сек.</span>` : `<button class="primary" data-world-start="${site.id}" ${can ? "" : "disabled"}>Создать · ${site.name}</button><span class="site-duration">${[30, 60, 90, 120][index]} сек.</span>`}</div>
       ${!done && !running && unlocked && !can ? `<button class="text-link" data-world-goal="${site.id}">Отметить цель</button>` : ""}</section></div>`,
@@ -1173,7 +1178,8 @@
     if (b.hasAttribute("data-dismiss-catalyst")) {
       const c = model.catalyst;
       if (c) {
-        model.stock[c.id][c.q]++;
+        if (!model.virtualCatalyst) model.stock[c.id][c.q]++;
+        model.virtualCatalyst = false;
         model.catalyst = null;
       }
       return render();
@@ -1228,7 +1234,7 @@
       return;
     }
     if (b.hasAttribute("data-music")) {
-      music ??= new Audio("../../assets/audio/forest.mp3");
+      music ??= new Audio(assets + "audio/forest.mp3");
       music.loop = true;
       music.volume = volume * 0.3;
       if (music.paused)
@@ -1283,6 +1289,15 @@
     }
     if (b.hasAttribute("data-back-atlas")) return atlas();
     if (b.hasAttribute("data-save-download")) return downloadSave();
+    if (b.hasAttribute("data-legacy-download")) {
+      const text =
+        localStorage.getItem(NextLegacy.archiveKey) ||
+        localStorage.getItem(NextLegacy.sourceKey) ||
+        localStorage.getItem(NextLegacy.fallbackKey);
+      if (!text) return toast("Сохранение прошлой версии не найдено");
+      downloadText(text, "ashen-archive-previous.json");
+      return;
+    }
     if (b.hasAttribute("data-save-restore")) return restoreBackup();
     if (b.hasAttribute("data-game-reset")) return confirmNewGame();
     if (b.hasAttribute("data-game-reset-confirm")) {
@@ -1650,7 +1665,7 @@
       );
   }
   function saveControls() {
-    return `<div class="settings-row"><span>Прогресс на этом устройстве</span><p class="smallprint">Сохраняется автоматически. Старые сохранения версии E4 не изменяются.</p><div class="panel-actions"><button class="secondary" data-save-download>Скачать сохранение</button><button class="secondary" data-save-restore>Восстановить резервную копию</button><button class="secondary" data-game-reset>Новая игра</button></div><label class="save-import">Загрузить сохранение <input type="file" accept=".json,application/json" data-save-import /></label></div>`;
+    return `<div class="settings-row"><span>Прогресс на этом устройстве</span><p class="smallprint">Сохраняется автоматически. Старые сохранения версии E4 не изменяются.</p><div class="panel-actions"><button class="secondary" data-save-download>Скачать сохранение</button><button class="secondary" data-save-restore>Восстановить резервную копию</button><button class="secondary" data-game-reset>Новая игра</button></div><p class="smallprint"><a href="${new URL("../../legacy-game.html", sceneBase).href}">Открыть предыдущую версию</a>${window.NextLegacy ? ` · <button data-legacy-download>Скачать её сохранение</button>` : ""}</p><label class="save-import">Загрузить сохранение <input type="file" accept=".json,application/json" data-save-import /></label></div>`;
   }
   function hydrate(loaded) {
     const { state, ui: extras, preferences } = loaded;
@@ -1687,6 +1702,33 @@
       input.setAttribute("aria-label", "Загрузить сохранение из файла");
       input.onchange = () => importSave(input.files[0]);
       n.append(input);
+      if (window.NextLegacy) {
+        const oldLink = document.createElement("a");
+        oldLink.href = new URL("../../legacy-game.html", sceneBase).href;
+        oldLink.textContent = "Предыдущая версия";
+        n.append(oldLink);
+        const freshButton = document.createElement("button");
+        freshButton.textContent = "Начать новую игру";
+        freshButton.onclick = () => {
+          if (
+            confirm(
+              "Начать заново в новой версии? Прогресс прошлой версии сохранится отдельно.",
+            )
+          ) {
+            saveBlocked = false;
+            saveInvalid = false;
+            saveReady = false;
+            generation++;
+            fresh();
+            document.querySelector(".workbench").inert = false;
+            document.querySelector("#overlay").inert = false;
+            n.hidden = true;
+            saveReady = true;
+            persist();
+          }
+        };
+        n.append(freshButton);
+      }
     }
     if (blocking) {
       const reload = document.createElement("button");
@@ -1724,6 +1766,14 @@
         true,
       );
     }
+  }
+  function downloadText(text, name) {
+    const a = document.createElement("a"),
+      u = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    a.href = u;
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 1000);
   }
   function downloadSave() {
     const text =
@@ -1765,8 +1815,20 @@
     if (!file || file.size > 2000000)
       return toast("Выбери JSON сохранение размером до 2 МБ");
     try {
-      const text = await file.text();
-      NextStorage.decode(text);
+      let text = await file.text();
+      let legacyOriginal = null;
+      try {
+        NextStorage.decode(text);
+      } catch (error) {
+        if (!window.NextLegacy) throw error;
+        const old = NextLegacy.convert(text);
+        legacyOriginal = text;
+        text = NextStorage.encode(
+          old.state,
+          { mode, sound, volume },
+          old.savedAt,
+        );
+      }
       if (
         !confirm(
           "Заменить прогресс сохранением из файла? Текущий будет скачан отдельно.",
@@ -1774,6 +1836,8 @@
       )
         return;
       downloadSave();
+      if (legacyOriginal)
+        localStorage.setItem(NextLegacy.archiveKey, legacyOriginal);
       saveSession.replace(text);
       saveReady = false;
       location.reload();
@@ -1788,12 +1852,26 @@
     document.title = "Пепельный архив";
     try {
       saveSession = NextStorage.open(localStorage);
-      const loaded = saveSession.read();
+      let loaded = saveSession.read();
+      if (!loaded && window.NextLegacy) {
+        const old = NextLegacy.find(localStorage);
+        if (old) {
+          localStorage.setItem(NextLegacy.archiveKey, old.original);
+          saveSession.replace(NextStorage.encode(old.state, {}, old.savedAt));
+          loaded = saveSession.read();
+          toast(
+            "Прогресс перенесён. Резервная копия прошлой версии сохранена.",
+          );
+        }
+      }
       if (loaded) hydrate(loaded);
       saveReady = true;
       persist();
       window.addEventListener("storage", (e) => {
-        if (e.key === NextStorage.key && e.newValue !== saveSession.raw)
+        if (
+          e.key === NextStorage.key &&
+          localStorage.getItem(NextStorage.key) !== saveSession.raw
+        )
           saveProblem(
             "Прогресс изменён другой вкладкой. Перезагрузи игру, чтобы продолжить с актуальным сохранением.",
             true,

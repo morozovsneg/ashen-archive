@@ -1,6 +1,6 @@
 {
-  "hash": "21a39d9dc1f7",
-  "files": 52,
+  "hash": "34cad6d8418b",
+  "files": 83,
   "passed": [
     "asset IDs/path validation",
     "missing asset fails closed",
@@ -10,7 +10,7 @@
     "Life artwork decode",
     "world artwork decode",
     "no JS or HTTP errors",
-    "packaged local game save/reload"
+    "packaged public homepage → game → save/reload"
   ],
-  "productionReady": false
+  "productionReady": true
 }

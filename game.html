@@ -1,2 +1,149 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111612"><title>Пепельный архив — играть</title><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="ui/theme.css?v=e4"><link rel="stylesheet" href="client.css?v=e4"><script defer src="content.js?v=e4"></script><script defer src="engine.js?v=e4"></script><script defer src="storage.js?v=e4"></script><script defer src="ui/kit.js?v=e4"></script><script defer src="client.js?v=e4"></script></head><body class="live" data-assets="assets/"><div id="prototype"></div><div id="overlay"></div><div id="toast" role="status" aria-live="polite"></div><div id="card-drag" aria-hidden="true"></div><div id="level-banner" role="status" aria-live="polite" hidden></div><button id="save-warning" data-action="export" hidden>Не сохранено · экспортировать</button><input id="import-input" type="file" accept=".json,application/json" hidden><noscript>Для игры нужен JavaScript. Прогресс хранится на этом устройстве.</noscript></body></html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#15120e" />
+    <title>Пепельный архив — играть</title>
+    <link rel="stylesheet" href="design/table-lab/table.css?build=5.3" />
+    <link rel="stylesheet" href="design/table-lab/release.css?build=5.3" />
+    <script defer src="ui/kit.js?build=5.3"></script>
+    <script defer src="next/content.js?build=5.3"></script>
+    <script defer src="next/engine.js?build=5.3"></script>
+    <script defer src="next/storage.js?build=5.3"></script>
+    <script defer src="content.js?v=5.3"></script>
+    <script defer src="engine.js?v=5.3"></script>
+    <script defer src="next/legacy.js?v=5.3"></script>
+    <script defer src="design/table-lab/catalog.js?build=5.3"></script>
+    <script defer src="design/table-lab/art-manifest.js?build=5.3"></script>
+    <link rel="stylesheet" href="design/table-lab/polish.css?build=5.3" />
+    <script defer src="design/table-lab/table.js?build=5.3"></script>
+  </head>
+  <body data-play="true">
+    <a class="skip-link" href="#table">К столу</a>
+    <div id="save-notice" class="save-notice" role="status" hidden></div>
+    <div class="workbench">
+      <header class="topbar">
+        <div class="brand">
+          <span class="seal">✧</span
+          ><span>Пепельный архив<small>Игра · автосохранение</small></span>
+        </div>
+        <button
+          id="progress-open"
+          class="album-progress"
+          aria-label="Атлас и прогресс коллекции"
+        >
+          <span>Атлас <b id="discovered">4 / 10</b></span
+          ><i><em id="album-fill"></em></i></button
+        ><button
+          id="settings-open"
+          class="icon-button"
+          aria-label="Управление и настройки"
+        >
+          ☷
+        </button>
+      </header>
+      <main id="table" tabindex="-1">
+        <section class="production" aria-label="Кузня">
+          <div class="production-plinth">
+            <span class="forge-mark">Кузня</span>
+            <div id="sources" class="sources"></div>
+          </div>
+          <button id="collect" class="collect" disabled>
+            <span>Забрать всё</span><b id="ready-total">0</b>
+          </button>
+        </section>
+        <section class="ritual" aria-label="Соединение карт">
+          <p id="goal" class="goal" role="status"></p>
+          <button
+            id="tracked-quest"
+            class="tracked-quest"
+            hidden
+            aria-label="Открыть отмеченную цель"
+          ></button>
+          <div id="ingredients" class="ingredients"></div>
+          <div id="catalyst-mount"></div>
+          <div class="craft-bottom">
+            <div class="recipe-line">
+              <p id="recipe-hint">Здесь встречаются начала.</p>
+              <button
+                id="recipe-tip"
+                aria-label="Подсказка сочетания"
+                title="Подсказка сочетания"
+              >
+                ?
+              </button>
+            </div>
+            <div class="craft-actions">
+              <button id="craft" class="primary" disabled>Соединить</button>
+              <button
+                id="formula-size"
+                class="formula-size"
+                aria-label="Количество ингредиентов"
+              >
+                2 карты
+              </button>
+              <div class="stepper">
+                <button id="minus" aria-label="На одну карту меньше">−</button
+                ><output id="batch">1</output
+                ><button id="plus" aria-label="На одну карту больше">+</button>
+              </div>
+            </div>
+          </div>
+          <div id="craft-flash" aria-hidden="true"></div>
+        </section>
+        <section class="hand" aria-label="Твои карты">
+          <div class="hand-heading">
+            <h1>Твои карты</h1>
+            <button
+              id="journal-open"
+              class="text-button"
+              aria-label="Журнал опытов"
+              title="Журнал опытов"
+            >
+              ⚗</button
+            ><span id="hand-instruction"
+              >Перетащи карту на стол или в Кузню</span
+            ><button
+              id="help"
+              class="text-button"
+              aria-label="Подсказка управления"
+            >
+              ?
+            </button>
+          </div>
+          <div
+            id="hand-rail"
+            class="hand-rail"
+            tabindex="0"
+            aria-label="Карты, горизонтальный список"
+          ></div>
+          <div
+            id="scroll-lane"
+            class="scroll-lane"
+            tabindex="0"
+            role="slider"
+            aria-label="Листать карты"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <i id="scroll-thumb"></i>
+          </div>
+        </section>
+      </main>
+      <nav class="navigation" aria-label="Разделы">
+        <button class="active" id="nav-table"><span>⌂</span>Стол</button
+        ><button id="nav-atlas"><span>▥</span>Атлас</button
+        ><button id="nav-world"><span>◇</span>Мир</button
+        ><button id="nav-business" hidden><span>◇</span>Дела</button
+        ><span class="lab-note">Макет взаимодействий · темп ускорен</span>
+      </nav>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="overlay" hidden></div>
+  </body>
+</html>

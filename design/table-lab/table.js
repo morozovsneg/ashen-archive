@@ -233,7 +233,9 @@
       })
       .join("");
     $("#hand-rail").scrollLeft = scroll;
-    $("#progress-open").innerHTML = arc(model.seen.size, 25, "Атлас");
+    $("#progress-open").innerHTML =
+      arc(model.seen.size, 25, "Атлас") +
+      `<span class="desktop-atlas"><strong>Атлас</strong><span>${model.seen.size} из 25 открытий</span><i class="collection-meter" aria-hidden="true"><em style="width:${(model.seen.size / 25) * 100}%"></em></i></span>`;
     update();
     requestAnimationFrame(updateScroll);
   }
@@ -664,7 +666,8 @@
   }
   function catalystSeat() {
     const c = model.catalyst;
-    return `<div class="catalyst-seat ${c ? "occupied" : ""}" data-catalyst="true" aria-label="Место катализатора">${c ? card(c.id, c.q, `data-inspect="${c.id}" data-q="${c.q}"`) + `<button data-dismiss-catalyst class="remove" aria-label="Вернуть катализатор в руку">×</button>` : `<button data-catalyst-help aria-label="Выбрать катализатор">${ui.icon("companion")}<span>Катализатор</span></button>`}</div>`;
+    const locked = !LabCatalog.creatures.some((id) => model.seen.has(id));
+    return `<div class="catalyst-seat ${c ? "occupied" : locked ? "locked" : ""}" data-catalyst="true" aria-label="Место катализатора">${c ? card(c.id, c.q, `data-inspect="${c.id}" data-q="${c.q}"`) + `<button data-dismiss-catalyst class="remove" aria-label="Вернуть катализатор в руку">×</button>` : `<button data-catalyst-help aria-label="Выбрать катализатор">${ui.icon(locked ? "lock" : "companion")}<span>${locked ? "Нужно существо" : "Катализатор"}</span></button>`}</div>`;
   }
   function setCatalyst(id, q) {
     if (busy || qty(id, q) < 1 || !LabCatalog.creatures.includes(id)) return;

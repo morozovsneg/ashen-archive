@@ -2425,3 +2425,455 @@ button svg {
 .loss-count {
   color: var(--danger);
 }
+
+/* v3: neutral material palette, visible table texture, fixed physical card geometry. */
+:root {
+  --gold: #c8ae78;
+  --muted: #a7a18f;
+  --line: #b6a27930;
+  --green: #a5bc91;
+  --danger: #ce8d81;
+  background: #12110f;
+  color: #e9e3d3;
+}
+.workbench {
+  background:
+    radial-gradient(ellipse at 50% 42%, #d7b97c0b, transparent 65%),
+    linear-gradient(#100f0b38, #100f0b7a),
+    url("../../assets/table.png") center/cover;
+}
+.topbar {
+  background: #15140fbd;
+}
+.navigation {
+  background: #14130fda;
+}
+.panel {
+  background:
+    radial-gradient(ellipse at 50% 0%, #b59c6611, transparent 65%), #191812;
+}
+.atlas-panel .panel-header {
+  background: #191812;
+}
+.rank-mark {
+  background: #1c1c17ef;
+  border-color: #b4a57a77;
+}
+.quantity {
+  background: #171812f2;
+  border-color: #b9aa8652;
+}
+.rank-switch button {
+  background: #171711c9;
+}
+.secondary {
+  background: #18171144;
+}
+.inspector {
+  background:
+    radial-gradient(ellipse at 50% 45%, #c5b17a09, transparent 65%), #171610;
+}
+.back {
+  background:
+    linear-gradient(125deg, #b3a47214, #0f101144),
+    url("../../assets/backs/scales-shared.webp") center/cover;
+  border-color: #8f886d;
+  box-shadow:
+    inset 0 0 0 5px #181711,
+    inset 0 0 0 6px #a2977566;
+}
+.stack {
+  max-height: none;
+}
+.card,
+.card:hover {
+  filter: drop-shadow(
+    var(--card-shadow-x, 0px) var(--card-shadow-y, 9px) 9px #0009
+  );
+}
+.inspect-stage:focus-visible {
+  outline: none;
+}
+.inspect-visual:has(.inspect-stage:focus-visible) .rotate-cue {
+  stroke: #eed7a2;
+  filter: drop-shadow(0 0 4px #ddbf7c66);
+}
+.inspect-stage:after {
+  left: 8%;
+  right: 8%;
+  bottom: -13px;
+  height: 15px;
+  background: #000;
+  filter: blur(var(--shadow-blur, 8px));
+  opacity: var(--shadow-alpha, 0.5);
+  transform: translate(var(--shadow-x, 0px), var(--shadow-y, 0px))
+    scaleX(var(--shadow-scale, 1));
+  transform-origin: center;
+  transition: none;
+}
+.recipe-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+#recipe-tip {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 14px;
+  color: var(--gold);
+  flex: none;
+}
+.hint-verse {
+  font: 500 27px/1.4 Book;
+  color: #dbcfaf !important;
+  padding: 12px 0;
+}
+.hint-panel {
+  max-width: 510px;
+}
+.unknown {
+  opacity: 0.65 !important;
+  filter: none !important;
+}
+.mystery-card {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transform: none;
+}
+.mystery-card > span {
+  font: 38px Book;
+  color: #c5b78e;
+  pointer-events: none;
+}
+.guided:not(.card) {
+  box-shadow:
+    0 0 0 1px #c5aa6c88,
+    0 0 18px #c5aa6c16;
+}
+.card.guided:after {
+  content: "";
+  position: absolute;
+  inset: 1.5% 2.5%;
+  border: 1px solid #e2c68599;
+  border-radius: 4%;
+  box-shadow: 0 0 12px #d8bb7324;
+  z-index: 7;
+  pointer-events: none;
+}
+.world-map-panel {
+  width: min(1240px, 100%);
+}
+.world-map-panel .panel-header {
+  position: sticky;
+  top: -28px;
+  background: #191812;
+  z-index: 15;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.world-map-panel .panel-header .close {
+  top: 8px;
+}
+.world-layout-v3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
+  gap: 26px;
+}
+.quest-map {
+  position: relative;
+  min-height: 470px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background:
+    linear-gradient(#17160f42, #17160f9e),
+    url("../../assets/art/cloud.webp") center/cover;
+}
+.quest-map:before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border: 1px solid #c4ad7a35;
+  border-radius: 45% 50% 43% 48%;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+.quest-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: #c4ae734d;
+  stroke-width: 0.25;
+  stroke-dasharray: 1 1.3;
+}
+.quest-node {
+  position: absolute;
+  left: var(--node-x);
+  top: var(--node-y);
+  transform: translate(-50%, -30%);
+  width: 140px;
+  min-height: 95px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  color: #e4d7b8;
+}
+.node-seal {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: #1a1d17e6;
+  border: 1px solid #9e94635c;
+  transform: rotate(45deg);
+  box-shadow: 0 5px 20px #0003;
+}
+.node-seal .icon {
+  transform: rotate(-45deg);
+  width: 27px;
+  height: 27px;
+}
+.quest-node strong {
+  font: 500 23px/1 Book;
+  max-width: 100%;
+}
+.quest-node small {
+  font-size: 11px;
+  color: #b9b398;
+}
+.quest-node.selected .node-seal {
+  border-color: #e1c582;
+  background: #444027cc;
+  box-shadow: 0 0 24px #d6b9722c;
+}
+.quest-node.locked {
+  color: #c4bfab;
+  opacity: 0.68;
+}
+.quest-node:focus-visible {
+  outline: 0;
+}
+.quest-node:focus-visible .node-seal {
+  outline: 2px solid #e1c582;
+  outline-offset: 4px;
+}
+.map-motto {
+  position: absolute;
+  bottom: 14px;
+  left: 20px;
+  right: 20px;
+  margin: 0;
+  font: italic 22px Book;
+  color: #c5bea4;
+  pointer-events: none;
+}
+.site-detail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.site-hero {
+  width: 100%;
+  height: clamp(90px, 15dvh, 160px);
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 6px;
+}
+.site-detail h3 {
+  font: 500 35px/1 Book;
+  margin: 0;
+}
+.site-intro {
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+}
+.site-recipe {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border: 1px solid #b8a26c66;
+  background: #b8a26c09;
+  border-radius: 7px;
+}
+.recipe-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+.recipe-card .card {
+  width: 60px;
+  height: auto;
+  aspect-ratio: 930/1692;
+}
+.recipe-card > span {
+  font-size: 14px;
+  color: var(--green);
+}
+.recipe-card > span b {
+  color: #efeadf;
+}
+.recipe-card.missing > span {
+  color: var(--danger);
+}
+.cost-plus {
+  color: var(--gold);
+  font-size: 23px;
+}
+.site-reward {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: 14px;
+  color: #c7c0a9;
+}
+.site-reward .icon {
+  color: var(--gold);
+  flex: none;
+}
+.site-command {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.site-command .primary,
+.site-command .secondary {
+  flex: 1;
+}
+.site-duration,
+.world-countdown {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.site-lock {
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 5px;
+}
+.text-link {
+  font-size: 13px;
+  text-align: left;
+  color: var(--gold);
+  padding: 4px 0;
+}
+.confirm-site-name {
+  font: 500 28px Book;
+  margin: 0 0 14px;
+}
+.world-confirm {
+  width: min(470px, 100%);
+}
+.world-confirm .site-recipe .card {
+  width: 85px;
+}
+.site-confirm-note {
+  font-size: 13px !important;
+  color: var(--muted) !important;
+}
+.world-confirm .panel-actions {
+  justify-content: flex-end;
+}
+.story-panel .lore {
+  font: 500 25px/1.4 Book;
+}
+.mode-options button.active {
+  background: #bda5661a;
+}
+@media (max-width: 700px) {
+  .world-layout-v3 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .quest-map {
+    min-height: 235px;
+    height: clamp(235px, 34dvh, 290px);
+  }
+  .quest-node {
+    width: 104px;
+    min-height: 68px;
+    gap: 6px;
+  }
+  .node-seal {
+    width: 33px;
+    height: 33px;
+  }
+  .node-seal .icon {
+    width: 19px;
+    height: 19px;
+  }
+  .quest-node strong {
+    font-size: 17px;
+  }
+  .quest-node small {
+    font-size: 10px;
+  }
+  .map-motto {
+    display: none;
+  }
+  .site-detail {
+    gap: 11px;
+  }
+  .site-detail h3 {
+    font-size: 30px;
+  }
+  .site-hero {
+    display: none;
+  }
+  .site-recipe {
+    padding: 10px;
+    gap: 20px;
+  }
+  .recipe-card .card {
+    width: 56px;
+  }
+  .world-map-panel .panel-header {
+    top: -22px;
+  }
+  .hint-verse {
+    font-size: 23px;
+  }
+  .recipe-line {
+    gap: 5px;
+  }
+  #recipe-tip {
+    width: 24px;
+    height: 24px;
+  }
+  .world-confirm .site-recipe .card {
+    width: 70px;
+  }
+}
+
+.panel p {
+  color: #bdb6a5;
+}
+.goal {
+  color: #c6bda6;
+}
+
+#overlay {
+  background: #080705d4;
+}
+#toast {
+  background: #28241cf2;
+}
+.card .art {
+  background: #28251e;
+}

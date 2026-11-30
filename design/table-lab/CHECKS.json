@@ -1,8 +1,8 @@
 {
   "date": "2026-11-30",
   "scope": "Isolated prototype, Edge viewport/touch emulation; not human UX approval",
-  "passed": 24,
-  "total": 24,
+  "passed": 30,
+  "total": 30,
   "results": [
     {
       "name": "layout 320x568",
@@ -98,6 +98,30 @@
     },
     {
       "name": "preview server does not expose game or context files",
+      "status": "pass"
+    },
+    {
+      "name": "physical aspect ratio survives tall screens, atlas, slots and viewer",
+      "status": "pass"
+    },
+    {
+      "name": "inspection shadow changes with angle and has no static focus rectangle",
+      "status": "pass"
+    },
+    {
+      "name": "recipe hints available from table and unknown Atlas card without spending",
+      "status": "pass"
+    },
+    {
+      "name": "world map selection, recipe and explicit confirmation spend once",
+      "status": "pass"
+    },
+    {
+      "name": "map layout and available action on phone and short desktop",
+      "status": "pass"
+    },
+    {
+      "name": "marking a missing world recipe tracks real requirements on table",
       "status": "pass"
     }
   ],

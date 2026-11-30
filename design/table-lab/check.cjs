@@ -380,6 +380,143 @@ async function move(p, from, to) {
     }
     await c.close();
   });
+  await test("physical aspect ratio survives tall screens, atlas, slots and viewer", async () => {
+    for (const [w, h] of [
+      [768, 1366],
+      [1440, 1400],
+      [1920, 1800],
+    ]) {
+      const { p, c } = await setup(w, h);
+      const check = async (selector) => {
+        const sizes = await p
+          .locator(selector)
+          .evaluateAll((nodes) =>
+            nodes.map((e) => ({ w: e.offsetWidth, h: e.offsetHeight })),
+          );
+        assert(sizes.length);
+        for (const r of sizes)
+          assert(
+            Math.abs(r.w / r.h - 930 / 1692) < 0.018,
+            JSON.stringify({ selector, ...r }),
+          );
+      };
+      await check(".hand .card,.source .card");
+      await p.locator('[data-hand="fire"]').click();
+      await p.locator('[data-hand="earth"]').click();
+      await check(".ingredient .card");
+      await p.locator("#nav-atlas").click();
+      await check(".atlas-entry:not(.unknown) .card");
+      await p.locator('[data-atlas-card="fire"]').click();
+      await check(".inspect-stage,.inspect-front .card,.front .card");
+      await c.close();
+    }
+  });
+  await test("inspection shadow changes with angle and has no static focus rectangle", async () => {
+    const { p, c } = await setup();
+    await p.locator("#nav-atlas").click();
+    await p.locator('[data-atlas-card="fire"]').click();
+    await p.locator(".inspect-stage").focus();
+    await p.waitForTimeout(100);
+    const before = await p
+      .locator(".inspect-stage")
+      .evaluate((e) => getComputedStyle(e, "::after").transform);
+    await p.keyboard.press("ArrowRight");
+    await p.keyboard.press("ArrowRight");
+    await p.keyboard.press("ArrowRight");
+    await p.waitForTimeout(650);
+    const after = await p.locator(".inspect-stage").evaluate((e) => ({
+      shadow: getComputedStyle(e, "::after").transform,
+      outline: getComputedStyle(e).outlineStyle,
+    }));
+    assert.notEqual(after.shadow, before);
+    assert.equal(after.outline, "none");
+    await p.screenshot({ path: path.join(dir, "v3-shadow.png") });
+    await c.close();
+  });
+  await test("recipe hints available from table and unknown Atlas card without spending", async () => {
+    const { p, c } = await setup();
+    const before = await p.evaluate(() => TableLab.snapshot().stock);
+    await p.locator("#recipe-tip").click();
+    assert(await p.locator(".hint-verse").isVisible());
+    await p.keyboard.press("Escape");
+    await p.locator("#nav-atlas").click();
+    await p.locator("[data-hint]").first().click();
+    assert(await p.locator(".hint-verse").isVisible());
+    assert.deepEqual(await p.evaluate(() => TableLab.snapshot().stock), before);
+    await c.close();
+  });
+  await test("world map selection, recipe and explicit confirmation spend once", async () => {
+    const { p, c } = await setup();
+    await p.locator("#nav-world").click();
+    assert.equal(await p.locator(".quest-node").count(), 4);
+    assert.equal(await p.locator(".site-recipe .recipe-card").count(), 2);
+    const before = await p.evaluate(() => TableLab.snapshot().stock.fire[0]);
+    await p.locator('[data-world-start="hearth"]').click();
+    assert.equal(
+      await p.evaluate(() => TableLab.snapshot().stock.fire[0]),
+      before,
+    );
+    await p.locator("[data-world-return]").click();
+    assert.equal(
+      await p.evaluate(() => TableLab.snapshot().stock.fire[0]),
+      before,
+    );
+    await p.locator('[data-world-start="hearth"]').click();
+    await p.locator("[data-world-confirm]").click();
+    assert.equal(
+      await p.evaluate(() => TableLab.snapshot().stock.fire[0]),
+      before - 3,
+    );
+    await p.waitForTimeout(4400);
+    const snap = await p.evaluate(() => TableLab.snapshot());
+    assert(snap.worldDone.includes("hearth"));
+    assert.equal(snap.capacity, 16);
+    await p.keyboard.press("Escape");
+    await p.locator("#nav-world").click();
+    await p.locator("[data-site-story]").click();
+    assert.equal(
+      await p.evaluate(() => TableLab.snapshot().stock.fire[0]),
+      before - 3,
+    );
+    await c.close();
+  });
+  await test("map layout and available action on phone and short desktop", async () => {
+    for (const [w, h] of [
+      [320, 568],
+      [390, 706],
+      [1008, 600],
+      [1440, 900],
+    ]) {
+      const { p, c } = await setup(w, h);
+      await p.locator("#nav-world").click();
+      assert(await p.locator(".quest-map").isVisible());
+      const ext = await p
+        .locator(".world-map-panel")
+        .evaluate((e) => ({ width: e.scrollWidth, client: e.clientWidth }));
+      assert(ext.width <= ext.client + 1, JSON.stringify(ext));
+      await p.locator('[data-world-start="hearth"]').scrollIntoViewIfNeeded();
+      assert((await rect(p, '[data-world-start="hearth"]')).hit);
+      await p.screenshot({ path: path.join(dir, `v3-world-${w}.png`) });
+      await c.close();
+    }
+  });
+  await test("marking a missing world recipe tracks real requirements on table", async () => {
+    const { p, c } = await setup();
+    await p.locator('[data-hand="fire"]').click();
+    await p.locator('[data-hand="fire"]').click();
+    await p.locator("#plus").click();
+    await p.locator("#plus").click();
+    await p.locator("#craft").click();
+    await p.waitForTimeout(1400);
+    await p.locator("#nav-world").click();
+    await p.locator("[data-world-goal]").click();
+    assert.equal(
+      await p.evaluate(() => TableLab.snapshot().trackedWorld),
+      "hearth",
+    );
+    assert.match(await p.locator("#goal").innerText(), /Огонь 2\/3/);
+    await c.close();
+  });
   await browser.close();
   const report = {
     date: "2026-11-30",

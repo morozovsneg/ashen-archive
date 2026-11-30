@@ -33,6 +33,82 @@
     mist: "Мир ещё мал. Но у него уже есть то, что скрыто от взгляда.",
     energy: "В пустоте возникло нечто, способное изменить всё остальное.",
   };
+  const hints = {
+    lava: "Подземный жар ищет твёрдую опору.",
+    steam: "Тихая вода меняется от прикосновения жара.",
+    clay: "Твёрдое становится податливым там, где есть влага.",
+    dust: "Порыв поднимает то, по чему ты ходишь.",
+    mist: "Влага ищет место между землёй и небом.",
+    energy: "Пламени нужно то, чем ты дышишь.",
+  };
+  const places = [
+    {
+      id: "hearth",
+      name: "Первый очаг",
+      icon: "fire",
+      art: "fire",
+      cost: [
+        ["fire", 3],
+        ["earth", 3],
+      ],
+      x: 22,
+      y: 76,
+      intro: "Без тепла пустота останется чужой. Дай первому пламени место.",
+      reward: "Склад каждого источника: +4 карты",
+      story:
+        "Пламя больше не висит в пустоте. У него появилось место. Ты садишься рядом — впервые с тех пор, как открыл глаза.",
+    },
+    {
+      id: "bridge",
+      name: "Немой мост",
+      icon: "bridge",
+      art: "mist",
+      cost: [
+        ["clay", 3],
+        ["lava", 2],
+      ],
+      x: 67,
+      y: 57,
+      intro:
+        "Созданный берег заканчивается туманом. Мост позволит продолжить путь.",
+      reward: "Откроется путь к обсерватории",
+      story:
+        "Ты делаешь первый шаг. По ту сторону возникает берег, которому ещё не успели дать имя.",
+    },
+    {
+      id: "tower",
+      name: "Обсерватория",
+      icon: "tower",
+      art: "cloud",
+      cost: [
+        ["energy", 3],
+        ["mist", 2],
+      ],
+      x: 31,
+      y: 30,
+      intro: "Над миром есть место для неба. Найди для него точку опоры.",
+      reward: "Откроется последний участок карты",
+      story:
+        "Вместо воспоминаний на небе загораются новые созвездия. Одно из них похоже на твою ладонь.",
+    },
+    {
+      id: "garden",
+      name: "Сад без имени",
+      icon: "leaf",
+      art: "moss",
+      cost: [
+        ["earth", 4],
+        ["water", 4],
+      ],
+      x: 76,
+      y: 13,
+      intro: "Земля и вода ждут первого зелёного следа.",
+      reward: "Первая карта мира завершена",
+      story:
+        "В пустоте появился сад. Ты не вспоминаешь его название. На этот раз имя придётся придумать самому.",
+    },
+  ];
+  let selectedSite = "hearth";
   const ui = window.ArchiveUI.create({ assets: "../../assets/", cards: names }),
     $ = (s) => document.querySelector(s),
     R = ["I", "II", "III", "IV"];
@@ -73,6 +149,11 @@
       crafted: false,
       warned: false,
       world: false,
+      worldDone: [],
+      worldJob: null,
+      pendingStory: null,
+      trackedWorld: null,
+      capacity: 12,
       recovery: {},
       rescued: false,
     };
@@ -89,6 +170,7 @@
         model.awake.add(id);
       } else if (!model.seen.has(id)) model.stock[id] = [0, 0, 0, 0];
     });
+    selectedSite = "hearth";
     inputs = [null, null];
     batch = 1;
     busy = false;
@@ -134,7 +216,7 @@
     $("#sources").innerHTML = model.sources
       .map(
         (s, i) =>
-          `<div class="source ${s.bank >= 12 ? "full" : ""}" data-source="${i}" aria-label="Источник ${names[s.id]}"><div class="source-visual">${card(s.id, s.q, `data-inspect="${s.id}" data-q="${s.q}"`)}<b class="quantity source-quantity" data-bank="${i}">${s.bank}</b></div><div class="source-progress" aria-label="Прогресс производства"><i data-progress="${i}" style="width:${s.bank >= 12 ? 100 : s.progress * 100}%"></i></div><small data-time="${i}"></small></div>`,
+          `<div class="source ${s.bank >= model.capacity ? "full" : ""}" data-source="${i}" aria-label="Источник ${names[s.id]}"><div class="source-visual">${card(s.id, s.q, `data-inspect="${s.id}" data-q="${s.q}"`)}<b class="quantity source-quantity" data-bank="${i}">${s.bank}</b></div><div class="source-progress" aria-label="Прогресс производства"><i data-progress="${i}" style="width:${s.bank >= model.capacity ? 100 : s.progress * 100}%"></i></div><small data-time="${i}"></small></div>`,
       )
       .join("");
     $("#ingredients").innerHTML = inputs
@@ -199,15 +281,18 @@
         $(`[data-bank="${i}"]`).textContent = s.bank;
         $(`[data-source="${i}"]`).setAttribute(
           "aria-label",
-          `Источник ${names[s.id]}, готово ${s.bank} из 12 карт`,
+          `Источник ${names[s.id]}, готово ${s.bank} из ${model.capacity} карт`,
         );
         $(`[data-progress="${i}"]`).style.width =
-          (s.bank >= 12 ? 100 : s.progress * 100) + "%";
+          (s.bank >= model.capacity ? 100 : s.progress * 100) + "%";
         t.textContent =
-          s.bank >= 12
+          s.bank >= model.capacity
             ? "Полон"
             : Math.max(1, Math.ceil((1 - s.progress) * cycle(s))) + " сек.";
-        $(`[data-source="${i}"]`).classList.toggle("full", s.bank >= 12);
+        $(`[data-source="${i}"]`).classList.toggle(
+          "full",
+          s.bank >= model.capacity,
+        );
       }
     });
     const max = maxBatch();
@@ -237,10 +322,36 @@
         : !model.crafted
           ? "Соедини два разных начала"
           : "Первый круг пройден. Попробуй другую формулу.";
+    const tracked = places.find((p) => p.id === model.trackedWorld);
+    if (tracked)
+      g.textContent =
+        tracked.name +
+        " · " +
+        tracked.cost
+          .map(([id, n]) => `${names[id]} ${qty(id, 0)}/${n}`)
+          .join(" · ");
     g.classList.toggle(
       "finished",
-      model.crafted && model.replaced && model.collected,
+      model.crafted && model.replaced && model.collected && !tracked,
     );
+    document
+      .querySelectorAll(".guided")
+      .forEach((n) => n.classList.remove("guided"));
+    if (!model.collected) $("#collect").classList.add("guided");
+    else if (!model.replaced) {
+      document.querySelector('[data-hand="water"]')?.classList.add("guided");
+      document
+        .querySelectorAll("[data-source]")
+        .forEach((n) => n.classList.add("guided"));
+    } else if (!model.crafted) {
+      if (inputs.every(Boolean)) $("#craft").classList.add("guided");
+      else
+        ["fire", "earth"].forEach((id) =>
+          document
+            .querySelector(`[data-hand="${id}"]`)
+            ?.classList.add("guided"),
+        );
+    }
   }
   function cycle(s) {
     return 4 + s.q * 2;
@@ -396,7 +507,7 @@
     $("#overlay").innerHTML = html;
     $("#overlay").hidden = false;
     modal = true;
-    requestAnimationFrame(() => $("#overlay button")?.focus());
+    $("#overlay button")?.focus({ preventScroll: true });
   }
   function openPanel(title, body, kind = "") {
     viewer = null;
@@ -446,20 +557,75 @@
               0,
               model.stock[id].findLastIndex((n) => n > 0),
             );
-          return `<div class="atlas-entry ${known ? "" : "unknown"}">${known ? card(id, q, `data-atlas-card="${id}" data-q="${q}"`) : '<div class="card back" style="width:100%;position:relative;transform:none" aria-label="Неизвестное начало"></div>'}${known ? `<small>${qty(id, q)}</small>` : ""}</div>`;
+          return `<div class="atlas-entry ${known ? "" : "unknown"}">${known ? card(id, q, `data-atlas-card="${id}" data-q="${q}"`) : `<button class="card back mystery-card" data-hint="${id}" style="width:100%;position:relative;transform:none" aria-label="Подсказка неизвестной формулы"><span>✧</span></button>`}${known ? `<small>${qty(id, q)}</small>` : ""}</div>`;
         })
         .join("")}</div>`,
       "atlas-panel",
     );
     emit("atlas");
   }
+  function recipeHint(id) {
+    if (!id) {
+      const f = formula();
+      id =
+        f?.[2] ||
+        recipes.find(
+          (r) =>
+            !model.seen.has(r[2]) && (!inputs[0] || r.includes(inputs[0].id)),
+        )?.[2] ||
+        "lava";
+    }
+    openPanel(
+      "След на полях",
+      `<p class="hint-verse">${hints[id] || "Два одинаковых начала не всегда рождают новое. Попробуй разные стихии."}</p><div class="panel-actions"><button class="primary" data-close>Попробовать на столе</button></div>`,
+      "hint-panel",
+    );
+    emit("hint", { id });
+  }
   function world() {
+    const site = places.find((p) => p.id === selectedSite) || places[0],
+      index = places.indexOf(site),
+      done = model.worldDone.includes(site.id),
+      unlocked = index === 0 || model.worldDone.includes(places[index - 1].id),
+      running = model.worldJob?.id === site.id;
+    const can =
+      unlocked &&
+      !model.worldJob &&
+      site.cost.every(([id, n]) => qty(id, 0) >= n);
     openPanel(
       "Мир из пустоты",
-      `<div class="world-list"><button class="world-place" data-hearth><span class="place-art"><img src="../../assets/art/fire.webp" alt="" /></span><span>Первый очаг<small>${model.world ? "Создан · прикоснись, чтобы перечитать" : "Создать · 3 Огня I и 3 Земли I"}</small></span></button><div class="world-place"><span class="place-art place-locked"><img src="../../assets/art/mist.webp" alt="" /></span><span>Берег по ту сторону<small>Следующая сцена ещё не спроектирована</small></span></div></div>`,
-      "world-panel",
+      `<div class="world-layout-v3"><section class="quest-map" aria-label="Карта мест"><svg class="quest-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M22 76Q30 62 67 57T31 30Q47 13 76 13"/></svg>${places
+        .map((p, i) => {
+          const finished = model.worldDone.includes(p.id),
+            available = i === 0 || model.worldDone.includes(places[i - 1].id);
+          return `<button class="quest-node ${p.id === site.id ? "selected" : ""} ${available ? "" : "locked"}" data-site="${p.id}" style="--node-x:${p.x}%;--node-y:${p.y}%" aria-pressed="${p.id === site.id}"><span class="node-seal">${ui.icon(finished ? "check" : available ? p.icon : "lock")}</span><strong>${p.name}</strong><small>${finished ? "Создано" : model.worldJob?.id === p.id ? "Создаётся" : available ? "Следующее место" : "Ещё закрыто"}</small></button>`;
+        })
+        .join("")}<p class="map-motto">Мир начинается с твоих рук.</p></section>
+      <section class="site-detail"><img class="site-hero" src="../../assets/art/${site.art}.webp" alt="" /><h3>${site.name}</h3><p class="site-intro">${site.intro}</p>
+      ${unlocked ? `<div class="site-recipe" aria-label="Рецепт создания">${site.cost.map(([id, n]) => `<div class="recipe-card ${qty(id, 0) >= n ? "enough" : "missing"}">${model.seen.has(id) ? card(id, 0, `data-inspect="${id}" data-q="0"`) : `<button class="card back mystery-card" data-hint="${id}" aria-label="Подсказка неизвестного ингредиента">✧</button>`}<span><b>${qty(id, 0)}</b> / ${n}</span></div>`).join('<span class="cost-plus">+</span>')}</div><div class="site-reward">${ui.icon("star")}<span>${site.reward}</span></div>` : `<p class="site-lock">Сначала создай: ${places[Math.max(0, index - 1)].name}</p>`}
+      <div class="site-command">${done ? `<button class="secondary" data-site-story="${site.id}">Прислушаться</button>` : running ? `<button class="primary" disabled>Создаётся…</button><span class="world-countdown">${Math.ceil(model.worldJob.remaining)} сек.</span>` : `<button class="primary" data-world-start="${site.id}" ${can ? "" : "disabled"}>Создать · ${site.name}</button><span class="site-duration">4 сек.</span>`}</div>
+      ${!done && !running && unlocked && !can ? `<button class="text-link" data-world-goal="${site.id}">Отметить цель</button>` : ""}</section></div>`,
+      "world-panel world-map-panel",
     );
-    emit("world");
+    emit("world", { site: site.id });
+  }
+  function siteStory(id) {
+    const site = places.find((p) => p.id === id);
+    openPanel(
+      site.name,
+      `<p class="lore">${site.story}</p><p class="reward-note">${site.reward}</p><div class="panel-actions"><button class="primary" data-close>К столу</button><button class="secondary" data-world-return>Карта мира</button></div>`,
+      "story-panel",
+    );
+    emit("world-story", { id });
+  }
+  function confirmWorld(id) {
+    const site = places.find((p) => p.id === id);
+    if (!site) return;
+    openPanel(
+      "Создать место",
+      `<h3 class="confirm-site-name">${site.name}</h3><div class="site-recipe">${site.cost.map(([id, n]) => `<div class="recipe-card">${card(id, 0)}<span>−${n}</span></div>`).join('<span class="cost-plus">+</span>')}</div><p class="site-confirm-note">Карты спишутся после подтверждения.</p><div class="panel-actions"><button class="secondary" data-world-return>Назад</button><button class="primary" data-world-confirm="${id}">Подтвердить создание</button></div>`,
+      "world-confirm",
+    );
   }
   function settings() {
     openPanel(
@@ -527,8 +693,8 @@
     const r = pointer.el.getBoundingClientRect(),
       g = document.createElement("div");
     g.className = "drag-ghost";
-    g.style.width = r.width + "px";
-    g.style.height = r.height + "px";
+    g.style.width = pointer.el.offsetWidth + "px";
+    g.style.height = pointer.el.offsetHeight + "px";
     g.innerHTML = card(pointer.id, pointer.q);
     document.body.append(g);
     pointer.el.classList.add("drag-origin");
@@ -688,12 +854,16 @@
     c.style.setProperty("--ty", (px - 0.5) * 9 + "deg");
     c.style.setProperty("--tx", (py - 0.5) * -7 + "deg");
     c.style.setProperty("--shine-angle", 105 + px * 55 + "deg");
+    c.style.setProperty("--card-shadow-x", `${(px - 0.5) * -16}px`);
+    c.style.setProperty("--card-shadow-y", `${8 + py * 8}px`);
   });
   document.addEventListener("pointerout", (e) => {
     const c = e.target.closest?.(".card");
     if (c && !c.contains(e.relatedTarget)) {
       c.style.removeProperty("--tx");
       c.style.removeProperty("--ty");
+      c.style.removeProperty("--card-shadow-x");
+      c.style.removeProperty("--card-shadow-y");
     }
   });
   document.addEventListener("contextmenu", (e) => {
@@ -806,7 +976,7 @@
     }
     if (b.hasAttribute("data-export")) {
       const data = {
-        prototype: "table-lab-v2",
+        prototype: "table-lab-v3",
         mode,
         viewport: { width: innerWidth, height: innerHeight },
         events: log,
@@ -885,23 +1055,45 @@
       b.remove();
       return;
     }
-    if (b.hasAttribute("data-hearth")) {
-      if (!model.world) {
-        if (qty("fire", 0) < 3 || qty("earth", 0) < 3) {
-          toast("Нужно3Огня I и3Земли I");
-          return;
-        }
-        model.stock.fire[0] -= 3;
-        model.stock.earth[0] -= 3;
-        model.world = true;
-        checkLast();
-        render();
-        emit("world-create");
+    if (b.dataset.hint) return recipeHint(b.dataset.hint);
+    if (b.id === "recipe-tip") return recipeHint();
+    if (b.dataset.site) {
+      selectedSite = b.dataset.site;
+      if (model.worldDone.includes(selectedSite))
+        return siteStory(selectedSite);
+      return world();
+    }
+    if (b.hasAttribute("data-world-return")) return world();
+    if (b.dataset.worldStart) return confirmWorld(b.dataset.worldStart);
+    if (b.dataset.worldGoal) {
+      model.trackedWorld = b.dataset.worldGoal;
+      emit("world-goal", { id: b.dataset.worldGoal });
+      close();
+      render();
+      toast("Цель отмечена на столе");
+      return;
+    }
+    if (b.dataset.siteStory) return siteStory(b.dataset.siteStory);
+    if (b.dataset.worldConfirm) {
+      const site = places.find((p) => p.id === b.dataset.worldConfirm),
+        i = places.indexOf(site);
+      if (
+        !site ||
+        model.worldJob ||
+        model.worldDone.includes(site.id) ||
+        (i > 0 && !model.worldDone.includes(places[i - 1].id)) ||
+        !site.cost.every(([id, n]) => qty(id, 0) >= n)
+      ) {
+        toast("Недостаточно карт для создания");
+        return;
       }
-      openPanel(
-        "Первый очаг",
-        '<p class="lore">Пламя больше не висит в пустоте. У него появилось место. Ты садишься рядом — впервые с тех пор, как открыл глаза.</p><p class="reward-note">Первое место создано</p><div class="panel-actions"><button class="primary" data-close>Вернуться к столу</button></div>',
-      );
+      for (const [id, n] of site.cost) model.stock[id][0] -= n;
+      model.worldJob = { id: site.id, remaining: 4 };
+      model.trackedWorld = null;
+      emit("world-start", { id: site.id });
+      checkLast();
+      render();
+      return world();
     }
   });
   document.addEventListener("keydown", (e) => {
@@ -974,18 +1166,59 @@
       const rotor = $(".rotor");
       if (rotor)
         rotor.style.transform = `rotateX(${viewer.x}deg) rotateY(${viewer.y}deg)`;
+      const stage = $(".inspect-stage");
+      if (stage) {
+        const a = (viewer.y * Math.PI) / 180,
+          c = Math.abs(Math.cos(a));
+        stage.style.setProperty("--shadow-x", `${Math.sin(a) * 22}px`);
+        stage.style.setProperty("--shadow-y", `${Math.abs(viewer.x) * 0.18}px`);
+        stage.style.setProperty("--shadow-scale", (0.12 + 0.88 * c).toFixed(3));
+        stage.style.setProperty("--shadow-alpha", (0.26 + 0.34 * c).toFixed(3));
+        stage.style.setProperty("--shadow-blur", `${7 + (1 - c) * 5}px`);
+      }
     }
     if (now - lastTick >= 100) {
       const seconds = Math.min(2, (now - lastTick) / 1000);
       lastTick = now;
       for (const s of model.sources) {
-        if (s.bank >= 12) continue;
+        if (s.bank >= model.capacity) continue;
         s.progress += seconds / cycle(s);
-        while (s.progress >= 1 && s.bank < 12) {
+        while (s.progress >= 1 && s.bank < model.capacity) {
           s.progress--;
           s.bank++;
         }
-        if (s.bank >= 12) s.progress = 0;
+        if (s.bank >= model.capacity) s.progress = 0;
+      }
+      if (model.worldJob) {
+        model.worldJob.remaining -= seconds;
+        document
+          .querySelectorAll(".world-countdown")
+          .forEach(
+            (n) =>
+              (n.textContent =
+                Math.max(0, Math.ceil(model.worldJob.remaining)) + " сек."),
+          );
+        if (model.worldJob.remaining <= 0) {
+          const id = model.worldJob.id;
+          model.worldDone.push(id);
+          model.worldJob = null;
+          if (id === "hearth") {
+            model.capacity += 4;
+            model.world = true;
+          }
+          model.pendingStory = id;
+          emit("world-complete", { id });
+        }
+      }
+      if (
+        model.pendingStory &&
+        !busy &&
+        !drag &&
+        (!modal || document.querySelector(".world-map-panel"))
+      ) {
+        const id = model.pendingStory;
+        model.pendingStory = null;
+        siteStory(id);
       }
       for (const id of Object.keys(model.recovery)) {
         model.recovery[id] -= seconds;

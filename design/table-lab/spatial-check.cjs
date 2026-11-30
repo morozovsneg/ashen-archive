@@ -12,7 +12,7 @@ fs.mkdirSync(out, { recursive: true });
     [1440, 900],
   ]) {
     const p = await b.newPage({ viewport: { width: w, height: h } });
-    await p.goto("http://127.0.0.1:18820/design/table-lab/index.html?v=2");
+    await p.goto("http://127.0.0.1:18820/design/table-lab/index.html?v=3");
     await p.evaluate(() => document.fonts.ready);
     const art = async () => {
       await p.locator("img").evaluateAll((imgs) =>
@@ -44,10 +44,10 @@ fs.mkdirSync(out, { recursive: true });
     );
     results.push({ viewport: [w, h], sizes });
     await art();
-    await p.screenshot({ path: `${out}/space-table-${w}.png` });
+    await p.screenshot({ path: `${out}/v3-space-table-${w}.png` });
     await p.locator("#nav-atlas").click();
     await art();
-    await p.screenshot({ path: `${out}/space-atlas-${w}.png` });
+    await p.screenshot({ path: `${out}/v3-space-atlas-${w}.png` });
     await p
       .locator(".atlas-panel")
       .evaluate((e) => (e.scrollTop = e.scrollHeight));
@@ -66,13 +66,13 @@ fs.mkdirSync(out, { recursive: true });
     await p.locator("#nav-atlas").click();
     await p.locator("[data-atlas-card=fire]").click();
     await art();
-    await p.screenshot({ path: `${out}/space-inspect-${w}.png` });
+    await p.screenshot({ path: `${out}/v3-space-inspect-${w}.png` });
     const visual = await p.locator(".inspect-stage").boundingBox();
     if (visual.height < 250) throw Error("Inspector card too small " + w);
     await p.keyboard.press("Escape");
     await p.locator("#nav-world").click();
     await art();
-    await p.screenshot({ path: `${out}/space-world-${w}.png` });
+    await p.screenshot({ path: `${out}/v3-space-world-${w}.png` });
     await p.keyboard.press("Escape");
     const a = await p.locator("[data-hand=water]").boundingBox(),
       z = await p.locator('[data-source="0"]').boundingBox();
@@ -81,7 +81,7 @@ fs.mkdirSync(out, { recursive: true });
     await p.mouse.move(z.x + z.width / 2, z.y + z.height / 2, { steps: 15 });
     await p.mouse.up();
     await art();
-    await p.screenshot({ path: `${out}/space-replace-${w}.png` });
+    await p.screenshot({ path: `${out}/v3-space-replace-${w}.png` });
     if (!(await p.locator(".action-summary .card").count()))
       throw Error("Card-led replacement missing");
     await p.close();
@@ -93,7 +93,7 @@ fs.mkdirSync(out, { recursive: true });
       {
         date: "2026-11-30",
         scope:
-          "v2 spatial review: actual card dimensions, Atlas sticky close, inspector and action card, Edge emulation",
+          "v3 spatial review: actual card dimensions, Atlas sticky close, inspector and action card, Edge emulation",
         results,
       },
       null,

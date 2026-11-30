@@ -15,7 +15,7 @@
       x: 22,
       y: 76,
       intro: "Без тепла пустота останется чужой. Дай первому пламени место.",
-      reward: "Склад каждого источника: +4 карты",
+      reward: "Склад каждого места Кузни: +4 карты",
       story:
         "Пламя больше не висит в пустоте. У него появилось место. Ты садишься рядом — впервые с тех пор, как открыл глаза.",
     },
@@ -197,13 +197,13 @@
     $("#sources").innerHTML = model.sources
       .map(
         (s, i) =>
-          `<div class="source ${s.bank >= sourceCap() ? "full" : ""}" data-source="${i}" aria-label="Источник ${names[s.id]}"><div class="source-visual">${card(s.id, s.q, `data-inspect="${s.id}" data-q="${s.q}"`)}<b class="quantity source-quantity" data-bank="${i}">${s.bank}</b></div><div class="source-progress" aria-label="Прогресс производства"><i data-progress="${i}" style="width:${s.bank >= sourceCap() ? 100 : s.progress * 100}%"></i></div><small data-time="${i}"></small>${s.id === "lava" && model.catalyst?.id === "phoenix" ? `<button class="source-mode ${s.origins ? "active" : ""}" data-source-mode="${i}" aria-label="Выход Лавы: ${s.origins ? "Огонь и Земля" : "Лава"}" title="Изменить выход источника">⇄</button>` : ""}</div>`,
+          `<div class="source ${s.bank >= sourceCap() ? "full" : ""}" data-source="${i}" aria-label="Кузня ${names[s.id]}"><div class="source-visual">${card(s.id, s.q, `data-inspect="${s.id}" data-q="${s.q}"`)}<b class="quantity source-quantity" data-bank="${i}">${s.bank}</b></div><div class="source-progress" aria-label="Прогресс производства"><i data-progress="${i}" style="width:${s.bank >= sourceCap() ? 100 : s.progress * 100}%"></i></div><small data-time="${i}"></small>${s.id === "lava" && model.catalyst?.id === "phoenix" ? `<button class="source-mode ${s.origins ? "active" : ""}" data-source-mode="${i}" aria-label="Выход Лавы: ${s.origins ? "Огонь и Земля" : "Лава"}" title="Изменить выход Кузни">⇄</button>` : ""}</div>`,
       )
       .join("");
     if (model.sources.length < 3)
       $("#sources").insertAdjacentHTML(
         "beforeend",
-        `<button class="source source-vacant ${model.thirdUnlocked ? "" : "locked"}" ${model.thirdUnlocked ? 'data-source="2"' : "data-third-slot"} aria-label="${model.thirdUnlocked ? "Свободный третий источник" : "Третий источник: открой обсерваторию"}"><span>${ui.icon(model.thirdUnlocked ? "plus" : "lock")}</span></button>`,
+        `<button class="source source-vacant ${model.thirdUnlocked ? "" : "locked"}" ${model.thirdUnlocked ? 'data-source="2"' : "data-third-slot"} aria-label="${model.thirdUnlocked ? "Свободное третье место Кузни" : "Третье место Кузни: открой обсерваторию"}"><span>${ui.icon(model.thirdUnlocked ? "plus" : "lock")}</span></button>`,
       );
     $("#catalyst-mount").innerHTML = catalystSeat();
     $("#journal-open").innerHTML = ui.icon("flask");
@@ -229,7 +229,7 @@
           model.q[id] = q;
         }
         const n = qty(id, q);
-        return `<div class="stack ${n === 1 ? "last" : n === 2 ? "low" : ""}" style="--stack:${Math.min(10, n)}"><span class="stock-aura" aria-hidden="true"></span>${card(id, q, `data-hand="${id}" data-q="${q}"`)}<span class="quantity">${n}</span>${!model.awake.has(id) && LabCatalog.elements.includes(id) ? `<button class="moon-awaken" data-awake-open="${id}" data-q="${q}" aria-label="Пробудить ${names[id]}" title="Пробудить источник">${ui.icon("moon")}</button>` : ""}<div class="rank-switch" style="${model.stock[id].filter((n) => n > 0).length === 1 ? "display:none" : ""}" aria-label="Ранг ${names[id]}">${R.map((r, v) => `<button data-rank="${id}" data-q="${v}" aria-label="${names[id]}, ранг ${r}, ${qty(id, v)} карт" aria-pressed="${v === q}" ${qty(id, v) ? "" : "disabled"}>${r}</button>`).join("")}</div></div>`;
+        return `<div class="stack ${n === 1 ? "last" : n === 2 ? "low" : ""}" style="--stack:${Math.min(10, n)}"><span class="stock-aura" aria-hidden="true"></span>${card(id, q, `data-hand="${id}" data-q="${q}"`)}<span class="quantity">${n}</span>${!model.awake.has(id) && LabCatalog.elements.includes(id) ? `<button class="moon-awaken" data-awake-open="${id}" data-q="${q}" aria-label="Пробудить ${names[id]}" title="Пробудить карту для Кузни">${ui.icon("moon")}</button>` : ""}<div class="rank-switch" style="${model.stock[id].filter((n) => n > 0).length === 1 ? "display:none" : ""}" aria-label="Ранг ${names[id]}">${R.map((r, v) => `<button data-rank="${id}" data-q="${v}" aria-label="${names[id]}, ранг ${r}, ${qty(id, v)} карт" aria-pressed="${v === q}" ${qty(id, v) ? "" : "disabled"}>${r}</button>`).join("")}</div></div>`;
       })
       .join("");
     $("#hand-rail").scrollLeft = scroll;
@@ -284,7 +284,7 @@
         $(`[data-bank="${i}"]`).textContent = s.bank;
         $(`[data-source="${i}"]`).setAttribute(
           "aria-label",
-          `Источник ${names[s.id]}, готово ${s.bank} из ${sourceCap()} карт`,
+          `Кузня ${names[s.id]}, готово ${s.bank} из ${sourceCap()} карт`,
         );
         $(`[data-progress="${i}"]`).style.width =
           (s.bank >= sourceCap() ? 100 : s.progress * 100) + "%";
@@ -319,9 +319,9 @@
         : "Неизведанное сочетание · карты будут потрачены";
     const g = $("#goal");
     g.textContent = !model.collected
-      ? "Забери первые карты из источников"
+      ? "Забери первые карты из Кузни"
       : !model.replaced
-        ? "Перетащи Воду из руки на любой источник"
+        ? "Перетащи Воду из руки на любое место Кузни"
         : !model.crafted
           ? "Соедини два разных начала"
           : "Первый круг пройден. Попробуй другую формулу.";
@@ -456,7 +456,7 @@
       can = total >= 4;
     openPanel(
       "Открыть производство",
-      `<div class="action-summary"><div class="action-card">${card(id, q)}</div><div><p>Потратить <b>3 карты</b></p><small>Ещё одна останется в источнике.</small></div></div><div class="panel-actions"><button class="primary" data-awake="${i}" data-id="${id}" data-q="${q}" ${can ? "" : "disabled"}>Открыть · 3 карты</button><button class="secondary" data-close>Вернуться</button></div>${can ? "" : "<p>Нужно всего4карты, включая карту для источника.</p>"}`,
+      `<div class="action-summary"><div class="action-card">${card(id, q)}</div><div><p>Потратить <b>3 карты</b></p><small>Ещё одна останется в Кузне.</small></div></div><div class="panel-actions"><button class="primary" data-awake="${i}" data-id="${id}" data-q="${q}" ${can ? "" : "disabled"}>Открыть · 3 карты</button><button class="secondary" data-close>Вернуться</button></div>${can ? "" : "<p>Нужно всего4карты, включая карту для Кузни.</p>"}`,
     );
   }
   function recoverable() {
@@ -569,10 +569,10 @@
         ${[-1.5, -0.8, 0, 0.8, 1.5].map((d) => `<div class="edge" style="--depth:${d}px"></div>`).join("")}
         <div class="face front">${card(id, q)}</div><div class="face back" aria-label="Чешуйчатая рубашка"></div>
       </div></div><svg class="rotate-cue" viewBox="0 0 110 25" aria-hidden="true"><path d="M7 7C20 25 90 25 103 7M7 7l1 9M7 7l9 1M103 7l-1 9M103 7l-9 1"/></svg></div>
-      <div class="inspect-details">${discovery ? '<span class="discovery-label">Новое начало</span>' : ""}${ranks}
-        <p class="lore">${lore[id]}</p>${LabCatalog.elements.includes(id) || id === "life" ? `<div class="inspect-facts"><span>Цикл ${R[q]} · ${cycle({ q })} сек.</span><span>Склад ${sourceCap()}</span><span>${model.awake.has(id) ? "Источник открыт" : "Источник спит"}</span></div>` : ""}${LabCatalog.creatures.includes(id) ? `<button class="secondary" data-use-catalyst="${id}" data-q="${q}" ${qty(id, q) ? "" : "disabled"}>Помочь мастерской</button>` : ""}
-        <div class="panel-actions">${discovery ? '<button class="primary listen-action" data-listen>Прислушаться</button>' : q < 3 ? `<button class="secondary promote-action" data-promote="${id}" data-q="${q}" ${qty(id, q) >= 4 ? "" : "disabled"}>Повысить до ${R[q + 1]}<small>4 карты ${R[q]}</small></button>` : ""}
-          <button class="primary" data-close>К столу</button></div>
+      <div class="inspect-details">${ranks}
+        <p class="lore">${lore[id]}</p>${LabCatalog.creatures.includes(id) ? `<button class="secondary" data-use-catalyst="${id}" data-q="${q}" ${qty(id, q) ? "" : "disabled"}>Помочь мастерской</button>` : ""}
+        <div class="panel-actions">${discovery ? '<button class="primary listen-action" data-listen>Прислушаться</button>' : q < 3 ? `<button class="secondary promote-action" data-promote="${id}" data-q="${q}" ${qty(id, q) >= 4 ? "" : "disabled"}><span>Повысить до ${R[q + 1]}</span><span class="promotion-price">Стоимость: 4 × ${names[id]} ${R[q]}</span></button>` : ""}
+          <button class="secondary" data-close>К столу</button></div>
       </div></section>`);
     viewer = { id, q, discovery, x: -5, y: -12, tx: -5, ty: -12, point: null };
     emit("inspect", { id, q, discovery });
@@ -686,7 +686,7 @@
     render();
     toast(
       id === "golem"
-        ? "Голем расширил склад источников"
+        ? "Голем расширил склад Кузни"
         : id === "phoenix"
           ? "Феникс открыл разложение Лавы"
           : "Катализатор выбран",
@@ -723,7 +723,7 @@
         const n = g.cards.filter(
           (id) => model.seen.has(id) && (model.records[id] ?? 0) >= atlasRank,
         ).length;
-        return `<section class="album-set" aria-label="${g.name}"><h3>${g.name}</h3><div class="set-row"><div class="set-cards" style="--set-size:${g.cards.length}">${g.cards
+        return `<section class="album-set" aria-label="${g.name}"><h3>${g.name}</h3><div class="set-row"><div class="set-shelf"><div class="set-cards" style="--set-size:${g.cards.length}">${g.cards
           .map((id) => {
             const found = model.seen.has(id),
               q = model.records[id] ?? 0;
@@ -731,7 +731,7 @@
           })
           .join(
             "",
-          )}</div><div class="set-progress">${arc(n, g.cards.length, n === g.cards.length ? "Собрано" : "Открыто")}<small>${atlasRank === 1 ? "Бонус набора" : atlasRank === 3 ? "Особый приём" : R[atlasRank] + " ранг"}</small></div></div></section>`;
+          )}</div><input class="set-scroll" type="range" min="0" max="1000" value="0" step="1" aria-label="Листать набор ${g.name}" /></div><div class="set-progress">${arc(n, g.cards.length, n === g.cards.length ? "Собрано" : "Открыто")}<small>${atlasRank === 1 ? "Бонус набора" : atlasRank === 3 ? "Особый приём" : R[atlasRank] + " ранг"}</small></div></div></section>`;
       })
       .join("");
     openPanel(
@@ -756,6 +756,21 @@
         "Страница",
       ),
     );
+    document.querySelectorAll(".set-shelf").forEach((shelf) => {
+      const rail = shelf.querySelector(".set-cards"),
+        control = shelf.querySelector(".set-scroll");
+      const sync = () => {
+        const max = rail.scrollWidth - rail.clientWidth;
+        control.hidden = max <= 1;
+        control.value = max > 0 ? (rail.scrollLeft / max) * 1000 : 0;
+      };
+      rail.addEventListener("scroll", sync, { passive: true });
+      control.addEventListener("input", () => {
+        rail.scrollLeft =
+          (control.value / 1000) * (rail.scrollWidth - rail.clientWidth);
+      });
+      requestAnimationFrame(sync);
+    });
     emit("atlas", { page: atlasPage, rank: atlasRank });
   }
   function mastery() {
@@ -772,7 +787,7 @@
       ];
     openPanel(
       "Мастерство",
-      `<div class="mastery-preview">${arc(model.xp, l * l * 12, "Опыт")}<strong>Уровень ${l}</strong></div><ol class="milestone-list">${milestones.map((t, i) => `<li class="${l > i ? "reached" : ""}"><span>${i + 1}</span><div><b>${t}</b><small>${i === 0 ? "Каждое открытие остаётся в Атласе" : i === 1 ? "Изготавливай несколько карт за один опыт" : i === 2 ? "Развивай запас источников" : i === 3 ? "Третье место открывает обсерватория" : "Следующая возможность мастерской"}</small></div>${ui.icon(l > i ? "check" : "lock")}</li>`).join("")}</ol><p class="smallprint">Награды ступеней здесь показывают структуру развития. Их окончательная связь с балансом ещё согласуется.</p>`,
+      `<div class="mastery-preview">${arc(model.xp, l * l * 12, "Опыт")}<strong>Уровень ${l}</strong></div><ol class="milestone-list">${milestones.map((t, i) => `<li class="${l > i ? "reached" : ""}"><span>${i + 1}</span><div><b>${t}</b><small>${i === 0 ? "Каждое открытие остаётся в Атласе" : i === 1 ? "Изготавливай несколько карт за один опыт" : i === 2 ? "Развивай запас Кузни" : i === 3 ? "Третье место открывает обсерватория" : "Следующая возможность мастерской"}</small></div>${ui.icon(l > i ? "check" : "lock")}</li>`).join("")}</ol><p class="smallprint">Награды ступеней здесь показывают структуру развития. Их окончательная связь с балансом ещё согласуется.</p>`,
       "mastery-panel",
     );
   }
@@ -874,7 +889,7 @@
   function help() {
     openPanel(
       "Попробуй один круг",
-      `<ol class="help-steps"><li>Забери всё из источников сверху.</li><li>Перетащи Воду на Огонь: изменится производство.</li><li>Нажми Огонь и Землю в руке, затем «Соединить».</li><li>Повращай новую карту и вернись к столу.</li></ol><p>Удержание карты открывает её в Атласе. Ранг выбирается рядом со стопкой. После повышения новый ранг появляется там же.</p><p class="smallprint">А/Б управления переключаются в настройках. Таймеры, цены и восстановление ускорены для проверки; это не экономика следующего релиза.</p><div class="panel-actions"><button class="primary" data-close>Попробовать</button></div>`,
+      `<ol class="help-steps"><li>Забери карты из Кузни сверху.</li><li>Перетащи Воду на Огонь: изменится производство.</li><li>Нажми Огонь и Землю в руке, затем «Соединить».</li><li>Повращай новую карту и вернись к столу.</li></ol><p>Удержание карты открывает её в Атласе. Ранг выбирается рядом со стопкой. После повышения новый ранг появляется там же.</p><p class="smallprint">А/Б управления переключаются в настройках. Таймеры, цены и восстановление ускорены для проверки; это не экономика следующего релиза.</p><div class="panel-actions"><button class="primary" data-close>Попробовать</button></div>`,
     );
   }
   function updateScroll() {
@@ -1180,7 +1195,7 @@
     if (b.dataset.specialization)
       return openPanel(
         b.dataset.specialization,
-        `<p>${b.dataset.specialization === "Существа" ? "Меняют работу источников. Голем и Феникс уже доступны для примерки." : b.dataset.specialization === "Флора" ? "Будут развивать накопление и длительные связи." : "Будут менять свойства сочетаний."}</p><p class="smallprint">Направление показано для проектирования; эффекты этой ветки ещё обсуждаются.</p>`,
+        `<p>${b.dataset.specialization === "Существа" ? "Меняют работу Кузни. Голем и Феникс уже доступны для примерки." : b.dataset.specialization === "Флора" ? "Будут развивать накопление и длительные связи." : "Будут менять свойства сочетаний."}</p><p class="smallprint">Направление показано для проектирования; эффекты этой ветки ещё обсуждаются.</p>`,
       );
     if (b.id === "formula-size") {
       if (b.disabled) return;
@@ -1284,8 +1299,8 @@
       const i = +b.dataset.sourceMode,
         s = model.sources[i];
       openPanel(
-        "Поток источника",
-        `<div class="split-example">${card("lava", s.q)}<span>›</span>${card("fire", s.q)}<span>+</span>${card("earth", s.q)}</div><p>Феникс меняет выход источника. Накопленное сохранится до сбора.</p><div class="panel-actions"><button class="secondary" data-output-mode="lava" data-index="${i}">Лава</button><button class="primary" data-output-mode="origins" data-index="${i}">Огонь и Земля</button></div>`,
+        "Поток Кузни",
+        `<div class="split-example">${card("lava", s.q)}<span>›</span>${card("fire", s.q)}<span>+</span>${card("earth", s.q)}</div><p>Феникс меняет выход Кузни. Накопленное сохранится до сбора.</p><div class="panel-actions"><button class="secondary" data-output-mode="lava" data-index="${i}">Лава</button><button class="primary" data-output-mode="origins" data-index="${i}">Огонь и Земля</button></div>`,
       );
       return;
     }
@@ -1410,7 +1425,7 @@
       close();
       if (i >= 0) return replaceSource(i, id, q);
       render();
-      toast("Источник пробуждён");
+      toast("Карта пробуждена для Кузни");
       return;
     }
     if (b.dataset.inspectRank !== undefined && viewer) {

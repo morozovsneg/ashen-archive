@@ -267,6 +267,9 @@ async function move(p, from, to) {
       "water",
     );
     await p.locator("#settings-open").tap();
+    await p.locator(".tester-controls summary").tap();
+    await p.locator("[data-rich]").tap();
+    await p.locator("#settings-open").tap();
     await p.locator('[data-mode="direction"]').tap();
     await p.locator("[data-close]").tap();
     a = await rect(p, '[data-hand="earth"]');
@@ -310,7 +313,7 @@ async function move(p, from, to) {
     await p.locator('[data-atlas-card="lava"]').click();
     assert(await p.locator(".inspect-stage").isVisible());
     assert((await rect(p, ".inspector")).right <= 320);
-    const x = await rect(p, ".inspector .primary");
+    const x = await rect(p, ".inspector .panel-actions [data-close]");
     assert(x.bottom <= 568 && x.hit, JSON.stringify(x));
     await p.screenshot({ path: path.join(dir, "inspector-320.png") });
     await c.close();

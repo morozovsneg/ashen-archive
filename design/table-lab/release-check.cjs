@@ -106,14 +106,14 @@ async function test(name, f) {
     await p.screenshot({ path: path.join(dir, "release-life-locked.png") });
     await c.close();
   });
-  await test("listen and return share primary emphasis, printed shape matches all layers", async () => {
+  await test("listen has primary emphasis and return is secondary, printed shape matches all layers", async () => {
     const { p, c } = await setup(1509, 1253);
     await p.locator('[data-hand="fire"]').click();
     await p.locator('[data-hand="earth"]').click();
     await p.locator("#craft").click();
     await p.waitForTimeout(1400);
     assert(await p.locator("[data-listen].primary").count());
-    assert(await p.locator(".inspector .primary[data-close]").count());
+    assert(await p.locator(".inspector .secondary[data-close]").count());
     const shapes = await p
       .locator(".front,.face.back,.edge")
       .evaluateAll((es) =>
@@ -158,17 +158,14 @@ async function test(name, f) {
     await p.locator(".tester-controls summary").click();
     await p.locator("[data-debug-low]").click();
     for (const id of ["fire", "earth"]) {
-      const style = await p
-        .locator(`[data-hand="${id}"]`)
-        .evaluate((e) => ({
-          bg: getComputedStyle(e.parentElement.querySelector(".stock-aura"))
-            .backgroundImage,
-          display: getComputedStyle(
-            e.parentElement.querySelector(".stock-aura"),
-          ).display,
-          count: getComputedStyle(e.parentElement.querySelector(".quantity"))
-            .color,
-        }));
+      const style = await p.locator(`[data-hand="${id}"]`).evaluate((e) => ({
+        bg: getComputedStyle(e.parentElement.querySelector(".stock-aura"))
+          .backgroundImage,
+        display: getComputedStyle(e.parentElement.querySelector(".stock-aura"))
+          .display,
+        count: getComputedStyle(e.parentElement.querySelector(".quantity"))
+          .color,
+      }));
       assert.notEqual(style.display, "none");
       assert.match(style.bg, /gradient/);
       assert.equal(style.count, "rgb(241, 238, 229)");

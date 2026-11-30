@@ -1127,14 +1127,6 @@ input {
     font-size: 11px;
   }
 }
-.inspect-facts {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  justify-content: center;
-  color: #aaa18c;
-  font-size: 12px;
-}
 .tracked-quest {
   position: absolute;
   top: 5px;
@@ -1274,4 +1266,398 @@ input {
       10px Root,
       sans-serif;
   }
+}
+
+/* v4.2: card inspection is lore + meaningful action, never a production data sheet. */
+.inspector .promotion-price {
+  display: block;
+  font:
+    500 14px/1.4 var(--ui-font),
+    sans-serif;
+  color: #e4d4a7;
+  margin-top: 7px;
+}
+.inspector .listen-action {
+  background: linear-gradient(120deg, #efd990, #c6a75d);
+  border-color: #f2dda0;
+  color: #211a0a;
+  box-shadow: 0 0 18px #d8bb5833;
+}
+.atlas-panel .arc-progress b,
+.atlas-panel .arc-progress b small {
+  font-family: var(--ui-font), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+.set-cards {
+  scrollbar-color: #e2bd58 #3b3223;
+  scrollbar-width: auto;
+  padding-bottom: 10px;
+}
+.set-cards::-webkit-scrollbar {
+  height: 7px;
+}
+.set-cards::-webkit-scrollbar-track {
+  background: #3b3223;
+  border-radius: 8px;
+}
+.set-cards::-webkit-scrollbar-thumb {
+  background: #e2bd58;
+  border-radius: 8px;
+  border: 1px solid #f0d180;
+}
+/* Three horizontal bands use one physical card dimension on portrait phones. */
+@media (max-width: 700px) and (min-height: 481px) {
+  :root {
+    --table-card-h: min(
+      clamp(86px, calc((100dvh - 245px) / 3), 210px),
+      calc((100vw - 142px) * 1692 / 3534)
+    );
+    --table-card-w: calc(var(--table-card-h) * 930 / 1692);
+  }
+  #table {
+    display: grid;
+    grid-template-rows: calc(var(--table-card-h) + 36px) minmax(0, 1fr) calc(
+        var(--table-card-h) + 44px
+      );
+    padding: 0 12px;
+    gap: 0;
+  }
+  .production {
+    padding: 4px 0;
+    justify-content: center;
+  }
+  .production-plinth {
+    height: 100%;
+    padding: 18px 8px 0;
+    max-width: calc(100% - 86px);
+    margin-right: 86px;
+  }
+  .forge-mark {
+    top: 1px;
+    left: 0;
+    right: 0;
+    width: auto;
+    transform: none;
+    font:
+      12px Book,
+      serif;
+  }
+  .production-plinth .sources {
+    height: auto;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .source {
+    height: auto;
+    width: var(--table-card-w);
+    aspect-ratio: auto;
+  }
+  .source-visual {
+    height: var(--table-card-h);
+    width: var(--table-card-w);
+  }
+  .source .card {
+    height: 100%;
+    width: 100%;
+  }
+  .source-vacant {
+    height: var(--table-card-h);
+    width: var(--table-card-w);
+    flex: none;
+  }
+  .source-progress {
+    margin-top: 3px;
+  }
+  .source small {
+    font-size: 9px;
+    line-height: 12px;
+  }
+  .production > .collect {
+    right: 0;
+    min-width: 78px;
+    max-width: 82px;
+    font-size: 12px;
+    padding: 6px;
+  }
+  .ritual {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding: 3px 0 5px;
+    width: 100%;
+  }
+  .ingredients {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    gap: 12px;
+    flex: none;
+    justify-content: center;
+    align-items: center;
+  }
+  .ingredient {
+    height: var(--table-card-h);
+    width: var(--table-card-w);
+    flex: none;
+    aspect-ratio: 930/1692;
+  }
+  .ingredient .card {
+    width: 100%;
+    height: 100%;
+  }
+  #catalyst-mount {
+    right: 0;
+    top: calc((100% - 66px) / 2);
+    transform: translateY(-50%);
+    height: calc(var(--table-card-h) * 0.85);
+    width: calc(var(--table-card-w) * 0.85);
+  }
+  .catalyst-seat > button:not(.card):not(.remove) {
+    font-size: 9px;
+    gap: 5px;
+  }
+  .catalyst-seat .icon {
+    width: 23px;
+    height: 23px;
+  }
+  .catalyst-seat > button:not(.card):not(.remove) span {
+    display: block;
+  }
+  .craft-bottom {
+    width: 100%;
+    margin: 0;
+  }
+  .recipe-line {
+    margin: 0 0 5px;
+    min-height: 20px;
+  }
+  #recipe-hint {
+    font-size: 16px;
+    margin: 0;
+  }
+  .craft-actions {
+    min-height: 36px;
+  }
+  #craft {
+    min-height: 34px;
+  }
+  .hand {
+    padding: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: 28px var(--table-card-h) 12px;
+  }
+  .hand-heading {
+    margin: 0;
+  }
+  .hand-rail {
+    height: var(--table-card-h);
+    min-height: 0;
+    padding: 0 9px;
+    gap: 18px;
+    align-items: center;
+  }
+  .hand .stack {
+    height: var(--table-card-h);
+    width: var(--table-card-w);
+    min-width: var(--table-card-w);
+    flex: none;
+  }
+  .hand .stack > .card {
+    height: 100%;
+    width: 100%;
+  }
+  .scroll-lane {
+    height: 12px;
+  }
+}
+
+@media (max-width: 700px) and (min-height: 481px) {
+  .production,
+  .ritual,
+  .hand {
+    min-width: 0;
+  }
+}
+@media (max-width: 700px) and (min-height: 481px) {
+  .ritual:has([data-slot="2"]) .ingredients {
+    gap: 3px;
+  }
+  .ritual:has([data-slot="2"]) .ingredient-plus {
+    font-size: 14px;
+  }
+  .ritual:has([data-slot="2"]) #catalyst-mount {
+    height: calc(var(--table-card-h) * 0.7);
+    width: calc(var(--table-card-w) * 0.7);
+  }
+}
+
+.set-shelf {
+  min-width: 0;
+}
+.set-shelf .set-cards {
+  scrollbar-width: none;
+}
+.set-shelf .set-cards::-webkit-scrollbar {
+  display: none;
+}
+.set-scroll {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: ew-resize;
+  accent-color: #e2bd58;
+}
+.set-scroll[hidden] {
+  display: none;
+}
+.set-scroll::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 4px;
+  background: #574627;
+}
+.set-scroll::-webkit-slider-thumb {
+  appearance: none;
+  width: 44px;
+  height: 7px;
+  margin-top: -1px;
+  border: 1px solid #f5d67d;
+  border-radius: 4px;
+  background: #e2bd58;
+  box-shadow: 0 0 7px #d8b64e44;
+}
+.set-scroll::-moz-range-track {
+  height: 5px;
+  background: #574627;
+}
+.set-scroll::-moz-range-thumb {
+  width: 44px;
+  height: 7px;
+  background: #e2bd58;
+  border: 1px solid #f5d67d;
+  border-radius: 4px;
+}
+
+/* Approved PC proportions: forge 0.7X, formula X, hand X. */
+@media (min-width: 1000px) and (min-height: 481px) {
+  :root {
+    --desktop-card-h: clamp(90px, calc((100dvh - 320px) / 2.7), 470px);
+  }
+  #table {
+    grid-template-rows: calc(var(--desktop-card-h) * 0.7 + 72px) minmax(
+        0,
+        1fr
+      ) calc(var(--desktop-card-h) + 44px);
+  }
+  .production-plinth {
+    padding: 25px 18px 0;
+  }
+  .production-plinth .sources {
+    height: auto;
+    align-items: flex-start;
+  }
+  .source {
+    height: auto;
+    width: calc(var(--desktop-card-h) * 0.7 * 930 / 1692);
+    aspect-ratio: auto;
+  }
+  .source-visual {
+    height: calc(var(--desktop-card-h) * 0.7);
+    width: 100%;
+  }
+  .source .card {
+    height: 100%;
+    width: 100%;
+  }
+  .source-vacant {
+    height: calc(var(--desktop-card-h) * 0.7);
+    flex: none;
+  }
+  .ingredients {
+    padding-top: 0;
+  }
+  .ingredient {
+    height: var(--desktop-card-h);
+    width: calc(var(--desktop-card-h) * 930 / 1692);
+    flex: none;
+  }
+  .hand {
+    min-height: 0;
+    display: grid;
+    grid-template-rows: 28px var(--desktop-card-h) 12px;
+  }
+  .hand-rail {
+    height: var(--desktop-card-h);
+    min-height: 0;
+  }
+  .hand .stack {
+    height: var(--desktop-card-h);
+    width: calc(var(--desktop-card-h) * 930 / 1692);
+    flex: none;
+  }
+  .hand .stack > .card {
+    height: 100%;
+    width: 100%;
+  }
+}
+/* An aligned copy of the existing ornament, above the material and below the UI. */
+.workbench {
+  position: relative;
+  isolation: isolate;
+}
+.workbench::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../../assets/table.png") center/cover;
+  mix-blend-mode: screen;
+  opacity: 0.13;
+  mask-image: radial-gradient(ellipse at 50% 50%, transparent 12%, #000 90%);
+  clip-path: inset(var(--header) 0 var(--nav) 0);
+  animation: table-ornament-breathe 11s ease-in-out infinite alternate;
+}
+.ritual-rings {
+  border-color: #cbb57530;
+  box-shadow: 0 0 15px #c5ab5810;
+  animation: ritual-ornament-breathe 13s ease-in-out infinite alternate;
+}
+.ritual-rings:after {
+  border-color: #cbb57525;
+}
+@keyframes table-ornament-breathe {
+  from {
+    opacity: 0.11;
+  }
+  to {
+    opacity: 0.18;
+  }
+}
+@keyframes ritual-ornament-breathe {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workbench::before,
+  .ritual-rings {
+    animation: none;
+  }
+}
+@media (min-width:1000px) and (min-height:481px) { .hand { padding:0;gap:0; } .hand-rail { padding-block:0;align-items:center; } .scroll-lane { height:12px; } }
+@media (min-width:1000px) and (min-height:481px) { .ingredient { max-height:none; } }
+
+@media (min-width:1000px) and (min-height:481px) {
+ .production-plinth { display:grid;grid-template-rows:18px auto;gap:4px;height:auto;padding:6px 18px 4px; }
+ .production-plinth .forge-mark { position:static;transform:none;line-height:18px; }
+ .production-plinth .sources { grid-row:2; }
 }

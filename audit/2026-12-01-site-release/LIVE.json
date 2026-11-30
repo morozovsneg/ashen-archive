@@ -1,0 +1,15 @@
+{
+  "version": "5.3",
+  "measuredAtUTC": "2026-11-30T21:21:49.009Z",
+  "homepage": "https://morozovsneg.github.io/ashen-archive/",
+  "game": "https://morozovsneg.github.io/ashen-archive/game.html?v=5.3",
+  "checks": [
+    "new compact homepage is live",
+    "interactive formula",
+    "main CTA launches new55-card game",
+    "craft persists through reload",
+    "no false save warning",
+    "isolated E4 profile migrates and original remains byte-exact"
+  ],
+  "errors": []
+}

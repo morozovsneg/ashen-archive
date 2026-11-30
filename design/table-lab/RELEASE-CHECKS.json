@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-30",
+  "scope": "v4 release-preview surfaces, not final economy or human UX approval",
+  "passed": 18,
+  "total": 18,
+  "results": [
+    {
+      "name": "annotated viewport 1509x1253",
+      "status": "pass"
+    },
+    {
+      "name": "annotated viewport 1108x1253",
+      "status": "pass"
+    },
+    {
+      "name": "annotated viewport 963x1253",
+      "status": "pass"
+    },
+    {
+      "name": "annotated viewport 845x1253",
+      "status": "pass"
+    },
+    {
+      "name": "annotated viewport 605x1253",
+      "status": "pass"
+    },
+    {
+      "name": "annotated viewport 1718x1253",
+      "status": "pass"
+    },
+    {
+      "name": "annotated viewport 1307x1253",
+      "status": "pass"
+    },
+    {
+      "name": "annotated viewport 320x568",
+      "status": "pass"
+    },
+    {
+      "name": "annotated viewport 390x706",
+      "status": "pass"
+    },
+    {
+      "name": "atlas sets4/6/6, arc progress, once-only hint coach and Life page",
+      "status": "pass"
+    },
+    {
+      "name": "listen and return share primary emphasis, printed shape matches all layers",
+      "status": "pass"
+    },
+    {
+      "name": "low stock uses amber/red background halos, counts stay white",
+      "status": "pass"
+    },
+    {
+      "name": "all25 cards, third source and three-ingredient Life formula",
+      "status": "pass"
+    },
+    {
+      "name": "catalyst reserves card, adds warehouse capacity and returns on removal",
+      "status": "pass"
+    },
+    {
+      "name": "Phoenix source mode produces Fire and Earth with independent cargo",
+      "status": "pass"
+    },
+    {
+      "name": "chapter pagination has next/previous without losing the first chapter",
+      "status": "pass"
+    },
+    {
+      "name": "late economy sells physical cards, contracts pay gold, no card buying",
+      "status": "pass"
+    },
+    {
+      "name": "journal repeats real formula; UI font changes",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

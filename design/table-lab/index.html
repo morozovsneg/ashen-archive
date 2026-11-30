@@ -9,7 +9,9 @@
     <meta name="theme-color" content="#10150f" />
     <title>Пепельный архив · пробный стол</title>
     <link rel="stylesheet" href="table.css" />
+    <link rel="stylesheet" href="release.css" />
     <script defer src="../../ui/kit.js"></script>
+    <script defer src="catalog.js"></script>
     <script defer src="table.js"></script>
   </head>
   <body>
@@ -38,7 +40,16 @@
       </header>
       <main id="table">
         <section class="production" aria-label="Источники карт">
-          <div id="sources" class="sources"></div>
+          <div class="production-plinth">
+            <span class="forge-mark" title="Источники карт"
+              ><svg viewBox="0 0 48 48" aria-hidden="true">
+                <path
+                  d="M5 17h38l-7 10H26v7h8v5H14v-5h8v-7H11zM13 17V9h15v8"
+                /></svg
+              ><small>Источники</small></span
+            >
+            <div id="sources" class="sources"></div>
+          </div>
           <button id="collect" class="collect" disabled>
             <span>Забрать всё</span><b id="ready-total">0</b>
           </button>
@@ -46,7 +57,14 @@
         <section class="ritual" aria-label="Соединение карт">
           <div class="ritual-rings" aria-hidden="true"></div>
           <p id="goal" class="goal" role="status"></p>
+          <button
+            id="tracked-quest"
+            class="tracked-quest"
+            hidden
+            aria-label="Открыть отмеченную цель"
+          ></button>
           <div id="ingredients" class="ingredients"></div>
+          <div id="catalyst-mount"></div>
           <div class="craft-bottom">
             <div class="recipe-line">
               <p id="recipe-hint">Здесь встречаются начала.</p>
@@ -60,6 +78,13 @@
             </div>
             <div class="craft-actions">
               <button id="craft" class="primary" disabled>Соединить</button>
+              <button
+                id="formula-size"
+                class="formula-size"
+                aria-label="Количество ингредиентов"
+              >
+                2 карты
+              </button>
               <div class="stepper">
                 <button id="minus" aria-label="На одну карту меньше">−</button
                 ><output id="batch">1</output
@@ -72,7 +97,14 @@
         <section class="hand" aria-label="Твои карты">
           <div class="hand-heading">
             <h1>Твои карты</h1>
-            <span id="hand-instruction"
+            <button
+              id="journal-open"
+              class="text-button"
+              aria-label="Журнал опытов"
+              title="Журнал опытов"
+            >
+              ⚗</button
+            ><span id="hand-instruction"
               >Перетащи карту на стол или к источнику</span
             ><button
               id="help"
@@ -98,7 +130,7 @@
             aria-valuemax="100"
             aria-valuenow="0"
           >
-            <i id="scroll-thumb"></i><span>Листать карты</span>
+            <i id="scroll-thumb"></i>
           </div>
         </section>
       </main>
@@ -106,6 +138,7 @@
         <button class="active" id="nav-table"><span>⌂</span>Стол</button
         ><button id="nav-atlas"><span>▥</span>Атлас</button
         ><button id="nav-world"><span>◇</span>Мир</button
+        ><button id="nav-business" hidden><span>◇</span>Дела</button
         ><span class="lab-note">Макет взаимодействий · темп ускорен</span>
       </nav>
     </div>

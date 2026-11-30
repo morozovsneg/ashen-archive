@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-30",
+  "scope": "Edge viewport screenshots captured; selected screens visually inspected; not physical phone",
+  "checks": [
+    {
+      "viewport": [
+        1718,
+        1253
+      ],
+      "screens": 7
+    },
+    {
+      "viewport": [
+        605,
+        1253
+      ],
+      "screens": 7
+    },
+    {
+      "viewport": [
+        845,
+        1253
+      ],
+      "screens": 7
+    },
+    {
+      "viewport": [
+        390,
+        706
+      ],
+      "screens": 7
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "screens": 7
+    }
+  ]
+}

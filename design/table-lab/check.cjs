@@ -303,8 +303,9 @@ async function move(p, from, to) {
   await test("rich state, settings and inspector fit320px with accessible actions", async () => {
     const { p, c } = await setup(320, 568);
     await p.locator("#settings-open").click();
+    await p.locator(".tester-controls summary").click();
     await p.locator("[data-rich]").click();
-    assert.equal((await p.evaluate(() => TableLab.snapshot())).seen.length, 10);
+    assert.equal((await p.evaluate(() => TableLab.snapshot())).seen.length, 25);
     await p.locator("#nav-atlas").click();
     await p.locator('[data-atlas-card="lava"]').click();
     assert(await p.locator(".inspect-stage").isVisible());
@@ -320,6 +321,7 @@ async function move(p, from, to) {
     await p.locator('[data-hand="earth"]').click();
     await p.locator("#craft").click();
     await p.locator("#settings-open").click();
+    await p.locator(".tester-controls summary").click();
     await p.locator("[data-reset]").click();
     await p.waitForTimeout(1400);
     const s = await p.evaluate(() => TableLab.snapshot());

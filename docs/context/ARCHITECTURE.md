@@ -34,3 +34,11 @@ design/table-lab/index.html + table.css/table.js используют ui/kit.js 
 serve.py отдаёт только макет/kit/assets, loopback18820; --lan только для явного локального теста.
 check.cjs — Edge viewport/touch-регрессии, CHECKS.json — компактный отчёт; evidence/ игнорируется.
 Пять вкладок E4 в этом макете не воспроизводятся. README.md перечисляет условные правила/значения.
+
+## Макет table-lab v4 (изолирован)
+
+index.html → catalog.js (25статических типов/рецепты/черновой лор) → table.js (состояние
+только в памяти, рендер/жесты/сценарии), table.css + release.css (геометрияv4/адаптивность).
+Общая отрисовка ui/kit.js, существующие assets; engine/storage не импортируются.
+serve.py ограничивает выдачу макетом/kit/assets. check.cjs — базовые сценарии,
+release-check.cjs —18группv4; review-release.cjs — снимки, сам по себе не визуальная приёмка.

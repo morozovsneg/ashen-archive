@@ -134,7 +134,7 @@
     $("#sources").innerHTML = model.sources
       .map(
         (s, i) =>
-          `<div class="source ${s.bank >= 12 ? "full" : ""}" data-source="${i}" aria-label="Источник ${names[s.id]}">${card(s.id, s.q, `data-inspect="${s.id}" data-q="${s.q}"`)}<div class="source-info"><b data-bank="${i}">${s.bank} / 12</b><div class="source-progress" aria-label="Прогресс производства"><i data-progress="${i}" style="width:${s.bank >= 12 ? 100 : s.progress * 100}%"></i></div><small data-time="${i}"></small></div></div>`,
+          `<div class="source ${s.bank >= 12 ? "full" : ""}" data-source="${i}" aria-label="Источник ${names[s.id]}"><div class="source-visual">${card(s.id, s.q, `data-inspect="${s.id}" data-q="${s.q}"`)}<b class="quantity source-quantity" data-bank="${i}">${s.bank}</b></div><div class="source-progress" aria-label="Прогресс производства"><i data-progress="${i}" style="width:${s.bank >= 12 ? 100 : s.progress * 100}%"></i></div><small data-time="${i}"></small></div>`,
       )
       .join("");
     $("#ingredients").innerHTML = inputs
@@ -192,15 +192,20 @@
     const n = pending();
     $("#collect").disabled = n === 0 || busy;
     $("#ready-total").textContent = n;
+    $("#collect").setAttribute("aria-label", `Забрать все готовые карты: ${n}`);
     model.sources.forEach((s, i) => {
       const t = $(`[data-time="${i}"]`);
       if (t) {
-        $(`[data-bank="${i}"]`).textContent = `${s.bank} / 12`;
+        $(`[data-bank="${i}"]`).textContent = s.bank;
+        $(`[data-source="${i}"]`).setAttribute(
+          "aria-label",
+          `Источник ${names[s.id]}, готово ${s.bank} из 12 карт`,
+        );
         $(`[data-progress="${i}"]`).style.width =
           (s.bank >= 12 ? 100 : s.progress * 100) + "%";
         t.textContent =
           s.bank >= 12
-            ? "Склад полон"
+            ? "Полон"
             : Math.max(1, Math.ceil((1 - s.progress) * cycle(s))) + " сек.";
         $(`[data-source="${i}"]`).classList.toggle("full", s.bank >= 12);
       }
@@ -298,7 +303,7 @@
     if (old.bank > 0 && !model.warned && !confirmed) {
       openPanel(
         "Сначала забери карты",
-        `<p>В этом источнике осталось <b>${old.bank} карт</b>. При замене они исчезнут. Это предупреждение появится один раз.</p><div class="panel-actions"><button class="primary" data-collect-replace="${i}" data-id="${id}" data-q="${q}">Собрать всё и заменить</button><button class="secondary" data-force-replace="${i}" data-id="${id}" data-q="${q}">Заменить с потерей</button></div>`,
+        `<div class="action-summary"><div class="action-card">${card(old.id, old.q)}<span class="quantity">${old.bank}</span></div><div><p><b class="loss-count">При замене карты пропадут.</b></p><small>Предупредим только в первый раз.</small></div></div><div class="panel-actions"><button class="primary" data-collect-replace="${i}" data-id="${id}" data-q="${q}">Собрать всё и заменить</button><button class="secondary" data-force-replace="${i}" data-id="${id}" data-q="${q}">Заменить с потерей</button></div>`,
       );
       return;
     }
@@ -317,7 +322,7 @@
       can = total >= 4;
     openPanel(
       "Открыть производство",
-      `<p>${names[id]}: потратить <b>3 карты</b>. Ещё одна карта займёт источник и будет недоступна для расходования.</p><p class="smallprint">В макете любыми рангами. Это пример цены, не финальный баланс.</p><div class="panel-actions"><button class="primary" data-awake="${i}" data-id="${id}" data-q="${q}" ${can ? "" : "disabled"}>Открыть · 3 карты</button><button class="secondary" data-close>Вернуться</button></div>${can ? "" : "<p>Нужно всего4карты, включая карту для источника.</p>"}`,
+      `<div class="action-summary"><div class="action-card">${card(id, q)}</div><div><p>Потратить <b>3 карты</b></p><small>Ещё одна останется в источнике.</small></div></div><div class="panel-actions"><button class="primary" data-awake="${i}" data-id="${id}" data-q="${q}" ${can ? "" : "disabled"}>Открыть · 3 карты</button><button class="secondary" data-close>Вернуться</button></div>${can ? "" : "<p>Нужно всего4карты, включая карту для источника.</p>"}`,
     );
   }
   function recoverable() {
@@ -393,10 +398,10 @@
     modal = true;
     requestAnimationFrame(() => $("#overlay button")?.focus());
   }
-  function openPanel(title, body) {
+  function openPanel(title, body, kind = "") {
     viewer = null;
     openHTML(
-      `<section class="panel" role="dialog" aria-modal="true" aria-label="${title}"><button class="close" data-close aria-label="Закрыть">×</button><h2>${title}</h2>${body}</section>`,
+      `<section class="panel ${kind}" role="dialog" aria-modal="true" aria-label="${title}"><header class="panel-header"><h2>${title}</h2>${kind === "atlas-panel" ? `<span class="collection-count">${model.seen.size} / 10</span>` : ""}<button class="close" data-close aria-label="Закрыть">×</button></header>${body}</section>`,
     );
   }
   function close() {
@@ -413,18 +418,28 @@
     const known = model.stock[id].map(
       (n, i) => n > 0 || model.sources.some((s) => s.id === id && s.q === i),
     );
-    openHTML(
-      `<section class="panel inspector" role="dialog" aria-modal="true" aria-label="${names[id]}"><button class="close" data-close aria-label="Вернуться к столу">×</button><h2>${discovery ? "Новое начало · " : ""}${names[id]}</h2><div class="inspect-stage" tabindex="0" aria-label="Вращай карту пальцем, мышью или стрелками клавиатуры"><div class="rotor rank-${q}">${[-1.5, -0.8, 0, 0.8, 1.5].map((d) => `<div class="edge" style="--depth:${d}px"></div>`).join("")}<div class="face front">${card(id, q)}</div><div class="face back" aria-label="Чешуйчатая рубашка"></div></div></div><svg class="rotate-cue" viewBox="0 0 110 25" aria-hidden="true"><path d="M7 7C20 25 90 25 103 7M7 7l1 9M7 7l9 1M103 7l-1 9M103 7l-9 1"/></svg><div class="inspect-ranks">${R.map((r, v) => `<button data-inspect-rank="${v}" aria-label="Ранг ${r}" class="${v === q ? "active" : ""}" ${known[v] ? "" : "disabled"}>${r}</button>`).join("")}</div><p class="lore">${lore[id]}</p>${discovery ? '<div class="reward-note">Открытие осталось в Атласе</div>' : ""}<div class="panel-actions">${discovery ? '<button class="secondary" data-listen>Прислушаться</button>' : q < 3 ? `<button class="secondary" data-promote="${id}" data-q="${q}" ${qty(id, q) >= 4 ? "" : "disabled"}>Повысить до ${R[q + 1]} · 4 карты ${R[q]}</button>` : ""}<button class="primary" data-close>Вернуться к столу</button></div></section>`,
-    );
+    const ranks =
+      known.filter(Boolean).length > 1
+        ? `<div class="inspect-ranks">${R.map((r, v) => `<button data-inspect-rank="${v}" aria-label="Ранг ${r}" class="${v === q ? "active" : ""}" ${known[v] ? "" : "disabled"}>${r}</button>`).join("")}</div>`
+        : "";
+    openHTML(`<section class="panel inspector" role="dialog" aria-modal="true" aria-label="${names[id]}">
+      <button class="close" data-close aria-label="Вернуться к столу">×</button>
+      <div class="inspect-visual"><div class="inspect-stage" tabindex="0" aria-label="Вращай карту пальцем, мышью или стрелками клавиатуры"><div class="rotor rank-${q}">
+        ${[-1.5, -0.8, 0, 0.8, 1.5].map((d) => `<div class="edge" style="--depth:${d}px"></div>`).join("")}
+        <div class="face front">${card(id, q)}</div><div class="face back" aria-label="Чешуйчатая рубашка"></div>
+      </div></div><svg class="rotate-cue" viewBox="0 0 110 25" aria-hidden="true"><path d="M7 7C20 25 90 25 103 7M7 7l1 9M7 7l9 1M103 7l-1 9M103 7l-9 1"/></svg></div>
+      <div class="inspect-details">${discovery ? '<span class="discovery-label">Новое начало</span>' : ""}${ranks}
+        <p class="lore">${lore[id]}</p>
+        <div class="panel-actions">${discovery ? '<button class="secondary" data-listen>Прислушаться</button>' : q < 3 ? `<button class="secondary promote-action" data-promote="${id}" data-q="${q}" ${qty(id, q) >= 4 ? "" : "disabled"}>Повысить до ${R[q + 1]}<small>4 карты ${R[q]}</small></button>` : ""}
+          <button class="primary" data-close>К столу</button></div>
+      </div></section>`);
     viewer = { id, q, discovery, x: -5, y: -12, tx: -5, ty: -12, point: null };
     emit("inspect", { id, q, discovery });
   }
   function atlas() {
     openPanel(
       "Атлас",
-      `<p class="smallprint">${model.seen.size} из10начал. Нажми карту: осмотр и повышение за4карты одного ранга. Цена в макете условная.</p><div class="atlas-grid">${Object.keys(
-        names,
-      )
+      `<div class="atlas-grid">${Object.keys(names)
         .map((id) => {
           const known = model.seen.has(id),
             q = Math.max(
@@ -434,13 +449,15 @@
           return `<div class="atlas-entry ${known ? "" : "unknown"}">${known ? card(id, q, `data-atlas-card="${id}" data-q="${q}"`) : '<div class="card back" style="width:100%;position:relative;transform:none" aria-label="Неизвестное начало"></div>'}${known ? `<small>${qty(id, q)}</small>` : ""}</div>`;
         })
         .join("")}</div>`,
+      "atlas-panel",
     );
     emit("atlas");
   }
   function world() {
     openPanel(
       "Мир из пустоты",
-      `<p>Пока ты соединяешь начала, вокруг появляется место для жизни.</p><div class="world-list"><button class="world-place" data-hearth>${ui.icon(model.world ? "check" : "fire")}<span>Первый очаг<small>${model.world ? "Создан · прикоснись, чтобы перечитать" : "Создать · 3 Огня I и 3 Земли I"}</small></span></button><div class="world-place">${ui.icon("bridge")}<span>Берег по ту сторону<small>Следующая сцена ещё не спроектирована</small></span></div></div><p class="smallprint">Это образец связи карт и мира, не готовая сюжетная глава.</p>`,
+      `<div class="world-list"><button class="world-place" data-hearth><span class="place-art"><img src="../../assets/art/fire.webp" alt="" /></span><span>Первый очаг<small>${model.world ? "Создан · прикоснись, чтобы перечитать" : "Создать · 3 Огня I и 3 Земли I"}</small></span></button><div class="world-place"><span class="place-art place-locked"><img src="../../assets/art/mist.webp" alt="" /></span><span>Берег по ту сторону<small>Следующая сцена ещё не спроектирована</small></span></div></div>`,
+      "world-panel",
     );
     emit("world");
   }
@@ -454,7 +471,7 @@
   function help() {
     openPanel(
       "Попробуй один круг",
-      `<ol class="help-steps"><li>Забери всё из источников сверху.</li><li>Перетащи Воду на Огонь: изменится производство.</li><li>Нажми Огонь и Землю в руке, затем «Соединить».</li><li>Повращай новую карту и вернись к столу.</li></ol><p>Удержание карты открывает её в Атласе. Ранг выбирается под стопкой. После повышения новый ранг появляется там же.</p><p class="smallprint">А/Б управления переключаются в настройках. Таймеры, цены и восстановление ускорены для проверки; это не экономика следующего релиза.</p><div class="panel-actions"><button class="primary" data-close>Попробовать</button></div>`,
+      `<ol class="help-steps"><li>Забери всё из источников сверху.</li><li>Перетащи Воду на Огонь: изменится производство.</li><li>Нажми Огонь и Землю в руке, затем «Соединить».</li><li>Повращай новую карту и вернись к столу.</li></ol><p>Удержание карты открывает её в Атласе. Ранг выбирается рядом со стопкой. После повышения новый ранг появляется там же.</p><p class="smallprint">А/Б управления переключаются в настройках. Таймеры, цены и восстановление ускорены для проверки; это не экономика следующего релиза.</p><div class="panel-actions"><button class="primary" data-close>Попробовать</button></div>`,
     );
   }
   function updateScroll() {
@@ -789,7 +806,7 @@
     }
     if (b.hasAttribute("data-export")) {
       const data = {
-        prototype: "table-lab-v1",
+        prototype: "table-lab-v2",
         mode,
         viewport: { width: innerWidth, height: innerHeight },
         events: log,

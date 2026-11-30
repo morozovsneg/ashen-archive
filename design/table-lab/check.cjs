@@ -64,6 +64,7 @@ async function move(p, from, to) {
     [320, 568],
     [360, 640],
     [390, 844],
+    [390, 706],
     [430, 740],
     [768, 1024],
     [1008, 600],
@@ -96,6 +97,16 @@ async function move(p, from, to) {
           s + JSON.stringify(r),
         );
       }
+      const sourceCard = await rect(p, ".source .card");
+      assert(
+        sourceCard.w >= 25 && sourceCard.h >= 45,
+        "Actual source card must render: " + JSON.stringify(sourceCard),
+      );
+      const slot = await rect(p, ".ingredient");
+      assert(
+        slot.h >= 75 && slot.h / slot.w > 1.7 && slot.h / slot.w < 1.9,
+        "Keep the card texture ratio",
+      );
       await p.screenshot({ path: path.join(dir, `table-${w}-${h}.png`) });
       await c.close();
     });
@@ -258,7 +269,7 @@ async function move(p, from, to) {
     await p.locator("#settings-open").tap();
     await p.locator('[data-mode="direction"]').tap();
     await p.locator("[data-close]").tap();
-    a = await rect(p, '[data-hand="water"]');
+    a = await rect(p, '[data-hand="earth"]');
     await touch("touchStart", a.x + a.w * 0.7, a.y + a.h * 0.5);
     await touch("touchMove", a.x + a.w * 0.7 - 12, a.y + a.h * 0.5);
     await touch("touchMove", a.x + a.w * 0.7 - 90, a.y + a.h * 0.5);

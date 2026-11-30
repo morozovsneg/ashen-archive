@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-30",
+  "scope": "v2 spatial review: actual card dimensions, Atlas sticky close, inspector and action card, Edge emulation",
+  "results": [
+    {
+      "viewport": [
+        390,
+        706
+      ],
+      "sizes": {
+        ".source .card": {
+          "width": 47.171875,
+          "height": 85.8125
+        },
+        ".ingredient": {
+          "width": 80.890625,
+          "height": 147.1875
+        },
+        ".hand .card": {
+          "width": 89.015625,
+          "height": 161.96875
+        }
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "sizes": {
+        ".source .card": {
+          "width": 31.875,
+          "height": 57.984375
+        },
+        ".ingredient": {
+          "width": 49.796875,
+          "height": 90.609375
+        },
+        ".hand .card": {
+          "width": 70.890625,
+          "height": 129
+        }
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "sizes": {
+        ".source .card": {
+          "width": 67.046875,
+          "height": 121.96875
+        },
+        ".ingredient": {
+          "width": 100.40625,
+          "height": 182.6875
+        },
+        ".hand .card": {
+          "width": 125.84375,
+          "height": 229
+        }
+      }
+    }
+  ]
+}

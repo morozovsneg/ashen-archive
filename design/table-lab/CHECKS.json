@@ -1,8 +1,8 @@
 {
   "date": "2026-11-30",
   "scope": "Isolated prototype, Edge viewport/touch emulation; not human UX approval",
-  "passed": 23,
-  "total": 23,
+  "passed": 24,
+  "total": 24,
   "results": [
     {
       "name": "layout 320x568",
@@ -14,6 +14,10 @@
     },
     {
       "name": "layout 390x844",
+      "status": "pass"
+    },
+    {
+      "name": "layout 390x706",
       "status": "pass"
     },
     {

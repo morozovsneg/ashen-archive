@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-30",
+  "scope": "Current game and landing; not historical snapshots",
+  "counts": {
+    "cards": 25,
+    "cardLore": 25,
+    "hints": 21,
+    "sites": 4,
+    "memories": 9,
+    "quests": 13,
+    "levels": 12
+  },
+  "sources": [
+    {
+      "file": "content.js",
+      "sha256": "004daae065607ae68ca643f28784136a2b4ac0ec8071d5ba833f5fffabb21c51"
+    },
+    {
+      "file": "engine.js",
+      "sha256": "284d8770b1591c2f64425d6205e449dff2a8bcd39b2ecf76183a9c7f59e91850"
+    },
+    {
+      "file": "client.js",
+      "sha256": "ee057a9726025f1e70b99cff75ae310e7523d39d6c495d19da846804e6b776ce"
+    },
+    {
+      "file": "website.js",
+      "sha256": "1a7bb328f4bf04a647e33ef6eb4ade7b0729dc8ea892110383cf754886954498"
+    },
+    {
+      "file": "index.html",
+      "sha256": "d62365e09e22790f43220c0eb334054f03a2b7185098895e772f2295daa3631c"
+    }
+  ]
+}

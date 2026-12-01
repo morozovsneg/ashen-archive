@@ -1,0 +1,16 @@
+{
+  "hash": "6dd0d0fc49b7",
+  "files": 91,
+  "passed": [
+    "asset IDs/path validation",
+    "missing asset fails closed",
+    "subdirectory hosting",
+    "craft/discovery",
+    "keyboard forge placement",
+    "Life artwork decode",
+    "world artwork decode",
+    "no JS or HTTP errors",
+    "packaged public homepage → game → save/reload"
+  ],
+  "productionReady": true
+}

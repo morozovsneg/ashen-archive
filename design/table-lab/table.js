@@ -55,7 +55,7 @@
       8: drag ? '[data-source="0"]' : '[data-hand="fire"]',
       9: drag ? '[data-source="1"]' : '[data-hand="earth"]',
       10: "#progress-open,#nav-atlas",
-      11: ".atlas-panel-v2",
+      11: ".atlas-panel-v2 [data-close]",
       12: "#collect",
     };
     return !!target.closest?.(selectors[st] || "[data-coach-next]");
@@ -111,6 +111,31 @@
     },
     true,
   );
+  for (const name of ["wheel", "touchmove"])
+    document.addEventListener(
+      name,
+      (e) => {
+        if (tutorialActive() && model.tutorial.step === 11) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+      },
+      { capture: true, passive: false },
+    );
+  document.addEventListener(
+    "keydown",
+    (e) => {
+      if (
+        tutorialActive() &&
+        model.tutorial.step === 11 &&
+        ["PageDown", "PageUp", "Home", "End", "ArrowDown", "ArrowUp"].includes(
+          e.key,
+        )
+      )
+        e.preventDefault();
+    },
+    true,
+  );
   let lastCoachStep = -1;
   let coachBox = null,
     coachRing = null;
@@ -118,6 +143,10 @@
     coachBox?.remove();
     coachRing?.remove();
     coachBox = coachRing = null;
+    document.body.classList.toggle(
+      "tutorial-atlas",
+      tutorialActive() && model.tutorial.step === 11,
+    );
     if (!tutorialActive()) return;
     const st = model.tutorial.step;
     const entries = [
@@ -130,22 +159,19 @@
         drag ? '[data-slot="0"]' : '[data-hand="fire"]',
         drag
           ? "Положи Огонь в подсвеченное место."
-          : "Возьми Огонь и перетащи его на стол. На клавиатуре: Enter.",
+          : "Возьми Огонь и перетащи его на стол.",
       ],
-      [
-        '[data-hand="earth"]',
-        "Землю можно добавить двойным нажатием. На клавиатуре достаточно Enter.",
-      ],
-      ["#plus", "Сделай сразу две Лавы: увеличь количество до2."],
+      ['[data-hand="earth"]', "Землю можно добавить двойным нажатием."],
+      [".stepper", "Сделай сразу две Лавы: увеличь количество до 2."],
       ["#craft", "Огонь + Земля — Лава. Соедини сразу две карты."],
       [
         ".inspector",
-        "I — ранг карты. У каждого нового открытия есть история. Нажми «Прислушаться».",
+        "Карту можно вращать: зажми её и поведи мышью. I — её ранг. Нажми «Прислушаться», чтобы открыть историю.",
       ],
       [".inspector", "История открыта. Вернись к столу, чтобы продолжить."],
       [
         '[data-hand="fire"]',
-        "Осталось2карты — стопка подсвечена жёлтым. При одной карте предупреждение станет красным.",
+        "Осталось 2 карты — стопка подсвечена жёлтым. При одной карте предупреждение станет красным.",
         "Понятно",
       ],
       [
@@ -154,12 +180,12 @@
       ],
       [
         drag ? '[data-source="1"]' : '[data-hand="earth"]',
-        "Теперь перетащи Землю во второе место Кузни. В руке останется1карта — красная подсветка.",
+        "Теперь перетащи Землю во второе место Кузни. В руке останется 1 карта — красная подсветка.",
       ],
       ["#progress-open", "Пока Кузня работает, открой Атлас."],
       [
-        ".atlas-set-v2",
-        "Здесь хранятся наборы. Справа у каждого свои ранги и награда, снизу — прогресс. Расход карт не отменяет собранный набор. Закрой Атлас.",
+        ".atlas-panel-v2 [data-close]",
+        "Здесь хранятся наборы. Справа у каждого свои ранги и награда, снизу — прогресс. Расход карт не отменяет собранный набор. Нажми на подсвеченный крестик.",
       ],
       [
         "#collect",
@@ -185,7 +211,11 @@
     coachBox.setAttribute("role", "status");
     coachBox.innerHTML = `<small>${st === 0 ? "Пепельный архив" : "Первые шаги · " + st + " / 12"}</small><p>${ent[1]}</p>${ent[2] ? `<button class="primary" data-coach-next>${ent[2]}</button>` : ""}`;
     if (st === 5 || st === 6) {
+      coachRing.remove();
+      coachRing = null;
       coachBox.classList.add("coach-inline");
+      $(".inspector .panel-actions [data-close]").disabled = st === 5;
+      $(".inspector>.close").disabled = st === 5;
       $(".inspect-details").prepend(coachBox);
       if (lastCoachStep !== st || document.activeElement === document.body) {
         $(
@@ -199,16 +229,19 @@
     if (lastCoachStep !== st || document.activeElement === document.body) {
       const focus = ent[2]
         ? coachBox.querySelector("button")
-        : st === 11
-          ? $(".atlas-panel-v2 [data-close]")
-          : target.matches("button")
-            ? target
-            : null;
+        : st === 3
+          ? $("#plus")
+          : st === 11
+            ? $(".atlas-panel-v2 [data-close]")
+            : target.matches("button")
+              ? target
+              : null;
       focus?.focus({ preventScroll: true });
       lastCoachStep = st;
     }
-    const width = Math.min(340, innerWidth - 24),
-      height = coachBox.offsetHeight;
+    const width = Math.min(340, innerWidth - 24);
+    coachBox.style.width = width + "px";
+    const height = coachBox.offsetHeight;
     let top = r.bottom + 16;
     if (top + height > innerHeight - 12)
       top = Math.max(12, r.top - height - 16);
@@ -238,6 +271,7 @@
       economyVersion: 2,
       worldUpgrades: {},
       atlasRanks: {},
+      lifeGuideSeen: rich,
       tutorial:
         playing && !rich
           ? { step: 0, tierHint: false, inputs: [null, null], batch: 1 }
@@ -374,19 +408,13 @@
       const unlocked = i < 2 || model.thirdUnlocked;
       $("#sources").insertAdjacentHTML(
         "beforeend",
-        `<button class="source source-vacant ${unlocked ? "" : "locked"}" ${unlocked ? `data-source="${i}"` : "data-third-slot"} aria-label="${unlocked ? "Свободное место Кузни " + (i + 1) : "Третье место: создай Обсерваторию"}"><span>${ui.icon(unlocked ? "plus" : "lock")}</span></button>`,
+        `<button class="source source-vacant ${unlocked ? "" : "locked"}" ${unlocked ? `data-source="${i}"` : "data-third-slot"} aria-label="${unlocked ? "Свободное место Кузни " + (i + 1) : "Третье место: создай Немой мост"}"><span>${ui.icon(unlocked ? "plus" : "lock")}</span></button>`,
       );
     }
     $("#catalyst-mount").innerHTML = catalystSeat();
     $("#journal-open").innerHTML = ui.icon("flask");
-    $("#formula-size").hidden =
-      !model.worldDone.includes("bridge") &&
-      !model.seen.has("life") &&
-      !model.seen.has("moss");
-    $("#formula-size").disabled =
-      !model.worldDone.includes("bridge") &&
-      !model.seen.has("life") &&
-      !model.seen.has("moss");
+    $("#formula-size").hidden = !E.triplesUnlocked(model);
+    $("#formula-size").disabled = !E.triplesUnlocked(model);
     $("#formula-size").textContent = inputs.length + " карты";
     $("#settings-open").innerHTML = ui.icon("settings");
     $("#nav-business").hidden = !economy();
@@ -629,10 +657,11 @@
       )
     )
       return;
-    if(!LabCatalog.elements.includes(id)&&id!=="life") return toast("Помощника можно поставить в место катализатора");
+    if (!LabCatalog.elements.includes(id) && id !== "life")
+      return toast("Помощника можно поставить в место катализатора");
     const old = model.sources[i];
     if (i === 2 && !model.thirdUnlocked) return;
-    if(!model.awake.has(id)) return showAwakening(i,id,q);
+    if (!model.awake.has(id)) return showAwakening(i, id, q);
     if (!old) {
       if (!E.replace(model, i, id, q).ok) return;
       if (tutorialActive()) {
@@ -658,7 +687,7 @@
       );
       return;
     }
-    if(!E.replace(model,i,id,q).ok) return;
+    if (!E.replace(model, i, id, q).ok) return;
     model.replaced = true;
     model.q[id] = q;
     emit("replace", { slot: i, id, q, lost: old.bank });
@@ -671,7 +700,7 @@
       can = total >= 4;
     openPanel(
       "Открыть производство",
-      `<div class="action-summary"><div class="action-card">${card(id, q)}</div><div><p>Потратить <b>3 карты</b></p><small>Ещё одна останется в Кузне.</small></div></div><div class="panel-actions"><button class="primary" data-awake="${i}" data-id="${id}" data-q="${q}" ${can ? "" : "disabled"}>Открыть · 3 карты</button><button class="secondary" data-close>Вернуться</button></div>${can ? "" : "<p>Нужно всего4карты, включая карту для Кузни.</p>"}`,
+      `<div class="action-summary"><div class="action-card">${card(id, q)}</div><div><p>Потратить <b>3 карты</b></p><small>Ещё одна останется в Кузне.</small></div></div><div class="panel-actions"><button class="primary" data-awake="${i}" data-id="${id}" data-q="${q}" ${can ? "" : "disabled"}>Открыть · 3 карты</button><button class="secondary" data-close>Вернуться</button></div>${can ? "" : "<p>Нужно всего 4 карты, включая карту для Кузни.</p>"}`,
     );
   }
   function recoverable() {
@@ -687,8 +716,8 @@
       toast(
         event.kind === "rescued"
           ? names[event.id] +
-              " возвращён. В следующий раз восстановление займёт20секунд."
-          : names[event.id] + ": восстановление20секунд.",
+              " возвращён. В следующий раз восстановление займёт 20 секунд."
+          : names[event.id] + ": восстановление 20 секунд.",
       );
     }
   }
@@ -748,8 +777,36 @@
       `<section class="panel ${kind}" role="dialog" aria-modal="true" aria-label="${title}"><header class="panel-header"><h2>${title}</h2>${kind === "atlas-panel" ? `<span class="collection-count">${model.seen.size} / 10</span>` : ""}<button class="close" data-close aria-label="Закрыть">×</button></header>${body}</section>`,
     );
   }
+  let atlasReturn = null;
+  function rememberAtlas() {
+    const panel = $(".atlas-panel-v2");
+    if (!panel) return;
+    atlasReturn = {
+      page: atlasPage,
+      leaf: atlasLeaf,
+      top: panel.scrollTop,
+      rails: [...panel.querySelectorAll(".atlas-cards")].map(
+        (e) => e.scrollLeft,
+      ),
+    };
+  }
   function close() {
     if (!modal) return;
+    if (atlasReturn && (viewer || $(".hint-panel")) && !tutorialActive()) {
+      const saved = atlasReturn;
+      atlasReturn = null;
+      atlasPage = saved.page;
+      atlasLeaf = saved.leaf;
+      atlas();
+      requestAnimationFrame(() => {
+        const panel = $(".atlas-panel-v2");
+        panel.scrollTop = saved.top;
+        panel
+          .querySelectorAll(".atlas-cards")
+          .forEach((e, i) => (e.scrollLeft = saved.rails[i] || 0));
+      });
+      return;
+    }
     if (tutorialActive()) {
       if (model.tutorial.step === 6) model.tutorial.step = 7;
       else if (model.tutorial.step === 11) model.tutorial.step = 12;
@@ -765,6 +822,9 @@
     else $("#nav-table").focus({ preventScroll: true });
   }
   function inspect(id, q, discovery = false) {
+    if ($(".atlas-panel-v2")) rememberAtlas();
+    else if (!$(".inspector")) atlasReturn = null;
+    const back = atlasReturn ? "В Атлас" : "К столу";
     const price = E.promotion(model, id, q);
     const known = model.stock[id].map(
       (n, i) =>
@@ -776,8 +836,8 @@
       known.filter(Boolean).length > 1
         ? `<div class="inspect-ranks">${R.map((r, v) => `<button data-inspect-rank="${v}" aria-label="Ранг ${r}" class="${v === q ? "active" : ""}" ${known[v] ? "" : "disabled"}>${r}</button>`).join("")}</div>`
         : "";
-    openHTML(`<section class="panel inspector" role="dialog" aria-modal="true" aria-label="${names[id]}">
-      <button class="close" data-close aria-label="Вернуться к столу">×</button>
+    openHTML(`<section class="panel inspector card-inspector" role="dialog" aria-modal="true" aria-label="${names[id]}">
+      <button class="close" data-close aria-label="${atlasReturn ? "Вернуться в Атлас" : "Вернуться к столу"}">×</button>
       <div class="inspect-visual"><div class="inspect-stage" tabindex="0" aria-label="Вращай карту пальцем, мышью или стрелками клавиатуры"><div class="rotor rank-${q}">
         ${[-1.5, -0.8, 0, 0.8, 1.5].map((d) => `<div class="edge" style="--depth:${d}px"></div>`).join("")}
         <div class="face front">${card(id, q)}</div><div class="face back" aria-label="Чешуйчатая рубашка"></div>
@@ -785,12 +845,14 @@
       <div class="inspect-details">${ranks}
         <p class="lore">${lore[id]}</p>${LabCatalog.helperIDs.includes(id) ? `<p class="helper-effect">${helperDescription(id)}</p>` : ""}${LabCatalog.helperIDs.includes(id) ? `<button class="secondary" data-use-catalyst="${id}" data-q="${q}" ${qty(id, q) ? "" : "disabled"}>Помочь мастерской</button>` : ""}
         <div class="panel-actions">${'<button class="primary listen-action" data-listen>Прислушаться</button>'}${!discovery && q < 3 ? `<button class="secondary promote-action" data-promote="${id}" data-q="${q}" ${price.ok ? "" : "disabled"}><span>Повысить до ${R[q + 1]}</span><span class="promotion-price">${price.reason && !price.ok ? price.reason + " · " : ""}Стоимость: ${price.cards ?? [4, 5, 6][q]} × ${names[id]} ${R[q]}${price.gold ? " + " + price.gold + " золота" : ""}</span></button>` : ""}
-          <button class="secondary" data-close>К столу</button></div>
+          <button class="secondary" data-close>${back}</button></div>
       </div></section>`);
     viewer = { id, q, discovery, x: -5, y: -12, tx: -5, ty: -12, point: null };
     emit("inspect", { id, q, discovery });
   }
   function recipeHint(id) {
+    if ($(".atlas-panel-v2")) rememberAtlas();
+    else if (!$(".hint-panel")) atlasReturn = null;
     model.atlasCoachSeen = true;
     if (!id) {
       const f = formula();
@@ -807,7 +869,7 @@
     }
     openPanel(
       "След на полях",
-      `<p class="hint-verse">${hints[id] || "Два одинаковых начала не всегда рождают новое. Попробуй разные стихии."}</p><div class="panel-actions"><button class="primary" data-close>Попробовать на столе</button></div>`,
+      `<p class="hint-verse">${id === "life" && !E.triplesUnlocked(model) ? "Сначала открой первые 16 стихий. Затем появится рецепт Жизни. " : ""}${hints[id] || "Два одинаковых начала не всегда рождают новое. Попробуй разные стихии."}</p><div class="panel-actions"><button class="primary" data-close>${atlasReturn ? "В Атлас" : "Попробовать на столе"}</button></div>`,
       "hint-panel",
     );
     emit("hint", { id });
@@ -932,16 +994,28 @@
   }
   let atlasPage = "elements",
     atlasRank = 0,
+    atlasLeaf = 0,
     worldChapter = 0,
     music = null,
-    volume = 0.5;
+    volume = 0.5,
+    musicOn = true,
+    musicVolume = 0.3;
   function atlas() {
     const page =
       LabCatalog.pages.find((p) => p.id === atlasPage) || LabCatalog.pages[0];
     model.atlasRanks ??= {};
     if (tutorialActive() && model.tutorial.step === 10)
       model.tutorial.step = 11;
-    const groups = E.content.sets.filter((g) => g.group === page.id);
+    const visibleCards =
+      page.id === "elements"
+        ? atlasLeaf === 0
+          ? page.cards.slice(0, 16)
+          : page.cards.slice(16)
+        : page.cards;
+    const groups = E.content.sets.filter(
+      (g) =>
+        g.group === page.id && g.cards.some((id) => visibleCards.includes(id)),
+    );
     const tabs = `<div class="atlas-tools-v2"><div class="atlas-pages">${LabCatalog.pages.map((p) => `<button data-atlas-page="${p.id}" aria-pressed="${p.id === atlasPage}">${p.name}</button>`).join("")}</div><button class="mastery-strip" data-mastery><span>Мастерство <b>${level()}</b></span>${meter(level() === 8 ? 1 : model.xp - (level() - 1) ** 2 * 12, level() === 8 ? 1 : (level() ** 2 - (level() - 1) ** 2) * 12, "Опыт мастерства")}<span aria-hidden="true">›</span></button></div>`;
     const content = groups
       .map((g) => {
@@ -962,17 +1036,22 @@
     openPanel(
       "Атлас",
       tabs +
+        (page.id === "elements"
+          ? `<div class="atlas-leaves"><button data-atlas-leaf="0" aria-pressed="${atlasLeaf === 0}">Первые 16 стихий</button><button data-atlas-leaf="1" aria-pressed="${atlasLeaf === 1}">Новые материалы</button></div>`
+          : "") +
         (!model.atlasCoachSeen && page.cards.some((id) => !model.seen.has(id))
           ? `<aside class="atlas-coach"><span>Нажми закрытую карту — она подскажет сочетание.</span><button data-dismiss-coach>Понятно</button></aside>`
           : "") +
         content,
       "atlas-panel-v2",
     );
-    const n = page.cards.filter((id) => model.seen.has(id)).length;
+    const n = visibleCards.filter((id) => model.seen.has(id)).length;
     $(".atlas-panel-v2 .panel-header h2").insertAdjacentHTML(
       "afterend",
-      `<div class="page-progress"><span>${n} / ${page.cards.length} на странице</span>${meter(n, page.cards.length, "Открытия страницы")}</div>`,
+      `<div class="page-progress"><span>${n} / ${visibleCards.length} на странице</span>${meter(n, visibleCards.length, "Открытия страницы")}</div>`,
     );
+    if (tutorialActive() && model.tutorial.step === 11)
+      $(".atlas-panel-v2").scrollTop = 0;
     emit("atlas", { page: atlasPage });
     persist();
   }
@@ -983,7 +1062,7 @@
       b = E.bonuses(model);
     openPanel(
       "Мастерство",
-      `<div class="mastery-detail"><h3>Уровень ${l}</h3><p>${model.xp} опыта${l < 8 ? ` · ещё ${ceiling - model.xp} до следующего уровня` : " · высшая ступень"}</p>${meter(l === 8 ? 1 : model.xp - floor, l === 8 ? 1 : ceiling - floor, "Опыт мастерства")}<p>+12 опыта за новое открытие, +8 за повышение карты. Уровень отмечает твой путь; награды даются за наборы и создание мест.</p><p>Кузня: +${Math.round(b.speed * 100)}% скорости · +${b.capacity} склада · +${Math.round(b.rarity * 100)} п.п. шанса своего ранга.</p></div><div class="panel-actions"><button class="primary" data-back-atlas>К наборам</button></div>`,
+      `<div class="mastery-detail"><h3>Уровень ${l}</h3><p>${model.xp} опыта${l < 8 ? ` · ещё ${ceiling - model.xp} до следующего уровня` : " · высшая ступень"}</p>${meter(l === 8 ? 1 : model.xp - floor, l === 8 ? 1 : ceiling - floor, "Опыт мастерства")}<p>+12 опыта за новое открытие, +8 за повышение карты. Уровень отмечает твой путь; награды даются за наборы и создание мест.</p><p>Кузня: +${Math.round(b.speed * 100)}% скорости · +${b.capacity} склада · +${Math.round(b.rarity * 100)} из 100 к шансу карты ранга Кузни. Например, 28 из 100 превращаются в 30 из 100 при бонусе +2.</p></div><div class="panel-actions"><button class="primary" data-back-atlas>К наборам</button></div>`,
       "mastery-panel",
     );
   }
@@ -1060,10 +1139,19 @@
       `<div class="action-summary"><div class="action-card">${card(id, q)}</div><div><p>В руке ${qty(id, q)}</p><button class="primary" data-sell-confirm="${id}" data-q="${q}">Продать · +${price} золота</button></div></div>`,
     );
   }
+  function startMusic() {
+    if (!musicOn || saveBlocked) return;
+    music ??= new Audio(assets + "audio/forest.mp3");
+    music.loop = true;
+    music.volume = musicVolume;
+    if (music.paused) music.play().catch(() => {});
+  }
+  document.addEventListener("pointerdown", startMusic, { passive: true });
+  document.addEventListener("keydown", startMusic);
   function settings() {
     openPanel(
       "Настройки",
-      `<div class="settings-row"><span>Управление рукой</span><div class="mode-options"><button data-mode="lane" class="${mode === "lane" ? "active" : ""}">Свободный перенос</button><button data-mode="direction" class="${mode === "direction" ? "active" : ""}">Свайп и перенос</button></div><small>${mode === "lane" ? "Перенос с карты, листание дорожкой." : "Свайп вбок листает, вверх берёт карту."} Удержание открывает осмотр.</small></div><div class="settings-row"><span>Шрифт</span><div class="mode-options"><button data-font="Root">PT Root UI</button><button data-font="Golos">Golos Text</button></div></div><div class="settings-row"><span>Узоры стола</span><button class="secondary" data-table-motion>${document.body.classList.contains("still-table") ? "Включить мерцание" : "Остановить мерцание"}</button></div><div class="settings-row"><span>Звук и музыка</span><div class="panel-actions"><button class="secondary" data-sound>${sound ? "Выключить" : "Включить"} звук</button><button class="secondary" data-music>${music && !music.paused ? "Выключить" : "Включить"} музыку</button></div><input data-volume type="range" min="0" max="1" step=".05" value="${volume}" aria-label="Громкость" /></div><div class="settings-row"><span>Экран · ${innerWidth} × ${innerHeight}</span><button class="secondary" data-fullscreen>Во весь экран</button></div>${playing ? saveControls() : `<details class="tester-controls"><summary>Тестовые состояния</summary><div class="panel-actions"><button class="secondary" data-reset>Начало</button><button class="secondary" data-rich>Все карты и ранги</button><button class="secondary" data-debug-world>Глава I завершена</button><button class="secondary" data-debug-low>Мало карт</button><button class="secondary" data-export>Журнал действий</button></div><p class="smallprint">Макет работает в памяти вкладки и не меняет сохранения игры. Баланс общего игрового ядра.</p></details>`}`,
+      `<div class="settings-row"><span>Управление рукой</span><div class="mode-options"><button data-mode="lane" class="${mode === "lane" ? "active" : ""}">Свободный перенос</button><button data-mode="direction" class="${mode === "direction" ? "active" : ""}">Свайп и перенос</button></div><small>${mode === "lane" ? "Перенос с карты, листание дорожкой." : "Свайп вбок листает, вверх берёт карту."} Удержание открывает осмотр.</small></div><div class="settings-row"><span>Шрифт</span><div class="mode-options"><button data-font="Root">PT Root UI</button><button data-font="Golos">Golos Text</button></div></div><div class="settings-row"><span>Узоры стола</span><button class="secondary" data-table-motion>${document.body.classList.contains("still-table") ? "Включить мерцание" : "Остановить мерцание"}</button></div><div class="settings-row"><span>Звук и музыка</span><div class="panel-actions"><button class="secondary" data-sound>${sound ? "Выключить" : "Включить"} звук</button><button class="secondary" data-music>${musicOn ? "Выключить" : "Включить"} музыку</button></div><label class="audio-volume">Эффекты <input data-volume type="range" min="0" max="1" step=".05" value="${volume}" aria-label="Громкость эффектов" /></label><label class="audio-volume">Музыка <input data-music-volume type="range" min="0" max="1" step=".05" value="${musicVolume}" aria-label="Громкость музыки" /><output>${Math.round(musicVolume * 100)}%</output></label></div><div class="settings-row"><span>Экран · ${innerWidth} × ${innerHeight}</span><button class="secondary" data-fullscreen>Во весь экран</button></div>${playing ? saveControls() : `<details class="tester-controls"><summary>Тестовые состояния</summary><div class="panel-actions"><button class="secondary" data-reset>Начало</button><button class="secondary" data-rich>Все карты и ранги</button><button class="secondary" data-debug-world>Глава I завершена</button><button class="secondary" data-debug-low>Мало карт</button><button class="secondary" data-export>Журнал действий</button></div><p class="smallprint">Макет работает в памяти вкладки и не меняет сохранения игры. Баланс общего игрового ядра.</p></details>`}`,
       "settings-panel",
     );
   }
@@ -1071,7 +1159,7 @@
   function help() {
     openPanel(
       "Попробуй один круг",
-      `<ol class="help-steps"><li>Забери карты из Кузни сверху.</li><li>Перетащи Воду на Огонь: изменится производство.</li><li>Дважды нажми Огонь и Землю в руке, затем «Соединить».</li><li>Повращай новую карту и вернись к столу.</li><li>На клавиатуре: Enter добавляет карту в формулу, Shift+Enter выбирает место Кузни.</li></ol><p>Удержание карты открывает её в Атласе. Ранг выбирается рядом со стопкой. После повышения новый ранг появляется там же.</p><p class="smallprint">Управление переключается в настройках. Игра сохраняется только в игровом запуске. Резервную копию можно скачать в настройках.</p><div class="panel-actions"><button class="primary" data-close>Попробовать</button></div>`,
+      `<ol class="help-steps"><li>Забери карты из Кузни сверху.</li><li>Перетащи Воду на Огонь: изменится производство.</li><li>Дважды нажми Огонь и Землю в руке, затем «Соединить».</li><li>Повращай новую карту и вернись к столу.</li></ol><p>Удержание карты открывает её в Атласе. Ранг выбирается рядом со стопкой. После повышения новый ранг появляется там же.</p><p class="smallprint">Управление переключается в настройках. Игра сохраняется только в игровом запуске. Резервную копию можно скачать в настройках.</p><div class="panel-actions"><button class="primary" data-close>Попробовать</button></div>`,
     );
   }
   function updateScroll() {
@@ -1172,6 +1260,59 @@
       replaceSource(+target.dataset.source, d.id, d.q);
     else emit("drag-return", { id: d.id });
   }
+  let atlasHold = null,
+    suppressAtlasClick = false;
+  document.addEventListener("pointerdown", (e) => {
+    const el = e.target.closest("[data-atlas-card],[data-hint]");
+    if (!el || !el.closest(".atlas-panel-v2") || tutorialActive()) return;
+    atlasHold = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      el,
+      timer: setTimeout(() => {
+        if (!atlasHold) return;
+        suppressAtlasClick = true;
+        const x = atlasHold.el;
+        atlasHold = null;
+        x.dataset.atlasCard
+          ? inspect(x.dataset.atlasCard, +x.dataset.q)
+          : recipeHint(x.dataset.hint);
+      }, 500),
+    };
+  });
+  document.addEventListener(
+    "pointermove",
+    (e) => {
+      if (
+        atlasHold &&
+        Math.hypot(e.clientX - atlasHold.x, e.clientY - atlasHold.y) > 8
+      ) {
+        clearTimeout(atlasHold.timer);
+        atlasHold = null;
+      }
+    },
+    { passive: true },
+  );
+  for (const name of ["pointerup", "pointercancel"])
+    document.addEventListener(name, () => {
+      if (atlasHold) {
+        clearTimeout(atlasHold.timer);
+        atlasHold = null;
+      }
+      if (suppressAtlasClick) setTimeout(() => (suppressAtlasClick = false), 0);
+    });
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (suppressAtlasClick && e.isTrusted) {
+        suppressAtlasClick = false;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    },
+    true,
+  );
   document.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 || busy || pointer) return;
     const stage = e.target.closest(".inspect-stage");
@@ -1409,6 +1550,10 @@
       render();
       return world();
     }
+    if (b.dataset.atlasLeaf !== undefined) {
+      atlasLeaf = +b.dataset.atlasLeaf;
+      return atlas();
+    }
     if (b.dataset.atlasPage) {
       atlasPage = b.dataset.atlasPage;
       return atlas();
@@ -1438,7 +1583,9 @@
       const id = b.dataset.useCatalyst,
         q = +b.dataset.q;
       close();
-      return setCatalyst(id, q);
+      setCatalyst(id,q);
+      if($(".atlas-panel-v2"))atlas();
+      return;
     }
     if (b.hasAttribute("data-dismiss-catalyst")) {
       const c = model.catalyst;
@@ -1450,7 +1597,8 @@
       return render();
     }
     if (b.hasAttribute("data-third-slot")) {
-      selectedSite = "tower";
+      selectedSite = "bridge";
+      worldChapter = 0;
       return world();
     }
     if (b.hasAttribute("data-chapter-next")) {
@@ -1499,12 +1647,9 @@
       return;
     }
     if (b.hasAttribute("data-music")) {
-      music ??= new Audio(assets + "audio/forest.mp3");
-      music.loop = true;
-      music.volume = volume * 0.3;
-      if (music.paused)
-        music.play().catch(() => toast("Нажми ещё раз для музыки"));
-      else music.pause();
+      musicOn = !musicOn;
+      if (musicOn) startMusic();
+      else music?.pause();
       return settings();
     }
     if (b.hasAttribute("data-debug-world")) {
@@ -1720,8 +1865,11 @@
     if (b.hasAttribute("data-listen")) {
       if (tutorialActive()) model.tutorial.step = 6;
       requestAnimationFrame(coach);
-      $(".inspector").classList.toggle("long-story");
+      $(".inspector").classList.add("long-story");
       $(".inspector .lore").textContent = E.content.stories[viewer.id];
+      const back = $(".inspector .panel-actions [data-close]");
+      back.disabled = false;
+      back.className = "primary";
       b.remove();
       return;
     }
@@ -1922,7 +2070,25 @@
       }
       update();
     }
+    lifeAnnouncement();
     requestAnimationFrame(animate);
+  }
+  function lifeAnnouncement() {
+    if (
+      !E.firstPageComplete(model) ||
+      model.lifeGuideSeen ||
+      modal ||
+      busy ||
+      tutorialActive()
+    )
+      return;
+    model.lifeGuideSeen = true;
+    openPanel(
+      "Мир готов к жизни",
+      `<p>Ты открыл все первые 16 стихий. Теперь можно создать Жизнь.</p><p>Новые рецепты могут требовать три ингредиента. На столе появился переключатель «3 карты»; в Атласе открылась следующая страница материалов.</p><div class="panel-actions"><button class="primary" data-close>Продолжить</button></div>`,
+      "life-announcement",
+    );
+    persist();
   }
   function advanceClock(seconds) {
     E.tick(model, seconds);
@@ -1956,7 +2122,10 @@
       Object.keys(names).map((id) => [id, extras.q?.[id] ?? 0]),
     );
     mode = preferences.mode;
+    if (model.seen.has("life")) model.lifeGuideSeen = true;
     sound = preferences.sound;
+    musicOn = preferences.musicOn;
+    musicVolume = preferences.musicVolume;
     volume = preferences.volume;
     document.body.classList.toggle("still-table", preferences.still);
     document.documentElement.style.setProperty("--ui-font", preferences.font);
@@ -2034,6 +2203,9 @@
       }
       saveSession.save(model, {
         audioVersion: 1,
+        musicVersion: 1,
+        musicOn,
+        musicVolume,
         mode,
         sound,
         volume,
@@ -2071,6 +2243,9 @@
             sound,
             volume,
             audioVersion: 1,
+            musicVersion: 1,
+            musicOn,
+            musicVolume,
           });
     const a = document.createElement("a"),
       u = URL.createObjectURL(new Blob([text], { type: "application/json" }));
@@ -2117,7 +2292,15 @@
         legacyOriginal = text;
         text = NextStorage.encode(
           old.state,
-          { mode, sound, volume, audioVersion: 1 },
+          {
+            mode,
+            sound,
+            volume,
+            audioVersion: 1,
+            musicVersion: 1,
+            musicOn,
+            musicVolume,
+          },
           old.savedAt,
         );
       }
@@ -2168,7 +2351,16 @@
         model.tutorial.step === 6 &&
         model.seen.has("lava")
       )
-        setTimeout(() => inspect("lava", 0, true), 0);
+        setTimeout(() => {
+          inspect("lava", 0, true);
+          $(".inspector").classList.add("long-story");
+          $(".inspector .lore").textContent = E.content.stories.lava;
+          $("[data-listen]")?.remove();
+          const back = $(".inspector .panel-actions [data-close]");
+          back.className = "primary";
+          back.disabled = false;
+          coach();
+        }, 0);
       if (tutorialActive() && model.tutorial.step === 11) setTimeout(atlas, 0);
       requestAnimationFrame(coach);
       saveReady = true;
@@ -2215,9 +2407,15 @@
     events: () => log.map((x) => ({ ...x })),
   });
   document.addEventListener("input", (e) => {
+    if (e.target.hasAttribute("data-music-volume")) {
+      musicVolume = +e.target.value;
+      if (music) music.volume = musicVolume;
+      e.target.parentElement.querySelector("output").textContent =
+        Math.round(musicVolume * 100) + "%";
+      persist();
+    }
     if (e.target.hasAttribute("data-volume")) {
       volume = +e.target.value;
-      if (music) music.volume = volume * 0.3;
     }
   });
   boot();

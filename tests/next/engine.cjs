@@ -26,7 +26,8 @@ test("55 IDs, exactly 30 approved additions, recipes acyclic and unique", () => 
 });
 test("rank gate rejects atomically and real requirement makes new tier I", () => {
   const s = E.create();
-  s.worldDone=["hearth","bridge"];
+  s.worldDone = ["hearth", "bridge"];
+  E.content.elements.slice(0, 16).forEach((id) => s.seen.add(id));
   s.stock.copper[1] = 3;
   s.stock.sulfur[1] = 3;
   s.stock.energy[0] = 3;
@@ -229,9 +230,9 @@ test("recovery saves one basic once and later waits without losing timer on save
   assert.equal(loaded.stock.water[0], 1);
   assert.equal(loaded.recovery.water, undefined);
 });
-fs.mkdirSync("audit/2026-12-01-54", { recursive: true });
+fs.mkdirSync("audit/2026-12-01-542", { recursive: true });
 fs.writeFileSync(
-  "audit/2026-12-01-54/ENGINE-CHECKS.json",
+  "audit/2026-12-01-542/ENGINE-CHECKS.json",
   JSON.stringify({ passed: checks.length, checks }, null, 2),
 );
 console.log(checks.length, "engine checks passed");

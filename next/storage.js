@@ -8,12 +8,24 @@
   const key = "ashen-archive.next.v1",
     backupKey = key + ".backup";
   const ids = Object.keys(E.content.names),
-    booleans = ["collected", "replaced", "crafted", "warned", "atlasCoachSeen"];
+    booleans = [
+      "collected",
+      "replaced",
+      "crafted",
+      "warned",
+      "atlasCoachSeen",
+      "lifeGuideSeen",
+    ];
   function preferences(p = {}) {
     return {
       mode: p.mode === "direction" ? "direction" : "lane",
       sound: p.audioVersion === 1 ? p.sound === true : true,
       audioVersion: 1,
+      musicVersion: 1,
+      musicOn: p.musicVersion === 1 ? p.musicOn !== false : true,
+      musicVolume: Number.isFinite(p.musicVolume)
+        ? Math.min(1, Math.max(0, p.musicVolume))
+        : 0.3,
       volume: Number.isFinite(p.volume)
         ? Math.min(1, Math.max(0, p.volume))
         : 0.5,

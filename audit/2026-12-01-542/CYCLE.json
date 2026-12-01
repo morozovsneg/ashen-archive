@@ -1,0 +1,13 @@
+{
+  "coreRejectsBefore16": true,
+  "bridgeThirdSlot": true,
+  "bridgeDoesNotOpenTriples": true,
+  "discovered16": true,
+  "lifeAnnouncement": true,
+  "lifeCraftedWith3": true,
+  "golemCraftedEquipped": true,
+  "forgeAwakening": true,
+  "reload": true,
+  "musicPreferences": true,
+  "errors": []
+}

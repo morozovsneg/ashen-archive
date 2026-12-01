@@ -49,6 +49,12 @@
       C.recipes.find((r) => r.slice(0, -1).sort().join("|") === key) || null
     );
   }
+  function firstPageComplete(s) {
+    return C.elements.slice(0, 16).every((id) => s.seen.has(id));
+  }
+  function triplesUnlocked(s) {
+    return firstPageComplete(s) || s.seen.has("life");
+  }
   function quote(s, inputs, count = 1) {
     if (!integer(count) || count < 1 || count > 100)
       return { ok: false, reason: "Недопустимое количество" };
@@ -64,14 +70,11 @@
       )
     )
       return { ok: false, reason: "Выбери две или три карты" };
-    if (
-      inputs.length === 3 &&
-      !s.worldDone.includes("bridge") &&
-      !C.recipes.some((r) => r.length === 4 && s.seen.has(r.at(-1)))
-    )
+    if (inputs.length === 3 && !triplesUnlocked(s))
       return {
         ok: false,
-        reason: "Формулы из трёх карт откроет Немой мост в Мире",
+        reason:
+          "Сначала открой первые 16 стихий. Затем станут доступны Жизнь и три ингредиента.",
       };
     const cost = {};
     for (const x of inputs) {
@@ -238,7 +241,7 @@
   function bonusText(set, q) {
     if (q === 0) return "+36 карт на складе";
     if (q === 1) return "+5% скорости Кузни";
-    if (q === 2) return "+2 п.п. шанса своего ранга";
+    if (q === 2) return "Шанс карты ранга Кузни выше на 2 из 100";
     return (
       "+144 склада · " +
       (set.cards.every((id) => C.helpers[id])
@@ -436,7 +439,7 @@
         if (id === "hearth") {
           s.world = true;
         }
-        if (id === "tower") s.thirdUnlocked = true;
+        if (id === "bridge") s.thirdUnlocked = true;
       }
       s.worldJob = null;
       s.pendingStory = id;
@@ -526,7 +529,7 @@
       return JSON.parse(JSON.stringify(x));
     });
     if (s.sources.length > 3) throw Error("Too many sources");
-    s.thirdUnlocked = !!d.thirdUnlocked;
+    s.thirdUnlocked = !!d.thirdUnlocked || d.worldDone?.includes("bridge");
     if (d.catalyst) {
       if (!C.helpers[d.catalyst.id] || !validQ(d.catalyst.q))
         throw Error("Invalid catalyst");
@@ -607,6 +610,8 @@
     create,
     recipe,
     quote,
+    firstPageComplete,
+    triplesUnlocked,
     craft,
     promotion,
     quoteOffer,

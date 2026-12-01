@@ -35,10 +35,10 @@ const { chromium } = require("playwright"),
       const count = await p.locator(".atlas-entry").count();
       assert.equal(
         count,
-        { elements: 30, spirits: 10, plants: 6, life: 9 }[page],
+        { elements: 16, spirits: 10, plants: 6, life: 9 }[page],
       );
       await p.screenshot({
-        path: `audit/2026-12-01-54/evidence/${page}-${w}.png`,
+        path: `audit/2026-12-01-542/evidence/${page}-${w}.png`,
       });
     }
     await p.locator('[data-atlas-page="plants"]').click();
@@ -72,7 +72,7 @@ const { chromium } = require("playwright"),
   await b.close();
   assert.deepEqual(errors, []);
   fs.writeFileSync(
-    "audit/2026-12-01-54/BROWSER-CHECKS.json",
+    "audit/2026-12-01-542/BROWSER-CHECKS.json",
     JSON.stringify({ checks, errors }, null, 2),
   );
   console.log(checks);

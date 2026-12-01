@@ -36,8 +36,8 @@
   filter: brightness(1.3) contrast(1.07) saturate(0.35);
 }
 .card.rank-3 .frame {
-  filter: sepia(1) saturate(1.9) hue-rotate(8deg) brightness(1.12)
-    contrast(1.12);
+  filter: sepia(1) saturate(1.25) hue-rotate(2deg) brightness(1.18)
+    contrast(1.1);
 }
 .hand-rail {
   column-gap: clamp(28px, 3vw, 44px) !important;
@@ -669,9 +669,338 @@ button:focus-visible,
 }
 
 /* Every cost card fits its recipe, including four-material chapter III sites. */
-.site-recipe {display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:12px;min-width:0}
-.site-recipe .cost-plus {display:none}
-.site-recipe .recipe-card {min-width:0;width:100%;max-width:100%}
-.site-recipe .recipe-card .card {width:min(100%,72px);height:auto;aspect-ratio:930/1692}
-.site-recipe .recipe-card>span {font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
-@media(max-width:700px){.site-recipe {padding:10px;gap:8px}.quest-node {top:clamp(36px,var(--node-y),calc(100% - 88px))}}
+.site-recipe {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+.site-recipe .cost-plus {
+  display: none;
+}
+.site-recipe .recipe-card {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+.site-recipe .recipe-card .card {
+  width: min(100%, 72px);
+  height: auto;
+  aspect-ratio: 930/1692;
+}
+.site-recipe .recipe-card > span {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .site-recipe {
+    padding: 10px;
+    gap: 8px;
+  }
+  .quest-node {
+    top: clamp(36px, var(--node-y), calc(100% - 88px));
+  }
+}
+
+/* Correct the book component independently of the retired span-based header styles. */
+#progress-open.album-progress span {
+  margin: 0;
+}
+#progress-open > .book-spine {
+  display: grid;
+  place-items: center;
+  justify-content: center;
+  align-content: center;
+  align-self: stretch;
+}
+#progress-open > .book-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding-block: 8px;
+}
+#progress-open .book-title > span:not(.linear-progress) {
+  display: block;
+  line-height: 1.25;
+}
+#progress-open .book-title > .linear-progress {
+  display: block;
+  height: 4px;
+  position: relative;
+  margin: 0;
+  background: #66543566;
+}
+#progress-open .linear-progress > i {
+  display: block;
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: 100%;
+  margin: 0;
+  background: linear-gradient(90deg, #ad8741, #f0d47a);
+}
+.atlas-leaves {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+}
+.atlas-leaves button {
+  padding: 9px 13px;
+  border: 1px solid #93763f66;
+  border-radius: 3px;
+  color: #c5b697;
+  font-size: 13px;
+}
+.atlas-leaves button[aria-pressed="true"] {
+  background: #9e7b292d;
+  border-color: #d0ad60;
+  color: #f0d9a6;
+}
+.atlas-panel-v2 .panel-header {
+  position: sticky;
+  top: -24px;
+  z-index: 5;
+  background: #1b1811;
+  padding-top: 12px;
+}
+.tutorial-atlas .atlas-panel-v2,
+.tutorial-atlas .atlas-cards {
+  overflow: hidden !important;
+  touch-action: none;
+}
+.tutorial-atlas .atlas-panel-v2 .panel-header > .close {
+  box-shadow: 0 0 18px #e2bd5e66;
+  background: #45351e;
+  border-color: #e9cb7b;
+  color: #fff0c8;
+}
+.card-inspector.inspector {
+  width: min(1080px, 96vw);
+  height: min(820px, 94dvh);
+  max-height: 94dvh;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 24px;
+  padding: 24px;
+  overflow: hidden;
+}
+.card-inspector .inspect-visual {
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 24px;
+  align-self: stretch;
+  container-type: size;
+}
+.card-inspector .inspect-stage {
+  width: min(calc(100cqw - 24px), calc((100cqh - 48px) * 0.5496));
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: 930/1692;
+  grid-area: auto;
+  margin: 0;
+}
+.card-inspector .inspect-details {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+  padding: 32px 0 0;
+  gap: 14px;
+}
+.card-inspector .inspect-details > .lore {
+  font-size: clamp(20px, 2.1vw, 30px);
+  line-height: 1.4;
+  overflow: auto;
+  min-height: 0;
+  max-height: none;
+  flex: 1 1 auto;
+  margin: 0;
+  text-wrap: pretty;
+  touch-action: pan-y;
+}
+.card-inspector .inspect-details > .panel-actions {
+  position: static;
+  transform: none;
+  width: 100%;
+  max-width: none;
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 4px 0;
+}
+.card-inspector .panel-actions > button {
+  min-height: 44px;
+  padding: 12px 16px;
+  flex: 1 1 120px;
+  font-size: 14px;
+}
+.card-inspector .panel-actions > .promote-action {
+  flex-basis: 100%;
+  order: 3;
+  min-height: 64px;
+}
+.card-inspector .promotion-price {
+  font-size: 12px;
+  line-height: 1.45;
+}
+.card-inspector .inspect-ranks {
+  align-self: center;
+  flex: none;
+}
+.card-inspector .coach-inline {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  flex: none;
+  position: static;
+  padding: 12px 14px;
+  box-shadow: none;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.card-inspector.inspector.long-story {
+  display: flex;
+  flex-direction: column;
+  height: min(660px, 94dvh);
+  min-height: 0;
+  width: min(760px, 96vw);
+  padding: 24px;
+}
+.card-inspector.long-story .inspect-visual {
+  display: none;
+}
+.card-inspector.long-story .inspect-details {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  padding-top: 24px;
+  overflow: hidden;
+}
+.card-inspector.long-story .lore {
+  padding: 0 4px 0 0;
+  margin: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+}
+.card-inspector.long-story .panel-actions > [data-close] {
+  flex: none;
+  min-width: 160px;
+  background: linear-gradient(110deg, #e0c789, #baa06b);
+  color: #211c13;
+  border-color: #e8d094;
+  box-shadow: 0 0 18px #cfb06122;
+}
+.audio-volume {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #d4c3a2;
+}
+.audio-volume input {
+  flex: 1;
+  min-width: 60px;
+}
+.audio-volume output {
+  width: 38px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 800px) and (min-height: 481px) {
+  .card-inspector.inspector {
+    padding: 16px;
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    width: min(620px, 96vw);
+  }
+  .card-inspector .inspect-details {
+    padding-top: 0;
+    max-height: 49dvh;
+    gap: 9px;
+  }
+  .card-inspector .inspect-details > .lore {
+    max-height: 18dvh;
+    font-size: 20px;
+  }
+  .card-inspector .coach-inline {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .card-inspector.inspector.long-story {
+    padding: 16px;
+  }
+  .card-inspector.long-story .inspect-details {
+    max-height: none;
+  }
+  .card-inspector.long-story .inspect-details > .lore {
+    max-height: none;
+  }
+  .atlas-panel-v2 .panel-header {
+    top: -16px;
+  }
+}
+@media (max-height: 480px) {
+  .card-inspector.inspector {
+    padding: 14px;
+    gap: 18px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+  .card-inspector .inspect-details {
+    padding-top: 20px;
+    gap: 7px;
+  }
+  .card-inspector .inspect-details > .lore {
+    font-size: 18px;
+  }
+  .card-inspector .coach-inline {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .card-inspector .panel-actions > button {
+    min-height: 36px;
+    padding: 8px 12px;
+  }
+}
+@media (max-width: 700px) {
+  #progress-open > .book-title {
+    gap: 3px;
+    padding-block: 4px;
+  }
+}
+
+/* Approved gold reference: pale highlights, honey gold and darker metal bands. */
+.card.rank-3 .card-print {
+  isolation: isolate;
+}
+.card.rank-3 .card-print::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    #bd8d49 0%,
+    #fff2a6 13%,
+    #eed294 29%,
+    #b88443 49%,
+    #eac17a 66%,
+    #ffeda1 82%,
+    #b47a3c 100%
+  );
+  mask: url("../../assets/frames/neutral.png") center/100% 100% no-repeat;
+  mix-blend-mode: hard-light;
+  opacity: 0.5;
+}

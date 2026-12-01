@@ -204,9 +204,9 @@ function simulate(seed) {
 }
 if (require.main === module) {
   const rows = [1, 12345, 998877, 420, 2026].map(simulate);
-  fs.mkdirSync("audit/2026-12-01-54", { recursive: true });
+  fs.mkdirSync("audit/2026-12-01-542", { recursive: true });
   fs.writeFileSync(
-    "audit/2026-12-01-54/SIMULATION.json",
+    "audit/2026-12-01-542/SIMULATION.json",
     JSON.stringify(
       {
         method:

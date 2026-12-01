@@ -1,0 +1,26 @@
+{
+  "axeAtlas": [],
+  "axeWorld": [],
+  "worldUpgrade": true,
+  "shimmer": {
+    "before": "0.150333",
+    "after": "0.331379"
+  },
+  "pause": true,
+  "audio": {
+    "state": "running",
+    "files": 4,
+    "decoded": 4,
+    "reverb": [
+      0.24,
+      0.34002267573696143,
+      0.45,
+      0.5600226757369614
+    ]
+  },
+  "touch": {
+    "horizontal": 128,
+    "vertical": 215
+  },
+  "loadingGate": true
+}

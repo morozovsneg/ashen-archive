@@ -629,8 +629,10 @@
       )
     )
       return;
+    if(!LabCatalog.elements.includes(id)&&id!=="life") return toast("Помощника можно поставить в место катализатора");
     const old = model.sources[i];
     if (i === 2 && !model.thirdUnlocked) return;
+    if(!model.awake.has(id)) return showAwakening(i,id,q);
     if (!old) {
       if (!E.replace(model, i, id, q).ok) return;
       if (tutorialActive()) {
@@ -656,9 +658,7 @@
       );
       return;
     }
-    model.stock[old.id][old.q]++;
-    model.stock[id][q]--;
-    model.sources[i] = { id, q, bank: 0, progress: 0 };
+    if(!E.replace(model,i,id,q).ok) return;
     model.replaced = true;
     model.q[id] = q;
     emit("replace", { slot: i, id, q, lost: old.bank });

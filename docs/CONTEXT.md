@@ -1,7 +1,8 @@
 # Минимальный контекст — 01.12.2026
 
 Корень E:\-ashen-archive. Сначала docs/context/STATE.md и этот файл.
-Этап5.4: реализация и локальная приёмка завершены, публикация разрешена, публичный receipt ещё требуется.
+5.4 опубликована и проверена на Pages (LIVE.json). Готовится5.4.1: открытие производства в пустом
+месте Кузни и защита от установки помощника производителем; адресный FORGE.json прошёл.
 План releases/atlas-5.4/PLAN.md, проверки audit/2026-12-01-54/, правила docs/NEXT_BALANCE.md.
 Сайт https://morozovsneg.github.io/ashen-archive/, game.html — новая игра; legacy-game.html — E4.
 Рабочий клиент: design/table-lab/table.js/table.css/release.css/polish.css/atlas54.css,

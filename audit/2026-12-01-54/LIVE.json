@@ -1,0 +1,25 @@
+{
+  "commit": "2cc096e",
+  "at": "2026-12-01T07:09:19.371Z",
+  "url": "https://morozovsneg.github.io/ashen-archive/game.html?v=5.4",
+  "hashes": [
+    "game.html",
+    "next/narrative.js",
+    "next/engine.js",
+    "design/table-lab/table.js",
+    "design/table-lab/atlas54.css",
+    "ui/audio.js",
+    "ui/assets.js"
+  ],
+  "checks": [
+    "public homepage → new game",
+    "guided start with actual drag/double press",
+    "save/reload",
+    "12 world places,3 chapters",
+    "55 individual stories loaded",
+    "new riddle opens in Atlas",
+    "horizontal progress controls",
+    "mobile chapter III renders"
+  ],
+  "errors": []
+}

@@ -14,6 +14,8 @@ async function ready(p) {
   await p.waitForFunction(
     () =>
       window.TableLab && !document.body.classList.contains("assets-pending"),
+    null,
+    { timeout: process.env.ASHEN_URL ? 90000 : 30000 },
   );
   await p.evaluate(
     () =>
@@ -38,17 +40,34 @@ async function unlock(p) {
 async function action(p, id) {
   await p.locator(`[data-developer-action=${id}]`).click();
   await p.locator("[data-developer-confirm]").click();
-  await ready(p);
+  try {
+    await ready(p);
+  } catch (e) {
+    await p.screenshot({ path: dir + "/evidence/loading-failure.png" });
+    fs.writeFileSync(
+      dir + "/LOADING_FAILURE.json",
+      JSON.stringify(
+        await p.evaluate(() => ({
+          loader: document.querySelector("#asset-loader")?.innerText,
+          images: [...document.images]
+            .filter((i) => !i.complete || !i.naturalWidth)
+            .map((i) => ({ src: i.src, complete: i.complete })),
+          seen: TableLab.snapshot().seen.length,
+        })),
+        null,
+        2,
+      ),
+    );
+    throw e;
+  }
 }
 async function pulse(p) {
-  return p
-    .locator("#formula-size")
-    .evaluate((e) => ({
-      hidden: e.hidden,
-      active: e.classList.contains("needs-introduction"),
-      animation: getComputedStyle(e, "::after").animationName,
-      opacity: getComputedStyle(e, "::after").opacity,
-    }));
+  return p.locator("#formula-size").evaluate((e) => ({
+    hidden: e.hidden,
+    active: e.classList.contains("needs-introduction"),
+    animation: getComputedStyle(e, "::after").animationName,
+    opacity: getComputedStyle(e, "::after").opacity,
+  }));
 }
 async function seed(c, state) {
   await c.addInitScript(
@@ -63,17 +82,32 @@ const errors = [],
 (async () => {
   const browser = await chromium.launch({ channel: "msedge" });
   try {
-    for (const [w, h] of [
-      [1280, 800],
-      [390, 844],
-      [320, 568],
-    ]) {
+    for (const [w, h] of process.env.ASHEN_URL
+      ? [[1280, 800]]
+      : [
+          [1280, 800],
+          [390, 844],
+          [320, 568],
+        ]) {
       const c = await browser.newContext({
         viewport: { width: w, height: h },
         acceptDownloads: true,
       });
       const p = await c.newPage();
       p.on("pageerror", (e) => errors.push(String(e)));
+      p.on("requestfailed", (r) =>
+        fs.appendFileSync(
+          dir + "/network.log",
+          r.url() + " " + r.failure()?.errorText + "\n",
+        ),
+      );
+      p.on("response", (r) => {
+        if (r.status() >= 400)
+          fs.appendFileSync(
+            dir + "/network.log",
+            r.status() + " " + r.url() + "\n",
+          );
+      });
       await p.goto(url);
       await ready(p);
       assert.equal((await pulse(p)).hidden, true);

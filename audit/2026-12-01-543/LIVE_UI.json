@@ -1,0 +1,23 @@
+{
+  "url": "https://morozovsneg.github.io/ashen-archive/game.html?v=5.4.3",
+  "checks": [
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "wrongPassword": true,
+      "cancel": true,
+      "allCards": true,
+      "skipTutorial": true,
+      "worldChapter": true,
+      "lowStock": true,
+      "backupRestore": true,
+      "backupSurvivesAutosave": true,
+      "reloadLocks": true,
+      "pulseFirstClickAndReload": true
+    }
+  ],
+  "reducedMotion": true,
+  "errors": []
+}

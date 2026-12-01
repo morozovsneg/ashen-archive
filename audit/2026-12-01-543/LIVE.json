@@ -1,0 +1,32 @@
+{
+  "commit": "c170a95",
+  "url": "https://morozovsneg.github.io/ashen-archive/game.html?v=5.4.3",
+  "checkedAt": "2026-12-01T09:53:30.389Z",
+  "files": [
+    {
+      "path": "game.html",
+      "sha256": "b6b481b8f445e1054c13b57f82ed09e130d04d0325bb13c90a512e20ce8f8223",
+      "matched": true
+    },
+    {
+      "path": "index.html",
+      "sha256": "11e5f6fc6764bb85d3032680ecf871efeea2d9a2cb70c7fd6be9edc7f4cd1b0c",
+      "matched": true
+    },
+    {
+      "path": "design/table-lab/table.js",
+      "sha256": "c4d562d1c559bc57e892d96cb01fbac058280fb334af10df01dfd36d120aa1a5",
+      "matched": true
+    },
+    {
+      "path": "design/table-lab/atlas54.css",
+      "sha256": "3d922796ae6cc2e3b545f3c63b7eff2c5fd64dba43d1f4e07457912f02b4797b",
+      "matched": true
+    },
+    {
+      "path": "next/storage.js",
+      "sha256": "6cc58b478f60b83b525db1f1a137b86b68fd66bbc3bd15029ee7ed1ab2ed29e8",
+      "matched": true
+    }
+  ]
+}

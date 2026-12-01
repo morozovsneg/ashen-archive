@@ -1,10 +1,12 @@
 # Минимальный контекст — 01.12.2026
 
 Корень E:\-ashen-archive. Сначала docs/context/STATE.md и этот файл.
-5.4.2 локально проверена, готовится публикация. План releases/atlas-5.4.2/PLAN.md,
-аудит audit/2026-12-01-542/REPORT.md. Все последние запросы объединены; золотой референс пользователя
-заменяет промежуточный розовый вариант. Публичная пока5.4.1. Послеpushнуженlive-receipt.
-План releases/atlas-5.4/PLAN.md, проверки audit/2026-12-01-54/, правила docs/NEXT_BALANCE.md.
+5.4.2 опубликована и проверена: game.html?v=5.4.2, приложение49f3e67.
+План releases/atlas-5.4.2/PLAN.md, аудит audit/2026-12-01-542/REPORT.md и LIVE.json.
+Публичные Git-объекты совпадают; новый старт,возвратАтласа и переход к Жизни проверены на Pages.
+Все последние запросы объединены; последний золотой образец заменяет промежуточный розовый цвет.
+Следующее — пользовательский плейтест,особеннозвук/темп. Реальные сейвы не трогались.
+Правила docs/NEXT_BALANCE.md, сборка6dd0d0fc49b7/91файл.
 Сайт https://morozovsneg.github.io/ashen-archive/, game.html — новая игра; legacy-game.html — E4.
 Рабочий клиент: design/table-lab/table.js/table.css/release.css/polish.css/atlas54.css,
 ui/kit.js/audio.js/assets.js, next/content.js/engine.js/storage.js/legacy.js. Не старый app.js.

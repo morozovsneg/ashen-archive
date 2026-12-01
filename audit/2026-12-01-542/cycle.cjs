@@ -44,7 +44,7 @@ const root = require("path").resolve(__dirname, "../.."),
       p = await c.newPage(),
       errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
-    await p.goto("http://127.0.0.1:18820/game.html");
+    await p.goto(process.env.ASHEN_URL||"http://127.0.0.1:18820/game.html");
     await p.evaluate(
       (t) => localStorage.setItem("ashen-archive.next.v1", t),
       S.encode(s, {

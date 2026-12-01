@@ -1,0 +1,20 @@
+{
+  "commit": "49f3e67",
+  "url": "https://morozovsneg.github.io/ashen-archive/game.html?v=5.4.2",
+  "at": "2026-12-01T09:00:53.024Z",
+  "exactGitHashes": [
+    "game.html",
+    "index.html",
+    "design/table-lab/table.js",
+    "design/table-lab/atlas54.css",
+    "next/engine.js",
+    "next/content.js",
+    "next/storage.js",
+    "ui/audio.js"
+  ],
+  "publicNewStart": true,
+  "publicAtlasReturn": true,
+  "publicFirst16": true,
+  "publicLifeCycle": true,
+  "errors": []
+}

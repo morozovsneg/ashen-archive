@@ -31,7 +31,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path=='/_heartbeat':return self.reply({'ok':True})
         if path=='/_connection':return self.reply({'port':self.server.server_port,'phoneUrls':[] if self.server.server_address[0]=='127.0.0.1' else [f'http://{ip}:{self.server.server_port}' for ip in local_addresses()]})
         if path=='/':self.path='/index.html'
-        if not (path in ('/','/index.html','/game.html','/legacy-game.html','/website.css','/website.js','/engine.js','/storage.js','/app.js','/styles.css','/layout.css','/content.js','/client.js','/client.css','/ui/theme.css','/ui/kit.js') or path.startswith('/assets/') or path in ('/next/content.js','/next/engine.js','/next/storage.js','/next/legacy.js','/design/table-lab/table.css','/design/table-lab/release.css','/design/table-lab/polish.css','/design/table-lab/table.js','/design/table-lab/catalog.js','/design/table-lab/art-manifest.js')):
+        if not (path in ('/','/index.html','/game.html','/legacy-game.html','/website.css','/website.js','/engine.js','/storage.js','/app.js','/styles.css','/layout.css','/content.js','/client.js','/client.css','/ui/theme.css','/ui/kit.js','/ui/audio.js','/ui/assets.js') or path.startswith('/assets/') or path in ('/next/narrative.js','/design/table-lab/atlas54.css','/next/content.js','/next/engine.js','/next/storage.js','/next/legacy.js','/design/table-lab/table.css','/design/table-lab/release.css','/design/table-lab/polish.css','/design/table-lab/table.js','/design/table-lab/catalog.js','/design/table-lab/art-manifest.js')):
             self.send_error(404);return
         # SimpleHTTPRequestHandler normalizes traversal; explicitly restrict served roots too.
         translated=Path(self.translate_path(self.path)).resolve()

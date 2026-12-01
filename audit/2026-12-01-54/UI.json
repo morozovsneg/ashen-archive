@@ -1,0 +1,193 @@
+{
+  "checks": [
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "onboarding": true,
+      "reload": true,
+      "atlas4Pages": true,
+      "independentRanks": true,
+      "geometry": {
+        "overflow": false,
+        "bars": true,
+        "heading": 18,
+        "ratio": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "viewport": [
+        731,
+        1253
+      ],
+      "onboarding": true,
+      "reload": true,
+      "atlas4Pages": true,
+      "independentRanks": true,
+      "geometry": {
+        "overflow": false,
+        "bars": true,
+        "heading": 18,
+        "ratio": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "onboarding": true,
+      "reload": true,
+      "atlas4Pages": true,
+      "independentRanks": true,
+      "geometry": {
+        "overflow": false,
+        "bars": true,
+        "heading": 18,
+        "ratio": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "onboarding": true,
+      "reload": true,
+      "atlas4Pages": true,
+      "independentRanks": true,
+      "geometry": {
+        "overflow": false,
+        "bars": true,
+        "heading": 18,
+        "ratio": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

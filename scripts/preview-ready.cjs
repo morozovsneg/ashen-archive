@@ -3,6 +3,7 @@ const { chromium } = require("playwright"),
   fs = require("node:fs"),
   path = require("node:path"),
   http = require("node:http");
+const { onboard, ready } = require("../audit/2026-12-01-54/check.cjs");
 const { build, validateArt, readGlobal } = require("./build-preview.cjs");
 (async () => {
   const { output, info } = build();
@@ -65,7 +66,7 @@ const { build, validateArt, readGlobal } = require("./build-preview.cjs");
     await p.waitForFunction(() => !!window.TableLab);
     await p.locator("#collect").click();
     for (const id of ["fire", "earth"])
-      await p.locator(`[data-hand="${id}"]`).click();
+      await p.locator(`[data-hand="${id}"]`).dblclick({ delay: 80 });
     await p.locator("#craft").click();
     await p.locator(".inspector").waitFor();
     await p.locator(".inspector .panel-actions [data-close]").click();
@@ -92,7 +93,8 @@ const { build, validateArt, readGlobal } = require("./build-preview.cjs");
     await p.goto(`http://127.0.0.1:${server.address().port}/patch-preview/`);
     await p.locator("#main-play").click();
     await p.waitForFunction(() => !!window.TableLab);
-    await p.locator("#collect").click();
+    await ready(p);
+    await onboard(p);
     const savedFire = await p.evaluate(() => TableLab.snapshot().stock.fire[0]);
     await p.reload();
     await p.waitForFunction(() => !!window.TableLab);
@@ -128,7 +130,7 @@ const { build, validateArt, readGlobal } = require("./build-preview.cjs");
       recursive: true,
     });
     fs.writeFileSync(
-      path.resolve(__dirname, "../releases/next-patch/BUILD-CHECKS.json"),
+      path.resolve(__dirname, "../releases/atlas-5.4/BUILD-CHECKS.json"),
       JSON.stringify(report, null, 2) + "\n",
     );
     console.log(report);

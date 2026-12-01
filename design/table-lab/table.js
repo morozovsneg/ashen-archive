@@ -24,7 +24,7 @@
     batch = 1,
     busy = false,
     mode = "lane",
-    sound = false,
+    sound = true,
     drag = null,
     pointer = null,
     modal = null,
@@ -34,6 +34,198 @@
     restoreFocus = null,
     context,
     generation = 0;
+  function tutorialActive() {
+    return !!model?.tutorial && model.tutorial.step < 14;
+  }
+  function tutorialAllowed(target, kind = "click") {
+    if (saveBlocked || target.closest?.("#asset-loader,#save-notice"))
+      return true;
+    if (!tutorialActive()) return true;
+    if (target.closest?.("[data-coach-next]")) return true;
+    const st = model.tutorial.step;
+    const selectors = {
+      0: "[data-coach-next]",
+      1: drag ? '[data-slot="0"]' : '[data-hand="fire"]',
+      2: '[data-hand="earth"]',
+      3: "#plus",
+      4: "#craft",
+      5: ".inspect-stage,[data-listen]",
+      6: ".inspect-stage,[data-close]",
+      7: "[data-coach-next]",
+      8: drag ? '[data-source="0"]' : '[data-hand="fire"]',
+      9: drag ? '[data-source="1"]' : '[data-hand="earth"]',
+      10: "#progress-open,#nav-atlas",
+      11: ".atlas-panel-v2",
+      12: "#collect",
+    };
+    return !!target.closest?.(selectors[st] || "[data-coach-next]");
+  }
+  for (const name of ["pointerdown", "click", "keydown"])
+    document.addEventListener(
+      name,
+      (e) => {
+        if (name === "keydown" && e.key === "Tab" && tutorialActive()) {
+          const nodes = [
+            ...document.querySelectorAll(
+              'button:not(:disabled),[tabindex="0"]',
+            ),
+          ].filter(
+            (n) =>
+              n.getClientRects().length &&
+              getComputedStyle(n).visibility !== "hidden" &&
+              !n.closest("[inert],[hidden]") &&
+              tutorialAllowed(n),
+          );
+          if (nodes.length) {
+            const i = nodes.indexOf(document.activeElement);
+            nodes[
+              (i + (e.shiftKey ? -1 : 1) + nodes.length) % nodes.length
+            ].focus({ preventScroll: true });
+          }
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          return;
+        }
+        if (
+          name === "keydown" &&
+          !["Enter", " ", "Escape", "Tab"].includes(e.key)
+        )
+          return;
+        if (!tutorialAllowed(e.target, name)) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+      },
+      true,
+    );
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (e.target.closest("[data-coach-next]")) {
+        const st = model.tutorial?.step;
+        if (st === 0) model.tutorial.step = 1;
+        if (st === 7) model.tutorial.step = 8;
+        coach();
+        persist();
+      }
+    },
+    true,
+  );
+  let lastCoachStep = -1;
+  let coachBox = null,
+    coachRing = null;
+  function coach() {
+    coachBox?.remove();
+    coachRing?.remove();
+    coachBox = coachRing = null;
+    if (!tutorialActive()) return;
+    const st = model.tutorial.step;
+    const entries = [
+      [
+        ".production-plinth",
+        "Ты проснулся без памяти. Вокруг нет мира — только четыре начала. Вспомни его заново, соединяя карты.",
+        "Начать",
+      ],
+      [
+        drag ? '[data-slot="0"]' : '[data-hand="fire"]',
+        drag
+          ? "Положи Огонь в подсвеченное место."
+          : "Возьми Огонь и перетащи его на стол. На клавиатуре: Enter.",
+      ],
+      [
+        '[data-hand="earth"]',
+        "Землю можно добавить двойным нажатием. На клавиатуре достаточно Enter.",
+      ],
+      ["#plus", "Сделай сразу две Лавы: увеличь количество до2."],
+      ["#craft", "Огонь + Земля — Лава. Соедини сразу две карты."],
+      [
+        ".inspector",
+        "I — ранг карты. У каждого нового открытия есть история. Нажми «Прислушаться».",
+      ],
+      [".inspector", "История открыта. Вернись к столу, чтобы продолжить."],
+      [
+        '[data-hand="fire"]',
+        "Осталось2карты — стопка подсвечена жёлтым. При одной карте предупреждение станет красным.",
+        "Понятно",
+      ],
+      [
+        drag ? '[data-source="0"]' : '[data-hand="fire"]',
+        "Перетащи Огонь в первое место Кузни. Карта останется там и начнёт производство.",
+      ],
+      [
+        drag ? '[data-source="1"]' : '[data-hand="earth"]',
+        "Теперь перетащи Землю во второе место Кузни. В руке останется1карта — красная подсветка.",
+      ],
+      ["#progress-open", "Пока Кузня работает, открой Атлас."],
+      [
+        ".atlas-set-v2",
+        "Здесь хранятся наборы. Справа у каждого свои ранги и награда, снизу — прогресс. Расход карт не отменяет собранный набор. Закрой Атлас.",
+      ],
+      [
+        "#collect",
+        "Кузня произвела карты. Забери их — и экспериментируй дальше.",
+      ],
+    ];
+    const ent = entries[st];
+    if (!ent) return;
+    const target = $(ent[0]);
+    if (!target) return;
+    const r = target.getBoundingClientRect();
+    coachRing = document.createElement("div");
+    coachRing.className = "coach-ring";
+    Object.assign(coachRing.style, {
+      left: Math.max(0, r.left - 5) + "px",
+      top: Math.max(0, r.top - 5) + "px",
+      width: r.width + 10 + "px",
+      height: r.height + 10 + "px",
+    });
+    document.body.append(coachRing);
+    coachBox = document.createElement("aside");
+    coachBox.className = "coach-box";
+    coachBox.setAttribute("role", "status");
+    coachBox.innerHTML = `<small>${st === 0 ? "Пепельный архив" : "Первые шаги · " + st + " / 12"}</small><p>${ent[1]}</p>${ent[2] ? `<button class="primary" data-coach-next>${ent[2]}</button>` : ""}`;
+    if (st === 5 || st === 6) {
+      coachBox.classList.add("coach-inline");
+      $(".inspect-details").prepend(coachBox);
+      if (lastCoachStep !== st || document.activeElement === document.body) {
+        $(
+          st === 5 ? "[data-listen]" : ".inspector .panel-actions [data-close]",
+        )?.focus({ preventScroll: true });
+        lastCoachStep = st;
+      }
+      return;
+    }
+    document.body.append(coachBox);
+    if (lastCoachStep !== st || document.activeElement === document.body) {
+      const focus = ent[2]
+        ? coachBox.querySelector("button")
+        : st === 11
+          ? $(".atlas-panel-v2 [data-close]")
+          : target.matches("button")
+            ? target
+            : null;
+      focus?.focus({ preventScroll: true });
+      lastCoachStep = st;
+    }
+    const width = Math.min(340, innerWidth - 24),
+      height = coachBox.offsetHeight;
+    let top = r.bottom + 16;
+    if (top + height > innerHeight - 12)
+      top = Math.max(12, r.top - height - 16);
+    Object.assign(coachBox.style, {
+      width: width + "px",
+      left:
+        Math.max(
+          12,
+          Math.min(innerWidth - width - 12, r.left + r.width / 2 - width / 2),
+        ) + "px",
+      top: top + "px",
+    });
+  }
+  window.addEventListener("resize", () => requestAnimationFrame(coach));
+  window.addEventListener("archive-assets-ready", () =>
+    requestAnimationFrame(coach),
+  );
   const log = [];
   const emit = (type, data = {}) => {
     log.push({ at: Math.round(performance.now()), type, ...data });
@@ -43,6 +235,13 @@
     generation++;
     $(".ritual").classList.remove("forging");
     model = {
+      economyVersion: 2,
+      worldUpgrades: {},
+      atlasRanks: {},
+      tutorial:
+        playing && !rich
+          ? { step: 0, tierHint: false, inputs: [null, null], batch: 1 }
+          : null,
       stock: {},
       seen: new Set(["fire", "earth", "water", "air"]),
       awake: new Set(["fire", "earth", "water", "air"]),
@@ -90,6 +289,11 @@
         model.awake.add(id);
       } else if (!model.seen.has(id)) model.stock[id] = [0, 0, 0, 0];
     });
+    if (playing && !rich) {
+      model.sources = [];
+      for (const id of ["fire", "earth", "water", "air"])
+        model.stock[id][0] = 4;
+    }
     selectedSite = "hearth";
     if (rich) model.xp = 220;
     inputs = [null, null];
@@ -155,27 +359,8 @@
       2300,
     );
   }
-  function tone(q = 0, kind = "drop") {
-    if (!sound) return;
-    try {
-      context ??= new (window.AudioContext || window.webkitAudioContext)();
-      context.resume();
-      const t = context.currentTime,
-        osc = context.createOscillator(),
-        gain = context.createGain(),
-        filter = context.createBiquadFilter();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime((kind === "new" ? 145 : 85) + q * 28, t);
-      osc.frequency.exponentialRampToValueAtTime(38 + q * 12, t + 0.22);
-      filter.type = "lowpass";
-      filter.frequency.value = 400 + q * 180;
-      gain.gain.setValueAtTime(0, t);
-      gain.gain.linearRampToValueAtTime(0.055 * volume, t + 0.025);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
-      osc.connect(filter).connect(gain).connect(context.destination);
-      osc.start(t);
-      osc.stop(t + 0.38);
-    } catch {}
+  function tone(q = 0) {
+    if (sound) window.ArchiveAudio?.play(q, volume);
   }
   function render() {
     const scroll = $("#hand-rail").scrollLeft;
@@ -185,17 +370,23 @@
           `<div class="source ${s.bank >= sourceCap() ? "full" : ""}" data-source="${i}" aria-label="Кузня ${names[s.id]}"><div class="source-visual">${card(s.id, s.q, `data-inspect="${s.id}" data-q="${s.q}"`)}<b class="quantity source-quantity" data-digits="${String(s.bank).length}" data-bank="${i}">${s.bank}</b></div><div class="source-progress" role="progressbar" aria-label="Прогресс производства" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(s.progress * 100)}"><i data-progress="${i}" style="width:${s.bank >= sourceCap() ? 100 : s.progress * 100}%"></i></div><small data-time="${i}"></small>${s.id === "lava" && model.catalyst?.id === "phoenix" ? `<button class="source-mode ${s.origins ? "active" : ""}" data-source-mode="${i}" aria-label="Выход Лавы: ${s.origins ? "Огонь и Земля" : "Лава"}" title="Изменить выход Кузни">⇄</button>` : ""}</div>`,
       )
       .join("");
-    if (model.sources.length < 3)
+    for (let i = model.sources.length; i < 3; i++) {
+      const unlocked = i < 2 || model.thirdUnlocked;
       $("#sources").insertAdjacentHTML(
         "beforeend",
-        `<button class="source source-vacant ${model.thirdUnlocked ? "" : "locked"}" ${model.thirdUnlocked ? 'data-source="2"' : "data-third-slot"} aria-label="${model.thirdUnlocked ? "Свободное третье место Кузни" : "Третье место Кузни: открой обсерваторию"}"><span>${ui.icon(model.thirdUnlocked ? "plus" : "lock")}</span></button>`,
+        `<button class="source source-vacant ${unlocked ? "" : "locked"}" ${unlocked ? `data-source="${i}"` : "data-third-slot"} aria-label="${unlocked ? "Свободное место Кузни " + (i + 1) : "Третье место: создай Обсерваторию"}"><span>${ui.icon(unlocked ? "plus" : "lock")}</span></button>`,
       );
+    }
     $("#catalyst-mount").innerHTML = catalystSeat();
     $("#journal-open").innerHTML = ui.icon("flask");
     $("#formula-size").hidden =
-      !model.seen.has("life") && !model.seen.has("moss");
+      !model.worldDone.includes("bridge") &&
+      !model.seen.has("life") &&
+      !model.seen.has("moss");
     $("#formula-size").disabled =
-      !model.seen.has("life") && !model.seen.has("moss");
+      !model.worldDone.includes("bridge") &&
+      !model.seen.has("life") &&
+      !model.seen.has("moss");
     $("#formula-size").textContent = inputs.length + " карты";
     $("#settings-open").innerHTML = ui.icon("settings");
     $("#nav-business").hidden = !economy();
@@ -220,10 +411,11 @@
     $("#hand-rail").scrollLeft = scroll;
     $("#progress-open").removeAttribute("aria-label");
     $("#progress-open").innerHTML =
-      arc(model.seen.size, totalCards, "Атлас") +
-      `<span class="desktop-atlas"><strong>Атлас</strong><span>${model.seen.size} из ${totalCards} открытий</span><i class="collection-meter" aria-hidden="true"><em style="width:${(model.seen.size / totalCards) * 100}%"></em></i></span>`;
+      `<span class="book-spine" aria-hidden="true">✧</span><span class="book-title"><strong>Атлас</strong><span>${model.seen.size} / ${totalCards} открытий</span>${meter(model.seen.size, totalCards, "Открытия Атласа")}</span>`;
     update();
     requestAnimationFrame(updateScroll);
+    window.ArchiveAssets?.check();
+    requestAnimationFrame(coach);
     persist();
   }
   function formula() {
@@ -273,6 +465,25 @@
         );
       }
     });
+    const complete = inputs.every(Boolean),
+      higher =
+        complete &&
+        E.recipe(inputs) &&
+        ((E.content.recipeRanks[E.recipe(inputs).at(-1)] || 0) > 0 ||
+          Object.values(
+            E.content.rules[E.recipe(inputs).at(-1)]?.requires || {},
+          ).some((q) => q > 0));
+    if (
+      !tutorialActive() &&
+      model.tutorial &&
+      !model.tutorial.tierHint &&
+      higher
+    ) {
+      model.tutorial.tierHint = true;
+      toast(
+        "Нужен новый ранг: открой карту в Атласе и повысь её. Ранг II открывает Первый очаг в Мире.",
+      );
+    }
     const max = maxBatch();
     batch = Math.max(1, Math.min(batch, max || 1));
     $("#batch").textContent = batch;
@@ -347,6 +558,8 @@
     if (busy || !pending()) return;
     const n = E.collect(model);
     model.collected = true;
+    if (tutorialActive() && model.tutorial.step === 12)
+      model.tutorial.step = 14;
     emit("collect", { count: n });
     tone(0);
     render();
@@ -354,6 +567,14 @@
   }
   function choose(id, q) {
     if (busy || modal) return;
+    if (tutorialActive()) {
+      if (model.tutorial.step === 1 && id === "fire") return put(0, id, q);
+      if (model.tutorial.step === 8 && id === "fire")
+        return replaceSource(0, id, q);
+      if (model.tutorial.step === 9 && id === "earth")
+        return replaceSource(1, id, q);
+      if (!(model.tutorial.step === 2 && id === "earth")) return;
+    }
     if (LabCatalog.helperIDs.includes(id)) return setCatalyst(id, q);
     const at = inputs.findIndex((x) => !x);
     if (at < 0) {
@@ -366,12 +587,19 @@
       return;
     }
     inputs[at] = { id, q };
+    if (tutorialActive() && model.tutorial.step === 2 && id === "earth")
+      model.tutorial.step = 3;
     emit("ingredient", { id, q, slot: at });
     tone(q);
     render();
   }
   function put(slot, id, q) {
     if (busy) return;
+    if (
+      tutorialActive() &&
+      !(model.tutorial.step === 1 && id === "fire" && slot === 0)
+    )
+      return;
     const other = inputs.filter(
       (x, i) => i !== slot && x?.id === id && x.q === q,
     ).length;
@@ -380,17 +608,36 @@
       return;
     }
     inputs[slot] = { id, q };
+    if (
+      tutorialActive() &&
+      model.tutorial.step === 1 &&
+      id === "fire" &&
+      slot === 0
+    )
+      model.tutorial.step = 2;
     emit("ingredient", { id, q, slot, drag: true });
     tone(q);
     render();
   }
   function replaceSource(i, id, q, confirmed = false) {
     if (busy || qty(id, q) < 1) return;
+    if (
+      tutorialActive() &&
+      !(
+        (model.tutorial.step === 8 && id === "fire" && i === 0) ||
+        (model.tutorial.step === 9 && id === "earth" && i === 1)
+      )
+    )
+      return;
     const old = model.sources[i];
     if (i === 2 && !model.thirdUnlocked) return;
     if (!old) {
-      model.stock[id][q]--;
-      model.sources[i] = { id, q, bank: 0, progress: 0 };
+      if (!E.replace(model, i, id, q).ok) return;
+      if (tutorialActive()) {
+        model.tutorial.step = i === 0 ? 9 : 10;
+        checkLast();
+      }
+      tone(q);
       render();
       return;
     }
@@ -451,6 +698,7 @@
       count = batch,
       result = E.craft(model, used, count);
     if (!result.ok) return toast(result.reason);
+    if (tutorialActive()) model.tutorial.step = 5;
     persist();
     busy = true;
     const ticket = generation;
@@ -491,6 +739,8 @@
     $(".workbench").inert = true;
     modal = true;
     $("#overlay button")?.focus({ preventScroll: true });
+    window.ArchiveAssets?.check();
+    requestAnimationFrame(coach);
   }
   function openPanel(title, body, kind = "") {
     viewer = null;
@@ -500,12 +750,17 @@
   }
   function close() {
     if (!modal) return;
+    if (tutorialActive()) {
+      if (model.tutorial.step === 6) model.tutorial.step = 7;
+      else if (model.tutorial.step === 11) model.tutorial.step = 12;
+    }
     $("#overlay").hidden = true;
     if (!saveBlocked) $(".workbench").inert = false;
     $("#overlay").innerHTML = "";
     viewer = null;
     modal = null;
     emit("close");
+    requestAnimationFrame(coach);
     if (restoreFocus?.isConnected) restoreFocus.focus({ preventScroll: true });
     else $("#nav-table").focus({ preventScroll: true });
   }
@@ -529,7 +784,7 @@
       </div></div><svg class="rotate-cue" viewBox="0 0 110 25" aria-hidden="true"><path d="M7 7C20 25 90 25 103 7M7 7l1 9M7 7l9 1M103 7l-1 9M103 7l-9 1"/></svg></div>
       <div class="inspect-details">${ranks}
         <p class="lore">${lore[id]}</p>${LabCatalog.helperIDs.includes(id) ? `<p class="helper-effect">${helperDescription(id)}</p>` : ""}${LabCatalog.helperIDs.includes(id) ? `<button class="secondary" data-use-catalyst="${id}" data-q="${q}" ${qty(id, q) ? "" : "disabled"}>Помочь мастерской</button>` : ""}
-        <div class="panel-actions">${discovery ? '<button class="primary listen-action" data-listen>Прислушаться</button>' : q < 3 ? `<button class="secondary promote-action" data-promote="${id}" data-q="${q}" ${price.ok ? "" : "disabled"}><span>Повысить до ${R[q + 1]}</span><span class="promotion-price">Стоимость: ${price.cards} × ${names[id]} ${R[q]}${price.gold ? " + " + price.gold + " золота" : ""}</span></button>` : ""}
+        <div class="panel-actions">${'<button class="primary listen-action" data-listen>Прислушаться</button>'}${!discovery && q < 3 ? `<button class="secondary promote-action" data-promote="${id}" data-q="${q}" ${price.ok ? "" : "disabled"}><span>Повысить до ${R[q + 1]}</span><span class="promotion-price">${price.reason && !price.ok ? price.reason + " · " : ""}Стоимость: ${price.cards ?? [4, 5, 6][q]} × ${names[id]} ${R[q]}${price.gold ? " + " + price.gold + " золота" : ""}</span></button>` : ""}
           <button class="secondary" data-close>К столу</button></div>
       </div></section>`);
     viewer = { id, q, discovery, x: -5, y: -12, tx: -5, ty: -12, point: null };
@@ -558,9 +813,14 @@
     emit("hint", { id });
   }
   function world() {
-    if (worldChapter === 1) return futureChapter();
-    const site = places.find((p) => p.id === selectedSite) || places[0],
-      index = places.indexOf(site),
+    const chapter = E.content.chapters[worldChapter],
+      pagePlaces = places.slice(worldChapter * 4, worldChapter * 4 + 4);
+    const site =
+      pagePlaces.find((p) => p.id === selectedSite) ||
+      pagePlaces.find((p) => !model.worldDone.includes(p.id)) ||
+      pagePlaces[0];
+    selectedSite = site.id;
+    const index = places.indexOf(site),
       done = model.worldDone.includes(site.id),
       unlocked = index === 0 || model.worldDone.includes(places[index - 1].id),
       running = model.worldJob?.id === site.id;
@@ -571,8 +831,10 @@
     openPanel(
       "Мир из пустоты",
       chapters() +
-        `<div class="world-layout-v3"><section class="quest-map" aria-label="Карта мест"><svg class="quest-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M22 76Q30 62 67 57T31 30Q47 13 76 13"/></svg>${places
-          .map((p, i) => {
+        `<p class="chapter-intro">${chapter.intro}</p>` +
+        `<div class="world-layout-v3"><section class="quest-map" style="--chapter-art:url('${assets}art/${chapter.art}.webp')" aria-label="Карта мест"><svg class="quest-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M22 76Q30 62 67 57T31 30Q47 13 76 13"/></svg>${pagePlaces
+          .map((p) => {
+            const i = places.indexOf(p);
             const finished = model.worldDone.includes(p.id),
               available = i === 0 || model.worldDone.includes(places[i - 1].id);
             return `<button class="quest-node ${p.id === site.id ? "selected" : ""} ${available ? "" : "locked"}" data-site="${p.id}" style="--node-x:${p.x}%;--node-y:${p.y}%" aria-pressed="${p.id === site.id}"><span class="node-seal">${ui.icon(finished ? "check" : available ? p.icon : "lock")}</span><strong>${p.name}</strong><small>${finished ? "Создано" : model.worldJob?.id === p.id ? "Создаётся" : available ? "Следующее место" : "Ещё закрыто"}</small></button>`;
@@ -582,14 +844,22 @@
           )}<p class="map-motto">Мир начинается с твоих рук.</p></section>
       <section class="site-detail"><img class="site-hero" src="${assets}art/${site.art}.webp" alt="" /><h3>${site.name}</h3><p class="site-intro">${site.intro}</p>
       ${unlocked ? `<div class="site-recipe" aria-label="Рецепт создания">${site.cost.map(([id, n]) => `<div class="recipe-card ${qty(id, 0) >= n ? "enough" : "missing"}">${model.seen.has(id) ? card(id, 0, `data-inspect="${id}" data-q="0"`) : `<button class="card back mystery-card" data-hint="${id}" aria-label="Подсказка неизвестного ингредиента">✧</button>`}<span><b>${qty(id, 0)}</b> / ${n}</span></div>`).join('<span class="cost-plus">+</span>')}</div><div class="site-reward">${ui.icon("star")}<span>${site.reward}</span></div>` : `<p class="site-lock">Сначала создай: ${places[Math.max(0, index - 1)].name}</p>`}
-      <div class="site-command">${done ? `<button class="secondary" data-site-story="${site.id}">Прислушаться</button>` : running ? `<button class="primary" disabled>Создаётся…</button><span class="world-countdown">${Math.ceil(model.worldJob.remaining)} сек.</span>` : `<button class="primary" data-world-start="${site.id}" ${can ? "" : "disabled"}>Создать · ${site.name}</button><span class="site-duration">${[30, 60, 90, 120][index]} сек.</span>`}</div>
+      <div class="site-command">${done ? `<button class="secondary" data-site-story="${site.id}">Прислушаться</button>` : running ? `<button class="primary" disabled>Создаётся…</button><span class="world-countdown">${Math.ceil(model.worldJob.remaining)} сек.</span>` : `<button class="primary" data-world-start="${site.id}" ${can ? "" : "disabled"}>Создать · ${site.name}</button><span class="site-duration">${site.seconds} сек.</span>`}</div>
+      ${done ? worldUpgrade(site) : ""}
       ${!done && !running && unlocked && !can ? `<button class="text-link" data-world-goal="${site.id}">Отметить цель</button>` : ""}</section></div>`,
       "world-panel world-map-panel",
     );
     emit("world", { site: site.id });
   }
+  function worldUpgrade(site) {
+    const z = E.quoteUpgrade(model, site.id),
+      l = model.worldUpgrades?.[site.id] || 0;
+    return `<section class="world-upgrade"><h4>Улучшение · ${l} / 3</h4><p>${site.upgradeEffect}</p>${l < 3 ? `<p class="upgrade-cost">Стоимость: ${z.cost.map(([id, n]) => n + " × " + names[id] + " I").join(" + ")}</p><button class="primary" data-upgrade-site="${site.id}" ${z.ok ? "" : "disabled"}>Улучшить до ${l + 1}</button>` : '<p class="enough">Все улучшения получены</p>'}</section>`;
+  }
   function siteStory(id) {
     const site = places.find((p) => p.id === id);
+    selectedSite = id;
+    worldChapter = Math.floor(places.indexOf(site) / 4);
     openPanel(
       site.name,
       `<p class="lore">${site.story}</p><p class="reward-note">${site.reward}</p><div class="panel-actions"><button class="primary" data-close>К столу</button><button class="secondary" data-world-return>Карта мира</button></div>`,
@@ -606,9 +876,8 @@
       "world-confirm",
     );
   }
-  function arc(done, total, label = "") {
-    const pct = Math.min(100, Math.max(0, (done / Math.max(1, total)) * 100));
-    return `<span class="arc-progress ${pct === 100 ? "complete" : ""}" role="img" aria-label="${done} / ${total} ${label}" style="--arc:${100 - pct}"><svg viewBox="0 0 100 90" aria-hidden="true"><path class="arc-track" d="M18 72A40 40 0 1 1 82 72" pathLength="100"/><path class="arc-fill" d="M18 72A40 40 0 1 1 82 72" pathLength="100"/></svg><b>${done}<small> / ${total}</small></b>${label ? `<em>${label}</em>` : ""}</span>`;
+  function meter(done, total, label) {
+    return `<span class="linear-progress" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="${Math.max(1, total)}" aria-valuenow="${Math.min(done, total)}"><i style="width:${Math.min(100, (done / Math.max(1, total)) * 100)}%"></i></span>`;
   }
   function level() {
     return 1 + Math.min(7, Math.floor(Math.sqrt(model.xp / 12)));
@@ -668,109 +937,63 @@
     volume = 0.5;
   function atlas() {
     const page =
-        LabCatalog.pages.find((p) => p.id === atlasPage) || LabCatalog.pages[0],
-      living = page.id === "life",
-      ids = page.cards;
-    const groups = living
-      ? [
-          { id: "spark", name: "Начало жизни", cards: ["life"] },
-          { id: "beings", name: "Существа", cards: LabCatalog.creatures },
-        ]
-      : LabCatalog.sets.filter((s) => s.group === page.id);
-    const coach =
-      !model.atlasCoachSeen && ids.some((id) => !model.seen.has(id));
-    const tabs = `<div class="atlas-toolbar"><div class="atlas-pages">${LabCatalog.pages.map((p) => `<button data-atlas-page="${p.id}" class="${p.id === atlasPage ? "active" : ""}">${p.name}</button>`).join("")}</div><div class="atlas-rank">${R.map((r, q) => `<button data-atlas-rank="${q}" class="${atlasRank === q ? "active" : ""}">${r}</button>`).join("")}</div><button class="mastery-badge" data-mastery><span class="mastery-seal">${level()}</span><span><b>Мастерство</b><small>${model.xp} опыта</small></span><span aria-hidden="true">›</span></button></div>`;
+      LabCatalog.pages.find((p) => p.id === atlasPage) || LabCatalog.pages[0];
+    model.atlasRanks ??= {};
+    if (tutorialActive() && model.tutorial.step === 10)
+      model.tutorial.step = 11;
+    const groups = E.content.sets.filter((g) => g.group === page.id);
+    const tabs = `<div class="atlas-tools-v2"><div class="atlas-pages">${LabCatalog.pages.map((p) => `<button data-atlas-page="${p.id}" aria-pressed="${p.id === atlasPage}">${p.name}</button>`).join("")}</div><button class="mastery-strip" data-mastery><span>Мастерство <b>${level()}</b></span>${meter(level() === 8 ? 1 : model.xp - (level() - 1) ** 2 * 12, level() === 8 ? 1 : (level() ** 2 - (level() - 1) ** 2) * 12, "Опыт мастерства")}<span aria-hidden="true">›</span></button></div>`;
     const content = groups
       .map((g) => {
-        const n = g.cards.filter(
-          (id) => model.seen.has(id) && (model.records[id] ?? 0) >= atlasRank,
-        ).length;
-        return `<section class="album-set" aria-label="${g.name}"><h3>${g.name}</h3><div class="set-row"><div class="set-shelf"><div class="set-cards" style="--set-size:${g.cards.length}">${g.cards
+        const q = model.atlasRanks[g.id] || 0,
+          earned = E.setRank(model, g),
+          n = g.cards.filter((id) => (model.records[id] ?? -1) >= q).length;
+        return `<section class="atlas-set-v2" aria-label="${g.name}"><h3>${g.name}</h3><div class="atlas-set-layout"><div class="atlas-shelf"><div class="atlas-cards" tabindex="0" aria-label="Карты набора ${g.name}">${g.cards
           .map((id) => {
             const found = model.seen.has(id),
-              q = model.records[id] ?? 0;
-            return `<div class="atlas-entry ${found ? "" : "unknown"} ${found && q < atlasRank ? "missing-rank" : ""}">${found ? card(id, Math.min(q, atlasRank), `data-atlas-card="${id}" data-q="${Math.min(q, atlasRank)}"`) : mystery(id)}${found ? `<small class="quantity">${qty(id, Math.min(q, atlasRank))}</small>` : ""}</div>`;
+              record = model.records[id] ?? -1;
+            return `<div class="atlas-entry ${found && record < q ? "missing-rank" : ""}">${found ? card(id, q, `data-atlas-card="${id}" data-q="${Math.min(record, q)}"`) : mystery(id)}${found ? `<small class="quantity">${qty(id, q)}</small>` : ""}</div>`;
           })
           .join(
             "",
-          )}</div><input class="set-scroll" type="range" min="0" max="1000" value="0" step="1" aria-label="Листать набор ${g.name}" /></div><div class="set-progress">${arc(n, g.cards.length, n === g.cards.length ? "Собрано" : "Открыто")}<small>${atlasRank === 1 ? "+5% скорости" : atlasRank === 3 ? "+48 склада" : R[atlasRank] + " ранг"}</small></div></div></section>`;
+          )}</div><div class="atlas-set-meter"><span>${n} / ${g.cards.length} · ${n === g.cards.length ? "Собрано" : "Открыто"} · ${R[q]}</span>${meter(n, g.cards.length, g.name + " " + R[q])}</div></div><aside class="atlas-binding"><div class="set-ranks" aria-label="Ранг набора ${g.name}">${R.map((r, v) => `<button data-set-rank="${g.id}" data-q="${v}" aria-label="${g.name}: ранг ${r}" aria-pressed="${v === q}">${r}${earned >= v ? '<span class="earned-mark" aria-label="собран">✓</span>' : ""}</button>`).join("")}</div><p class="set-effect ${earned >= q ? "earned" : ""}"><b>${earned >= q ? "Получено" : "За полный набор"}</b><span>${E.bonusText(g, q)}</span></p></aside></div></section>`;
       })
       .join("");
     openPanel(
       "Атлас",
       tabs +
-        (coach
-          ? `<aside class="atlas-coach" role="note"><span>Нажми на закрытую карту — она подскажет сочетание.</span><button data-dismiss-coach>Понятно</button></aside>`
+        (!model.atlasCoachSeen && page.cards.some((id) => !model.seen.has(id))
+          ? `<aside class="atlas-coach"><span>Нажми закрытую карту — она подскажет сочетание.</span><button data-dismiss-coach>Понятно</button></aside>`
           : "") +
-        content +
-        (living && model.seen.has("life")
-          ? `<div class="specializations"><h3>Три пути</h3><button data-specialization="Существа">Существа · производство</button><button data-specialization="Флора">Флора · накопление</button><button data-specialization="Духи">Духи · сочетания</button></div>`
-          : ""),
-      "atlas-panel",
+        content,
+      "atlas-panel-v2",
     );
-    const header = $(".atlas-panel .panel-header");
-    header.querySelector(".collection-count")?.remove();
-    header.insertAdjacentHTML(
-      "beforeend",
-      arc(
-        ids.filter((id) => model.seen.has(id)).length,
-        ids.length,
-        "Страница",
-      ),
+    const n = page.cards.filter((id) => model.seen.has(id)).length;
+    $(".atlas-panel-v2 .panel-header h2").insertAdjacentHTML(
+      "afterend",
+      `<div class="page-progress"><span>${n} / ${page.cards.length} на странице</span>${meter(n, page.cards.length, "Открытия страницы")}</div>`,
     );
-    document.querySelectorAll(".set-shelf").forEach((shelf) => {
-      const rail = shelf.querySelector(".set-cards"),
-        control = shelf.querySelector(".set-scroll");
-      const sync = () => {
-        const max = rail.scrollWidth - rail.clientWidth;
-        control.hidden = max <= 1;
-        control.value = max > 0 ? (rail.scrollLeft / max) * 1000 : 0;
-      };
-      rail.addEventListener("scroll", sync, { passive: true });
-      control.addEventListener("input", () => {
-        rail.scrollLeft =
-          (control.value / 1000) * (rail.scrollWidth - rail.clientWidth);
-      });
-      requestAnimationFrame(sync);
-    });
-    emit("atlas", { page: atlasPage, rank: atlasRank });
+    emit("atlas", { page: atlasPage });
+    persist();
   }
   function mastery() {
     const l = level(),
       floor = (l - 1) ** 2 * 12,
       ceiling = l * l * 12,
-      capped = l === 8,
-      earned = Math.max(0, model.xp - floor),
-      span = ceiling - floor;
-    const bonuses = E.bonuses(model);
+      b = E.bonuses(model);
     openPanel(
       "Мастерство",
-      `<div class="mastery-summary"><div class="mastery-medallion">${l}</div><div><h3>Уровень ${l}</h3><p>${capped ? "Высшая ступень мастерства" : `${ceiling - model.xp} опыта до следующего уровня`}</p><div class="mastery-meter" role="progressbar" aria-label="Опыт мастерства" aria-valuemin="0" aria-valuemax="${span}" aria-valuenow="${capped ? span : Math.min(span, earned)}"><i style="width:${capped ? 100 : Math.min(100, (earned / span) * 100)}%"></i></div><small>${model.xp} опыта · +12 за первое открытие</small></div></div><div class="mastery-facts"><div><strong>${model.seen.size} / ${totalCards}</strong><span>карт открыто</span></div><div><strong>${model.worldDone.length} / ${places.length}</strong><span>мест создано</span></div><div><strong>+${Math.round((bonuses.speed || 0) * 100)}%</strong><span>скорость от наборов</span></div></div><p>Мастерство отмечает твои открытия. Производство усиливают собранные наборы и помощники, а третье место Кузни открывает Обсерватория.</p><div class="panel-actions"><button class="primary" data-back-atlas>Вернуться в Атлас</button></div>`,
+      `<div class="mastery-detail"><h3>Уровень ${l}</h3><p>${model.xp} опыта${l < 8 ? ` · ещё ${ceiling - model.xp} до следующего уровня` : " · высшая ступень"}</p>${meter(l === 8 ? 1 : model.xp - floor, l === 8 ? 1 : ceiling - floor, "Опыт мастерства")}<p>+12 опыта за новое открытие, +8 за повышение карты. Уровень отмечает твой путь; награды даются за наборы и создание мест.</p><p>Кузня: +${Math.round(b.speed * 100)}% скорости · +${b.capacity} склада · +${Math.round(b.rarity * 100)} п.п. шанса своего ранга.</p></div><div class="panel-actions"><button class="primary" data-back-atlas>К наборам</button></div>`,
       "mastery-panel",
     );
   }
   function chapters() {
-    return `<div class="chapter-navigation"><button data-chapter-prev ${worldChapter === 0 ? "disabled" : ""} aria-label="Предыдущая глава">‹</button><div><b>Глава ${worldChapter ? "II" : "I"} · ${worldChapter ? "Жизнь" : "Четыре начала"}</b><small>${worldChapter ? "Следующая страница мира" : model.worldDone.length + " / 4 мест"}</small></div><button data-chapter-next ${worldChapter === 1 ? "disabled" : ""} aria-label="Следующая глава">›</button></div>`;
-  }
-  function futureChapter() {
-    openPanel(
-      "Мир из пустоты",
-      chapters() +
-        `<div class="quest-map chapter-preview" aria-label="Карта следующей главы">${[
-          { name: "Корни", x: 22, y: 76 },
-          { name: "Тихая вода", x: 67, y: 57 },
-          { name: "Горные врата", x: 31, y: 30 },
-          { name: "Круг духов", x: 76, y: 13 },
-        ]
-          .map(
-            (p) =>
-              `<button class="quest-node locked" style="--node-x:${p.x}%;--node-y:${p.y}%" disabled><span class="node-seal">${ui.icon("lock")}</span><strong>${p.name}</strong></button>`,
-          )
-          .join(
-            "",
-          )}</div><p class="chapter-next-note">Новая глава займёт следующую страницу. Её задания и история ещё готовятся.</p>`,
-      "world-panel world-map-panel",
-    );
+    const list = E.content.chapters,
+      page = list[worldChapter],
+      done = places
+        .slice(worldChapter * 4, worldChapter * 4 + 4)
+        .filter((p) => model.worldDone.includes(p.id)).length;
+    return `<div class="chapter-navigation"><button data-chapter-prev ${worldChapter === 0 ? "disabled" : ""} aria-label="Предыдущая глава">‹</button><div><b>Глава ${R[worldChapter]} · ${page.name}</b><small>${done} / 4 мест · ${worldChapter + 1} / ${list.length} глав</small></div><button data-chapter-next ${worldChapter === list.length - 1 ? "disabled" : ""} aria-label="Следующая глава">›</button></div>`;
   }
   function journal() {
     const entries = [...model.experiments].reverse();
@@ -848,7 +1071,7 @@
   function help() {
     openPanel(
       "Попробуй один круг",
-      `<ol class="help-steps"><li>Забери карты из Кузни сверху.</li><li>Перетащи Воду на Огонь: изменится производство.</li><li>Нажми Огонь и Землю в руке, затем «Соединить».</li><li>Повращай новую карту и вернись к столу.</li><li>На клавиатуре: Enter добавляет карту в формулу, Shift+Enter выбирает место Кузни.</li></ol><p>Удержание карты открывает её в Атласе. Ранг выбирается рядом со стопкой. После повышения новый ранг появляется там же.</p><p class="smallprint">Управление переключается в настройках. Игра сохраняется только в игровом запуске. Резервную копию можно скачать в настройках.</p><div class="panel-actions"><button class="primary" data-close>Попробовать</button></div>`,
+      `<ol class="help-steps"><li>Забери карты из Кузни сверху.</li><li>Перетащи Воду на Огонь: изменится производство.</li><li>Дважды нажми Огонь и Землю в руке, затем «Соединить».</li><li>Повращай новую карту и вернись к столу.</li><li>На клавиатуре: Enter добавляет карту в формулу, Shift+Enter выбирает место Кузни.</li></ol><p>Удержание карты открывает её в Атласе. Ранг выбирается рядом со стопкой. После повышения новый ранг появляется там же.</p><p class="smallprint">Управление переключается в настройках. Игра сохраняется только в игровом запуске. Резервную копию можно скачать в настройках.</p><div class="panel-actions"><button class="primary" data-close>Попробовать</button></div>`,
     );
   }
   function updateScroll() {
@@ -923,6 +1146,8 @@
       dy: pointer.y - r.y,
     };
     emit("drag-start", { id: drag.id, q: drag.q, mode });
+    tone(drag.q);
+    coach();
   }
   function endDrag(e, cancel = false) {
     if (!drag) return;
@@ -1026,6 +1251,7 @@
     },
     { passive: false },
   );
+  let lastTap = null;
   function release(e, cancel = false) {
     if (viewer?.point?.id === e.pointerId) {
       viewer.point = null;
@@ -1040,7 +1266,22 @@
     if (p.el.hasPointerCapture(e.pointerId))
       p.el.releasePointerCapture(e.pointerId);
     if (drag) endDrag(e, cancel);
-    else if (p.state === "pending" && !cancel) choose(p.id, p.q);
+    else if (p.state === "pending" && !cancel) {
+      if (
+        lastTap?.id === p.id &&
+        lastTap.q === p.q &&
+        performance.now() - lastTap.at < 400
+      ) {
+        lastTap = null;
+        choose(p.id, p.q);
+      } else {
+        lastTap = { id: p.id, q: p.q, at: performance.now() };
+        tone(p.q);
+        p.el.classList.add("tap-selected");
+        setTimeout(() => p.el.classList.remove("tap-selected"), 420);
+      }
+    }
+    requestAnimationFrame(coach);
   }
   document.addEventListener("pointerup", (e) => release(e));
   document.addEventListener("pointercancel", (e) => release(e, true));
@@ -1142,6 +1383,30 @@
 
     if (b.id === "tracked-quest") {
       selectedSite = model.trackedWorld || "hearth";
+      worldChapter = Math.floor(
+        places.findIndex((p) => p.id === selectedSite) / 4,
+      );
+      return world();
+    }
+    if (b.dataset.setRank) {
+      model.atlasRanks[b.dataset.setRank] = +b.dataset.q;
+      return atlas();
+    }
+    if (b.dataset.upgradeSite) {
+      const id = b.dataset.upgradeSite,
+        z = E.quoteUpgrade(model, id),
+        site = places.find((x) => x.id === id);
+      if (!z.ok) return toast(z.reason);
+      return openPanel(
+        "Улучшить: " + site.name,
+        `<p>${site.upgradeEffect}</p><p>Потратить: ${z.cost.map(([id, n]) => n + " × " + names[id] + " I").join(" + ")}</p><div class="panel-actions"><button class="secondary" data-world-return>Назад</button><button class="primary" data-upgrade-confirm="${id}">Подтвердить улучшение</button></div>`,
+      );
+    }
+    if (b.dataset.upgradeConfirm) {
+      const z = E.upgradeWorld(model, b.dataset.upgradeConfirm);
+      if (!z.ok) return toast(z.reason);
+      checkLast();
+      render();
       return world();
     }
     if (b.dataset.atlasPage) {
@@ -1189,11 +1454,11 @@
       return world();
     }
     if (b.hasAttribute("data-chapter-next")) {
-      worldChapter = 1;
+      worldChapter = Math.min(E.content.chapters.length - 1, worldChapter + 1);
       return world();
     }
     if (b.hasAttribute("data-chapter-prev")) {
-      worldChapter = 0;
+      worldChapter = Math.max(0, worldChapter - 1);
       return world();
     }
     if (b.id === "nav-business") return business();
@@ -1243,9 +1508,9 @@
       return settings();
     }
     if (b.hasAttribute("data-debug-world")) {
-      model.worldDone = places.map((p) => p.id);
+      model.worldDone = places.slice(0, 4).map((p) => p.id);
       model.thirdUnlocked = true;
-      model.capacity = 1500;
+      model.capacity = 1440;
       close();
       return render();
     }
@@ -1285,7 +1550,11 @@
     }
     if (b.id === "plus") {
       batch++;
-      return update();
+      if (tutorialActive() && model.tutorial.step === 3)
+        model.tutorial.step = 4;
+      update();
+      coach();
+      return;
     }
     if (b.hasAttribute("data-back-atlas")) return atlas();
     if (b.hasAttribute("data-save-download")) return downloadSave();
@@ -1314,9 +1583,18 @@
     if (b.id === "help") return help();
     if (["atlas-top", "progress-open", "nav-atlas"].includes(b.id))
       return atlas();
-    if (b.id === "nav-world") return world();
+    if (b.id === "nav-world") {
+      worldChapter = Math.min(2, Math.floor(model.worldDone.length / 4));
+      return world();
+    }
     if (b.id === "nav-table") return close();
-    if (b.hasAttribute("data-close")) return close();
+    if (b.hasAttribute("data-close")) {
+      if (tutorialActive()) {
+        if (model.tutorial.step === 6) model.tutorial.step = 7;
+        else if (model.tutorial.step === 11) model.tutorial.step = 12;
+      }
+      return close();
+    }
     if (b.dataset.remove !== undefined) {
       inputs[+b.dataset.remove] = null;
       return render();
@@ -1440,9 +1718,10 @@
       return;
     }
     if (b.hasAttribute("data-listen")) {
+      if (tutorialActive()) model.tutorial.step = 6;
+      requestAnimationFrame(coach);
       $(".inspector").classList.toggle("long-story");
-      $(".inspector .lore").textContent =
-        "Ты ждал, что вспомнишь это место. Но воспоминания не пришли. Зато в пустоте появилось то, чего прежде не было. Возможно, твои руки знают больше, чем ты сам.";
+      $(".inspector .lore").textContent = E.content.stories[viewer.id];
       b.remove();
       return;
     }
@@ -1450,8 +1729,6 @@
     if (b.id === "recipe-tip") return recipeHint();
     if (b.dataset.site) {
       selectedSite = b.dataset.site;
-      if (model.worldDone.includes(selectedSite))
-        return siteStory(selectedSite);
       return world();
     }
     if (b.hasAttribute("data-world-return")) return world();
@@ -1670,6 +1947,11 @@
   function hydrate(loaded) {
     const { state, ui: extras, preferences } = loaded;
     Object.assign(model, state, extras);
+    if (model.tutorial && model.tutorial.step < 5) {
+      inputs = model.tutorial.inputs || [null, null];
+      batch = model.tutorial.batch || 1;
+    }
+
     model.q = Object.fromEntries(
       Object.keys(names).map((id) => [id, extras.q?.[id] ?? 0]),
     );
@@ -1746,7 +2028,12 @@
       const elapsed = Math.max(0, (now - lastTick) / 1000);
       advanceClock(elapsed);
       lastTick = now;
+      if (model.tutorial) {
+        model.tutorial.inputs = inputs;
+        model.tutorial.batch = batch;
+      }
       saveSession.save(model, {
+        audioVersion: 1,
         mode,
         sound,
         volume,
@@ -1779,7 +2066,12 @@
     const text =
       saveInvalid && saveSession?.raw
         ? saveSession.raw
-        : window.NextStorage.encode(model, { mode, sound, volume });
+        : window.NextStorage.encode(model, {
+            mode,
+            sound,
+            volume,
+            audioVersion: 1,
+          });
     const a = document.createElement("a"),
       u = URL.createObjectURL(new Blob([text], { type: "application/json" }));
     a.href = u;
@@ -1825,7 +2117,7 @@
         legacyOriginal = text;
         text = NextStorage.encode(
           old.state,
-          { mode, sound, volume },
+          { mode, sound, volume, audioVersion: 1 },
           old.savedAt,
         );
       }
@@ -1865,6 +2157,20 @@
         }
       }
       if (loaded) hydrate(loaded);
+      if (
+        tutorialActive() &&
+        model.tutorial.step === 5 &&
+        model.seen.has("lava")
+      )
+        setTimeout(() => inspect("lava", 0, true), 0);
+      if (
+        tutorialActive() &&
+        model.tutorial.step === 6 &&
+        model.seen.has("lava")
+      )
+        setTimeout(() => inspect("lava", 0, true), 0);
+      if (tutorialActive() && model.tutorial.step === 11) setTimeout(atlas, 0);
+      requestAnimationFrame(coach);
       saveReady = true;
       persist();
       window.addEventListener("storage", (e) => {

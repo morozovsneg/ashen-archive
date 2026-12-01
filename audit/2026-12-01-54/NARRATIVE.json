@@ -1,0 +1,20 @@
+{
+  "checks": [
+    {
+      "storiesOpened": 55
+    },
+    {
+      "viewport": 1440,
+      "chapters": 3,
+      "places": 12,
+      "stories": 12
+    },
+    {
+      "viewport": 390,
+      "chapters": 3,
+      "places": 12,
+      "stories": 12
+    }
+  ],
+  "errors": []
+}

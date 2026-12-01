@@ -19,8 +19,8 @@ const { chromium } = require("playwright"),
     await p.goto("http://127.0.0.1:18820/design/table-lab/index.html?v=5.0");
     await p.waitForFunction(() => window.TableLab?.engineVersion === "next/1");
     await p.locator("#collect").click();
-    await p.locator('[data-hand="fire"]').click();
-    await p.locator('[data-hand="earth"]').click();
+    await p.locator('[data-hand="fire"]').dblclick({delay:80});
+    await p.locator('[data-hand="earth"]').dblclick({delay:80});
     await p.locator("#craft").click();
     await p.locator(".inspector").waitFor();
     await p.locator(".inspector .panel-actions [data-close]").click();
@@ -38,7 +38,7 @@ const { chromium } = require("playwright"),
         { elements: 30, spirits: 10, plants: 6, life: 9 }[page],
       );
       await p.screenshot({
-        path: `audit/2026-11-30-balance/evidence/${page}-${w}.png`,
+        path: `audit/2026-12-01-54/evidence/${page}-${w}.png`,
       });
     }
     await p.locator('[data-atlas-page="plants"]').click();
@@ -72,7 +72,7 @@ const { chromium } = require("playwright"),
   await b.close();
   assert.deepEqual(errors, []);
   fs.writeFileSync(
-    "audit/2026-11-30-balance/BROWSER-CHECKS.json",
+    "audit/2026-12-01-54/BROWSER-CHECKS.json",
     JSON.stringify({ checks, errors }, null, 2),
   );
   console.log(checks);

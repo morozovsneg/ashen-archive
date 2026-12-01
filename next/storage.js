@@ -12,7 +12,8 @@
   function preferences(p = {}) {
     return {
       mode: p.mode === "direction" ? "direction" : "lane",
-      sound: p.sound === true,
+      sound: p.audioVersion === 1 ? p.sound === true : true,
+      audioVersion: 1,
       volume: Number.isFinite(p.volume)
         ? Math.min(1, Math.max(0, p.volume))
         : 0.5,
@@ -23,6 +24,8 @@
   function uiData(d = {}) {
     const u = {
       q: {},
+      atlasRanks: {},
+      tutorial: null,
       experiments: [],
       trackedWorld: null,
       offers: [],
@@ -30,6 +33,34 @@
       offerTime: 120,
       offerEpoch: 0,
     };
+    for (const g of E.content.sets) {
+      const q = d.atlasRanks?.[g.id];
+      u.atlasRanks[g.id] = Number.isInteger(q) && q >= 0 && q < 4 ? q : 0;
+    }
+    if (
+      d.tutorial &&
+      Number.isInteger(d.tutorial.step) &&
+      d.tutorial.step >= 0 &&
+      d.tutorial.step <= 14
+    ) {
+      u.tutorial = {
+        step: d.tutorial.step,
+        tierHint: d.tutorial.tierHint === true,
+        inputs: [null, null],
+        batch: 1,
+      };
+      if (Array.isArray(d.tutorial.inputs) && d.tutorial.inputs.length === 2)
+        u.tutorial.inputs = d.tutorial.inputs.map((x) =>
+          x &&
+          ids.includes(x.id) &&
+          Number.isInteger(x.q) &&
+          x.q >= 0 &&
+          x.q < 4
+            ? { id: x.id, q: x.q }
+            : null,
+        );
+      u.tutorial.batch = d.tutorial.batch === 2 ? 2 : 1;
+    }
     booleans.forEach((k) => (u[k] = d[k] === true));
     ids.forEach(
       (id) =>

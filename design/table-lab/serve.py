@@ -15,7 +15,7 @@ class Handler(SimpleHTTPRequestHandler):
         route = unquote(urlsplit(self.path).path)
         if route == '/':
             route = '/index.html'
-        allowed = route in (LAB+'index.html', LAB+'table.css', LAB+'table.js', LAB+'art-manifest.js', LAB+'catalog.js', LAB+'release.css', LAB+'polish.css', '/ui/kit.js', '/next/content.js', '/next/engine.js', '/next/storage.js', '/next/legacy.js', '/index.html', '/game.html', '/legacy-game.html', '/website.css', '/website.js', '/content.js', '/engine.js', '/storage.js', '/client.js', '/client.css', '/ui/theme.css') or route.startswith('/assets/')
+        allowed = route in (LAB+'index.html', LAB+'table.css', LAB+'table.js', LAB+'art-manifest.js', LAB+'catalog.js', LAB+'release.css', LAB+'polish.css', '/ui/kit.js', '/ui/audio.js', '/ui/assets.js', LAB+'atlas54.css', '/next/content.js', '/next/narrative.js', '/next/engine.js', '/next/storage.js', '/next/legacy.js', '/index.html', '/game.html', '/legacy-game.html', '/website.css', '/website.js', '/content.js', '/engine.js', '/storage.js', '/client.js', '/client.css', '/ui/theme.css') or route.startswith('/assets/')
         p = (ROOT / route.lstrip('/')).resolve()
         inside = p.is_relative_to(ROOT)
         if route.startswith('/assets/'):

@@ -365,6 +365,22 @@
           "mandrake",
         ],
       },
+      { id: "spark", name: "Начало жизни", group: "life", cards: ["life"] },
+      {
+        id: "beings",
+        name: "Существа",
+        group: "life",
+        cards: [
+          "golem",
+          "dragon",
+          "phoenix",
+          "sylph",
+          "leviathan",
+          "dryad",
+          "chimera",
+          "wisp",
+        ],
+      },
     ],
     recipeRanks: {
       energy: 1,
@@ -1013,13 +1029,18 @@
         icon: "fire",
         art: "fire",
         cost: [
-          ["fire", 3],
-          ["earth", 3],
+          ["fire", 8],
+          ["earth", 8],
         ],
         x: 22,
         y: 76,
         intro: "Без тепла пустота останется чужой. Дай первому пламени место.",
-        reward: "Склад каждого места Кузни: +60 карт",
+        reward: "Ранг II в Атласе · +144 склада · +5% скорости",
+        upgradeCost: [
+          ["fire", 60],
+          ["earth", 60],
+        ],
+        upgradeEffect: "+3% скорости за ступень",
         story:
           "Пламя больше не висит в пустоте. У него появилось место. Ты садишься рядом — впервые с тех пор, как открыл глаза.",
         seconds: 30,
@@ -1030,14 +1051,21 @@
         icon: "bridge",
         art: "mist",
         cost: [
-          ["clay", 3],
-          ["lava", 2],
+          ["water", 16],
+          ["air", 16],
+          ["clay", 4],
+          ["lava", 4],
         ],
         x: 67,
         y: 57,
         intro:
           "Созданный берег заканчивается туманом. Мост позволит продолжить путь.",
-        reward: "Откроется путь к обсерватории",
+        reward: "Ранг III и формулы из трёх карт · +144 склада",
+        upgradeCost: [
+          ["water", 80],
+          ["air", 80],
+        ],
+        upgradeEffect: "+144 склада за ступень",
         story:
           "Ты делаешь первый шаг. По ту сторону возникает берег, которому ещё не успели дать имя.",
         seconds: 60,
@@ -1048,13 +1076,20 @@
         icon: "tower",
         art: "cloud",
         cost: [
-          ["energy", 3],
-          ["mist", 2],
+          ["fire", 24],
+          ["earth", 24],
+          ["energy", 4],
+          ["mist", 8],
         ],
         x: 31,
         y: 30,
         intro: "Над миром есть место для неба. Найди для него точку опоры.",
-        reward: "Третье место Кузни и путь к саду",
+        reward: "Ранг IV · третье место Кузни · +5% скорости",
+        upgradeCost: [
+          ["fire", 100],
+          ["air", 100],
+        ],
+        upgradeEffect: "+1 п.п. шанса своего ранга за ступень",
         story:
           "Вместо воспоминаний на небе загораются новые созвездия. Одно из них похоже на твою ладонь.",
         seconds: 90,
@@ -1065,19 +1100,56 @@
         icon: "leaf",
         art: "moss",
         cost: [
-          ["earth", 4],
-          ["water", 4],
+          ["earth", 80],
+          ["water", 80],
+          ["moss", 20],
+          ["life", 4],
         ],
         x: 76,
         y: 13,
         intro: "Земля и вода ждут первого зелёного следа.",
-        reward: "Первая карта мира завершена",
+        reward: "+288 склада · сила помощников +25%",
+        upgradeCost: [
+          ["earth", 120],
+          ["water", 120],
+          ["moss", 20],
+        ],
+        upgradeEffect: "+5% силы помощников за ступень",
         story:
           "В пустоте появился сад. Ты не вспоминаешь его название. На этот раз имя придётся придумать самому.",
         seconds: 120,
       },
     ],
   };
+  const narrative =
+    typeof module === "object" ? require("./narrative.js") : root.NextNarrative;
+  if (narrative) {
+    Object.assign(content.hints, narrative.hints);
+    content.stories = Object.fromEntries(
+      Object.keys(content.names).map((id) => [
+        id,
+        content.lore[id] + " " + narrative.stories[id],
+      ]),
+    );
+    content.chapters = narrative.chapters;
+    content.world.push(...narrative.world);
+    const rewards = [
+      { capacity: 144, speed: 0.05 },
+      { capacity: 144 },
+      { speed: 0.05 },
+      { capacity: 288, helper: 0.25 },
+    ];
+    const upgrades = [
+      { speed: 0.03 },
+      { capacity: 144 },
+      { rarity: 0.01 },
+      { helper: 0.05 },
+    ];
+    content.world.slice(0, 4).forEach((site, i) => {
+      site.bonus = rewards[i];
+      site.upgradeBonus = upgrades[i];
+    });
+  }
   if (typeof module === "object") module.exports = content;
   else root.NextContent = content;
 })(globalThis);

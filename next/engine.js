@@ -11,6 +11,8 @@
   const integer = (n) => Number.isSafeInteger(n) && n >= 0;
   function create(seed = 12345) {
     const s = {
+      economyVersion: 2,
+      worldUpgrades: {},
       stock: {},
       seen: new Set(["fire", "earth", "water", "air"]),
       records: {},
@@ -31,13 +33,10 @@
     };
     for (const id of ids) s.stock[id] = [0, 0, 0, 0];
     for (const id of s.seen) {
-      s.stock[id][0] = 8;
+      s.stock[id][0] = 4;
       s.records[id] = 0;
     }
-    s.sources = [
-      { id: "fire", q: 0, bank: 3, progress: 0 },
-      { id: "earth", q: 0, bank: 3, progress: 0.4 },
-    ];
+    s.sources = [];
     return s;
   }
   function recipe(inputs) {
@@ -65,6 +64,15 @@
       )
     )
       return { ok: false, reason: "Выбери две или три карты" };
+    if (
+      inputs.length === 3 &&
+      !s.worldDone.includes("bridge") &&
+      !C.recipes.some((r) => r.length === 4 && s.seen.has(r.at(-1)))
+    )
+      return {
+        ok: false,
+        reason: "Формулы из трёх карт откроет Немой мост в Мире",
+      };
     const cost = {};
     for (const x of inputs) {
       const k = x.id + ":" + x.q;
@@ -162,6 +170,15 @@
       count > 100
     )
       return { ok: false, reason: "Нельзя повысить этот ранг" };
+    const gate = ["hearth", "bridge", "tower"][q];
+    const earned = Object.values(s.records).some((r) => r >= q + 1);
+    if (!earned && !s.worldDone.includes(gate))
+      return {
+        ok: false,
+        cards: [4, 5, 6][q] * count,
+        gold: 0,
+        reason: "Сначала создай: " + C.world.find((x) => x.id === gate).name,
+      };
     const cards = [4, 5, 6][q] * count,
       gold = s.seen.has("gold") ? [1, 4, 12][q] * count : 0;
     if (s.stock[id][q] < cards || s.gold < gold)
@@ -180,14 +197,54 @@
     }
     return { ok: true, cards, gold, q: q + 1, count };
   }
+  function setRank(s, set) {
+    return Math.min(...set.cards.map((id) => s.records[id] ?? -1));
+  }
   function bonuses(s) {
     let speed = 0,
-      capacity = 0;
+      capacity = 0,
+      rarity = 0;
     for (const set of C.sets) {
-      if (set.cards.every((id) => (s.records[id] ?? -1) >= 1)) speed += 0.05;
-      if (set.cards.every((id) => (s.records[id] ?? -1) >= 3)) capacity += 48;
+      const q = setRank(s, set);
+      if (q >= 0) capacity += 36;
+      if (q >= 1) speed += 0.05;
+      if (q >= 2) rarity += 0.02;
+      if (q >= 3) capacity += 144;
     }
-    return { speed, capacity };
+    for (const site of C.world) {
+      if (!s.worldDone.includes(site.id)) continue;
+      const bonus = site.bonus || {},
+        u = site.upgradeBonus || {},
+        level = s.worldUpgrades?.[site.id] || 0;
+      speed += (bonus.speed || 0) + (u.speed || 0) * level;
+      capacity += (bonus.capacity || 0) + (u.capacity || 0) * level;
+      rarity += (bonus.rarity || 0) + (u.rarity || 0) * level;
+    }
+    return { speed, capacity, rarity };
+  }
+  function helperScale(s) {
+    const affinity = C.sets.some(
+      (g) => g.cards.includes(s.catalyst?.id) && setRank(s, g) >= 3,
+    );
+    let scale = 1 + (affinity ? 0.25 : 0);
+    for (const site of C.world)
+      if (s.worldDone.includes(site.id))
+        scale +=
+          (site.bonus?.helper || 0) +
+          (site.upgradeBonus?.helper || 0) * (s.worldUpgrades?.[site.id] || 0);
+    return scale;
+  }
+
+  function bonusText(set, q) {
+    if (q === 0) return "+36 карт на складе";
+    if (q === 1) return "+5% скорости Кузни";
+    if (q === 2) return "+2 п.п. шанса своего ранга";
+    return (
+      "+144 склада · " +
+      (set.cards.every((id) => C.helpers[id])
+        ? "помощники набора сильнее на 25%"
+        : "каждый 10-й цикл набора: +1 карта")
+    );
   }
   function helper(s) {
     return C.helpers[s.catalyst?.id] || {};
@@ -196,7 +253,9 @@
     return (
       (s.capacity || 180) +
       bonuses(s).capacity +
-      (helper(s).capacity || 0) * (1 + (s.catalyst?.q || 0))
+      Math.floor(
+        (helper(s).capacity || 0) * (1 + (s.catalyst?.q || 0)) * helperScale(s),
+      )
     );
   }
   function cycle(s, source) {
@@ -204,7 +263,8 @@
     const h = helper(s),
       boost =
         (h.targets?.includes(source.id) ? h.speed || 0 : 0) *
-        (1 + (s.catalyst?.q || 0) * 0.15);
+        (1 + (s.catalyst?.q || 0) * 0.15) *
+        helperScale(s);
     return (
       (base * [1, 1, 1.05, 1.1][source.q]) / (1 + bonuses(s).speed + boost)
     );
@@ -221,8 +281,14 @@
   }
   function outputRank(s, q) {
     let v = random(s);
+    const w = weights[q].slice(),
+      extra = q ? Math.min(0.7 - w[q], bonuses(s).rarity) : 0;
+    if (q) {
+      for (let i = 0; i < q; i++) w[i] *= (1 - w[q] - extra) / (1 - w[q]);
+      w[q] += extra;
+    }
     for (let i = 0; i <= q; i++) {
-      v -= weights[q][i];
+      v -= w[i];
       if (v < 0) return i;
     }
     return q;
@@ -248,8 +314,12 @@
           source.origins && source.id === "lava" && s.catalyst?.id === "phoenix"
             ? ["fire", "earth"]
             : [source.id];
+        source.cycles = ((source.cycles || 0) + 1) % 10;
+        const doubled =
+          source.cycles === 0 &&
+          C.sets.some((g) => g.cards.includes(source.id) && setRank(s, g) >= 3);
         source.cargo ??= {};
-        for (const id of outs) {
+        for (const id of doubled ? [...outs, ...outs] : outs) {
           if (source.bank >= limit) break;
           const k = id + ":" + q;
           source.cargo[k] = (source.cargo[k] || 0) + 1;
@@ -291,6 +361,7 @@
       !Number.isInteger(i) ||
       i < 0 ||
       i > 2 ||
+      i > s.sources.length ||
       s.stock[id][q] < 1 ||
       !s.awake.has(id) ||
       (!C.elements.includes(id) && id !== "life")
@@ -333,6 +404,27 @@
     s.worldJob = { id, remaining: quote.site.seconds };
     return { ok: true };
   }
+  function quoteUpgrade(s, id) {
+    const site = C.world.find((x) => x.id === id),
+      level = s.worldUpgrades?.[id] || 0;
+    if (!site || !s.worldDone.includes(id) || level >= 3)
+      return { ok: false, reason: "Улучшение недоступно" };
+    const cost = site.upgradeCost.map(([id, n]) => [id, n * 2 ** level]);
+    return {
+      ok: cost.every(([id, n]) => s.stock[id][0] >= n),
+      cost,
+      level,
+      reason: "Не хватает карт I ранга",
+    };
+  }
+  function upgradeWorld(s, id) {
+    const z = quoteUpgrade(s, id);
+    if (!z.ok) return z;
+    for (const [card, n] of z.cost) s.stock[card][0] -= n;
+    s.worldUpgrades ??= {};
+    s.worldUpgrades[id] = z.level + 1;
+    return { ...z, level: z.level + 1 };
+  }
   function advanceWorld(s, seconds) {
     if (!s.worldJob) return;
     s.worldJob.remaining -= seconds;
@@ -342,7 +434,6 @@
         s.worldDone.push(id);
         s.xp += 20;
         if (id === "hearth") {
-          s.capacity += 60;
           s.world = true;
         }
         if (id === "tower") s.thirdUnlocked = true;
@@ -484,6 +575,27 @@
         throw Error("Invalid recovery");
       s.recovery[id] = n;
     }
+    s.worldUpgrades = {};
+    for (const [id, n] of Object.entries(d.worldUpgrades || {})) {
+      if (
+        !C.world.some((x) => x.id === id) ||
+        !integer(n) ||
+        n > 3 ||
+        !s.worldDone.includes(id)
+      )
+        throw Error("Invalid world upgrade");
+      s.worldUpgrades[id] = n;
+    }
+    if (d.economyVersion !== 2 && s.worldDone.includes("hearth"))
+      s.capacity = Math.max(0, s.capacity - 60);
+    s.economyVersion = 2;
+    for (const source of s.sources) {
+      if (
+        source.cycles !== undefined &&
+        (!integer(source.cycles) || source.cycles > 9)
+      )
+        throw Error("Invalid production counter");
+    }
     s.world = s.worldDone.includes("hearth");
     s.pendingStory = d.pendingStory || null;
     if (s.pendingStory && !s.worldDone.includes(s.pendingStory))
@@ -502,6 +614,10 @@
     cycle,
     cap,
     bonuses,
+    setRank,
+    bonusText,
+    quoteUpgrade,
+    upgradeWorld,
     weights,
     tick,
     collect,

@@ -7,6 +7,11 @@ const lab = "design/table-lab";
 function readGlobal(file, name) {
   const c = {};
   c.window = c;
+  vm.runInNewContext(
+    fs.readFileSync(path.join(root, "next/narrative.js"), "utf8"),
+    c,
+    { timeout: 1000 },
+  );
   if (file.endsWith("catalog.js"))
     vm.runInNewContext(
       fs.readFileSync(path.join(root, "next/content.js"), "utf8"),
@@ -84,7 +89,11 @@ function build() {
     lab + "/art-manifest.js",
     lab + "/table.js",
     "ui/kit.js",
+    "ui/audio.js",
+    "ui/assets.js",
+    lab + "/atlas54.css",
     "next/content.js",
+    "next/narrative.js",
     "next/engine.js",
     "next/storage.js",
     "next/legacy.js",
@@ -154,7 +163,7 @@ function build() {
   );
   const info = {
     kind: "public-site-and-game",
-    version: "5.3",
+    version: "5.4",
     hash,
     entry: "index.html",
     game: "game.html",

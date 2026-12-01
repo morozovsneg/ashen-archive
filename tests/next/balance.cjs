@@ -61,6 +61,8 @@ function simulate(seed) {
       }
     }
     if (q > 0) {
+      ensureSite(q - 1);
+
       if (!s.awake.has(id)) {
         enough(id, 0, 4, depth + 1);
         s.stock[id][0] -= 3;
@@ -117,34 +119,71 @@ function simulate(seed) {
       if (gate && !Object.values(req).some((v) => v >= gate))
         req[r[0]] = Math.max(req[r[0]] || 0, gate);
       const input = r.slice(0, -1).map((x) => ({ id: x, q: req[x] || 0 }));
-      for (const x of input) enough(x.id, x.q, 1, depth + 1);
+      for (
+        let attempt = 0;
+        !input.every((x) => s.stock[x.id][x.q] >= 1);
+        attempt++
+      ) {
+        if (attempt > 100) throw Error("Ingredient planner loop");
+        for (const x of input) enough(x.id, x.q, 1, depth + 1);
+      }
       const z = E.craft(s, input);
-      assert(z.ok, z.reason);
+      assert(
+        z.ok,
+        JSON.stringify({
+          id,
+          input,
+          reason: z.reason,
+          stock: input.map((x) => s.stock[x.id]),
+        }),
+      );
       crafts++;
       act();
       if (z.first) {
         events.push({ id, seconds: t });
-        if (id === "stone") s.thirdUnlocked = true;
       }
     };
     while (s.stock[id][0] < n) make();
   }
-  // Fixed discovery policy, not a claim to optimal human play. Produce high-rank basics,
-  // prefer currently available producers, and collect while choosing the next action.
-  s.thirdUnlocked = false;
-  for (const id of C.elements.slice(4, 16)) enough(id, 0, 1);
-  // Pay the actual three prototype world recipes before opening the third place.
-  for (const site of C.world.slice(0, 3)) {
-    for (const [id, n] of site.cost) enough(id, 0, n);
-    assert(E.startWorld(s, site.id).ok);
-    tick(site.seconds);
-    act();
+  function ensureSite(index) {
+    for (let i = 0; i <= index; i++) {
+      const site = C.world[i];
+      if (s.worldDone.includes(site.id)) continue;
+      for (
+        let tries = 0;
+        !site.cost.every(([id, n]) => s.stock[id][0] >= n);
+        tries++
+      ) {
+        if (tries > 100) throw Error("World planner loop " + site.id);
+        for (const [id, n] of site.cost) enough(id, 0, n);
+      }
+      assert(E.startWorld(s, site.id).ok, site.id);
+      tick(site.seconds);
+      act();
+    }
+    if (index === 1) ensureSite(2);
   }
+  // Follow the real guided start, then known recipes and world rank gates.
+  E.craft(
+    s,
+    [
+      { id: "fire", q: 0 },
+      { id: "earth", q: 0 },
+    ],
+    2,
+  );
+  act();
+  install("fire", 0);
+  install("earth", 0);
+  for (const id of C.elements.slice(4, 16)) enough(id, 0, 1);
   for (const id of C.elements.slice(16)) enough(id, 0, 1);
   for (const id of ["life", ...C.creatures, ...C.plants, ...C.spirits]) {
     enough(id, 0, 1);
   }
+  const all55Seconds = t;
+  ensureSite(11);
   return {
+    all55Seconds,
     seed,
     seconds: t,
     waitSeconds: wait,
@@ -165,9 +204,9 @@ function simulate(seed) {
 }
 if (require.main === module) {
   const rows = [1, 12345, 998877, 420, 2026].map(simulate);
-  fs.mkdirSync("audit/2026-11-30-balance", { recursive: true });
+  fs.mkdirSync("audit/2026-12-01-54", { recursive: true });
   fs.writeFileSync(
-    "audit/2026-11-30-balance/SIMULATION.json",
+    "audit/2026-12-01-54/SIMULATION.json",
     JSON.stringify(
       {
         method:
@@ -182,7 +221,8 @@ if (require.main === module) {
     rows.map((r) => ({
       seed: r.seed,
       base16min: (r.base16Seconds / 60).toFixed(1),
-      all55min: (r.seconds / 60).toFixed(1),
+      all55min: (r.all55Seconds / 60).toFixed(1),
+      world3min: (r.seconds / 60).toFixed(1),
       promotions: r.promotions,
       recoveries: r.recoveries,
     })),

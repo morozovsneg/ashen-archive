@@ -62,7 +62,7 @@ test("save / backup / restore / reset preserve old namespace", () => {
   session.save(s);
   assert.equal(session.backup(), first);
   session.replace(first);
-  assert.equal(session.read().state.stock.fire[0], 8);
+  assert.equal(session.read().state.stock.fire[0], 4);
   session.reset();
   assert.equal(f.getItem(S.key), null);
   assert.equal(f.getItem("ashen.save.v7"), "untouched");
@@ -116,10 +116,10 @@ test("early stock fills in two hours; finite warehouse and rank cargo survive re
   s.sources = [{ id: "fire", q: 0, bank: 0, progress: 0 }];
   E.tick(s, 7200);
   assert.equal(s.sources[0].bank, 1440);
-  E.tick(s, 100);
-  assert.equal(s.sources[0].bank, 1440);
+  E.tick(s, 10000);
+  assert.equal(s.sources[0].bank, E.cap(s));
   const back = S.decode(S.encode(s), Date.now());
-  assert.equal(back.state.sources[0].bank, 1440);
+  assert.equal(back.state.sources[0].bank, E.cap(s));
 });
 test("imported order IDs cannot inject markup", () => {
   const s = E.create();

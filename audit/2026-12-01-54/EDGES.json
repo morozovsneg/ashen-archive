@@ -1,0 +1,10 @@
+{
+  "keyboardAndAtlasReload": true,
+  "failedImageRetry": true,
+  "reloadDuringCreation": true,
+  "decodedAudio": {
+    "state": "running",
+    "files": 4,
+    "decoded": 4
+  }
+}

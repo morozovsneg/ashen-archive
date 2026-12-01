@@ -93,7 +93,8 @@ test("all old ranks, large banks, gold, helper and in-flight world job survive",
   E.tick(loaded, 36);
   assert(loaded.worldDone.includes("tower"));
   assert.equal(loaded.gold, 1234);
-  assert.equal(loaded.capacity, 1500);
+  assert.equal(loaded.capacity, 1440);
+  assert(E.cap(loaded)>=1500);
   const before = loaded.stock.golem[3];
   loaded.stock.ivy[0] = 1;
   assert(E.equip(loaded, "ivy", 0));

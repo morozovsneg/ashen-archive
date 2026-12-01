@@ -26,6 +26,7 @@ test("55 IDs, exactly 30 approved additions, recipes acyclic and unique", () => 
 });
 test("rank gate rejects atomically and real requirement makes new tier I", () => {
   const s = E.create();
+  s.worldDone=["hearth","bridge"];
   s.stock.copper[1] = 3;
   s.stock.sulfur[1] = 3;
   s.stock.energy[0] = 3;
@@ -122,6 +123,8 @@ test("orders aggregate duplicate costs, reject stale delivery and settle once", 
 });
 test("promotion uses same quote as deduction, gold is late and never material currency", () => {
   const s = E.create();
+  s.worldDone = ["hearth", "bridge"];
+  s.stock.fire[0] = 8;
   let q = E.promotion(s, "fire", 0);
   assert.equal(q.gold, 0);
   assert(E.promotion(s, "fire", 0, 1, true).ok);
@@ -176,6 +179,7 @@ test("all new spirit and plant effects equip, reserve, improve real production a
 test("set II bonuses use records not spendable inventory", () => {
   const s = E.create();
   for (const id of C.sets[0].cards) s.records[id] = 1;
+  s.sources = [{ id: "fire", q: 0, bank: 0, progress: 0 }];
   const cycle = E.cycle(s, s.sources[0]);
   for (const id of C.sets[0].cards) s.stock[id] = [0, 0, 0, 0];
   assert.equal(E.cycle(s, s.sources[0]), cycle);
@@ -183,6 +187,8 @@ test("set II bonuses use records not spendable inventory", () => {
 });
 test("world quote/start costs once, elapsed completion and exact next-state roundtrip", () => {
   const s = E.create();
+  s.stock.fire[0] = 13;
+  s.stock.earth[0] = 13;
   assert(E.startWorld(s, "hearth").ok);
   assert.equal(s.stock.fire[0], 5);
   assert(!E.startWorld(s, "hearth").ok);
@@ -190,7 +196,8 @@ test("world quote/start costs once, elapsed completion and exact next-state roun
     loaded = E.load(saved);
   E.tick(loaded, 30);
   assert(loaded.worldDone.includes("hearth"));
-  assert.equal(loaded.capacity, 1500);
+  assert.equal(loaded.capacity, 1440);
+  assert(E.bonuses(loaded).capacity >= 144);
   assert(!E.startWorld(loaded, "hearth").ok);
   assert.deepEqual(
     JSON.parse(E.serialize(E.load(E.serialize(loaded)))),
@@ -204,6 +211,7 @@ test("next-state import rejects corrupt numeric state, source overflow and legac
   assert.throws(() => E.load(j));
   assert.throws(() => E.load({ format: 7, data: {} }));
   const k = JSON.parse(E.serialize(s));
+  k.data.sources = [{ id: "fire", q: 0, bank: 0, progress: 0 }];
   k.data.sources[0].cargo = { "fire:0": 99999 };
   assert.throws(() => E.load(k));
 });
@@ -221,9 +229,9 @@ test("recovery saves one basic once and later waits without losing timer on save
   assert.equal(loaded.stock.water[0], 1);
   assert.equal(loaded.recovery.water, undefined);
 });
-fs.mkdirSync("audit/2026-11-30-balance", { recursive: true });
+fs.mkdirSync("audit/2026-12-01-54", { recursive: true });
 fs.writeFileSync(
-  "audit/2026-11-30-balance/ENGINE-CHECKS.json",
+  "audit/2026-12-01-54/ENGINE-CHECKS.json",
   JSON.stringify({ passed: checks.length, checks }, null, 2),
 );
 console.log(checks.length, "engine checks passed");

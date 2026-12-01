@@ -99,7 +99,7 @@
     }
     if (Object.keys(d.world.completed).some((id) => !s.worldDone.includes(id)))
       throw Error("Нарушена последовательность мест в старом сохранении");
-    s.capacity = 1440 + (s.worldDone.includes("hearth") ? 60 : 0);
+    s.capacity = 1440;
     s.world = s.worldDone.includes("hearth");
     s.thirdUnlocked = g.slots === 3;
     if (d.world.job && !s.worldDone.includes(d.world.job.site)) {

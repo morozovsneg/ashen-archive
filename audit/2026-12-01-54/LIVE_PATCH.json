@@ -1,0 +1,14 @@
+{
+  "commit": "8f35d5a",
+  "url": "https://morozovsneg.github.io/ashen-archive/game.html?v=5.4.1",
+  "at": "2026-12-01T07:16:41.733Z",
+  "exactGitHashes": [
+    "index.html",
+    "game.html",
+    "website.js",
+    "design/table-lab/table.js"
+  ],
+  "publicForgeAwakening": true,
+  "publicHelperRejected": true,
+  "publicReload": true
+}

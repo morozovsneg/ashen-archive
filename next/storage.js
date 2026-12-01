@@ -15,6 +15,7 @@
       "warned",
       "atlasCoachSeen",
       "lifeGuideSeen",
+      "formulaSizeSeen",
     ];
   function preferences(p = {}) {
     return {

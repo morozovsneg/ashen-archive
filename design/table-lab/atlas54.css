@@ -1004,3 +1004,73 @@ button:focus-visible,
   mix-blend-mode: hard-light;
   opacity: 0.5;
 }
+
+/* Draw attention to the newly unlocked ingredient switch until its first use. */
+#formula-size.needs-introduction:not([hidden]) {
+  position: relative;
+  border-color: #c8a75e;
+  color: #f0d99d;
+}
+#formula-size.needs-introduction:not([hidden])::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1px solid #f4d786;
+  border-radius: 5px;
+  box-shadow: 0 0 12px #e6ba6555;
+  pointer-events: none;
+  animation: formula-size-attention 1.8s ease-in-out infinite alternate;
+}
+@keyframes formula-size-attention {
+  from {
+    opacity: 0.15;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #formula-size.needs-introduction:not([hidden])::after {
+    animation: none;
+    opacity: 0.65;
+  }
+}
+
+/* Developer controls reuse the normal modal and remain usable on narrow screens. */
+.developer-panel {
+  width: min(680px, calc(100vw - 24px));
+}
+#developer-login {
+  display: grid;
+  gap: 12px;
+  padding: 12px 0;
+}
+#developer-password {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #9c8247;
+  border-radius: 4px;
+  background: #171510;
+  color: #eee3c5;
+  font: inherit;
+}
+#developer-error {
+  min-height: 1.5em;
+  color: #e8b48e;
+  margin: 0;
+}
+.developer-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.developer-panel .panel-actions {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.developer-panel button {
+  min-height: 44px;
+}

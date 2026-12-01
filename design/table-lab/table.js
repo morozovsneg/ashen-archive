@@ -34,12 +34,18 @@
     restoreFocus = null,
     context,
     generation = 0;
+  let developerUnlocked = false,
+    pendingDeveloperAction = null;
+  const developerBackupKey = "ashen-archive.next.v1.developer-backup";
+  const settingsVisible = () => !!$(".settings-panel,.developer-panel");
   function tutorialActive() {
     return !!model?.tutorial && model.tutorial.step < 14;
   }
   function tutorialAllowed(target, kind = "click") {
     if (saveBlocked || target.closest?.("#asset-loader,#save-notice"))
       return true;
+    if (target.closest?.("#settings-open")) return true;
+    if (settingsVisible()) return !!target.closest?.("#overlay");
     if (!tutorialActive()) return true;
     if (target.closest?.("[data-coach-next]")) return true;
     const st = model.tutorial.step;
@@ -64,7 +70,12 @@
     document.addEventListener(
       name,
       (e) => {
-        if (name === "keydown" && e.key === "Tab" && tutorialActive()) {
+        if (
+          name === "keydown" &&
+          e.key === "Tab" &&
+          tutorialActive() &&
+          !settingsVisible()
+        ) {
           const nodes = [
             ...document.querySelectorAll(
               'button:not(:disabled),[tabindex="0"]',
@@ -115,7 +126,11 @@
     document.addEventListener(
       name,
       (e) => {
-        if (tutorialActive() && model.tutorial.step === 11) {
+        if (
+          tutorialActive() &&
+          model.tutorial.step === 11 &&
+          !settingsVisible()
+        ) {
           e.preventDefault();
           e.stopImmediatePropagation();
         }
@@ -128,6 +143,7 @@
       if (
         tutorialActive() &&
         model.tutorial.step === 11 &&
+        !settingsVisible() &&
         ["PageDown", "PageUp", "Home", "End", "ArrowDown", "ArrowUp"].includes(
           e.key,
         )
@@ -145,9 +161,9 @@
     coachBox = coachRing = null;
     document.body.classList.toggle(
       "tutorial-atlas",
-      tutorialActive() && model.tutorial.step === 11,
+      tutorialActive() && model.tutorial.step === 11 && !settingsVisible(),
     );
-    if (!tutorialActive()) return;
+    if (!tutorialActive() || settingsVisible()) return;
     const st = model.tutorial.step;
     const entries = [
       [
@@ -272,6 +288,7 @@
       worldUpgrades: {},
       atlasRanks: {},
       lifeGuideSeen: rich,
+      formulaSizeSeen: false,
       tutorial:
         playing && !rich
           ? { step: 0, tierHint: false, inputs: [null, null], batch: 1 }
@@ -416,6 +433,14 @@
     $("#formula-size").hidden = !E.triplesUnlocked(model);
     $("#formula-size").disabled = !E.triplesUnlocked(model);
     $("#formula-size").textContent = inputs.length + " карты";
+    $("#formula-size").classList.toggle(
+      "needs-introduction",
+      !model.formulaSizeSeen,
+    );
+    $("#formula-size").title =
+      inputs.length === 2
+        ? "Добавить третий ингредиент"
+        : "Вернуться к двум ингредиентам";
     $("#settings-open").innerHTML = ui.icon("settings");
     $("#nav-business").hidden = !economy();
     $("#ingredients").innerHTML = inputs
@@ -807,7 +832,7 @@
       });
       return;
     }
-    if (tutorialActive()) {
+    if (tutorialActive() && !settingsVisible()) {
       if (model.tutorial.step === 6) model.tutorial.step = 7;
       else if (model.tutorial.step === 11) model.tutorial.step = 12;
     }
@@ -1050,7 +1075,7 @@
       "afterend",
       `<div class="page-progress"><span>${n} / ${visibleCards.length} на странице</span>${meter(n, visibleCards.length, "Открытия страницы")}</div>`,
     );
-    if (tutorialActive() && model.tutorial.step === 11)
+    if (tutorialActive() && model.tutorial.step === 11 && !settingsVisible())
       $(".atlas-panel-v2").scrollTop = 0;
     emit("atlas", { page: atlasPage });
     persist();
@@ -1151,9 +1176,190 @@
   function settings() {
     openPanel(
       "Настройки",
-      `<div class="settings-row"><span>Управление рукой</span><div class="mode-options"><button data-mode="lane" class="${mode === "lane" ? "active" : ""}">Свободный перенос</button><button data-mode="direction" class="${mode === "direction" ? "active" : ""}">Свайп и перенос</button></div><small>${mode === "lane" ? "Перенос с карты, листание дорожкой." : "Свайп вбок листает, вверх берёт карту."} Удержание открывает осмотр.</small></div><div class="settings-row"><span>Шрифт</span><div class="mode-options"><button data-font="Root">PT Root UI</button><button data-font="Golos">Golos Text</button></div></div><div class="settings-row"><span>Узоры стола</span><button class="secondary" data-table-motion>${document.body.classList.contains("still-table") ? "Включить мерцание" : "Остановить мерцание"}</button></div><div class="settings-row"><span>Звук и музыка</span><div class="panel-actions"><button class="secondary" data-sound>${sound ? "Выключить" : "Включить"} звук</button><button class="secondary" data-music>${musicOn ? "Выключить" : "Включить"} музыку</button></div><label class="audio-volume">Эффекты <input data-volume type="range" min="0" max="1" step=".05" value="${volume}" aria-label="Громкость эффектов" /></label><label class="audio-volume">Музыка <input data-music-volume type="range" min="0" max="1" step=".05" value="${musicVolume}" aria-label="Громкость музыки" /><output>${Math.round(musicVolume * 100)}%</output></label></div><div class="settings-row"><span>Экран · ${innerWidth} × ${innerHeight}</span><button class="secondary" data-fullscreen>Во весь экран</button></div>${playing ? saveControls() : `<details class="tester-controls"><summary>Тестовые состояния</summary><div class="panel-actions"><button class="secondary" data-reset>Начало</button><button class="secondary" data-rich>Все карты и ранги</button><button class="secondary" data-debug-world>Глава I завершена</button><button class="secondary" data-debug-low>Мало карт</button><button class="secondary" data-export>Журнал действий</button></div><p class="smallprint">Макет работает в памяти вкладки и не меняет сохранения игры. Баланс общего игрового ядра.</p></details>`}`,
+      `<div class="settings-row"><span>Управление рукой</span><div class="mode-options"><button data-mode="lane" class="${mode === "lane" ? "active" : ""}">Свободный перенос</button><button data-mode="direction" class="${mode === "direction" ? "active" : ""}">Свайп и перенос</button></div><small>${mode === "lane" ? "Перенос с карты, листание дорожкой." : "Свайп вбок листает, вверх берёт карту."} Удержание открывает осмотр.</small></div><div class="settings-row"><span>Шрифт</span><div class="mode-options"><button data-font="Root">PT Root UI</button><button data-font="Golos">Golos Text</button></div></div><div class="settings-row"><span>Узоры стола</span><button class="secondary" data-table-motion>${document.body.classList.contains("still-table") ? "Включить мерцание" : "Остановить мерцание"}</button></div><div class="settings-row"><span>Звук и музыка</span><div class="panel-actions"><button class="secondary" data-sound>${sound ? "Выключить" : "Включить"} звук</button><button class="secondary" data-music>${musicOn ? "Выключить" : "Включить"} музыку</button></div><label class="audio-volume">Эффекты <input data-volume type="range" min="0" max="1" step=".05" value="${volume}" aria-label="Громкость эффектов" /></label><label class="audio-volume">Музыка <input data-music-volume type="range" min="0" max="1" step=".05" value="${musicVolume}" aria-label="Громкость музыки" /><output>${Math.round(musicVolume * 100)}%</output></label></div><div class="settings-row"><span>Экран · ${innerWidth} × ${innerHeight}</span><button class="secondary" data-fullscreen>Во весь экран</button></div>${playing ? saveControls() + `<div class="settings-row"><span>Разработчик</span><button class="secondary" data-developer-open>Настройки разработчика</button></div>` : `<details class="tester-controls"><summary>Тестовые состояния</summary><div class="panel-actions"><button class="secondary" data-reset>Начало</button><button class="secondary" data-rich>Все карты и ранги</button><button class="secondary" data-debug-world>Глава I завершена</button><button class="secondary" data-debug-low>Мало карт</button><button class="secondary" data-export>Журнал действий</button></div><p class="smallprint">Макет работает в памяти вкладки и не меняет сохранения игры. Баланс общего игрового ядра.</p></details>`}`,
       "settings-panel",
     );
+  }
+
+  const developerActions = {
+    cards: [
+      "Все карты и ранги",
+      "Открыть все карты и истории; запас каждой — не меньше 200 / 30 / 10 / 5 по рангам. Обучение будет завершено. Мир сохранится.",
+    ],
+    world: [
+      "Завершить главу I",
+      "Восстановить первые четыре места и открыть третий слот Кузни. Более поздние главы и улучшения сохранятся.",
+    ],
+    low: [
+      "Малый запас",
+      "Оставить 2 Огня I и 1 Землю I для проверки предупреждений. Обучение будет завершено.",
+    ],
+    tutorial: [
+      "Завершить обучение",
+      "Убрать пошаговое обучение, сохранив карты и прогресс.",
+    ],
+  };
+  function developerSettings() {
+    if (!playing) return;
+    pendingDeveloperAction = null;
+    if (!developerUnlocked) {
+      openPanel(
+        "Настройки разработчика",
+        `<form id="developer-login"><label for="developer-password">Пароль</label><input id="developer-password" type="password" autocomplete="off" required maxlength="128" /><p id="developer-error" role="status" aria-live="polite"></p><div class="panel-actions"><button class="primary" type="submit">Открыть</button><button class="secondary" type="button" data-developer-back>Назад</button></div></form>`,
+        "developer-panel",
+      );
+      $("#developer-password").focus();
+      return;
+    }
+    let hasBackup = false;
+    try {
+      hasBackup = !!localStorage.getItem(developerBackupKey);
+    } catch {}
+    openPanel(
+      "Настройки разработчика",
+      `<p class="smallprint">Доступ открыт до перезагрузки. Перед каждой командой создаётся отдельный резерв; следующая команда заменяет его. Обычное автосохранение его не меняет.</p><div class="developer-actions">${Object.entries(
+        developerActions,
+      )
+        .map(
+          ([id, [label]]) =>
+            `<button class="secondary" data-developer-action="${id}">${label}</button>`,
+        )
+        .join(
+          "",
+        )}</div><div class="panel-actions"><button class="secondary" data-developer-log>Скачать журнал</button>${hasBackup ? `<button class="secondary" data-developer-backup-download>Скачать резерв разработчика</button><button class="secondary" data-developer-action="restore">Восстановить резерв разработчика</button>` : ""}</div><div class="panel-actions"><button class="secondary" data-developer-back>К настройкам</button><button class="secondary" data-developer-lock>Закрыть доступ</button></div>`,
+      "developer-panel",
+    );
+  }
+  document.addEventListener("submit", async (event) => {
+    if (event.target.id !== "developer-login") return;
+    event.preventDefault();
+    const form = event.target,
+      input = form.querySelector("input"),
+      button = form.querySelector('[type="submit"]');
+    const password = input.value;
+    input.value = "";
+    button.disabled = true;
+    try {
+      const digest = await crypto.subtle.digest(
+        "SHA-256",
+        new TextEncoder().encode(password),
+      );
+      const hash = [...new Uint8Array(digest)]
+        .map((x) => x.toString(16).padStart(2, "0"))
+        .join("");
+      if (!form.isConnected) return;
+      if (
+        hash !==
+        "13b377b1d4abd5c6a248bb9a22f5e6d5eb9f00ec9e18a62a0119d9ebf53f049e"
+      ) {
+        $("#developer-error").textContent = "Неверный пароль";
+        input.focus();
+        return;
+      }
+      developerUnlocked = true;
+      developerSettings();
+    } catch {
+      if (form.isConnected)
+        $("#developer-error").textContent =
+          "Не удалось проверить пароль. Открой игру по HTTPS или localhost.";
+    } finally {
+      if (form.isConnected) button.disabled = false;
+    }
+  });
+  function requestDeveloperAction(id) {
+    if (!developerUnlocked || !playing || busy || saveBlocked) return;
+    const action =
+      id === "restore"
+        ? [
+            "Восстановить резерв",
+            "Вернуть прогресс перед последней командой разработчика. Текущий прогресс будет скачан отдельно. Игра перезагрузится.",
+          ]
+        : developerActions[id];
+    if (!action) return;
+    pendingDeveloperAction = id;
+    openPanel(
+      action[0],
+      `<p>${action[1]}</p><p class="smallprint">Команда изменит сохранение на этом устройстве.</p><div class="panel-actions"><button class="secondary" data-developer-open>Отмена</button><button class="primary" data-developer-confirm>Подтвердить</button></div>`,
+      "developer-panel",
+    );
+  }
+  function applyDeveloperAction() {
+    const id = pendingDeveloperAction;
+    pendingDeveloperAction = null;
+    if (
+      !playing ||
+      !developerUnlocked ||
+      !id ||
+      busy ||
+      saveBlocked ||
+      !saveReady
+    )
+      return;
+    try {
+      persist();
+      if (saveBlocked) return;
+      const previous = saveSession.raw,
+        loaded = NextStorage.decode(previous);
+      if (id === "restore") {
+        const backup = localStorage.getItem(developerBackupKey);
+        if (!backup) throw Error("Missing backup");
+        NextStorage.decode(backup);
+        downloadText(previous, "ashen-before-developer-restore.json");
+        saveSession.replace(backup);
+        saveReady = false;
+        location.reload();
+        return;
+      }
+      if (!developerActions[id]) return;
+      const candidate = { ...loaded.state, ...loaded.ui };
+      candidate.tutorial = null;
+      if (id === "cards") {
+        Object.keys(names).forEach((cardId) => {
+          candidate.seen.add(cardId);
+          candidate.awake.add(cardId);
+          candidate.records[cardId] = 3;
+          candidate.stock[cardId] = candidate.stock[cardId].map((n, q) =>
+            Math.max(n, [200, 30, 10, 5][q]),
+          );
+        });
+        candidate.lifeGuideSeen = true;
+      } else if (id === "world") {
+        candidate.worldDone = places
+          .slice(0, Math.max(4, candidate.worldDone.length))
+          .map((p) => p.id);
+        candidate.thirdUnlocked = true;
+        if (
+          candidate.worldJob &&
+          candidate.worldDone.includes(candidate.worldJob.id)
+        )
+          candidate.worldJob = null;
+        candidate.pendingStory = null;
+      } else if (id === "low") {
+        candidate.stock.fire[0] = 2;
+        candidate.stock.earth[0] = 1;
+        candidate.q.fire = candidate.q.earth = 0;
+      }
+      const next = NextStorage.encode(candidate, loaded.preferences);
+      NextStorage.decode(next);
+      localStorage.setItem(developerBackupKey, previous);
+      if (localStorage.getItem(developerBackupKey) !== previous)
+        throw Error("Backup failed");
+      saveSession.replace(next);
+      generation++;
+      busy = false;
+      inputs = [null, null];
+      batch = 1;
+      close();
+      saveReady = false;
+      hydrate(NextStorage.decode(next));
+      saveReady = true;
+      persist();
+      toast("Команда выполнена. Резерв сохранён в настройках разработчика.");
+    } catch {
+      toast(
+        "Команда не выполнена: проверь доступность сохранения и резервной копии.",
+      );
+    }
   }
 
   function help() {
@@ -1515,6 +1721,31 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
+    if (b.hasAttribute("data-developer-open")) return developerSettings();
+    if (b.hasAttribute("data-developer-back")) {
+      pendingDeveloperAction = null;
+      return settings();
+    }
+    if (b.hasAttribute("data-developer-lock")) {
+      developerUnlocked = false;
+      pendingDeveloperAction = null;
+      return settings();
+    }
+    if (b.dataset.developerAction)
+      return requestDeveloperAction(b.dataset.developerAction);
+    if (b.hasAttribute("data-developer-confirm")) return applyDeveloperAction();
+    if (b.hasAttribute("data-developer-backup-download")) {
+      if (!developerUnlocked) return;
+      try {
+        const backup = localStorage.getItem(developerBackupKey);
+        if (!backup) return;
+        NextStorage.decode(backup);
+        downloadText(backup, "ashen-developer-backup.json");
+      } catch {
+        toast("Резерв разработчика недоступен");
+      }
+      return;
+    }
     if (b.hasAttribute("data-key-place")) {
       const { id, q, index } = b.dataset;
       close();
@@ -1575,6 +1806,7 @@
       );
     if (b.id === "formula-size") {
       if (b.disabled) return;
+      model.formulaSizeSeen = true;
       inputs = inputs.length === 2 ? [...inputs, null] : inputs.slice(0, 2);
       return render();
     }
@@ -1583,8 +1815,8 @@
       const id = b.dataset.useCatalyst,
         q = +b.dataset.q;
       close();
-      setCatalyst(id,q);
-      if($(".atlas-panel-v2"))atlas();
+      setCatalyst(id, q);
+      if ($(".atlas-panel-v2")) atlas();
       return;
     }
     if (b.hasAttribute("data-dismiss-catalyst")) {
@@ -1653,6 +1885,7 @@
       return settings();
     }
     if (b.hasAttribute("data-debug-world")) {
+      if (playing) return;
       model.worldDone = places.slice(0, 4).map((p) => p.id);
       model.thirdUnlocked = true;
       model.capacity = 1440;
@@ -1660,6 +1893,7 @@
       return render();
     }
     if (b.hasAttribute("data-debug-low")) {
+      if (playing) return;
       model.stock.fire[0] = 2;
       model.stock.earth[0] = 1;
       model.q.fire = 0;
@@ -1766,6 +2000,7 @@
       return settings();
     }
     if (b.hasAttribute("data-reset") || b.hasAttribute("data-rich")) {
+      if (playing) return;
       const rich = b.hasAttribute("data-rich");
       close();
       fresh(rich);
@@ -1779,7 +2014,8 @@
           .catch(() => toast("Полноэкранный режим недоступен в этом браузере"));
       return;
     }
-    if (b.hasAttribute("data-export")) {
+    if (b.hasAttribute("data-export") || b.hasAttribute("data-developer-log")) {
+      if (playing && !developerUnlocked) return;
       const data = {
         prototype: "table-lab-v4",
         mode,
@@ -2361,7 +2597,8 @@
           back.disabled = false;
           coach();
         }, 0);
-      if (tutorialActive() && model.tutorial.step === 11) setTimeout(atlas, 0);
+      if (tutorialActive() && model.tutorial.step === 11 && !settingsVisible())
+        setTimeout(atlas, 0);
       requestAnimationFrame(coach);
       saveReady = true;
       persist();

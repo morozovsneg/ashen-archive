@@ -1,0 +1,22 @@
+{
+  "frameRGBAIdentical": true,
+  "inspector": {
+    "meanAbsolutePixelDifference": 0.172,
+    "dimensions": [
+      1280,
+      800
+    ]
+  },
+  "atlas": {
+    "meanAbsolutePixelDifference": 0.093,
+    "dimensions": [
+      1280,
+      800
+    ],
+    "referenceCommit": "635fec3",
+    "waitedForNativeImageDecode": true,
+    "tableMotionDisabled": true
+  },
+  "timedAtlasCaptureComparable": false,
+  "reason": "Cold-cache baseline timing screenshot contained partially decoded images; use stable-reference-atlas instead."
+}

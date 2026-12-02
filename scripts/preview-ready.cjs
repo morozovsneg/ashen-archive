@@ -3,7 +3,7 @@ const { chromium } = require("playwright"),
   fs = require("node:fs"),
   path = require("node:path"),
   http = require("node:http");
-const { onboard, ready } = require("../audit/2026-12-01-542/check.cjs");
+const { onboard, ready } = require("../audit/2026-12-02-performance/flow-check.cjs");
 const { build, validateArt, readGlobal } = require("./build-preview.cjs");
 (async () => {
   const { output, info } = build();
@@ -130,7 +130,7 @@ const { build, validateArt, readGlobal } = require("./build-preview.cjs");
       recursive: true,
     });
     fs.writeFileSync(
-      path.resolve(__dirname, "../releases/atlas-5.4.2/BUILD-CHECKS.json"),
+      path.resolve(__dirname, "../audit/2026-12-02-performance/BUILD-CHECKS.json"),
       JSON.stringify(report, null, 2) + "\n",
     );
     console.log(report);

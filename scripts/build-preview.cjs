@@ -163,7 +163,7 @@ function build() {
   );
   const info = {
     kind: "public-site-and-game",
-    version: "5.4.3",
+    version: "5.4.4",
     hash,
     entry: "index.html",
     game: "game.html",

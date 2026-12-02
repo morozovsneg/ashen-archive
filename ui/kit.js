@@ -32,11 +32,11 @@
  };
  const icon=(id,cls='')=>`<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[id]||paths.star}"/></svg>`;
 
- window.ArchiveUI={create({assets='assets/',cards}){const AS=assets,N=Object.fromEntries(Object.entries(cards).map(([id,c])=>[id,typeof c==='string'?c:c.name])),R=['I','II','III','IV'];let serial=0;
+ window.ArchiveUI={create({assets='assets/',cards,frame='frames/neutral.png',artPrefix='art/'}){const AS=assets,N=Object.fromEntries(Object.entries(cards).map(([id,c])=>[id,typeof c==='string'?c:c.name])),R=['I','II','III','IV'];let serial=0;
  const btn=(label,action,kind='',extra='')=>`<button class="btn ${kind}" data-action="${action}" ${extra}>${label}</button>`;
- const card=(id,q=0,attrs='')=>{const uid='arc-'+(++serial);return `<button class="card rank-${q}" ${attrs} aria-label="${N[id]}, ранг ${R[q]}"><span class="art"><img src="${AS}art/${id}.webp" alt="" draggable="false"></span><img class="frame" src="${AS}frames/neutral.png" alt="" draggable="false"><svg class="engraving" viewBox="0 0 1000 1820" aria-hidden="true"><defs><path id="${uid}" d="M105 1535 Q500 1392 895 1535"/></defs><text style="font-size:${N[id].length>12?68:N[id].length>8?82:96}px"><textPath href="#${uid}" startOffset="50%" text-anchor="middle">${N[id].toUpperCase()}</textPath></text></svg><span class="rank-mark">${R[q]}</span><span class="shine"></span></button>`};
+ const card=(id,q=0,attrs='')=>{const uid='arc-'+(++serial);return `<button class="card rank-${q}" ${attrs} aria-label="${N[id]}, ранг ${R[q]}"><span class="art"><img src="${AS}${artPrefix}${id}.webp" alt="" draggable="false"></span><img class="frame" src="${AS}${frame}" alt="" draggable="false"><svg class="engraving" viewBox="0 0 1000 1820" aria-hidden="true"><defs><path id="${uid}" d="M105 1535 Q500 1392 895 1535"/></defs><text style="font-size:${N[id].length>12?68:N[id].length>8?82:96}px"><textPath href="#${uid}" startOffset="50%" text-anchor="middle">${N[id].toUpperCase()}</textPath></text></svg><span class="rank-mark">${R[q]}</span><span class="shine"></span></button>`};
 
- const resource=(id,n,owned,q=0)=>`<span class="resource"><img src="${AS}art/${id}.webp" alt=""><span><strong>${N[id]} ${R[q]}</strong><b class="${owned>=n?'good':'bad'}">${owned} / ${n}</b></span></span>`;
+ const resource=(id,n,owned,q=0)=>`<span class="resource"><img src="${AS}${artPrefix}${id}.webp" alt=""><span><strong>${N[id]} ${R[q]}</strong><b class="${owned>=n?'good':'bad'}">${owned} / ${n}</b></span></span>`;
  const rankFilter=(value,action='filter-rank')=>`<div class="rank-filter" aria-label="Ранг карты">${R.map((r,q)=>`<button class="${value===q?'active':''}" data-action="${action}" data-q="${q}" aria-pressed="${value===q}">${r}</button>`).join('')}</div>`;
  return {icon,card,btn,resource,rankFilter,AS};
  }};

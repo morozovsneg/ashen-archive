@@ -1,6 +1,6 @@
 @font-face {
   font-family: Golos;
-  src: url("../../assets/fonts/Golos-Text.ttf");
+  src: url("../../assets/runtime/Golos-Text.woff2");
 }
 :root {
   --card-radius: 5.2% / 2.86%;
@@ -69,7 +69,7 @@ input {
   border-radius: var(--card-radius);
   background:
     linear-gradient(#1b1a1555, #15140f99),
-    url("../../assets/backs/scales-shared.webp") center/cover;
+    url("../../assets/runtime/scales-shared.webp") center/cover;
   border: 1px solid #8c856c88;
 }
 .stack > .card {
@@ -1615,7 +1615,7 @@ input {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url("../../assets/table.png") center/cover;
+  background: url("../../assets/runtime/table.webp") center/cover;
   mix-blend-mode: screen;
   opacity: 0.13;
   mask-image: radial-gradient(ellipse at 50% 50%, transparent 12%, #000 90%);

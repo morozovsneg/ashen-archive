@@ -28,7 +28,7 @@ window.LabArt={
     "chimera": "../../assets/art/chimera.webp",
     "wisp": "../../assets/art/wisp.webp",
     "crystal": {
-      "sheet": "../../assets/art/chapter-one/matter.png",
+      "sheet": "../../assets/runtime/chapter-one/matter.webp",
       "size": [
         1774,
         887
@@ -47,7 +47,7 @@ window.LabArt={
       }
     },
     "coal": {
-      "sheet": "../../assets/art/chapter-one/matter.png",
+      "sheet": "../../assets/runtime/chapter-one/matter.webp",
       "size": [
         1774,
         887
@@ -66,7 +66,7 @@ window.LabArt={
       }
     },
     "sulfur": {
-      "sheet": "../../assets/art/chapter-one/matter.png",
+      "sheet": "../../assets/runtime/chapter-one/matter.webp",
       "size": [
         1774,
         887
@@ -85,7 +85,7 @@ window.LabArt={
       }
     },
     "copper": {
-      "sheet": "../../assets/art/chapter-one/matter.png",
+      "sheet": "../../assets/runtime/chapter-one/matter.webp",
       "size": [
         1774,
         887
@@ -104,7 +104,7 @@ window.LabArt={
       }
     },
     "magnet": {
-      "sheet": "../../assets/art/chapter-one/matter.png",
+      "sheet": "../../assets/runtime/chapter-one/matter.webp",
       "size": [
         1774,
         887
@@ -123,7 +123,7 @@ window.LabArt={
       }
     },
     "gold": {
-      "sheet": "../../assets/art/chapter-one/matter.png",
+      "sheet": "../../assets/runtime/chapter-one/matter.webp",
       "size": [
         1774,
         887
@@ -142,7 +142,7 @@ window.LabArt={
       }
     },
     "acid": {
-      "sheet": "../../assets/art/chapter-one/matter.png",
+      "sheet": "../../assets/runtime/chapter-one/matter.webp",
       "size": [
         1774,
         887
@@ -161,7 +161,7 @@ window.LabArt={
       }
     },
     "ice": {
-      "sheet": "../../assets/art/chapter-one/threshold.png",
+      "sheet": "../../assets/runtime/chapter-one/threshold.webp",
       "size": [
         1774,
         887
@@ -180,7 +180,7 @@ window.LabArt={
       }
     },
     "salt": {
-      "sheet": "../../assets/art/chapter-one/threshold.png",
+      "sheet": "../../assets/runtime/chapter-one/threshold.webp",
       "size": [
         1774,
         887
@@ -199,7 +199,7 @@ window.LabArt={
       }
     },
     "sea": {
-      "sheet": "../../assets/art/chapter-one/threshold.png",
+      "sheet": "../../assets/runtime/chapter-one/threshold.webp",
       "size": [
         1774,
         887
@@ -218,7 +218,7 @@ window.LabArt={
       }
     },
     "silver": {
-      "sheet": "../../assets/art/chapter-one/threshold.png",
+      "sheet": "../../assets/runtime/chapter-one/threshold.webp",
       "size": [
         1774,
         887
@@ -237,7 +237,7 @@ window.LabArt={
       }
     },
     "moon": {
-      "sheet": "../../assets/art/chapter-one/threshold.png",
+      "sheet": "../../assets/runtime/chapter-one/threshold.webp",
       "size": [
         1774,
         887
@@ -256,7 +256,7 @@ window.LabArt={
       }
     },
     "poison": {
-      "sheet": "../../assets/art/chapter-one/threshold.png",
+      "sheet": "../../assets/runtime/chapter-one/threshold.webp",
       "size": [
         1774,
         887
@@ -275,7 +275,7 @@ window.LabArt={
       }
     },
     "death": {
-      "sheet": "../../assets/art/chapter-one/threshold.png",
+      "sheet": "../../assets/runtime/chapter-one/threshold.webp",
       "size": [
         1774,
         887
@@ -294,7 +294,7 @@ window.LabArt={
       }
     },
     "ember-spirit": {
-      "sheet": "../../assets/art/chapter-one/ember-spirit-v4.png",
+      "sheet": "../../assets/runtime/chapter-one/ember-spirit-v4.webp",
       "size": [
         1024,
         1536
@@ -313,7 +313,7 @@ window.LabArt={
       }
     },
     "dust-spirit": {
-      "sheet": "../../assets/art/chapter-one/wild-spirits.png",
+      "sheet": "../../assets/runtime/chapter-one/wild-spirits.webp",
       "size": [
         1086,
         1448
@@ -332,7 +332,7 @@ window.LabArt={
       }
     },
     "wind-spirit": {
-      "sheet": "../../assets/art/chapter-one/wind-spirit-v4.png",
+      "sheet": "../../assets/runtime/chapter-one/wind-spirit-v4.webp",
       "size": [
         1024,
         1536
@@ -351,7 +351,7 @@ window.LabArt={
       }
     },
     "ice-spirit": {
-      "sheet": "../../assets/art/chapter-one/wild-spirits.png",
+      "sheet": "../../assets/runtime/chapter-one/wild-spirits.webp",
       "size": [
         1086,
         1448
@@ -370,7 +370,7 @@ window.LabArt={
       }
     },
     "thunder-spirit": {
-      "sheet": "../../assets/art/chapter-one/wild-spirits.png",
+      "sheet": "../../assets/runtime/chapter-one/wild-spirits.webp",
       "size": [
         1086,
         1448
@@ -389,7 +389,7 @@ window.LabArt={
       }
     },
     "drowned": {
-      "sheet": "../../assets/art/chapter-one/relic-spirits.png",
+      "sheet": "../../assets/runtime/chapter-one/relic-spirits.webp",
       "size": [
         1536,
         1024
@@ -408,7 +408,7 @@ window.LabArt={
       }
     },
     "salt-spirit": {
-      "sheet": "../../assets/art/chapter-one/relic-spirits.png",
+      "sheet": "../../assets/runtime/chapter-one/relic-spirits.webp",
       "size": [
         1536,
         1024
@@ -427,7 +427,7 @@ window.LabArt={
       }
     },
     "rust-spirit": {
-      "sheet": "../../assets/art/chapter-one/relic-spirits.png",
+      "sheet": "../../assets/runtime/chapter-one/relic-spirits.webp",
       "size": [
         1536,
         1024
@@ -446,7 +446,7 @@ window.LabArt={
       }
     },
     "star-spirit": {
-      "sheet": "../../assets/art/chapter-one/relic-spirits.png",
+      "sheet": "../../assets/runtime/chapter-one/relic-spirits.webp",
       "size": [
         1536,
         1024
@@ -465,7 +465,7 @@ window.LabArt={
       }
     },
     "aurora-spirit": {
-      "sheet": "../../assets/art/chapter-one/relic-spirits.png",
+      "sheet": "../../assets/runtime/chapter-one/relic-spirits.webp",
       "size": [
         1536,
         1024
@@ -484,7 +484,7 @@ window.LabArt={
       }
     },
     "ivy": {
-      "sheet": "../../assets/art/chapter-one/ivy-v4.png",
+      "sheet": "../../assets/runtime/chapter-one/ivy-v4.webp",
       "size": [
         1024,
         1536
@@ -503,7 +503,7 @@ window.LabArt={
       }
     },
     "moonflower": {
-      "sheet": "../../assets/art/chapter-one/garden.png",
+      "sheet": "../../assets/runtime/chapter-one/garden.webp",
       "size": [
         1536,
         1024
@@ -522,7 +522,7 @@ window.LabArt={
       }
     },
     "fireflower": {
-      "sheet": "../../assets/art/chapter-one/garden.png",
+      "sheet": "../../assets/runtime/chapter-one/garden.webp",
       "size": [
         1536,
         1024
@@ -541,7 +541,7 @@ window.LabArt={
       }
     },
     "orchid": {
-      "sheet": "../../assets/art/chapter-one/garden.png",
+      "sheet": "../../assets/runtime/chapter-one/garden.webp",
       "size": [
         1536,
         1024
@@ -560,7 +560,7 @@ window.LabArt={
       }
     },
     "saltplant": {
-      "sheet": "../../assets/art/chapter-one/garden.png",
+      "sheet": "../../assets/runtime/chapter-one/garden.webp",
       "size": [
         1536,
         1024
@@ -579,7 +579,7 @@ window.LabArt={
       }
     },
     "mandrake": {
-      "sheet": "../../assets/art/chapter-one/garden.png",
+      "sheet": "../../assets/runtime/chapter-one/garden.webp",
       "size": [
         1536,
         1024

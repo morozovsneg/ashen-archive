@@ -1,14 +1,14 @@
 @font-face {
   font-family: Root;
-  src: url("../../assets/fonts/PT-Root-UI.ttf");
+  src: url("../../assets/runtime/PT-Root-UI.woff2");
 }
 @font-face {
   font-family: Book;
-  src: url("../../assets/fonts/Cormorant-Garamond.ttf");
+  src: url("../../assets/runtime/Cormorant-Garamond.woff2");
 }
 @font-face {
   font-family: Engraved;
-  src: url("../../assets/fonts/Cormorant-SC.ttf");
+  src: url("../../assets/runtime/Cormorant-SC.woff2");
 }
 :root {
   font-family: Root, sans-serif;
@@ -74,7 +74,7 @@ button svg {
   background:
     radial-gradient(ellipse at 50% 43%, #777c3e13, transparent 60%),
     linear-gradient(#11190fe6, #10150fec),
-    url("../../assets/table.png") center/cover;
+    url("../../assets/runtime/table.webp") center/cover;
   overflow: hidden;
 }
 .topbar {
@@ -980,7 +980,7 @@ button svg {
   transform: rotateY(180deg) translateZ(2px);
   background:
     linear-gradient(125deg, #b3a47219, #06110d44),
-    url("../../assets/backs/scales-shared.webp") center/cover;
+    url("../../assets/runtime/scales-shared.webp") center/cover;
   border: 2px solid #8c9169;
   box-shadow:
     inset 0 0 0 5px #121b12,
@@ -2440,7 +2440,7 @@ button svg {
   background:
     radial-gradient(ellipse at 50% 42%, #d7b97c0b, transparent 65%),
     linear-gradient(#100f0b38, #100f0b7a),
-    url("../../assets/table.png") center/cover;
+    url("../../assets/runtime/table.webp") center/cover;
 }
 .topbar {
   background: #15140fbd;
@@ -2476,7 +2476,7 @@ button svg {
 .back {
   background:
     linear-gradient(125deg, #b3a47214, #0f101144),
-    url("../../assets/backs/scales-shared.webp") center/cover;
+    url("../../assets/runtime/scales-shared.webp") center/cover;
   border-color: #8f886d;
   box-shadow:
     inset 0 0 0 5px #181711,

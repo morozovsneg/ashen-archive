@@ -23,7 +23,11 @@
       ["water", "air", "mist"],
       ["fire", "water", "steam"],
     ],
-    ui = ArchiveUI.create({ assets: "assets/", cards: names }),
+    ui = ArchiveUI.create({
+      assets: "assets/",
+      cards: names,
+      frame: "runtime/neutral.webp",
+    }),
     $ = (s) => document.querySelector(s);
   let current = 0,
     revealed = false,

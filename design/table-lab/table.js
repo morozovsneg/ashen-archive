@@ -9,7 +9,11 @@
   const sceneBase = new URL(".", document.currentScript.src),
     assets = new URL("../../assets/", sceneBase).href,
     assetURL = (path) => new URL(path, sceneBase).href;
-  const ui = window.ArchiveUI.create({ assets, cards: names }),
+  const ui = window.ArchiveUI.create({
+      assets,
+      cards: names,
+      frame: "runtime/neutral.webp",
+    }),
     $ = (s) => document.querySelector(s),
     R = ["I", "II", "III", "IV"];
   const playing =
@@ -359,7 +363,7 @@
     const a = window.LabArt.cards[id];
     if (!a) return '<span class="pending-art" aria-hidden="true">✧</span>';
     if (typeof a === "string")
-      return `<img src="${assetURL(a)}" alt="" draggable="false">`;
+      return `<img data-archive-src="${assetURL(a)}" alt="" draggable="false">`;
     const [x0, y0, w, h] = a.rect,
       [width, height] = a.size,
       camera = a.camera,
@@ -369,7 +373,7 @@
       left = (100 - sw) / 2 + camera.x * 100,
       top = (100 - sh) / 2 + camera.y * 100;
     const svg = (cls, style = "") =>
-      `<svg class="${cls}" viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="${style}"><image href="${assetURL(a.sheet)}" width="${width}" height="${height}"/></svg>`;
+      `<svg class="${cls}" viewBox="${x0} ${y0} ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="${style}"><image data-archive-src="${assetURL(a.sheet)}" width="${width}" height="${height}"/></svg>`;
     return (
       svg("art-atmosphere") +
       svg(
@@ -379,7 +383,7 @@
     );
   }
   function mystery(id) {
-    return `<button class="card rank-0 mystery-card" data-hint="${id}" aria-label="Подсказка неизвестной формулы"><span class="card-print"><span class="art unknown-art"><span>✧</span></span><img class="frame" src="${assets}frames/neutral.png" alt="" draggable="false"></span></button>`;
+    return `<button class="card rank-0 mystery-card" data-hint="${id}" aria-label="Подсказка неизвестной формулы"><span class="card-print"><span class="art unknown-art"><span>✧</span></span><img class="frame" src="${assets}runtime/neutral.webp" alt="" draggable="false"></span></button>`;
   }
   const card = (id, q, attrs = "") =>
     ui
@@ -488,36 +492,60 @@
     for (let n = 25; n > 0; n--) if (E.quote(model, inputs, n).ok) return n;
     return 0;
   }
-  function update() {
+  function textIfChanged(node, text) {
+    text = String(text);
+    if (node.textContent !== text) node.textContent = text;
+  }
+  function attrIfChanged(node, key, value) {
+    value = String(value);
+    if (node.getAttribute(key) !== value) node.setAttribute(key, value);
+  }
+  function updateProduction() {
     const n = pending();
-    $("#collect").disabled = n === 0 || busy;
-    $("#ready-total").textContent = n;
-    $("#collect").setAttribute("aria-label", `Забрать все готовые карты: ${n}`);
+    const disabled = n === 0 || busy;
+    if ($("#collect").disabled !== disabled) $("#collect").disabled = disabled;
+    textIfChanged($("#ready-total"), n);
+    attrIfChanged(
+      $("#collect"),
+      "aria-label",
+      `Забрать все готовые карты: ${n}`,
+    );
     model.sources.forEach((s, i) => {
       const t = $(`[data-time="${i}"]`);
       if (t) {
-        $(`[data-bank="${i}"]`).textContent = s.bank;
-        $(`[data-bank="${i}"]`).dataset.digits = String(s.bank).length;
-        $(`[data-source="${i}"]`).setAttribute(
+        textIfChanged($(`[data-bank="${i}"]`), s.bank);
+        attrIfChanged(
+          $(`[data-bank="${i}"]`),
+          "data-digits",
+          String(s.bank).length,
+        );
+        attrIfChanged(
+          $(`[data-source="${i}"]`),
           "aria-label",
           `Кузня ${names[s.id]}, готово ${s.bank} из ${sourceCap()} карт`,
         );
-        $(`[data-progress="${i}"]`).parentElement.setAttribute(
+        attrIfChanged(
+          $(`[data-progress="${i}"]`).parentElement,
           "aria-valuenow",
           Math.round(s.bank >= sourceCap() ? 100 : s.progress * 100),
         );
         $(`[data-progress="${i}"]`).style.width =
           (s.bank >= sourceCap() ? 100 : s.progress * 100) + "%";
-        t.textContent =
+        textIfChanged(
+          t,
           s.bank >= sourceCap()
             ? "Полон"
-            : Math.max(1, Math.ceil((1 - s.progress) * cycle(s))) + " сек.";
-        $(`[data-source="${i}"]`).classList.toggle(
-          "full",
-          s.bank >= sourceCap(),
+            : Math.max(1, Math.ceil((1 - s.progress) * cycle(s))) + " сек.",
         );
+        const source = $(`[data-source="${i}"]`),
+          full = s.bank >= sourceCap();
+        if (source.classList.contains("full") !== full)
+          source.classList.toggle("full", full);
       }
     });
+  }
+  function update() {
+    updateProduction();
     const complete = inputs.every(Boolean),
       higher =
         complete &&
@@ -842,6 +870,8 @@
     viewer = null;
     modal = null;
     emit("close");
+    update();
+    window.ArchiveAssets?.check();
     requestAnimationFrame(coach);
     if (restoreFocus?.isConnected) restoreFocus.focus({ preventScroll: true });
     else $("#nav-table").focus({ preventScroll: true });
@@ -2227,7 +2257,14 @@
       drag.y += (drag.ty - drag.y) * k;
       drag.g.style.transform = `translate3d(${drag.x}px,${drag.y}px,0) rotate(${Math.max(-7, Math.min(7, (drag.tx - drag.x) * 0.07))}deg)`;
     }
-    if (viewer) {
+    if (
+      viewer &&
+      (!viewer.drawn ||
+        viewer.viewportWidth !== innerWidth ||
+        viewer.viewportHeight !== innerHeight ||
+        viewer.x !== viewer.tx ||
+        viewer.y !== viewer.ty)
+    ) {
       const max = 180 * dt;
       viewer.x += Math.max(
         -max,
@@ -2237,6 +2274,11 @@
         -max,
         Math.min(max, (viewer.ty - viewer.y) * Math.min(1, dt * 12)),
       );
+      if (Math.abs(viewer.x - viewer.tx) < 0.01) viewer.x = viewer.tx;
+      if (Math.abs(viewer.y - viewer.ty) < 0.01) viewer.y = viewer.ty;
+      viewer.drawn = true;
+      viewer.viewportWidth = innerWidth;
+      viewer.viewportHeight = innerHeight;
       const rotor = $(".rotor");
       if (rotor) {
         const stage = $(".inspect-stage"),
@@ -2283,9 +2325,14 @@
     if (!saveBlocked && now - lastTick >= 100) {
       const seconds = Math.min(21600, (now - lastTick) / 1000);
       lastTick = now;
-      const wasRecovering = Object.keys(model.recovery).length;
+      const wasRecovering = Object.keys(model.recovery).length,
+        worldCount = model.worldDone.length;
       advanceClock(seconds);
-      if (wasRecovering !== Object.keys(model.recovery).length) render();
+      if (
+        wasRecovering !== Object.keys(model.recovery).length ||
+        worldCount !== model.worldDone.length
+      )
+        render();
       if (model.worldJob)
         document
           .querySelectorAll(".world-countdown")
@@ -2304,9 +2351,9 @@
         model.pendingStory = null;
         siteStory(id);
       }
-      update();
+      if (!modal) updateProduction();
+      lifeAnnouncement();
     }
-    lifeAnnouncement();
     requestAnimationFrame(animate);
   }
   function lifeAnnouncement() {

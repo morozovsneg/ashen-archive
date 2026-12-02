@@ -134,7 +134,7 @@
   border-radius: 5px;
   background:
     linear-gradient(90deg, #241c12d9, #14120ee8),
-    url("../../assets/table.png") center/cover;
+    url("../../assets/runtime/table.webp") center/cover;
   text-align: left;
   overflow: hidden;
 }
@@ -181,7 +181,7 @@
   overflow-x: hidden;
   background:
     linear-gradient(100deg, #181610f5, #201b13f7),
-    url("../../assets/table.png") center/cover;
+    url("../../assets/runtime/table.webp") center/cover;
   touch-action: pan-y;
 }
 .atlas-panel-v2 .panel-header {
@@ -241,7 +241,7 @@
   border-radius: 4px;
   background:
     linear-gradient(90deg, #44372366, #1b1710d9),
-    url("../../assets/table.png") center/cover;
+    url("../../assets/runtime/table.webp") center/cover;
 }
 .mastery-strip > span:first-child {
   grid-column: 1;
@@ -351,7 +351,7 @@
   border-radius: 4px;
   background:
     linear-gradient(90deg, #0807058c, #33291ab0 18%, #15110c88 80%, #70563280),
-    url("../../assets/table.png") center/cover;
+    url("../../assets/runtime/table.webp") center/cover;
   box-shadow: inset 4px 0 0 #b5974a19;
   display: flex;
   flex-direction: column;
@@ -1000,7 +1000,7 @@ button:focus-visible,
     #ffeda1 82%,
     #b47a3c 100%
   );
-  mask: url("../../assets/frames/neutral.png") center/100% 100% no-repeat;
+  mask: url("../../assets/runtime/neutral.webp") center/100% 100% no-repeat;
   mix-blend-mode: hard-light;
   opacity: 0.5;
 }

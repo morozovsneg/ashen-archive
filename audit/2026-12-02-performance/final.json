@@ -1,0 +1,168 @@
+{
+  "tag": "final",
+  "network": "8 Mbit/s, 40 ms latency, cache disabled",
+  "cpuSlowdown": 4,
+  "scenarios": [
+    {
+      "scenario": "fresh",
+      "readyMs": 3374,
+      "networkBytes": 3143359,
+      "requests": 33,
+      "largest": [
+        {
+          "url": "http://127.0.0.1:18820/assets/runtime/neutral.webp",
+          "type": "Image",
+          "bytes": 973150
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/runtime/scales-shared.webp",
+          "type": "Image",
+          "bytes": 757832
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/runtime/table.webp",
+          "type": "Image",
+          "bytes": 290516
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/runtime/Cormorant-Garamond.woff2",
+          "type": "Font",
+          "bytes": 209690
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/runtime/Cormorant-SC.woff2",
+          "type": "Font",
+          "bytes": 120174
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/art/air.webp",
+          "type": "Image",
+          "bytes": 57521
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/art/earth.webp",
+          "type": "Image",
+          "bytes": 56313
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/art/water.webp",
+          "type": "Image",
+          "bytes": 53823
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/art/fire.webp",
+          "type": "Image",
+          "bytes": 52325
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/runtime/PT-Root-UI.woff2",
+          "type": "Font",
+          "bytes": 51709
+        }
+      ],
+      "table": {
+        "mutations": 0,
+        "frameP95": 16.899999999999636,
+        "framesOver50ms": 2,
+        "frames": 269,
+        "ScriptDuration": 90,
+        "TaskDuration": 517,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 77
+      },
+      "inspector": null,
+      "decodedImageBytes": 27157344,
+      "errors": []
+    },
+    {
+      "scenario": "rich",
+      "readyMs": 7938,
+      "networkBytes": 11989193,
+      "requests": 47,
+      "largest": [
+        {
+          "url": "http://127.0.0.1:18820/assets/runtime/neutral.webp",
+          "type": "Image",
+          "bytes": 973150
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/runtime/neutral.webp",
+          "type": "Image",
+          "bytes": 973150
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/runtime/neutral.webp",
+          "type": "Image",
+          "bytes": 973150
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/art/lava.webp",
+          "type": "Image",
+          "bytes": 808414
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/art/clay.webp",
+          "type": "Image",
+          "bytes": 788496
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/runtime/scales-shared.webp",
+          "type": "Image",
+          "bytes": 757832
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/art/mist.webp",
+          "type": "Image",
+          "bytes": 731684
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/art/energy.webp",
+          "type": "Image",
+          "bytes": 708664
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/art/steam.webp",
+          "type": "Image",
+          "bytes": 705052
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/art/dust.webp",
+          "type": "Image",
+          "bytes": 683300
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/runtime/table.webp",
+          "type": "Image",
+          "bytes": 290516
+        },
+        {
+          "url": "http://127.0.0.1:18820/assets/runtime/Cormorant-Garamond.woff2",
+          "type": "Font",
+          "bytes": 209690
+        }
+      ],
+      "table": {
+        "mutations": 216,
+        "frameP95": 16.799999999999272,
+        "framesOver50ms": 1,
+        "frames": 294,
+        "ScriptDuration": 167,
+        "TaskDuration": 1288,
+        "LayoutDuration": 54,
+        "RecalcStyleDuration": 146
+      },
+      "inspector": {
+        "mutations": 0,
+        "frameP95": 16.80000000000291,
+        "framesOver50ms": 0,
+        "frames": 299,
+        "ScriptDuration": 110,
+        "TaskDuration": 726,
+        "LayoutDuration": 0,
+        "RecalcStyleDuration": 136
+      },
+      "decodedImageBytes": 502179216,
+      "errors": []
+    }
+  ]
+}

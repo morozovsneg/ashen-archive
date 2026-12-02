@@ -1,0 +1,162 @@
+[
+  {
+    "source": "assets/table.png",
+    "output": "assets/runtime/table.webp",
+    "before": 2383619,
+    "after": 290268,
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "pixelExact": false,
+    "meanAbsoluteError": 1.414
+  },
+  {
+    "source": "assets/frames/neutral.png",
+    "output": "assets/runtime/neutral.webp",
+    "before": 1770509,
+    "after": 972902,
+    "dimensions": [
+      930,
+      1692
+    ],
+    "pixelExact": true,
+    "meanAbsoluteError": 0.0
+  },
+  {
+    "source": "assets/backs/scales-shared.webp",
+    "output": "assets/runtime/scales-shared.webp",
+    "before": 776556,
+    "after": 757584,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "pixelExact": false,
+    "meanAbsoluteError": 0.465
+  },
+  {
+    "source": "assets/art/chapter-one/ember-spirit-v4.png",
+    "output": "assets/runtime/chapter-one/ember-spirit-v4.webp",
+    "before": 2672328,
+    "after": 490240,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "pixelExact": false,
+    "meanAbsoluteError": 1.896
+  },
+  {
+    "source": "assets/art/chapter-one/garden.png",
+    "output": "assets/runtime/chapter-one/garden.webp",
+    "before": 3431525,
+    "after": 708240,
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "pixelExact": false,
+    "meanAbsoluteError": 2.171
+  },
+  {
+    "source": "assets/art/chapter-one/ivy-v4.png",
+    "output": "assets/runtime/chapter-one/ivy-v4.webp",
+    "before": 2940201,
+    "after": 583936,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "pixelExact": false,
+    "meanAbsoluteError": 1.842
+  },
+  {
+    "source": "assets/art/chapter-one/matter.png",
+    "output": "assets/runtime/chapter-one/matter.webp",
+    "before": 3209941,
+    "after": 657768,
+    "dimensions": [
+      1774,
+      887
+    ],
+    "pixelExact": false,
+    "meanAbsoluteError": 2.202
+  },
+  {
+    "source": "assets/art/chapter-one/relic-spirits.png",
+    "output": "assets/runtime/chapter-one/relic-spirits.webp",
+    "before": 3252566,
+    "after": 645806,
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "pixelExact": false,
+    "meanAbsoluteError": 1.859
+  },
+  {
+    "source": "assets/art/chapter-one/threshold.png",
+    "output": "assets/runtime/chapter-one/threshold.webp",
+    "before": 3026550,
+    "after": 568296,
+    "dimensions": [
+      1774,
+      887
+    ],
+    "pixelExact": false,
+    "meanAbsoluteError": 1.662
+  },
+  {
+    "source": "assets/art/chapter-one/wild-spirits.png",
+    "output": "assets/runtime/chapter-one/wild-spirits.webp",
+    "before": 3446661,
+    "after": 698438,
+    "dimensions": [
+      1086,
+      1448
+    ],
+    "pixelExact": false,
+    "meanAbsoluteError": 2.038
+  },
+  {
+    "source": "assets/art/chapter-one/wind-spirit-v4.png",
+    "output": "assets/runtime/chapter-one/wind-spirit-v4.webp",
+    "before": 2757259,
+    "after": 467876,
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "pixelExact": false,
+    "meanAbsoluteError": 1.58
+  },
+  {
+    "source": "assets/fonts/PT-Root-UI.ttf",
+    "output": "assets/runtime/PT-Root-UI.woff2",
+    "before": 161812,
+    "after": 51448,
+    "sameGlyphMapAndMetrics": true
+  },
+  {
+    "source": "assets/fonts/Cormorant-Garamond.ttf",
+    "output": "assets/runtime/Cormorant-Garamond.woff2",
+    "before": 1195560,
+    "after": 209428,
+    "sameGlyphMapAndMetrics": true
+  },
+  {
+    "source": "assets/fonts/Cormorant-SC.ttf",
+    "output": "assets/runtime/Cormorant-SC.woff2",
+    "before": 762872,
+    "after": 119912,
+    "sameGlyphMapAndMetrics": true
+  },
+  {
+    "source": "assets/fonts/Golos-Text.ttf",
+    "output": "assets/runtime/Golos-Text.woff2",
+    "before": 180364,
+    "after": 76748,
+    "sameGlyphMapAndMetrics": true
+  }
+]

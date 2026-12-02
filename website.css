@@ -1,16 +1,16 @@
 @font-face {
   font-family: Root;
-  src: url("assets/fonts/PT-Root-UI.ttf");
+  src: url("assets/runtime/PT-Root-UI.woff2");
   font-display: swap;
 }
 @font-face {
   font-family: Book;
-  src: url("assets/fonts/Cormorant-Garamond.ttf");
+  src: url("assets/runtime/Cormorant-Garamond.woff2");
   font-display: swap;
 }
 @font-face {
   font-family: Engraved;
-  src: url("assets/fonts/Cormorant-SC.ttf");
+  src: url("assets/runtime/Cormorant-SC.woff2");
   font-display: swap;
 }
 :root {
@@ -97,7 +97,7 @@ h2 {
   grid-template-rows: auto 1fr auto;
   background:
     linear-gradient(90deg, #100d0ae8, #17130dc4 50%, #100e0bdb),
-    url("assets/table.png") center/cover;
+    url("assets/runtime/table.webp") center/cover;
   overflow: clip;
 }
 .site-shell:before {
@@ -106,7 +106,7 @@ h2 {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url("assets/table.png") center/cover;
+  background: url("assets/runtime/table.webp") center/cover;
   mix-blend-mode: screen;
   opacity: 0.15;
   mask-image: radial-gradient(ellipse at 60% 48%, transparent 25%, #000 85%);
@@ -510,7 +510,7 @@ dialog {
   color: #e9e3d3;
   background:
     linear-gradient(115deg, #1d1911eb, #12110feb),
-    url("assets/table.png") center/cover;
+    url("assets/runtime/table.webp") center/cover;
   box-shadow: 0 30px 80px #0009;
 }
 dialog::backdrop {
@@ -587,7 +587,7 @@ dialog > p:not(.eyebrow) {
   transform: rotateY(180deg) translateZ(1px);
   background:
     linear-gradient(#1b181255, #11110c66),
-    url("assets/backs/scales-shared.webp") center/cover;
+    url("assets/runtime/scales-shared.webp") center/cover;
   border: 2px solid #95836588;
 }
 .surface .card {

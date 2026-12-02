@@ -1,0 +1,4 @@
+after*.json
+*FAILURE.json
+DIAG.json
+network.log

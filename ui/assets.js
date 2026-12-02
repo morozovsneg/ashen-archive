@@ -1,61 +1,178 @@
-/* A decoded image is the condition for revealing a view, including subsequent dialogs. */
+/* Decode the current view before revealing it. Prefetch nearby art, not the entire collection. */
 (() => {
-  const cache = new Map();
-  let ticket = 0;
+  const cache = new Map(),
+    nodePromises = new WeakMap(),
+    loadedNodes = new WeakSet(),
+    observed = new Set(),
+    failedNodes = new Set();
+  let ticket = 0,
+    scheduled = false;
   const overlay = () => document.getElementById("asset-loader");
-  function image(url) {
-    if (cache.has(url)) return cache.get(url);
-    const p = new Promise((resolve, reject) => {
-      const i = new Image();
-      i.onload = () => i.decode().then(resolve, reject);
-      i.onerror = () => reject(Error(url));
-      i.src = url;
-    });
-    cache.set(url, p);
-    p.catch(() => cache.delete(url));
-    return p;
-  }
-  async function check() {
-    const urls = [
-      ...document.querySelectorAll(
-        ".workbench img,#overlay img,#overlay image,.workbench image",
-      ),
-    ]
-      .filter((n) => !n.closest("[hidden]"))
-      .map(
-        (n) => n.currentSrc || n.getAttribute("src") || n.getAttribute("href"),
+  const scene = () =>
+    document.querySelector("#overlay:not([hidden])") ||
+    document.querySelector(".workbench");
+  const host = (node) =>
+    node.closest(".inspect-visual") || node.closest(".card,.face") || node;
+  function visible(node) {
+    if (node.closest("[hidden]")) return false;
+    // The rotor is fitted on the next animation frame. Its temporary 3D bounds
+    // must not exclude the inspection artwork from the loading gate.
+    if (node.closest(".inspector")) return true;
+    const r = host(node).getBoundingClientRect();
+    if (
+      !r.width ||
+      !r.height ||
+      r.right <= 0 ||
+      r.left >= innerWidth ||
+      r.bottom <= 0 ||
+      r.top >= innerHeight
+    )
+      return false;
+    const rail = node.closest(".hand-rail,.atlas-cards");
+    if (rail) {
+      const clip = rail.getBoundingClientRect();
+      if (
+        r.right <= clip.left ||
+        r.left >= clip.right ||
+        r.bottom <= clip.top ||
+        r.top >= clip.bottom
       )
-      .filter(Boolean)
-      .map((u) => new URL(u, location.href).href);
-    const font = document.fonts.status !== "loaded",
-      unknown = urls.some((u) => !cache.has(u));
-    if (!unknown && !font) {
-      if (overlay()?.hidden !== false)
-        document.body.classList.remove("assets-pending");
-      return;
+        return false;
     }
-    const id = ++ticket,
-      l = overlay();
-    document.body.classList.add("assets-pending");
-    l.hidden = false;
-    l.querySelector("p").textContent = "Возвращаем образы…";
-    l.querySelector("button").hidden = true;
+    return true;
+  }
+  function image(node) {
+    if (nodePromises.has(node)) return nodePromises.get(node);
+    const url =
+      node.dataset.archiveSrc ||
+      node.currentSrc ||
+      node.getAttribute("src") ||
+      node.getAttribute("href");
+    if (!url) return Promise.resolve();
+    const key = new URL(url, location.href).href,
+      deferred = !!node.dataset.archiveSrc;
+    let promise;
+    if (node instanceof HTMLImageElement) {
+      if (deferred || (node.complete && !node.naturalWidth)) node.src = key;
+      // A decoded URL does not imply a newly inserted img is decoded as well.
+      promise = node.decode();
+    } else {
+      let decoded = cache.get(key);
+      if (!decoded) {
+        const bitmap = new Image();
+        bitmap.src = key;
+        decoded = bitmap.decode();
+        cache.set(key, decoded);
+        decoded.catch(() => cache.delete(key));
+      }
+      const nativeLoad = new Promise((resolve, reject) => {
+        node.addEventListener("load", resolve, { once: true });
+        node.addEventListener("error", () => reject(Error(key)), {
+          once: true,
+        });
+        node.setAttribute("href", key);
+      });
+      promise = Promise.all([nativeLoad, decoded]);
+    }
+    delete node.dataset.archiveSrc;
+    nodePromises.set(node, promise);
+    promise.then(
+      () => loadedNodes.add(node),
+      () => {
+        loadedNodes.delete(node);
+        failedNodes.add(node);
+      },
+    );
+    return promise;
+  }
+  function activate(element) {
+    const nodes = element.matches("[data-archive-src]")
+      ? [element]
+      : [...element.querySelectorAll("[data-archive-src]")];
+    nodes.forEach((node) => image(node).catch(() => {}));
+  }
+  const nearby = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        if (entry.isIntersecting) {
+          activate(entry.target);
+          nearby.unobserve(entry.target);
+        }
+      schedule();
+    },
+    { rootMargin: "300px" },
+  );
+  async function check() {
+    const active = scene();
+    if (!active) return;
+    for (const node of failedNodes)
+      if (!node.isConnected) {
+        failedNodes.delete(node);
+        nodePromises.delete(node);
+      }
+    for (const element of observed)
+      if (!element.isConnected || !active.contains(element)) {
+        nearby.unobserve(element);
+        observed.delete(element);
+      }
+    for (const node of active.querySelectorAll("[data-archive-src]")) {
+      const element = host(node);
+      if (!observed.has(element)) {
+        observed.add(element);
+        nearby.observe(element);
+      }
+    }
+    const nodes = [...active.querySelectorAll("img,image")].filter(visible);
+    const promises = nodes.map(image),
+      id = ++ticket,
+      loader = overlay();
+    const pending =
+      nodes.some((node) => !loadedNodes.has(node)) ||
+      document.fonts.status !== "loaded";
+    const ready = Promise.all([...promises, document.fonts.ready]);
+    if (pending) {
+      document.body.classList.add("assets-pending");
+      loader.hidden = false;
+      loader.querySelector("p").textContent = "Возвращаем образы…";
+      loader.querySelector("button").hidden = true;
+    }
     try {
-      await Promise.all([...urls.map(image), document.fonts.ready]);
+      await ready;
       if (id !== ticket) return;
-      l.hidden = true;
+      const wasPending =
+        !loader.hidden || document.body.classList.contains("assets-pending");
+      loader.hidden = true;
       document.body.classList.remove("assets-pending");
-      window.dispatchEvent(new Event("archive-assets-ready"));
+      if (wasPending) window.dispatchEvent(new Event("archive-assets-ready"));
     } catch {
       if (id !== ticket) return;
-      l.querySelector("p").textContent =
+      document.body.classList.add("assets-pending");
+      loader.hidden = false;
+      loader.querySelector("p").textContent =
         "Не удалось загрузить образы. Проверь соединение и повтори.";
-      l.querySelector("button").hidden = false;
+      loader.querySelector("button").hidden = false;
     }
   }
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      check();
+    });
+  }
   window.ArchiveAssets = { check };
+  document.addEventListener("scroll", schedule, {
+    capture: true,
+    passive: true,
+  });
+  window.addEventListener("resize", schedule, { passive: true });
   document.addEventListener("DOMContentLoaded", () => {
-    overlay().querySelector("button").onclick = check;
+    overlay().querySelector("button").onclick = () => {
+      for (const node of failedNodes) nodePromises.delete(node);
+      failedNodes.clear();
+      check();
+    };
     check();
   });
 })();

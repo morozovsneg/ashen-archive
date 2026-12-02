@@ -1,0 +1,37 @@
+{
+  "url": "https://morozovsneg.github.io/ashen-archive/game.html?v=5.4.4",
+  "checks": [
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "offscreenDeferred": true,
+      "scrollBothWays": true,
+      "rotation": true,
+      "noIdleRotorWrites": true,
+      "productionBehindModal": true,
+      "svgArtwork": true,
+      "resize": true,
+      "atlasReturn": true,
+      "reload": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "offscreenDeferred": true,
+      "scrollBothWays": true,
+      "rotation": true,
+      "noIdleRotorWrites": true,
+      "productionBehindModal": true,
+      "svgArtwork": true,
+      "resize": true,
+      "atlasReturn": true,
+      "reload": true
+    }
+  ],
+  "retryAfterFailure": true,
+  "errors": []
+}

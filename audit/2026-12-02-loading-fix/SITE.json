@@ -1,0 +1,141 @@
+{
+  "checks": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "height": 900,
+      "passed": [
+        "compact homepage",
+        "3 formulas",
+        "card inspection/rotation",
+        "about/ESC",
+        "motion/reduced-motion",
+        "main CTA to5.4.5",
+        "image decode",
+        "craft/reload/save",
+        "stale storage event ignored"
+      ]
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "height": 720,
+      "passed": [
+        "compact homepage",
+        "3 formulas",
+        "card inspection/rotation",
+        "about/ESC",
+        "motion/reduced-motion",
+        "main CTA to5.4.5",
+        "image decode",
+        "craft/reload/save",
+        "stale storage event ignored"
+      ]
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "height": 1024,
+      "passed": [
+        "compact homepage",
+        "3 formulas",
+        "card inspection/rotation",
+        "about/ESC",
+        "motion/reduced-motion",
+        "main CTA to5.4.5",
+        "image decode",
+        "craft/reload/save",
+        "stale storage event ignored"
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "height": 844,
+      "passed": [
+        "compact homepage",
+        "3 formulas",
+        "card inspection/rotation",
+        "about/ESC",
+        "motion/reduced-motion",
+        "main CTA to5.4.5",
+        "image decode",
+        "craft/reload/save",
+        "stale storage event ignored"
+      ]
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "height": 638,
+      "passed": [
+        "compact homepage",
+        "3 formulas",
+        "card inspection/rotation",
+        "about/ESC",
+        "motion/reduced-motion",
+        "main CTA to5.4.5",
+        "image decode",
+        "craft/reload/save",
+        "stale storage event ignored"
+      ]
+    },
+    {
+      "case": "E4 migration + reload",
+      "passed": [
+        "gold/helper/virtual semantics",
+        "world task",
+        "original byte-exact",
+        "raw backup",
+        "one-time conversion"
+      ]
+    },
+    {
+      "case": "manual E4 import",
+      "passed": [
+        "validated old export converted",
+        "original profile remains untouched"
+      ]
+    },
+    {
+      "case": "fallback",
+      "passed": [
+        "E4 backup download matches original",
+        "previous client opens"
+      ]
+    }
+  ],
+  "violations": [
+    {
+      "w": 1440,
+      "surface": "home",
+      "items": []
+    },
+    {
+      "w": 1440,
+      "surface": "inspect",
+      "items": []
+    },
+    {
+      "w": 390,
+      "surface": "home",
+      "items": []
+    },
+    {
+      "w": 390,
+      "surface": "inspect",
+      "items": []
+    }
+  ],
+  "errors": []
+}

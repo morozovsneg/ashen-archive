@@ -1,4 +1,4 @@
-/* Decode the current view before revealing it. Prefetch nearby art, not the entire collection. */
+/* Block only the initial launch. Later views and scrolling always remain interactive. */
 (() => {
   const cache = new Map(),
     nodePromises = new WeakMap(),
@@ -6,7 +6,8 @@
     observed = new Set(),
     failedNodes = new Set();
   let ticket = 0,
-    scheduled = false;
+    scheduled = false,
+    bootFinished = false;
   const overlay = () => document.getElementById("asset-loader");
   const scene = () =>
     document.querySelector("#overlay:not([hidden])") ||
@@ -77,10 +78,15 @@
     delete node.dataset.archiveSrc;
     nodePromises.set(node, promise);
     promise.then(
-      () => loadedNodes.add(node),
+      () => {
+        loadedNodes.add(node);
+        failedNodes.delete(node);
+        updateWarning();
+      },
       () => {
         loadedNodes.delete(node);
         failedNodes.add(node);
+        updateWarning();
       },
     );
     return promise;
@@ -98,7 +104,7 @@
           activate(entry.target);
           nearby.unobserve(entry.target);
         }
-      schedule();
+      if (!bootFinished) schedule();
     },
     { rootMargin: "300px" },
   );
@@ -123,35 +129,67 @@
       }
     }
     const nodes = [...active.querySelectorAll("img,image")].filter(visible);
-    const promises = nodes.map(image),
-      id = ++ticket,
-      loader = overlay();
-    const pending =
-      nodes.some((node) => !loadedNodes.has(node)) ||
-      document.fonts.status !== "loaded";
-    const ready = Promise.all([...promises, document.fonts.ready]);
-    if (pending) {
-      document.body.classList.add("assets-pending");
-      loader.hidden = false;
-      loader.querySelector("p").textContent = "Возвращаем образы…";
-      loader.querySelector("button").hidden = true;
+    const promises = nodes.map(image);
+    if (bootFinished) {
+      // Scrolling, rerendering and opening dialogs may decode in the background,
+      // but can never hide the workbench, steal focus or reset a gesture.
+      Promise.allSettled(promises).then(updateWarning);
+      updateWarning();
+      return;
     }
+    const id = ++ticket,
+      loader = overlay();
+    document.body.classList.add("assets-pending");
+    loader.hidden = false;
+    loader.querySelector("p").textContent = "Возвращаем образы…";
+    loader.querySelector("button").hidden = true;
     try {
-      await ready;
-      if (id !== ticket) return;
-      const wasPending =
-        !loader.hidden || document.body.classList.contains("assets-pending");
+      await Promise.all([...promises, document.fonts.ready]);
+      if (bootFinished || id !== ticket) return;
+      bootFinished = true;
       loader.hidden = true;
       document.body.classList.remove("assets-pending");
-      if (wasPending) window.dispatchEvent(new Event("archive-assets-ready"));
+      window.dispatchEvent(new Event("archive-assets-ready"));
+      updateWarning();
     } catch {
-      if (id !== ticket) return;
-      document.body.classList.add("assets-pending");
-      loader.hidden = false;
+      if (bootFinished || id !== ticket) return;
       loader.querySelector("p").textContent =
         "Не удалось загрузить образы. Проверь соединение и повтори.";
       loader.querySelector("button").hidden = false;
     }
+  }
+  function updateWarning() {
+    if (!bootFinished) return;
+    const active = scene();
+    const failed = [...failedNodes].some(
+      (node) => node.isConnected && active?.contains(node),
+    );
+    let warning = document.getElementById("asset-warning");
+    if (!failed) {
+      if (warning) warning.hidden = true;
+      return;
+    }
+    if (!warning) {
+      warning = document.createElement("aside");
+      warning.id = "asset-warning";
+      warning.className = "asset-warning";
+      warning.setAttribute("role", "status");
+      warning.innerHTML =
+        '<span>Не загрузилась часть изображений.</span><button type="button">Повторить</button>';
+      warning.querySelector("button").addEventListener("click", retry);
+      document.body.append(warning);
+    }
+    warning.hidden = false;
+  }
+  function retry() {
+    const retryNodes = [...failedNodes].filter((node) => node.isConnected);
+    for (const node of failedNodes) nodePromises.delete(node);
+    failedNodes.clear();
+    if (bootFinished) {
+      updateWarning();
+      retryNodes.forEach((node) => image(node).catch(() => {}));
+    }
+    check();
   }
   function schedule() {
     if (scheduled) return;
@@ -162,17 +200,9 @@
     });
   }
   window.ArchiveAssets = { check };
-  document.addEventListener("scroll", schedule, {
-    capture: true,
-    passive: true,
-  });
   window.addEventListener("resize", schedule, { passive: true });
   document.addEventListener("DOMContentLoaded", () => {
-    overlay().querySelector("button").onclick = () => {
-      for (const node of failedNodes) nodePromises.delete(node);
-      failedNodes.clear();
-      check();
-    };
+    overlay().querySelector("button").onclick = retry;
     check();
   });
 })();

@@ -1074,3 +1074,43 @@ button:focus-visible,
 .developer-panel button {
   min-height: 44px;
 }
+
+/* A later image failure is a compact retry notice, never a loading curtain. */
+.asset-warning {
+  position: fixed;
+  right: 16px;
+  bottom: max(84px, env(safe-area-inset-bottom));
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(390px, calc(100vw - 32px));
+  padding: 12px 14px;
+  box-sizing: border-box;
+  border: 1px solid #9c8247;
+  border-radius: 6px;
+  background: #1d1912;
+  color: #e9dfc5;
+  box-shadow: 0 6px 24px #0006;
+  font:
+    14px/1.45 var(--ui-font, Root),
+    sans-serif;
+}
+.asset-warning[hidden] {
+  display: none;
+}
+.asset-warning span {
+  flex: 1;
+  min-width: 0;
+}
+.asset-warning button {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #c5a45d;
+  border-radius: 4px;
+  background: #322917;
+  color: #f0d99d;
+  font: inherit;
+  cursor: pointer;
+}

@@ -1,11 +1,11 @@
 {
   "name": "ash-archive-early-access",
-  "version": "1.1.0-atlas.5.4.4",
+  "version": "1.1.0-atlas.5.4.5",
   "private": true,
   "description": "Offline-first alchemy collection game",
   "scripts": {
     "test": "node tests/regression/engine.cjs && node tests/regression/storage.cjs && node tests/test-main.cjs && node tests/regression/progression.cjs",
-    "test:browser": "node audit/2026-12-02-performance/site-check.cjs && node audit/2026-12-02-performance/lazy-check.cjs && node audit/2026-12-02-performance/edges.cjs",
+    "test:browser": "node audit/2026-12-02-loading-fix/site-check.cjs && node audit/2026-12-02-loading-fix/check.cjs",
     "test:responsive": "node audit/2026-11-30-release/surfaces.cjs",
     "audit:mechanics": "node tests/audit-mechanics.cjs",
     "test:new-features": "node tests/browser-new-features.cjs",
@@ -29,7 +29,7 @@
     "test:next": "node tests/next/engine.cjs && node tests/next/storage.cjs && node tests/next/legacy.cjs && node tests/next/balance.cjs",
     "test:next:browser": "node tests/next/browser.cjs",
     "test:release:ui": "node audit/2026-11-30-release/surfaces.cjs && node audit/2026-11-30-release/game.cjs && node audit/2026-11-30-release/accessibility.cjs && node audit/2026-11-30-release/gestures.cjs",
-    "test:site": "node audit/2026-12-02-performance/site-check.cjs",
+    "test:site": "node audit/2026-12-02-loading-fix/site-check.cjs",
     "test:browser:e4": "node tests/regression/browser-e4.cjs && node tests/regression/browser-e4-layout.cjs"
   },
   "devDependencies": {

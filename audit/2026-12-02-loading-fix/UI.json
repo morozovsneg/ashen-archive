@@ -1,0 +1,47 @@
+{
+  "url": "http://127.0.0.1:18820/game.html?v=5.4.5",
+  "checks": [
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "curtains": 0,
+      "backgroundReadyEvents": 0,
+      "nativeScroll": true,
+      "rapidScroll": true,
+      "atlasBothAxes": true,
+      "repeatDialogs": true,
+      "stableCardGeometry": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "curtains": 0,
+      "backgroundReadyEvents": 0,
+      "nativeScroll": true,
+      "rapidScroll": true,
+      "atlasBothAxes": true,
+      "repeatDialogs": true,
+      "stableCardGeometry": true
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "curtains": 0,
+      "backgroundReadyEvents": 0,
+      "nativeScroll": true,
+      "rapidScroll": true,
+      "atlasBothAxes": true,
+      "repeatDialogs": true,
+      "stableCardGeometry": true
+    }
+  ],
+  "bootRetry": true,
+  "nonblockingSvgRetry": true,
+  "errors": []
+}

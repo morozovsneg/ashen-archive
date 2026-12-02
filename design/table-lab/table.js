@@ -46,7 +46,7 @@
     return !!model?.tutorial && model.tutorial.step < 14;
   }
   function tutorialAllowed(target, kind = "click") {
-    if (saveBlocked || target.closest?.("#asset-loader,#save-notice"))
+    if (saveBlocked || target.closest?.("#asset-loader,#asset-warning,#save-notice"))
       return true;
     if (target.closest?.("#settings-open")) return true;
     if (settingsVisible()) return !!target.closest?.("#overlay");

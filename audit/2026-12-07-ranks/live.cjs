@@ -2,7 +2,7 @@ const fs = require("fs"),
   crypto = require("crypto"),
   { execFileSync } = require("child_process");
 const root = require("path").resolve(__dirname, "../.."),
-  commit = process.env.ASHEN_COMMIT || execFileSync("git", ["rev-parse", "HEAD"], { cwd: root }).toString().trim(),
+  commit = process.env.ASHEN_COMMIT || "0f5ef8a",
   origin = "https://morozovsneg.github.io/ashen-archive/";
 const names = execFileSync(
   "git",

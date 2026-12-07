@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "more than 100 outputs in one atomic conversion",
+    "bulk equals repeated singles, including gold and XP",
+    "insufficient stock and currency never partly spend",
+    "world gates preserved and previously earned ranks still unlock",
+    "invalid quantities and overflow are atomic",
+    "10,000 output ceiling and save round trip"
+  ]
+}

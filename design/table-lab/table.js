@@ -46,7 +46,10 @@
     return !!model?.tutorial && model.tutorial.step < 14;
   }
   function tutorialAllowed(target, kind = "click") {
-    if (saveBlocked || target.closest?.("#asset-loader,#asset-warning,#save-notice"))
+    if (
+      saveBlocked ||
+      target.closest?.("#asset-loader,#asset-warning,#save-notice")
+    )
       return true;
     if (target.closest?.("#settings-open")) return true;
     if (settingsVisible()) return !!target.closest?.("#overlay");
@@ -462,7 +465,7 @@
           model.q[id] = q;
         }
         const n = qty(id, q);
-        return `<div class="stack ${n === 1 ? "last" : n === 2 ? "low" : ""}" style="--stack:${Math.min(10, n)}"><span class="stock-aura" aria-hidden="true"></span>${card(id, q, `data-hand="${id}" data-q="${q}"`)}<span class="quantity" data-digits="${String(n).length}">${n}</span>${!model.awake.has(id) && LabCatalog.elements.includes(id) ? `<button class="moon-awaken" data-awake-open="${id}" data-q="${q}" aria-label="Пробудить ${names[id]}" title="Пробудить карту для Кузни">${ui.icon("moon")}</button>` : ""}<div class="rank-switch" style="${model.stock[id].filter((n) => n > 0).length === 1 ? "display:none" : ""}" aria-label="Ранг ${names[id]}">${R.map((r, v) => `<button data-rank="${id}" data-q="${v}" aria-label="${names[id]}, ранг ${r}, ${qty(id, v)} карт" aria-pressed="${v === q}" ${qty(id, v) ? "" : "disabled"}>${r}</button>`).join("")}</div></div>`;
+        return `<div class="stack ${n === 1 ? "last" : n === 2 ? "low" : ""}" style="--stack:${Math.min(10, n)}"><span class="stock-aura" aria-hidden="true"></span>${card(id, q, `data-hand="${id}" data-q="${q}"`)}<span class="quantity" data-digits="${String(n).length}">${n}</span>${!model.awake.has(id) && LabCatalog.elements.includes(id) ? `<button class="moon-awaken" data-awake-open="${id}" data-q="${q}" aria-label="Пробудить ${names[id]}" title="Пробудить карту для Кузни">${ui.icon("moon")}</button>` : ""}<div class="rank-switch" role="group" aria-label="Ранг ${names[id]}">${R.map((r, v) => `<button data-rank="${id}" data-q="${v}" aria-label="${names[id]}, ранг ${r}, ${qty(id, v)} карт" aria-pressed="${v === q}" aria-disabled="${qty(id, v) === 0}" title="${qty(id, v) ? names[id] + " " + r + ": " + qty(id, v) : "Нет карт ранга " + r + ". Повысь карты в окне осмотра."}">${r}</button>`).join("")}</div></div>`;
       })
       .join("");
     $("#hand-rail").scrollLeft = scroll;
@@ -830,7 +833,8 @@
       `<section class="panel ${kind}" role="dialog" aria-modal="true" aria-label="${title}"><header class="panel-header"><h2>${title}</h2>${kind === "atlas-panel" ? `<span class="collection-count">${model.seen.size} / 10</span>` : ""}<button class="close" data-close aria-label="Закрыть">×</button></header>${body}</section>`,
     );
   }
-  let atlasReturn = null;
+  let atlasReturn = null,
+    promotionContext = null;
   function rememberAtlas() {
     const panel = $(".atlas-panel-v2");
     if (!panel) return;
@@ -845,7 +849,13 @@
   }
   function close() {
     if (!modal) return;
-    if (atlasReturn && (viewer || $(".hint-panel")) && !tutorialActive()) {
+    const promotionPanel = !!$(".promotion-panel");
+    if (promotionPanel) promotionContext = null;
+    if (
+      atlasReturn &&
+      (viewer || $(".hint-panel") || promotionPanel) &&
+      !tutorialActive()
+    ) {
       const saved = atlasReturn;
       atlasReturn = null;
       atlasPage = saved.page;
@@ -878,9 +888,8 @@
   }
   function inspect(id, q, discovery = false) {
     if ($(".atlas-panel-v2")) rememberAtlas();
-    else if (!$(".inspector")) atlasReturn = null;
+    else if (!$(".inspector") && !$(".promotion-panel")) atlasReturn = null;
     const back = atlasReturn ? "В Атлас" : "К столу";
-    const price = E.promotion(model, id, q);
     const known = model.stock[id].map(
       (n, i) =>
         n > 0 ||
@@ -899,12 +908,124 @@
       </div></div><svg class="rotate-cue" viewBox="0 0 110 25" aria-hidden="true"><path d="M7 7C20 25 90 25 103 7M7 7l1 9M7 7l9 1M103 7l-1 9M103 7l-9 1"/></svg></div>
       <div class="inspect-details">${ranks}
         <p class="lore">${lore[id]}</p>${LabCatalog.helperIDs.includes(id) ? `<p class="helper-effect">${helperDescription(id)}</p>` : ""}${LabCatalog.helperIDs.includes(id) ? `<button class="secondary" data-use-catalyst="${id}" data-q="${q}" ${qty(id, q) ? "" : "disabled"}>Помочь мастерской</button>` : ""}
-        <div class="panel-actions">${'<button class="primary listen-action" data-listen>Прислушаться</button>'}${!discovery && q < 3 ? `<button class="secondary promote-action" data-promote="${id}" data-q="${q}" ${price.ok ? "" : "disabled"}><span>Повысить до ${R[q + 1]}</span><span class="promotion-price">${price.reason && !price.ok ? price.reason + " · " : ""}Стоимость: ${price.cards ?? [4, 5, 6][q]} × ${names[id]} ${R[q]}${price.gold ? " + " + price.gold + " золота" : ""}</span></button>` : ""}
+        <div class="panel-actions">${'<button class="primary listen-action" data-listen>Прислушаться</button>'}${!discovery ? `<button class="secondary promote-action" data-promote="${id}" data-q="${q}"><span>Повысить карты</span><span class="promotion-price">Выбрать количество и ранг</span></button>` : ""}
           <button class="secondary" data-close>${back}</button></div>
       </div></section>`);
     viewer = { id, q, discovery, x: -5, y: -12, tx: -5, ty: -12, point: null };
     emit("inspect", { id, q, discovery });
   }
+
+  const promotionNumber = new Intl.NumberFormat("ru-RU");
+  function openPromotions(id, backQ = 0, preserve = false) {
+    if (busy || saveBlocked) return;
+    if (!preserve || promotionContext?.id !== id)
+      promotionContext = { id, backQ, counts: ["1", "1", "1"] };
+    const inventory = R.map(
+      (rank, q) =>
+        `<span><b>${rank}</b><span>${promotionNumber.format(qty(id, q))}</span></span>`,
+    ).join("");
+    openPanel(
+      "Повышение · " + names[id],
+      `<p class="promotion-intro">Выбери количество карт нового ранга.</p><div class="promotion-stock" role="group" aria-label="В запасе">${inventory}</div><div class="promotion-conversions">${[0, 1, 2].map((q) => `<form class="promotion-row" data-promotion-form="${q}" novalidate><h3>${R[q]} → ${R[q + 1]}<small>${["4 карты", "5 карт", "6 карт"][q]} ${R[q]} за 1 карту ${R[q + 1]}</small></h3><div class="promotion-field"><label for="promotion-count-${q}">Получить карт ${R[q + 1]}</label><span class="promotion-quantity"><input id="promotion-count-${q}" name="count" type="number" inputmode="numeric" autocomplete="off" min="1" max="${E.promotionLimit}" step="1" data-promotion-count="${q}" aria-describedby="promotion-cost-${q} promotion-status-${q}"><button type="button" class="secondary" data-promotion-max="${q}" aria-label="Макс. количество карт ${R[q + 1]}">Макс.</button></span></div><div class="promotion-cost"><p id="promotion-cost-${q}"></p><p id="promotion-status-${q}" class="promotion-status" role="status" aria-live="polite"></p></div><button type="submit" class="primary" data-promotion-submit="${q}">Повысить</button></form>`).join("")}</div><div class="panel-actions"><button class="secondary" data-promotion-back>К карте</button><button class="secondary" data-close>${atlasReturn ? "В Атлас" : "К столу"}</button></div>`,
+      "promotion-panel",
+    );
+    for (let q = 0; q < 3; q++) {
+      $("#promotion-count-" + q).value = promotionContext.counts[q];
+      updatePromotionRow(q);
+    }
+  }
+  function updatePromotionRow(q) {
+    if (!promotionContext || !$(".promotion-panel")) return;
+    const id = promotionContext.id,
+      input = $("#promotion-count-" + q),
+      count = Number(input.value),
+      valid =
+        input.value.trim() !== "" &&
+        Number.isSafeInteger(count) &&
+        count >= 1 &&
+        count <= E.promotionLimit,
+      quote = E.promotion(model, id, q, valid ? count : 1),
+      available = E.promotion(model, id, q).max;
+    const cost = $("#promotion-cost-" + q),
+      status = $("#promotion-status-" + q),
+      button = $(`[data-promotion-submit="${q}"]`);
+    cost.textContent = valid
+      ? "Потратить: " +
+        promotionNumber.format(quote.cards) +
+        " × " +
+        names[id] +
+        " " +
+        R[q] +
+        (quote.gold
+          ? " + " + promotionNumber.format(quote.gold) + " золота"
+          : "")
+      : "";
+    status.textContent = !valid
+      ? "Введи целое число от 1 до " + promotionNumber.format(E.promotionLimit)
+      : quote.ok
+        ? ""
+        : quote.reason;
+    input.setAttribute("aria-invalid", String(!valid));
+    button.disabled = !valid || !quote.ok;
+    button.textContent = valid
+      ? "Повысить " + promotionNumber.format(count) + " → " + R[q + 1]
+      : "Повысить";
+    const maxButton = $(`[data-promotion-max="${q}"]`);
+    maxButton.disabled = !available;
+    maxButton.title =
+      "Можно получить: " +
+      promotionNumber.format(available) +
+      " карт " +
+      R[q + 1];
+  }
+  document.addEventListener("input", (event) => {
+    const input = event.target;
+    if (!input.matches?.("[data-promotion-count]") || !promotionContext) return;
+    const q = +input.dataset.promotionCount;
+    promotionContext.counts[q] = input.value;
+    updatePromotionRow(q);
+  });
+  document.addEventListener("submit", (event) => {
+    const form = event.target;
+    if (!form.matches?.("[data-promotion-form]")) return;
+    event.preventDefault();
+    if (!promotionContext || saveBlocked || busy) return;
+    const { id, backQ } = promotionContext,
+      q = +form.dataset.promotionForm,
+      count = Number($("#promotion-count-" + q).value),
+      result = E.promotion(model, id, q, count, true);
+    if (!result.ok) {
+      updatePromotionRow(q);
+      return;
+    }
+    const top = $(".promotion-panel").scrollTop;
+    model.q[id] = qty(id, q) ? q : q + 1;
+    emit("promote", { id, from: q, to: q + 1, count });
+    const max = E.promotion(model, id, q).max;
+    promotionContext.counts[q] = String(Math.max(1, Math.min(count, max)));
+    render();
+    openPromotions(id, backQ, true);
+    requestAnimationFrame(() => {
+      const panel = $(".promotion-panel");
+      if (!panel) return;
+      panel.scrollTop = top;
+      const button = panel.querySelector(`[data-promotion-submit="${q}"]`);
+      (button.disabled
+        ? panel.querySelector("[data-promotion-back]")
+        : button
+      ).focus({ preventScroll: true });
+    });
+    tone(q + 1);
+    toast(
+      "Получено: " +
+        promotionNumber.format(count) +
+        " × " +
+        names[id] +
+        " " +
+        R[q + 1],
+    );
+  });
+
   function recipeHint(id) {
     if ($(".atlas-panel-v2")) rememberAtlas();
     else if (!$(".hint-panel")) atlasReturn = null;
@@ -923,8 +1044,8 @@
         "lava";
     }
     openPanel(
-      "След на полях",
-      `<p class="hint-verse">${id === "life" && !E.triplesUnlocked(model) ? "Сначала открой первые 16 стихий. Затем появится рецепт Жизни. " : ""}${hints[id] || "Два одинаковых начала не всегда рождают новое. Попробуй разные стихии."}</p><div class="panel-actions"><button class="primary" data-close>${atlasReturn ? "В Атлас" : "Попробовать на столе"}</button></div>`,
+      "Подсказка к рецепту",
+      `<p class="hint-explanation">В загадке зашифрованы ингредиенты. Найди ${recipes.find((r) => r.at(-1) === id)?.length === 4 ? "3 подходящие карты" : "2 подходящие карты"} и соедини их на столе.</p><p class="hint-label">Загадка</p><p class="hint-verse">${id === "life" && !E.triplesUnlocked(model) ? "Сначала открой первые 16 стихий. Затем появится рецепт Жизни. " : ""}${hints[id] || "Два одинаковых начала не всегда рождают новое. Попробуй разные стихии."}</p><div class="panel-actions"><button class="primary" data-hint-table>Подобрать карты на столе</button>${atlasReturn ? '<button class="secondary" data-close>Вернуться в Атлас</button>' : ""}</div>`,
       "hint-panel",
     );
     emit("hint", { id });
@@ -2009,6 +2130,12 @@
       return render();
     }
     if (b.dataset.rank) {
+      if (!qty(b.dataset.rank, +b.dataset.q))
+        return toast(
+          "Нет карт " +
+            R[+b.dataset.q] +
+            ". Удержи карту и выбери «Повысить карты».",
+        );
       model.q[b.dataset.rank] = +b.dataset.q;
       emit("rank", { id: b.dataset.rank, q: +b.dataset.q });
       return render();
@@ -2108,18 +2235,23 @@
       const { id, discovery } = viewer;
       return inspect(id, +b.dataset.inspectRank, discovery);
     }
-    if (b.dataset.promote) {
-      const id = b.dataset.promote,
-        q = +b.dataset.q;
-      const result = E.promotion(model, id, q, 1, true);
-      if (!result.ok) return toast(result.reason);
-      model.q[id] = q + 1;
-      emit("promote", { id, from: q, to: q + 1 });
-      render();
-      inspect(id, q + 1);
-      tone(q + 1, "new");
-      toast("Новый ранг " + R[q + 1] + " появился в твоей руке");
-      return;
+    if (b.dataset.promote)
+      return openPromotions(b.dataset.promote, +b.dataset.q);
+    if (b.dataset.promotionMax !== undefined && promotionContext) {
+      const q = +b.dataset.promotionMax,
+        max = E.promotion(model, promotionContext.id, q).max;
+      promotionContext.counts[q] = String(Math.max(1, max));
+      $("#promotion-count-" + q).value = promotionContext.counts[q];
+      return updatePromotionRow(q);
+    }
+    if (b.hasAttribute("data-promotion-back") && promotionContext) {
+      const { id, backQ } = promotionContext;
+      promotionContext = null;
+      return inspect(id, backQ);
+    }
+    if (b.hasAttribute("data-hint-table")) {
+      atlasReturn = null;
+      return close();
     }
     if (b.hasAttribute("data-table-motion")) {
       document.body.classList.toggle("still-table");

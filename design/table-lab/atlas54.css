@@ -1114,3 +1114,273 @@ button:focus-visible,
   font: inherit;
   cursor: pointer;
 }
+/* All four choices fit the stack; coarse-pointer minimums must not push IV below the rail. */
+.hand .rank-switch {
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  width: 34px;
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0;
+}
+.hand .rank-switch button {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0 !important;
+  padding: 0 2px;
+  line-height: 1;
+  font-size: clamp(11px, 1.8dvh, 16px);
+  touch-action: manipulation;
+}
+.hand .rank-switch button[aria-disabled="true"] {
+  opacity: 0.34;
+}
+.hand-rail {
+  column-gap: 44px !important;
+}
+.promotion-panel {
+  width: min(820px, calc(100vw - 24px));
+  overscroll-behavior: contain;
+  color-scheme: dark;
+}
+.promotion-panel .panel-header {
+  gap: 16px;
+  align-items: flex-start;
+}
+.promotion-panel .panel-header h2 {
+  min-width: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.promotion-intro,
+.hint-explanation {
+  color: #c7bfa9;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.promotion-stock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 20px;
+  font-variant-numeric: tabular-nums;
+}
+.promotion-stock > span {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 12px;
+  padding: 10px 8px;
+  border: 1px solid #8e79433d;
+  border-radius: 4px;
+  background: #1f1b1470;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.promotion-stock b {
+  color: #d8c28c;
+  font-family: Book, serif;
+}
+.promotion-conversions {
+  display: grid;
+  gap: 12px;
+}
+.promotion-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px 12px;
+  align-items: end;
+  padding: 14px;
+  border: 1px solid #8e794344;
+  border-radius: 6px;
+  background: #15130e55;
+}
+.promotion-row h3 {
+  grid-column: 1/-1;
+  margin: 0;
+  font:
+    24px/1.2 Book,
+    serif;
+  color: #e3d3a9;
+}
+.promotion-row h3 small {
+  display: block;
+  font:
+    12px/1.45 var(--ui-font, Root),
+    sans-serif;
+  color: #ada48c;
+  margin-top: 3px;
+}
+.promotion-field {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  font-size: 13px;
+  color: #d0c7ae;
+}
+.promotion-quantity {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  margin-top: 5px;
+}
+.promotion-quantity input {
+  width: 0;
+  min-width: 0;
+  flex: 1;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid #a48a50;
+  border-radius: 4px;
+  background: #15130e;
+  color: #f0e2ba;
+  font:
+    16px var(--ui-font, Root),
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.promotion-quantity button {
+  flex: none;
+  padding: 7px;
+  min-height: 44px;
+  font-size: 13px;
+}
+.promotion-cost {
+  grid-column: 1/-1;
+  grid-row: 3;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #c7bda4;
+  font-variant-numeric: tabular-nums;
+}
+.promotion-cost p {
+  margin: 0;
+}
+.promotion-status {
+  margin-top: 3px !important;
+  color: #aaa78f;
+}
+.promotion-row input[aria-invalid="true"] {
+  border-color: #d99472;
+}
+.promotion-row > button {
+  grid-column: 2;
+  grid-row: 2;
+  min-height: 44px;
+  padding: 9px 10px;
+  font-size: 14px;
+  white-space: normal;
+}
+.promotion-panel > .panel-actions {
+  margin-top: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.promotion-panel .panel-actions button {
+  min-height: 44px;
+}
+.hint-label {
+  margin: 18px 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #bfa268;
+}
+.hint-panel .panel-actions {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (min-width: 740px) {
+  .promotion-row {
+    grid-template-columns: 105px 160px minmax(0, 1fr) 150px;
+    align-items: center;
+  }
+  .promotion-row h3 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .promotion-field {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .promotion-cost {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .promotion-row > button {
+    grid-column: 4;
+    grid-row: 1;
+  }
+}
+@media (max-width: 420px) {
+  .promotion-field {
+    grid-column: 1/-1;
+  }
+  .promotion-row > button {
+    grid-column: 1/-1;
+    grid-row: 4;
+  }
+  .promotion-quantity input {
+    width: auto;
+    flex: 1;
+  }
+  .promotion-quantity button {
+    min-width: 68px;
+  }
+  .promotion-panel {
+    padding: 16px;
+  }
+  .promotion-panel .panel-header h2 {
+    font-size: 26px;
+  }
+}
+
+.promotion-field label {
+  display: block;
+}
+
+/* Keep the whole conversion ladder compact enough for tall Android viewports. */
+.promotion-stock {
+  margin: 10px 0 12px;
+}
+.promotion-stock > span {
+  padding: 7px 6px;
+}
+.promotion-row {
+  padding: 12px;
+  gap: 8px 12px;
+}
+.promotion-row h3 small {
+  display: inline;
+  margin: 0 0 0 8px;
+}
+.promotion-status:empty {
+  display: none;
+}
+@media (max-width: 420px) {
+  .promotion-stock > span {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .promotion-row {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+  .promotion-field {
+    grid-column: 1;
+  }
+  .promotion-row > button {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .promotion-quantity button {
+    min-width: 50px;
+  }
+}

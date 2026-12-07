@@ -1,0 +1,91 @@
+{
+  "url": "http://127.0.0.1:18820/game.html?v=5.4.6",
+  "checks": [
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "largeText": false,
+      "rankIVHit": true,
+      "nativeTouchTap": false,
+      "emptyRankExplained": true,
+      "batchAcrossThreeTiers": true,
+      "exactCosts": true,
+      "materialGoldPreserved": true,
+      "atlasReturn": true,
+      "explicitHint": true,
+      "reload": true,
+      "axe": 0
+    },
+    {
+      "viewport": [
+        393,
+        873
+      ],
+      "largeText": false,
+      "rankIVHit": true,
+      "nativeTouchTap": true,
+      "emptyRankExplained": true,
+      "batchAcrossThreeTiers": true,
+      "exactCosts": true,
+      "materialGoldPreserved": true,
+      "atlasReturn": true,
+      "explicitHint": true,
+      "reload": true,
+      "axe": 0
+    },
+    {
+      "viewport": [
+        360,
+        780
+      ],
+      "largeText": false,
+      "rankIVHit": true,
+      "nativeTouchTap": true,
+      "emptyRankExplained": true,
+      "batchAcrossThreeTiers": true,
+      "exactCosts": true,
+      "materialGoldPreserved": true,
+      "atlasReturn": true,
+      "explicitHint": true,
+      "reload": true,
+      "axe": 0
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "largeText": true,
+      "rankIVHit": true,
+      "nativeTouchTap": true,
+      "emptyRankExplained": true,
+      "batchAcrossThreeTiers": true,
+      "exactCosts": true,
+      "materialGoldPreserved": true,
+      "atlasReturn": true,
+      "explicitHint": true,
+      "reload": true,
+      "axe": 0
+    },
+    {
+      "viewport": [
+        873,
+        393
+      ],
+      "largeText": false,
+      "rankIVHit": true,
+      "nativeTouchTap": false,
+      "emptyRankExplained": true,
+      "batchAcrossThreeTiers": true,
+      "exactCosts": true,
+      "materialGoldPreserved": true,
+      "atlasReturn": true,
+      "explicitHint": true,
+      "reload": true,
+      "axe": 0
+    }
+  ],
+  "errors": []
+}

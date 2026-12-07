@@ -163,6 +163,7 @@
     s.offers = s.offers.filter((x) => x.id !== id);
     return result;
   }
+  const promotionLimit = 10000;
   function promotion(s, id, q, count = 1, apply = false) {
     if (
       !ids.includes(id) ||
@@ -170,26 +171,48 @@
       q === 3 ||
       !integer(count) ||
       count < 1 ||
-      count > 100
+      count > promotionLimit
     )
-      return { ok: false, reason: "Нельзя повысить этот ранг" };
-    const gate = ["hearth", "bridge", "tower"][q];
-    const earned = Object.values(s.records).some((r) => r >= q + 1);
+      return {
+        ok: false,
+        max: 0,
+        reason: "Нельзя повысить это количество карт",
+      };
+    const gate = ["hearth", "bridge", "tower"][q],
+      earned = Object.values(s.records).some((r) => r >= q + 1),
+      unitCards = [4, 5, 6][q],
+      unitGold = s.seen.has("gold") ? [1, 4, 12][q] : 0,
+      cards = unitCards * count,
+      gold = unitGold * count,
+      quote = { cards, gold, q: q + 1, count };
     if (!earned && !s.worldDone.includes(gate))
       return {
         ok: false,
-        cards: [4, 5, 6][q] * count,
-        gold: 0,
+        ...quote,
+        max: 0,
         reason: "Сначала создай: " + C.world.find((x) => x.id === gate).name,
       };
-    const cards = [4, 5, 6][q] * count,
-      gold = s.seen.has("gold") ? [1, 4, 12][q] * count : 0;
-    if (s.stock[id][q] < cards || s.gold < gold)
+    const max = Math.max(
+      0,
+      Math.min(
+        promotionLimit,
+        Math.floor(s.stock[id][q] / unitCards),
+        unitGold ? Math.floor(s.gold / unitGold) : promotionLimit,
+        Number.MAX_SAFE_INTEGER - s.stock[id][q + 1],
+        Math.floor((Number.MAX_SAFE_INTEGER - s.xp) / 8),
+      ),
+    );
+    if (count > max)
       return {
         ok: false,
-        cards,
-        gold,
-        reason: `Стоимость: ${cards} карт ${["I", "II", "III"][q]}${gold ? " + " + gold + " золота" : ""}`,
+        ...quote,
+        max,
+        reason:
+          s.stock[id][q] < cards
+            ? "Не хватает карт ранга " + ["I", "II", "III"][q]
+            : s.gold < gold
+              ? "Не хватает золота"
+              : "Слишком большое количество карт",
       };
     if (apply) {
       s.stock[id][q] -= cards;
@@ -198,7 +221,7 @@
       s.records[id] = Math.max(s.records[id] ?? -1, q + 1);
       s.xp += 8 * count;
     }
-    return { ok: true, cards, gold, q: q + 1, count };
+    return { ok: true, ...quote, max };
   }
   function setRank(s, set) {
     return Math.min(...set.cards.map((id) => s.records[id] ?? -1));
@@ -614,6 +637,7 @@
     triplesUnlocked,
     craft,
     promotion,
+    promotionLimit,
     quoteOffer,
     deliverOffer,
     cycle,

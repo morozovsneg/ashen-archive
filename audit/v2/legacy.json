@@ -1,0 +1,70 @@
+{
+  "reachable": 55,
+  "recipes": 51,
+  "leaves": [
+    "brick",
+    "golem",
+    "dragon",
+    "phoenix",
+    "sylph",
+    "leviathan",
+    "dryad",
+    "chimera",
+    "wisp",
+    "gold",
+    "ember-spirit",
+    "dust-spirit",
+    "wind-spirit",
+    "ice-spirit",
+    "thunder-spirit",
+    "drowned",
+    "salt-spirit",
+    "rust-spirit",
+    "star-spirit",
+    "aurora-spirit",
+    "ivy",
+    "moonflower",
+    "fireflower",
+    "orchid",
+    "saltplant",
+    "mandrake"
+  ],
+  "helpers": 24,
+  "simulations": [
+    {
+      "seed": 1,
+      "seconds": 9360,
+      "waitSeconds": 8418,
+      "crafts": 164,
+      "promotions": 38
+    },
+    {
+      "seed": 12345,
+      "seconds": 10746,
+      "waitSeconds": 9810,
+      "crafts": 164,
+      "promotions": 37
+    },
+    {
+      "seed": 998877,
+      "seconds": 10236,
+      "waitSeconds": 9294,
+      "crafts": 164,
+      "promotions": 38
+    },
+    {
+      "seed": 420,
+      "seconds": 9913,
+      "waitSeconds": 8968,
+      "crafts": 164,
+      "promotions": 38
+    },
+    {
+      "seed": 2026,
+      "seconds": 9814,
+      "waitSeconds": 8860,
+      "crafts": 164,
+      "promotions": 39
+    }
+  ]
+}

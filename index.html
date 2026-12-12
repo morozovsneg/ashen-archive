@@ -1,169 +1,25 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width,initial-scale=1,viewport-fit=cover"
-    />
-    <meta name="theme-color" content="#15120e" />
-    <title>Пепельный архив — создай мир из четырёх стихий</title>
-    <meta
-      name="description"
-      content="Ты просыпаешься в пустоте. Соединяй стихии, открывай карты и создай свой мир. Атмосферная алхимия бесплатно в браузере."
-    />
-    <meta property="og:title" content="Пепельный архив" />
-    <meta
-      property="og:description"
-      content="Четыре стихии в твоих руках. Целый мир впереди."
-    />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:image"
-      content="https://morozovsneg.github.io/ashen-archive/assets/art/lava.webp"
-    />
-    <link rel="icon" href="assets/icon.svg" />
-    <link rel="stylesheet" href="website.css?v=5.4.6" />
-    <script defer src="ui/kit.js?v=5.4.6"></script>
-    <script defer src="website.js?v=5.4.6"></script>
-  </head>
-  <body>
-    <a class="skip" href="#main">К содержимому</a>
-    <div class="site-shell">
-      <header class="masthead">
-        <a class="brand" href="./"
-          ><span class="brand-seal" aria-hidden="true">✧</span
-          ><span>Пепельный архив<small>АЛХИМИЯ ПЕРВОГО МИРА</small></span></a
-        >
-        <div class="header-actions">
-          <button class="about-link" data-about>Об игре</button
-          ><button
-            class="motion-control"
-            id="motion"
-            aria-label="Приостановить мерцание"
-            aria-pressed="false"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 6v12M15 6v12" />
-            </svg>
-          </button>
-        </div>
-      </header>
-      <main id="main" class="portal">
-        <section class="invitation" aria-labelledby="page-title">
-          <p class="eyebrow"><span></span> КОЛЛЕКЦИОННАЯ АЛХИМИЯ</p>
-          <h1 id="page-title">
-            Всё начинается<br /><em>с четырёх стихий.</em>
-          </h1>
-          <p class="intro">
-            Ты просыпаешься в пустоте, не помня своего имени.<br
-              class="wide-only"
-            />
-            Соединяй начала. Открывай карты. Создай мир, которого ещё не было.
-          </p>
-          <a class="play-button" href="game.html?v=5.4.6" id="main-play"
-            ><span>Начать историю</span
-            ><svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 12h15m-6-6 6 6-6 6" /></svg
-          ></a>
-          <p class="quiet">
-            Бесплатно · Без регистрации · Сохранение на устройстве
-          </p>
-        </section>
-        <section class="first-experiment" aria-label="Попробуй алхимию">
-          <div class="card-scene" id="card-scene">
-            <div class="scene-light" aria-hidden="true"></div>
-            <div class="specimen left" id="left-card"></div>
-            <span class="scene-plus" aria-hidden="true">+</span>
-            <div class="specimen right" id="right-card"></div>
-            <div class="specimen result" id="result-card" hidden></div>
-          </div>
-          <div class="experiment-caption">
-            <span class="eyebrow" id="experiment-label"
-              >ТВОЁ ПЕРВОЕ СОЧЕТАНИЕ</span
-            >
-            <p id="formula-label">Огонь + Земля</p>
-          </div>
-          <button class="combine-button" id="combine">
-            <span>Соединить</span><span aria-hidden="true">✧</span>
-          </button>
-          <div
-            class="recipe-choices"
-            role="group"
-            aria-label="Выбрать сочетание"
-          >
-            <button data-recipe="0" aria-pressed="true">Пламя и камень</button
-            ><button data-recipe="1" aria-pressed="false">Дыхание воды</button
-            ><button data-recipe="2" aria-pressed="false">Тепло и вода</button>
-          </div>
-          <span
-            id="experiment-message"
-            class="sr-only"
-            role="status"
-            aria-live="polite"
-          ></span>
-        </section>
-      </main>
-      <footer>
-        <span><b>55</b> карт · Четыре начала · Твой мир</span
-        ><a
-          href="https://github.com/morozovsneg/ashen-archive"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Архив проекта <span aria-hidden="true">↗</span></a
-        >
-      </footer>
-    </div>
-    <dialog id="about-dialog" aria-labelledby="about-title">
-      <button class="dialog-close" data-close aria-label="Закрыть">×</button>
-      <p class="eyebrow">ПЕПЕЛЬНЫЙ АРХИВ</p>
-      <h2 id="about-title">Мир из твоих рук.</h2>
-      <p>
-        Соединяй стихии, открывай новые карты, развивай Кузню и создавай первые
-        места мира. Существа, духи и растения помогут продолжить путь.
-      </p>
-      <p>
-        Прогресс сохраняется в этом браузере. В настройках игры можно скачать
-        сохранение и перенести его на другое устройство.
-      </p>
-      <a class="play-button" href="game.html?v=5.4.6"
-        >Войти в архив <span aria-hidden="true">→</span></a
-      >
-    </dialog>
-    <dialog
-      id="inspect-dialog"
-      class="inspect-dialog"
-      aria-labelledby="inspect-title"
-    >
-      <button class="dialog-close" data-close aria-label="Закрыть осмотр">
-        ×
-      </button>
-      <h2 id="inspect-title" class="sr-only">Осмотр карты</h2>
-      <button
-        class="inspect-stage"
-        id="inspect-stage"
-        aria-label="Вращать карту"
-      >
-        <span class="rotor"
-          ><span
-            class="surface front"
-            id="inspect-front"
-            aria-hidden="true"
-          ></span
-          ><span class="surface back" aria-hidden="true"></span
-        ></span></button
-      ><svg class="rotate-cue" viewBox="0 0 110 25" aria-hidden="true">
-        <path
-          d="M7 7C20 25 90 25 103 7M7 7l1 9M7 7l9 1M103 7l-1 9M103 7l-9 1"
-        />
-      </svg>
-      <p id="card-lore"></p>
-    </dialog>
-    <noscript
-      ><p class="noscript">
-        Для интерактивного опыта нужен JavaScript.
-        <a href="game.html">Открыть игру</a>.
-      </p></noscript
-    >
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101416">
+  <meta name="description" content="Восстанови мир из четырёх стихий. Карточная алхимия с двенадцатью местами, девятью реликвиями и тремя финалами.">
+  <title>Пепельный архив · Хранитель</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="v2/style.css">
+  <script defer src="next/narrative.js"></script>
+  <script defer src="next/content.js"></script>
+  <script defer src="design/table-lab/art-manifest.js"></script>
+  <script defer src="v2/game.js"></script>
+  <script defer src="v2/ui.js"></script>
+</head>
+<body>
+  <header></header>
+  <div id="warning" role="alert"></div>
+  <main><noscript>Для игры включи JavaScript. <a href="legacy.html">Версия 5.4.6</a></noscript></main>
+  <dialog aria-labelledby="modalName"></dialog>
+  <div id="toast" role="status"></div>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+</body>
 </html>

@@ -52,7 +52,7 @@ const { build, validateArt, readGlobal } = require("./build-preview.cjs");
     res.end(fs.readFileSync(target));
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  const browser = await chromium.launch({ channel: "msedge" }),
+  const browser = await chromium.launch({ channel: process.env.CHANNEL || "msedge" }),
     p = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
@@ -91,6 +91,12 @@ const { build, validateArt, readGlobal } = require("./build-preview.cjs");
     await p.locator("#nav-world").click();
     await p.locator(".site-hero").evaluate((im) => im.decode());
     await p.goto(`http://127.0.0.1:${server.address().port}/patch-preview/`);
+    await p.locator('.grid [data-a="choose:fire"]').click();
+    await p.locator('.grid [data-a="choose:earth"]').click();
+    await p.locator('.ritual [data-a="play"]').click();
+    await p.reload();
+    await p.getByRole("heading", { name: "Немой мост" }).waitFor();
+    await p.locator('footer a[href="legacy.html"]').click();
     await p.locator("#main-play").click();
     await p.waitForFunction(() => !!window.TableLab);
     await ready(p);
@@ -122,15 +128,15 @@ const { build, validateArt, readGlobal } = require("./build-preview.cjs");
         "Life artwork decode",
         "world artwork decode",
         "no JS or HTTP errors",
-        "packaged public homepage → game → save/reload",
+        "v2 → first site → reload → legacy homepage → legacy game → save/reload",
       ],
-      productionReady: true,
+      productionReady: false,
     };
-    fs.mkdirSync(path.resolve(__dirname, "../releases/next-patch"), {
+    fs.mkdirSync(path.resolve(__dirname, "../audit/v2"), {
       recursive: true,
     });
     fs.writeFileSync(
-      path.resolve(__dirname, "../audit/2026-12-07-ranks/BUILD-CHECKS.json"),
+      path.resolve(__dirname, "../audit/v2/build.json"),
       JSON.stringify(report, null, 2) + "\n",
     );
     console.log(report);

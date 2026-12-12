@@ -1,0 +1,47 @@
+const {chromium}=require('playwright')
+const G=require('../../v2/game')
+const A=require('node:assert/strict')
+const url=process.env.BASE||'http://127.0.0.1:19322/'
+const key='ashen-archive.keeper.v2'
+async function main(){
+ const b=await chromium.launch({channel:process.env.CHANNEL||'chrome'})
+ try{
+   const ctx=await b.newContext()
+   const p=await ctx.newPage(), q=await ctx.newPage()
+   const click=(page,sel)=>page.locator(sel).first().click({timeout:3000})
+   const move=async page=>{
+     await click(page,'.grid [data-a="choose:fire"]')
+     await click(page,'.grid [data-a="choose:earth"]')
+     await click(page,'.ritual [data-a="play"]')
+   }
+   await p.goto(url)
+   await q.goto(url)
+   await move(p)
+   const read=()=>p.evaluate(k=>localStorage.getItem(k),key)
+   const initial=await read()
+   await move(q)
+   A.match(await q.locator('#warning').innerText(),/Другая вкладка/)
+   A.equal(await read(),initial)
+   await p.evaluate(k=>{localStorage.setItem(k+'.backup',localStorage.getItem(k));localStorage.setItem(k,'bad')},key)
+   await p.reload()
+   A.match(await p.locator('#warning').innerText(),/Повреждённое/)
+   await click(p,'[data-a="settings"]')
+   await click(p,'[data-a="backup"]')
+   await click(p,'[data-a="confirm"]')
+   A.equal(G.restore(await read()).done,1)
+   A.equal(await p.evaluate(k=>localStorage.getItem(k+'.damaged'),key),'bad')
+   await p.locator('#file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"version":2}')})
+   await p.getByText('Не удалось прочитать файл').waitFor({timeout:3000})
+   A.equal(G.restore(await read()).done,1)
+   await p.addInitScript(()=>{Storage.prototype.setItem=()=>{throw new Error('quota')}})
+   await p.reload()
+   await click(p,'nav [data-a="view:lab"]')
+   await click(p,'[data-a="mix:fire"]')
+   await click(p,'.grid [data-a="mix:earth"]')
+   await click(p,'.mixbox [data-a="craft"]')
+   A.match(await p.locator('#warning').innerText(),/Запись недоступна/)
+   A.equal(G.restore(await read()).known.length,4)
+   console.log('PASS stale tab, backup recovery, archived corrupt save, bad import, quota failure')
+ }finally{await b.close()}
+}
+main()

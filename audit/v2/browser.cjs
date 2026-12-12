@@ -1,0 +1,127 @@
+const {chromium}=require('playwright')
+const G=require('../../v2/game')
+const A=require('node:assert/strict')
+const fs=require('node:fs')
+const base=process.env.BASE||'http://127.0.0.1:19322/'
+const key='ashen-archive.keeper.v2', old='ashen-archive.next.v1'
+const output=__dirname+'/evidence'
+fs.mkdirSync(output,{recursive:true})
+const errors=[]
+async function run(b,width,height){
+ const page=await b.newPage({viewport:{width,height},hasTouch:width<600,reducedMotion:'reduce'})
+ page.setDefaultTimeout(4000)
+ page.on('pageerror',e=>errors.push(String(e)))
+ page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())})
+ const check=async label=>{
+   await page.evaluate(()=>document.fonts.ready)
+   const clips=await page.evaluate(()=>[...document.querySelectorAll('button.card, .heading, .gauge, .actions,nav,body,.ritual,.workbench,.scene,.slots')].filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>el.className))
+   A.deepEqual(clips,[],width+' '+label+' overflow '+clips)
+ }
+ async function snap(label){
+   await check(label)
+   await page.screenshot({path:output+'/'+label+width+'.png'})
+ }
+ const press=async el=>width<600?el.tap():el.click()
+ const click=async (action,area='')=>press(page.locator(area+' [data-a="'+action+'"]').first())
+ const close=()=>click('close','dialog')
+ const state=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)
+ await page.goto(base)
+ await page.evaluate(k=>localStorage.setItem(k,'legacy-sentinel'),old)
+ await snap('path')
+ await click('choose:earth','.grid')
+ await click('choose:fire','.grid')
+ A(await page.locator('.ritual .primary').isDisabled())
+ await click('choose:earth','.slots')
+ await click('choose:earth','.grid')
+ A(await page.locator('.ritual .primary').isEnabled())
+ await snap('ready')
+ await click('play','.ritual')
+ await click('echo:0','dialog')
+ await snap('echo')
+ await click('hint','.ritual')
+ await click('solve','dialog')
+ await press(page.locator('dialog .primary'))
+ await click('play','.ritual')
+ await close()
+ A.deepEqual((await state()).solved,[0])
+ await click('view:lab','nav')
+ await snap('lab')
+ await click('mix:earth','.grid')
+ await click('mix:fire','.grid')
+ await click('craft','.mixbox')
+ await close()
+ await page.reload()
+ A((await state()).known.includes('lava'))
+ await click('view:book','nav')
+ await snap('book')
+ await page.locator('#query').fill('драк')
+ await click('detail:dragon','.grid')
+ await click('goal:dragon','dialog')
+ await click('reveal')
+ await press(page.locator('.workbench [data-a^="fill:"]'))
+ await click('craft','.mixbox')
+ await close()
+ await click('view:relic','nav')
+ await snap('relics')
+ await click('goal:kiln')
+ await check('recipe')
+ if(width===1440){
+   // Use real recipe buttons for all remaining discoveries, then clear the campaign.
+   await click('view:lab','nav')
+   for(const r of G.formulas){
+     if(G.owns(await state(),r.id))continue
+     await click('recipes')
+     await click('goal:'+r.id,'dialog')
+     if(await page.locator('[data-a="reveal"]').count())await click('reveal')
+     await click('fill:'+r.id)
+     await click('craft','.mixbox')
+     await close()
+     A(G.owns(await state(),r.id))
+   }
+   await click('view:relic','nav')
+   await click('equip:kiln')
+   A.equal((await state()).equipped,null)
+   await click('view:path','nav')
+   for(let round=1;round<22;round++){
+     const st=await state(),team=G.solve(st)
+     A(team)
+     for(const id of team)await click('choose:'+id,'.grid')
+     await click('play','.ritual')
+     if(await page.locator('dialog[open]').count())await close()
+     if(round===2||round===20){
+       await page.reload()
+       A((await state()).spent.length)
+       await snap('stage'+round)
+     }
+   }
+   A.equal((await state()).done,12)
+   for(const n of [0,1,2]){await click('end:'+n);await close()}
+   await snap('ending')
+   A.equal((await state()).endings.length,3)
+   await click('settings')
+   const download=page.waitForEvent('download')
+   await click('export')
+   const file=await (await download).path()
+   await click('new');await click('confirm')
+   A.equal((await state()).done,0)
+   await page.locator('#file').setInputFiles(file)
+   await click('confirm')
+   A.equal((await state()).done,12)
+   await click('map')
+   await click('site:10','dialog')
+   await click('replay:10')
+   await click('back')
+   A.equal((await state()).active,null)
+ }
+ A.equal(await page.evaluate(k=>localStorage.getItem(k),old),'legacy-sentinel')
+ await page.close()
+ console.log('PASS',width,height)
+}
+;(async()=>{
+ const b=await chromium.launch({channel:process.env.CHANNEL||'chrome'})
+ try{
+   for(const size of [[390,844],[320,568],[768,1024],[1280,720],[1440,900]])await run(b,...size)
+   A.deepEqual(errors,[])
+   console.log('PASS browser campaign + all endings + export/import, no page/HTTP errors')
+ }finally{await b.close()}
+})()

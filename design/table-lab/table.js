@@ -14,7 +14,7 @@
   const ui = window.ArchiveUI.create({
       assets,
       cards: names,
-      frame: "runtime/neutral.webp",
+      frame: "../design/table-lab/rim.webp",
     }),
     $ = (s) => document.querySelector(s),
     R = ["I", "II", "III", "IV"];
@@ -29,7 +29,7 @@
     inputs = [null, null],
     batch = 1,
     busy = false,
-    mode = "lane",
+    mode = matchMedia("(pointer:coarse)").matches ? "direction" : "lane",
     sound = true,
     drag = null,
     pointer = null,
@@ -368,8 +368,18 @@
   }
   const qty = (id, q) => model.stock[id][q];
   const pending = () => model.sources.reduce((n, s) => n + s.bank, 0);
+  let primedLava=false;
+  const artFor=id=>({lava:'lava.webp',golem:'golem.webp'}[id] || window.LabArt.cards[id]);
+  const portrait=id=>assetURL(artFor(id));
+  function primeArt(id){
+    const art=artFor(id);
+    if(!art)return;
+    const image=new Image();
+    image.fetchPriority="high";
+    image.src=assetURL(typeof art==="string"?art:art.sheet);
+  }
   function artMarkup(id) {
-    const a = window.LabArt.cards[id];
+    const a = artFor(id);
     if (!a) return '<span class="pending-art" aria-hidden="true">✧</span>';
     if (typeof a === "string")
       return `<img data-archive-src="${assetURL(a)}" alt="" draggable="false">`;
@@ -392,7 +402,7 @@
     );
   }
   function mystery(id) {
-    return `<button class="card rank-0 mystery-card" data-hint="${id}" aria-label="Подсказка неизвестной формулы"><span class="card-print"><span class="art unknown-art"><span>✧</span></span><img class="frame" src="${assets}runtime/neutral.webp" alt="" draggable="false"></span></button>`;
+    return `<button class="card rank-0 mystery-card" data-hint="${id}" aria-label="Подсказка неизвестной формулы"><span class="card-print"><span class="art unknown-art"><span>✧</span></span><img class="frame" src="${assetURL('rim.webp')}" alt="" draggable="false"></span></button>`;
   }
   const card = (id, q, attrs = "") =>
     ui
@@ -443,11 +453,18 @@
       document.body.classList.toggle("first-fusion",model.seen.size===4&&!Object.values(model.records).some(q=>q>0));
       $("#nav-world").hidden=model.seen.size===4;
     }
+    // Never leave an unavailable rank or a stale card selected after using
+    // the same copy in the forge, a trade, a building or a promotion.
+    if(desk && !busy)inputs=inputs.map(c=>{
+      if(!c||!qty(c.id,c.q))return null;
+      model.q[c.id]=c.q;
+      return c;
+    });
     const scroll = $("#hand-rail").scrollLeft;
     $("#sources").innerHTML = model.sources
       .map(
         (s, i) =>
-          `<div class="source ${s.bank >= sourceCap() ? "full" : ""}" data-source="${i}" aria-label="Кузня ${names[s.id]}"><div class="source-visual">${card(s.id, s.q, `data-inspect="${s.id}" data-q="${s.q}"`)}<b class="quantity source-quantity" data-digits="${String(s.bank).length}" data-bank="${i}">${s.bank}</b></div><div class="source-progress" role="progressbar" aria-label="Прогресс производства" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(s.progress * 100)}"><i data-progress="${i}" style="width:${s.bank >= sourceCap() ? 100 : s.progress * 100}%"></i></div><small data-time="${i}"></small>${s.id === "lava" && model.catalyst?.id === "phoenix" ? `<button class="source-mode ${s.origins ? "active" : ""}" data-source-mode="${i}" aria-label="Выход Лавы: ${s.origins ? "Огонь и Земля" : "Лава"}" title="Изменить выход Кузни">⇄</button>` : ""}</div>`,
+          `<div class="source" data-source="${i}" aria-label="Кузня ${names[s.id]}"><div class="source-visual">${card(s.id, s.q, `data-inspect="${s.id}" data-q="${s.q}"`)}<b class="quantity source-quantity" data-digits="${String(s.bank).length}" data-bank="${i}">${s.bank}</b></div><div class="source-progress" role="progressbar" aria-label="Прогресс производства" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(s.progress * 100)}"><i data-progress="${i}" style="width:${s.progress * 100}%"></i></div><small data-time="${i}"></small>${s.id === "lava" && model.catalyst?.id === "phoenix" ? `<button class="source-mode ${s.origins ? "active" : ""}" data-source-mode="${i}" aria-label="Выход Лавы: ${s.origins ? "Огонь и Земля" : "Лава"}" title="Изменить выход Кузни">⇄</button>` : ""}</div>`,
       )
       .join("");
     for (let i = model.sources.length; i < 3; i++) {
@@ -515,8 +532,55 @@
   }
   function maxBatch() {
     if (inputs.some((x) => !x)) return 0;
-    for (let n = 25; n > 0; n--) if (E.quote(model, inputs, n).ok) return n;
-    return 0;
+    const one = E.quote(model,inputs);
+    if (!one.ok || (desk && !one.id)) return 0;
+    const limits = Object.entries(one.cost).map(([key,n])=>{
+      const [id,q]=key.split(":");
+      return Math.floor(qty(id,+q)/n);
+    });
+    return Math.min(desk?100:25,...limits);
+  }
+  function batchDialog() {
+    const limit=maxBatch();
+    if (busy || saveBlocked || !limit) return;
+    const offer=E.quote(model,inputs), id=offer.id;
+    const name=model.seen.has(id)?names[id]:"Новая карта";
+    const target=E.trackedWorld(model);
+    const desired=offer.q===0 && target?.cost.find(([k])=>k===id);
+    const needed=desired?desired[1]-qty(id,0):0;
+    const quick=[...new Set([1,5,10,25,50].filter(n=>n<limit))].map(n=>'<button type="button" class="secondary" data-amount="'+n+'">'+n+'</button>').join('');
+    openPanel("Сколько создать?",
+      '<form class="a-quantity" novalidate><label>'+name+' · '+R[offer.q]+
+      '<input inputmode="numeric" step="1" autocomplete="off" type="number" min="1" max="'+limit+'" value="'+batch+'" aria-describedby="a-price"></label>'+
+      '<div>'+quick+'<button type="button" class="secondary" data-amount="'+limit+'">Макс. '+limit+'</button></div>'+
+      (needed>0&&needed<=limit?'<button type="button" class="d-text" data-amount="'+needed+'">'+target.name+' · нужно ещё '+needed+'</button>':'')+
+      '<p id="a-price" aria-live="polite"></p><button class="primary" type="submit">Выбрать</button></form>',"a-batch");
+    const form=$(".a-quantity"),input=form.querySelector("input"), submit=form.querySelector("[type=submit]");
+    const preview=()=>{
+      const n=input.valueAsNumber;
+      const valid=Number.isInteger(n) && n>=1 && n<=limit;
+      submit.disabled=!valid;
+      input.setAttribute("aria-invalid",String(!valid));
+      $("#a-price").textContent=valid?"Уйдёт "+inputs.map(c=>names[c.id]+" "+R[c.q]+" ×"+n).join(" · "):"Введи целое число от 1 до "+limit;
+      submit.textContent=valid?"Выбрать · "+n:"Выбрать";
+    };
+    form.addEventListener("input",preview);
+    form.addEventListener("click",event=>{
+      const n=event.target.dataset.amount;
+      if(n){input.value=n;preview();}
+    });
+    form.onsubmit=event=>{
+      event.preventDefault();
+      if(!form.isConnected||saveBlocked||busy||submit.disabled)return;
+      const n=input.valueAsNumber;
+      if(!E.quote(model,inputs,n).ok)return;
+      batch=n;
+      close();
+      update();
+      $("#craft").focus({preventScroll:true});
+    };
+    preview();
+    if(!matchMedia("(pointer:coarse)").matches)input.select();
   }
   function textIfChanged(node, text) {
     text = String(text);
@@ -536,9 +600,19 @@
       "aria-label",
       `Забрать все готовые карты: ${n}`,
     );
+    const cold=desk && model.sources.some(s=>E.cooling(s)>1);
+    if(desk){
+      const collect=$("#collect");
+      collect.classList.toggle("a-cool",!!cold);
+      textIfChanged(collect.querySelector("span"),cold?(matchMedia("(max-width:750px)").matches?"Разогреть":"Разогреть и забрать"):"Забрать");
+      const nextClaim=model.sources.some(x=>inputs.some(c=>c?.id===x.id&&c.q===x.q&&qty(c.id,c.q)<2)&&x.bank);
+      collect.classList.toggle("a-focus",!disabled&&model.veil.tips!==false&&(nextClaim||!model.collected&&model.seen.size>4&&!model.veil.run));
+      attrIfChanged(collect,"title",cold?"Кузня остывает. Забери копии, чтобы вернуть полную скорость.":"Отправить все готовые копии в руку");
+    }
     model.sources.forEach((s, i) => {
       const t = $(`[data-time="${i}"]`);
       if (t) {
+        if(desk)t.closest(".source").classList.toggle("a-cold",E.cooling(s)>1);
         textIfChanged($(`[data-bank="${i}"]`), s.bank);
         attrIfChanged(
           $(`[data-bank="${i}"]`),
@@ -548,30 +622,28 @@
         attrIfChanged(
           $(`[data-source="${i}"]`),
           "aria-label",
-          `Кузня ${names[s.id]}, готово ${s.bank} из ${sourceCap()} карт`,
+          `Кузня ${names[s.id]}, готово карт — ${s.bank}`,
         );
         attrIfChanged(
           $(`[data-progress="${i}"]`).parentElement,
           "aria-valuenow",
-          Math.round(s.bank >= sourceCap() ? 100 : s.progress * 100),
+          Math.round(s.progress * 100),
         );
         $(`[data-progress="${i}"]`).style.width =
-          (s.bank >= sourceCap() ? 100 : s.progress * 100) + "%";
+          (s.progress * 100) + "%";
         textIfChanged(
           t,
-          s.bank >= sourceCap()
-            ? "Полон"
-            : Math.max(1, Math.ceil((1 - s.progress) * cycle(s))) + " сек.",
+          Math.max(1, Math.ceil((1 - s.progress) * cycle(s))) + " сек.",
         );
-        const source = $(`[data-source="${i}"]`),
-          full = s.bank >= sourceCap();
-        if (source.classList.contains("full") !== full)
-          source.classList.toggle("full", full);
       }
     });
   }
   function update() {
     updateProduction();
+    if(desk && model.seen.size===4 && inputs.some(c=>c?.id==="fire"||c?.id==="earth") && !primedLava){
+      primedLava=true;
+      primeArt("lava");
+    }
     const complete = inputs.every(Boolean),
       higher =
         complete &&
@@ -594,6 +666,8 @@
     const max = maxBatch();
     batch = Math.max(1, Math.min(batch, max || 1));
     $("#batch").textContent = batch;
+    $("#batch").disabled = !max || busy;
+    $("#batch").setAttribute("aria-label","Количество карт · "+batch+". Ввести количество");
     $("#minus").disabled = batch <= 1 || busy;
     $("#plus").disabled = batch >= max || busy;
     $("#craft").disabled = !max || busy;
@@ -644,13 +718,13 @@
       .forEach((n) => n.classList.remove("guided"));
     if(veilRules){
       const v=model.veil;
-      g.textContent=model.seen.size===4?"Девять стражей отняли твоё имя. Верни его.":v.run?"Поход за Завесу":veilRules.boss(v).title;
+      g.textContent=model.seen.size===4?"Из пепла верни миру весну.":v.run?"Поход за Завесу":veilRules.boss(v).title;
       if(!inputs.some(Boolean)){
         $("#recipe-hint").textContent=model.seen.size===4?"Выбери две разные стихии и соедини их.":
           v.run?"Поход сохранён. Вернись за Завесу.":!v.cleared?"Завеса открыта. Собери руку против стража.":
           !model.worldDone.length&&!model.worldJob?"Первый очаг в Мире откроет ранг II.":
           model.worldJob?"Кузня работает. Готовь карты для похода.":"За Завесой · "+veilRules.boss(v).title;
-      } else if(!complete) $("#recipe-hint").textContent="Выбери ещё одну карту.";
+      } else if(!complete) $("#recipe-hint").textContent=inputs.filter(x=>!x).length===2?"Выбери ещё две карты.":"Выбери ещё одну карту.";
       if(!desk)$("#hand-instruction").textContent="Перетащи карту в Кузню, чтобы получать копии";
       if(model.seen.size===4&&complete&&max) $("#craft").classList.add("guided");
       desk?.update();
@@ -677,6 +751,7 @@
   }
   function collect() {
     if (busy || !pending()) return;
+    const warmed=desk && model.sources.some(s=>E.cooling(s)>1);
     const n = E.collect(model);
     model.collected = true;
     if (tutorialActive() && model.tutorial.step === 12)
@@ -684,7 +759,7 @@
     emit("collect", { count: n });
     tone(0);
     render();
-    toast("В руке +" + n + " карт");
+    toast((warmed?"Кузня снова горит · +":"В руке +") + n + " " + ({one:"карта",few:"карты"}[new Intl.PluralRules("ru").select(n)]||"карт"));
   }
   function choose(id, q) {
     if (busy || modal) return;
@@ -697,6 +772,8 @@
       if (!(model.tutorial.step === 2 && id === "earth")) return;
     }
     if (LabCatalog.helperIDs.includes(id)) return setCatalyst(id, q);
+    const old=inputs.findIndex(c=>c?.id===id);
+    if(desk && old>=0 && inputs[old].q!==q)return put(old,id,q);
     const at = inputs.findIndex((x) => !x);
     if (at < 0) {
       toast("Убери одну карту из формулы");
@@ -737,7 +814,7 @@
     )
       model.tutorial.step = 2;
     emit("ingredient", { id, q, slot, drag: true });
-    tone(q,"pick",id);
+    tone(q,"drop",id);
     render();
   }
   function replaceSource(i, id, q, confirmed = false) {
@@ -751,7 +828,7 @@
     )
       return;
     if (!LabCatalog.elements.includes(id) && id !== "life")
-      return toast("Помощника можно поставить в место катализатора");
+      return toast("На столе помощника можно отправить в Кузню");
     const old = model.sources[i];
     if (i === 2 && !model.thirdUnlocked) return;
     if (!model.awake.has(id)) return showAwakening(i, id, q);
@@ -761,7 +838,7 @@
         model.tutorial.step = i === 0 ? 9 : 10;
         checkLast();
       }
-      tone(q);
+      tone(q,"drop",id);
       render();
       return;
     }
@@ -773,7 +850,12 @@
       showAwakening(i, id, q);
       return;
     }
-    if (old.bank > 0 && (desk||!model.warned) && !confirmed) {
+    const gathered = desk && old.bank ? E.collect(model) : 0;
+    if (gathered) {
+      model.collected = true;
+      emit("collect", { count: gathered });
+    }
+    if (old.bank > 0 && !desk && !model.warned && !confirmed) {
       openPanel(
         "Сначала забери карты",
         `<div class="action-summary"><div class="action-card">${card(old.id, old.q)}<span class="quantity">${old.bank}</span></div><div><p><b class="loss-count">При замене карты пропадут.</b></p><small>Забери накопленные копии перед заменой.</small></div></div><div class="panel-actions"><button class="primary" data-collect-replace="${i}" data-id="${id}" data-q="${q}">Собрать всё и заменить</button><button class="secondary" data-force-replace="${i}" data-id="${id}" data-q="${q}">Заменить с потерей</button></div>`,
@@ -784,9 +866,9 @@
     model.replaced = true;
     model.q[id] = q;
     emit("replace", { slot: i, id, q, lost: old.bank });
-    tone(q,"pick",id);
+    tone(q,"drop",id);
     render();
-    toast(names[id] + " теперь производит карты");
+    toast((gathered ? "В руку +" + gathered + " · " : "") + names[id] + " " + R[q] + " в Кузне");
   }
   function showAwakening(i,id,q){
     if(desk && !busy && !saveBlocked && qty(id,q)>0)return desk.awaken(i,id,q);
@@ -799,18 +881,12 @@
     );
   }
   function prepareCopies(id,missing){
-    const formula=recipes.find(r=>r.at(-1)===id);
-    if(!formula || !model.seen.has(id))return;
-    const min=E.content.rules[id]?.requires||{},rank=E.content.recipeRanks[id]||0;
-    const choices=formula.slice(0,-1).map(k=>({id:k,q:model.stock[k].findIndex((n,i)=>n&&i>=(min[k]||0))}));
-    if(choices.some(c=>c.q<0))return recipeHint(id);
-    if(!choices.some(c=>c.q>=rank)){
-      const upgrade=choices.find(c=>model.stock[c.id].some((n,i)=>n&&i>=rank));
-      if(!upgrade)return recipeHint(id);
-      upgrade.q=model.stock[upgrade.id].findIndex((n,i)=>n&&i>=rank);
-    }
-    if(!E.quote(model,choices).ok)return recipeHint(id);
+    if(!model.seen.has(id))return;
+    const cost=$(".world-map-panel")&&E.trackedWorld(model)?.cost;
+    const choices=cost?E.planRecipe(model,id,missing,cost):E.planRecipe(model,id);
+    if(!choices)return recipeHint(id);
     inputs=choices;
+    if(desk)for(const card of choices)model.q[card.id]=card.q;
     batch=Math.max(1,Math.min(missing,maxBatch()));
     close();
     render();
@@ -828,27 +904,73 @@
       emit(event.kind, { id: event.id });
       toast(
         event.kind === "rescued"
-          ? names[event.id] +
-              " возвращён. В следующий раз восстановление займёт 20 секунд."
+          ? "Стихия снова в руке · " + names[event.id] + ". В следующий раз подожди 20 секунд."
           : names[event.id] + ": восстановление 20 секунд.",
       );
     }
   }
-  function craft() {
+  // Protect scarce ranks, especially the first II. Try only affordable replacements
+  // with the same result and batch size, including recipe-specific rank requirements.
+  function cheaperMix(quote){
+    const same=inputs.map(c=>({...c}));
+    let saved=false;
+    for(const c of same){
+      const high=c.q;
+      for(let q=quote.q;q<high;q++){
+        c.q=q;
+        const offer=E.quote(model,same,batch);
+        if(offer.ok&&offer.id===quote.id&&offer.q===quote.q){saved=true;break}
+        c.q=high;
+      }
+    }
+    return saved?same:null;
+  }
+  function craft(decision) {
     if (saveBlocked || busy || !maxBatch()) return;
-    desk?.beforeCraft();
+    if(desk){
+      const result=E.quote(model,inputs,batch);
+      if(!result.ok||!result.id)return;
+      if(inputs.some(c=>c.q>result.q)){
+        const cheaper=cheaperMix(result);
+        if(decision==='save'&&cheaper)inputs=cheaper;
+        else if(decision!=='use'&&(cheaper||!model.seen.has(result.id)&&!model.mixedRanksSeen)){
+          const labels=cards=>cards.map(x=>names[x.id]+' '+R[x.q]).join(' + ');
+          const outcome=(model.seen.has(result.id)?names[result.id]:'Новая карта')+' '+R[result.q]+(batch>1?' ×'+batch:'');
+          openPanel('Проверь ранги',
+            '<div class="a-cost">'+inputs.map(c=>'<div>'+card(c.id,c.q,'disabled')+'<span>'+names[c.id]+' '+R[c.q]+'</span></div>').join('')+'</div>'+
+            '<h3>'+outcome+'</h3><p>Обычно результат получает младший ранг. Особые рецепты тратят ранг ингредиента.</p>'+
+            (cheaper?'<p>Получится то же самое, если взять <b>'+labels(cheaper)+'</b>.</p>':'<p>На столе карта старшего ранга. При слиянии она сгорит.</p>')+
+            '<div class="panel-actions">'+(cheaper?'<button class="primary" data-mix="save">Сберечь старший ранг</button>':'<button class="secondary" data-close>Сменить карты</button>')+
+            '<button class="'+(cheaper?'secondary':'primary')+'" data-mix="use">Соединить выбранные</button></div>','a-mix');
+          return;
+        }
+      }
+      if(decision==='use')model.mixedRanksSeen=true;
+      desk.beforeCraft();
+    }
     const used = inputs.map((x) => ({ ...x })),
       count = batch,
       result = E.craft(model, used, count);
     if (!result.ok) return toast(result.reason);
     if (tutorialActive()) model.tutorial.step = 5;
+    // The animation must never be responsible for committing a discovery.
+    const {id,q,first}=result;
+    if(id) {
+      if(first)primeArt(id);
+      model.experiments.push({inputs:used,id,q});
+      model.q[id]=q;
+      model.crafted=true;
+      if(desk && first && model.seen.size===5 && model.veil.tips!==false)model.lesson={id,q,step:0};
+    } else model.experiments.push({inputs:used,id:null});
+    if(model.experiments.length>200)model.experiments.splice(0,model.experiments.length-200);
+    checkLast();
     persist();
     busy = true;
     const ticket = generation;
     emit("craft-start", { inputs: used, count, success: !!result.id });
     $(".ritual").classList.add("forging");
     update();
-    tone(result.q,"pick",result.id);
+    tone(result.q,"fuse",result.id);
     setTimeout(() => {
       if (ticket !== generation) return;
       busy = false;
@@ -856,27 +978,21 @@
       inputs = used.map(() => null);
       batch = 1;
       if (result.id) {
-        const { id, q, first } = result;
-        model.experiments.push({ inputs: used, id, q });
-        model.q[id] = q;
-        model.crafted = true;
-        checkLast();
         render();
-        tone(q, first?(desk&&model.seen.size===5?"call":"new"):"pick",id);
+        tone(q,first?"new":"success",id);
         emit("craft-end", { id, q, count, first });
         if (first) inspect(id, q, true);
         else toast(names[id] + " " + R[q] + " · +" + count);
       } else {
-        checkLast();
         render();
         toast("Сочетание распалось. Карты потрачены.");
-        model.experiments.push({ inputs: used, id: null });
         emit("craft-failed");
       }
     }, desk ? (matchMedia("(prefers-reduced-motion: reduce)").matches||document.body.classList.contains("still-table")?70:result.first?900:430) : 1250);
   }
   function openHTML(html) {
     restoreFocus = document.activeElement;
+    $("#toast").classList.remove("visible");
     $("#overlay").innerHTML = html;
     $("#overlay").hidden = false;
     desk?.panelReady();
@@ -908,6 +1024,8 @@
   }
   function close() {
     if (!modal) return;
+    if($(".d-ending"))window.ArchiveAudio?.stop?.();
+    if(model.lesson && $(".inspector")){model.lesson=null;persist()}
     if(desk?.goBack())return;
     const promotionPanel = !!$(".promotion-panel");
     if (promotionPanel) promotionContext = null;
@@ -964,15 +1082,15 @@
       <button class="close" data-close aria-label="${atlasReturn ? "Вернуться в Атлас" : "Вернуться к столу"}">×</button>
       <div class="inspect-visual"><div class="inspect-stage" tabindex="0" aria-label="Вращай карту пальцем, мышью или стрелками клавиатуры"><div class="rotor rank-${q}">
         ${[-1.5, -0.8, 0, 0.8, 1.5].map((d) => `<div class="edge" style="--depth:${d}px"></div>`).join("")}
-        <div class="face front">${card(id, q)}</div><div class="face back" aria-label="Чешуйчатая рубашка"></div>
+        <div class="face front">${card(id, q)}</div><div class="face back" aria-label="Чешуйчатая рубашка"><img data-archive-src="${assetURL("verso.webp")}" alt="" draggable="false"></div>
       </div></div><svg class="rotate-cue" viewBox="0 0 110 25" aria-hidden="true"><path d="M7 7C20 25 90 25 103 7M7 7l1 9M7 7l9 1M103 7l-1 9M103 7l-9 1"/></svg></div>
       <div class="inspect-details">${ranks}
         ${expedition?'<p class="v-sigil">'+(model.veil.red.includes(id)?'Багрянец · ':'')+expedition.desc({id,q})+'</p>':''}
-        <p class="lore">${lore[id]}</p>${LabCatalog.helperIDs.includes(id) ? `<p class="helper-effect">${helperDescription(id)}</p>` : ""}${LabCatalog.helperIDs.includes(id) ? `<button class="secondary" data-use-catalyst="${id}" data-q="${q}" ${qty(id, q) ? "" : "disabled"}>Помочь мастерской</button>` : ""}
+        <p class="lore">${lore[id]}</p>${LabCatalog.helperIDs.includes(id) ? `<p class="helper-effect">${helperDescription(id,q)}</p>` : ""}${model.catalyst?.id===id && model.catalyst.q===q ? `<button class="secondary" data-dismiss-catalyst>Снять помощника</button>` : LabCatalog.helperIDs.includes(id) ? `<button class="secondary" data-use-catalyst="${id}" data-q="${q}" ${qty(id, q) ? "" : "disabled"}>Помочь мастерской</button>` : ""}
         <div class="panel-actions">${'<button class="primary listen-action" data-listen>Прислушаться</button>'}${!discovery ? `<button class="secondary promote-action" data-promote="${id}" data-q="${q}"><span>Повысить карты</span><span class="promotion-price">Выбрать количество и ранг</span></button>` : ""}
           ${expedition&&discovery&&!model.veil.cleared&&!model.veil.run&&model.seen.size===5?'<button class="primary" data-veil="open">Войти за Завесу</button>':''}<button class="secondary" data-close>${back}</button></div>
       </div></section>`);
-    if(expedition && discovery && !model.veil.cleared && !model.veil.run && model.seen.size===5){
+    if(!desk && expedition && discovery && !model.veil.cleared && !model.veil.run && model.seen.size===5){
       if(!desk)$(".inspector [data-listen]")?.remove();
       $(".inspector .lore").textContent="Твой оттиск разбудил стража. Сыграй эту карту в бою или сбереги её для другого рецепта. За победу получишь Огонь и Землю для Первого очага.";
     }
@@ -981,6 +1099,8 @@
     emit("inspect", { id, q, discovery });
   }
 
+  const coinPlural=new Intl.PluralRules("ru");
+  const coins=n=>promotionNumber.format(n)+" "+({one:"монета",few:"монеты"}[coinPlural.select(n)]||"монет");
   const promotionNumber = new Intl.NumberFormat("ru-RU");
   function openPromotions(id, backQ = 0, preserve = false) {
     if (busy || saveBlocked) return;
@@ -992,7 +1112,7 @@
     ).join("");
     openPanel(
       "Повышение · " + names[id],
-      `<p class="promotion-intro">Выбери количество карт нового ранга.</p><div class="promotion-stock" role="group" aria-label="В запасе">${inventory}</div><div class="promotion-conversions">${[0, 1, 2].map((q) => `<form class="promotion-row" data-promotion-form="${q}" novalidate><h3>${R[q]} → ${R[q + 1]}<small>${["4 карты", "5 карт", "6 карт"][q]} ${R[q]} за 1 карту ${R[q + 1]}</small></h3><div class="promotion-field"><label for="promotion-count-${q}">Получить карт ${R[q + 1]}</label><span class="promotion-quantity"><input id="promotion-count-${q}" name="count" type="number" inputmode="numeric" autocomplete="off" min="1" max="${E.promotionLimit}" step="1" data-promotion-count="${q}" aria-describedby="promotion-cost-${q} promotion-status-${q}"><button type="button" class="secondary" data-promotion-max="${q}" aria-label="Макс. количество карт ${R[q + 1]}">Макс.</button></span></div><div class="promotion-cost"><p id="promotion-cost-${q}"></p><p id="promotion-status-${q}" class="promotion-status" role="status" aria-live="polite"></p></div><button type="submit" class="primary" data-promotion-submit="${q}">Повысить</button></form>`).join("")}</div><div class="panel-actions"><button class="secondary" data-promotion-back>К карте</button><button class="secondary" data-close>${atlasReturn ? "В Атлас" : "К столу"}</button></div>`,
+      `<p class="promotion-intro">Выбери количество карт нового ранга.</p><div class="promotion-stock" role="group" aria-label="В запасе">${inventory}</div><div class="promotion-conversions">${[0, 1, 2].map((q) => `<form class="promotion-row" data-promotion-form="${q}" novalidate><h3>${R[q]} → ${R[q + 1]}<small>${["4 карты", "5 карт", "6 карт"][q]} ${R[q]} за 1 карту ${R[q + 1]}</small></h3><div class="promotion-field"><label for="promotion-count-${q}">Сколько карт ${R[q + 1]} ранга?</label><span class="promotion-quantity"><input id="promotion-count-${q}" name="count" type="number" inputmode="numeric" autocomplete="off" min="1" max="${E.promotionLimit}" step="1" data-promotion-count="${q}" aria-describedby="promotion-cost-${q} promotion-status-${q}"><button type="button" class="secondary" data-promotion-max="${q}" aria-label="Макс. количество карт ${R[q + 1]}">Макс.</button></span></div><div class="promotion-cost"><p id="promotion-cost-${q}"></p><p id="promotion-status-${q}" class="promotion-status" role="status" aria-live="polite"></p></div><button type="submit" class="primary" data-promotion-submit="${q}">Повысить</button></form>`).join("")}</div><div class="panel-actions"><button class="secondary" data-promotion-back>К карте</button><button class="secondary" data-close>${atlasReturn ? "В Атлас" : "К столу"}</button></div>`,
       "promotion-panel",
     );
     for (let q = 0; q < 3; q++) {
@@ -1024,7 +1144,7 @@
         " " +
         R[q] +
         (quote.gold
-          ? " + " + promotionNumber.format(quote.gold) + " золота"
+          ? " + " + coins(quote.gold)
           : "")
       : "";
     status.textContent = !valid
@@ -1032,6 +1152,13 @@
       : quote.ok
         ? ""
         : quote.reason;
+    if(valid&&quote.gold>0){
+      const balance=document.createElement("button");
+      balance.type="button";balance.dataset.business="";
+      balance.className="d-text a-coins";
+      balance.textContent="Дела · "+coins(model.gold);
+      status.append(" ",balance);
+    }
     input.setAttribute("aria-invalid", String(!valid));
     button.disabled = !valid || !quote.ok;
     button.textContent = valid
@@ -1066,23 +1193,27 @@
       return;
     }
     const top = $(".promotion-panel").scrollTop;
-    model.q[id] = qty(id, q) ? q : q + 1;
+    model.q[id] = desk ? q + 1 : qty(id, q) ? q : q+1;
+    if(desk){
+      promotionContext.backQ=q+1;
+      for(const card of inputs)if(card?.id===id)card.q=q+1;
+    }
     emit("promote", { id, from: q, to: q + 1, count });
     const max = E.promotion(model, id, q).max;
     promotionContext.counts[q] = String(Math.max(1, Math.min(count, max)));
     render();
-    openPromotions(id, backQ, true);
+    openPromotions(id, promotionContext.backQ, true);
     requestAnimationFrame(() => {
       const panel = $(".promotion-panel");
       if (!panel) return;
-      panel.scrollTop = top;
-      const button = panel.querySelector(`[data-promotion-submit="${q}"]`);
+      panel.scrollTop = desk ? 0 : top;
+      const button = panel.querySelector(".a-promoted button") || panel.querySelector(`[data-promotion-submit="${q}"]`);
       (button.disabled
         ? panel.querySelector("[data-promotion-back]")
         : button
       ).focus({ preventScroll: true });
     });
-    tone(q + 1);
+    tone(q + 1,"new",id);
     toast(
       "Получено: " +
         promotionNumber.format(count) +
@@ -1093,7 +1224,7 @@
     );
   });
 
-  function recipeHint(id) {
+  function recipeHint(id,trail=[],reopen=false) {
     if ($(".atlas-panel-v2")) rememberAtlas();
     else if (!$(".hint-panel")) atlasReturn = null;
     model.atlasCoachSeen = true;
@@ -1115,23 +1246,60 @@
       const need=recipes.find(r=>r.at(-1)===id)?.slice(0,-1)||[];
       const rank=E.content.recipeRanks[id]||0,required=E.content.rules[id]?.requires||{};
       const locked=need.length===3&&!E.triplesUnlocked(model);
-      const raised=rank?need.find(k=>(model.records[k]||0)>=rank)||need.find(k=>model.awake.has(k))||need[0]:null;
+      if(locked){
+        const missing=E.content.elements.slice(0,16).filter(k=>!model.seen.has(k));
+        openPanel('Третий ингредиент','<p class="hint-verse">Этой карте нужны три ингредиента.</p><p>Заполни первые три листа Атласа. Открыто '+(16-missing.length)+' из 16. На столе появится кнопка «2 карты». Нажми её, чтобы добавить третье место.</p>'+
+          '<div class="panel-actions"><button class="primary" data-desk="shelf:first:'+missing[0]+'">Найти в Атласе</button><button class="secondary" data-close>Назад</button></div>','hint-panel');
+        return;
+      }
+      const known=model.seen.has(id),chosen=known?E.planRecipe(model,id):null;
+      // Suggest the most affordable way to meet a shared rank gate, even for
+      // an unknown recipe. The player still chooses the actual ingredients.
+      function rankGap(k){
+        if(model.stock[k].some((n,q)=>q>=rank&&n>0))return -1;
+        if(!model.seen.has(k))return Infinity;
+        let gap=1;
+        for(let q=rank-1;q>=0;q--){
+          const price=E.promotion(model,k,q).cards;
+          gap=gap*price-model.stock[k][q];
+          if(gap<=0)return rank-q;
+        }
+        return rank+gap;
+      }
+      const raised=rank?need.slice().sort((a,b)=>rankGap(a)-rankGap(b))[0]:null;
       const short=need.map((k,i)=>{
-        const min=Math.max(required[k]||0,k===raised?rank:0),known=model.seen.has(k);
-        const label=names[k]+(min?' '+R[min]:'');
-        return (i?'<span>+</span>':'')+'<div>'+ (known?
-          card(k,min,'disabled'):
+        const min=Math.max(required[k]||0,k===raised?rank:0),seen=model.seen.has(k);
+        const current=chosen?.[i].q??min;
+        const inventory=chosen?model.stock[k][current]:model.stock[k].slice(current).reduce((a,b)=>a+b,0);
+        const nested=recipes.some(r=>r.at(-1)===k);
+        const held=model.sources.some(src=>src.id===k);
+        const label=names[k]+(min||current?' '+R[current]:'');
+        const detail=!seen?'Загадка':!inventory?(model.stock[k].some(Boolean)?'Повысить':held?'В Кузне':'Нет в руке'):((chosen?'В руке · ':'Подойдут · ')+inventory);
+        const attribute=nested?'data-nested-hint="'+k+'"':'disabled';
+        return (i?'<span>+</span>':'')+'<div>'+ (seen?
+          card(k,current,attribute):
           '<button class="h-missing" data-nested-hint="'+k+'" aria-label="Подсказка для карты '+names[k]+'">?</button>')+
-          '<small>'+label+'</small></div>';
+          '<small>'+label+'</small><small class="a-have'+(inventory?'':' a-short')+'">'+
+          (detail==='Повысить'?'<button data-raise="'+k+'">Повысить</button>':detail)+'</small></div>';
       }).join('');
-      const note=locked?'Сначала открой все 16 начальных стихий. Тогда появится третье место на столе.':
-        rank?'Один из ингредиентов должен быть ранга '+R[rank]+' или выше.':
+      const note=rank?'Один из ингредиентов должен быть ранга '+R[rank]+(rank===3?'.':' или выше.'):
         Object.keys(required).length?'Указан минимальный ранг каждого ингредиента.':'Подойдут карты любого ранга.';
-      openPanel('Загадка','<p class="hint-verse">'+(hints[id]||'Попробуй соединить разные стихии.')+'</p>'+
-        '<details class="h-formula"><summary>Показать рецепт</summary><div>'+short+'</div><p>'+note+'</p></details>'+
-        '<div class="panel-actions"><button class="primary" data-hint-table>К столу</button><button class="secondary" data-close>Назад</button></div>','hint-panel');
-      $('.h-formula').ontoggle=()=>window.ArchiveAssets.check();
-      document.querySelectorAll('[data-nested-hint]').forEach(n=>n.onclick=()=>recipeHint(n.dataset.nestedHint));
+      const hand=chosen?'Выложить на стол':'К столу';
+      const last=trail.at(-1);
+      const back=last?'<button class="secondary" data-previous-hint>К рецепту «'+names[last]+'»</button>':
+        '<button class="secondary" data-close>Назад</button>';
+      const checkout=chosen?'<p>Будут выбраны '+chosen.map(x=>names[x.id]+' '+R[x.q]).join(' + ')+'.</p>':'';
+      openPanel(known?'Рецепт · '+names[id]:'Загадка',
+        (known?'':'<p class="hint-verse">'+(hints[id]||'Попробуй соединить разные стихии.')+'</p>')+
+        '<details class="h-formula" '+(known||reopen?'open':'')+'><summary>'+(known?'Состав':'Показать рецепт')+'</summary><div>'+short+'</div><p>'+note+'</p>'+checkout+'</details>'+
+        '<div class="panel-actions"><button class="primary" data-hint-table '+(chosen?'data-desk="repeat:1:'+id+'"':'')+'>'+hand+'</button>'+back+'</div>','hint-panel');
+      $('.h-formula').ontoggle=({currentTarget:d})=>{
+        if(d.open)d.querySelectorAll('.engraving textPath').forEach(t=>t.setAttribute('href',t.getAttribute('href')));
+        window.ArchiveAssets.check();
+      };
+      document.querySelectorAll('[data-nested-hint]').forEach(n=>n.onclick=()=>recipeHint(n.dataset.nestedHint,[...trail,id]));
+      document.querySelectorAll('[data-raise]').forEach(n=>n.onclick=()=>openPromotions(n.dataset.raise,model.q[n.dataset.raise]));
+      if(last)$('[data-previous-hint]').onclick=()=>recipeHint(last,trail.slice(0,-1),true);
       emit("hint",{id});
       return;
     }
@@ -1158,7 +1326,7 @@
       unlocked &&
       !model.worldJob &&
       site.cost.every(([id, n]) => qty(id, 0) >= n);
-    if(desk && window.ArchiveWorld)return window.ArchiveWorld({model,E,expedition,site,chapter,worldChapter,pagePlaces,places,index,done,unlocked,running,can,qty,card,assets,ui,names,openPanel,worldUpgrade,emit});
+    if(desk && window.ArchiveWorld)return window.ArchiveWorld({model,E,expedition,site,chapter,worldChapter,pagePlaces,places,index,done,unlocked,running,can,qty,card,portrait,ui,names,openPanel,worldUpgrade,emit,collect,world,persist,render});
     openPanel(
       "Мир из пустоты",
       chapters() +
@@ -1191,7 +1359,7 @@
     const site = places.find((p) => p.id === id);
     selectedSite = id;
     worldChapter = Math.floor(places.indexOf(site) / 4);
-    if(desk && window.ArchiveWorld?.story)return window.ArchiveWorld.story({site,assets,places,openPanel,emit,ui,model});
+    if(desk && window.ArchiveWorld?.story)return window.ArchiveWorld.story({site,portrait,places,openPanel,emit,ui,model});
     openPanel(
       site.name,
       `<p class="lore">${site.story}</p><p class="reward-note">${site.reward}</p><div class="panel-actions"><button class="primary" data-close>К столу</button><button class="secondary" data-world-return>Карта мира</button></div>`,
@@ -1214,51 +1382,37 @@
   function level() {
     return 1 + Math.min(7, Math.floor(Math.sqrt(model.xp / 12)));
   }
-  function sourceCap() {
-    return E.cap(model);
-  }
   function economy() {
     return model.seen.has("gold");
   }
   function catalystSeat() {
     const c = model.catalyst;
     const locked = !LabCatalog.helperIDs.some((id) => model.seen.has(id));
-    return `<div class="catalyst-seat ${c ? "occupied" : locked ? "locked" : ""}" data-catalyst="true" role="group" aria-label="Место катализатора">${c ? card(c.id, c.q, `data-inspect="${c.id}" data-q="${c.q}"`) + `<button data-dismiss-catalyst class="remove" aria-label="Вернуть катализатор в руку">×</button>` : `<button data-catalyst-help aria-label="${locked ? "Нужно существо" : "Катализатор"}, выбрать помощника">${ui.icon(locked ? "lock" : "companion")}<span>${locked ? "Нужно существо" : "Катализатор"}</span></button>`}</div>`;
+    return `<div class="catalyst-seat ${c ? "occupied" : locked ? "locked" : ""}" data-catalyst="true" role="group" aria-label="Место помощника">${c ? card(c.id, c.q, `data-inspect="${c.id}" data-q="${c.q}"`) + `<button data-dismiss-catalyst class="remove" aria-label="Снять помощника и вернуть в руку">×</button>` : `<button data-catalyst-help aria-label="${locked ? "Нужно существо" : "Помощник"}, выбрать помощника">${ui.icon(locked ? "lock" : "companion")}<span>${locked ? "Нужно существо" : "Помощник"}</span></button>`}</div>`;
   }
   function setCatalyst(id, q) {
     if (busy || qty(id, q) < 1 || !LabCatalog.helperIDs.includes(id)) return;
     if (!E.equip(model, id, q)) return;
+    tone(q,"drop",id);
     emit("catalyst", { id, q });
     render();
     toast(
       id === "golem"
-        ? "Голем расширил склад Кузни"
+        ? "Голем ускоряет выпуск Камня и Глины"
         : id === "phoenix"
           ? "Феникс открыл разложение Лавы"
-          : "Катализатор выбран",
+          : names[id]+" помогает Кузне",
     );
   }
-  function helperDescription(id) {
-    const h = LabCatalog.helpers[id];
-    return [
-      h.capacity ? "Склад +" + h.capacity : "",
-      h.speed
-        ? "Скорость +" +
-          Math.round(h.speed * 100) +
-          "%: " +
-          h.targets.map((id) => names[id]).join(", ")
-        : "",
-      id === "phoenix" ? "Лава → Огонь + Земля" : "",
-    ]
-      .filter(Boolean)
-      .join(" · ");
+  function helperDescription(id,q=model.q[id]||0) {
+    return E.helperDescription(model,id,q);
   }
   function catalystHelp() {
     const candidates = LabCatalog.helperIDs.filter((id) =>
       model.stock[id].some((n) => n > 0),
     );
     openPanel(
-      "Катализатор",
+      "Помощник Кузни",
       `<p>Одна карта существа помогает мастерской и остаётся в этом месте.</p><div class="catalyst-choices">${candidates.map((id) => `<div>${card(id, model.q[id], `data-use-catalyst="${id}" data-q="${model.q[id]}"`)}<small>${helperDescription(id)}</small></div>`).join("") || "<p>Открой Жизнь и создай первого помощника.</p>"}</div><p class="smallprint">Один помощник резервируется. Смена возвращает его в руку; накопленные карты сохраняются.</p>`,
     );
   }
@@ -1269,9 +1423,9 @@
     music = null,
     volume = 0.5,
     musicOn = true,
-    musicVolume = 0.3;
+    musicVolume = 0.14;
   function atlas() {
-    if (desk) return desk.shelf();
+    if (desk) return desk.openAtlas();
     const page =
       LabCatalog.pages.find((p) => p.id === atlasPage) || LabCatalog.pages[0];
     model.atlasRanks ??= {};
@@ -1333,7 +1487,7 @@
       b = E.bonuses(model);
     openPanel(
       "Мастерство",
-      `<div class="mastery-detail"><h3>Уровень ${l}</h3><p>${model.xp} опыта${l < 8 ? ` · ещё ${ceiling - model.xp} до следующего уровня` : " · высшая ступень"}</p>${meter(l === 8 ? 1 : model.xp - floor, l === 8 ? 1 : ceiling - floor, "Опыт мастерства")}<p>+12 опыта за новое открытие, +8 за повышение карты. Уровень отмечает твой путь; награды даются за наборы и создание мест.</p><p>Кузня: +${Math.round(b.speed * 100)}% скорости · +${b.capacity} склада · +${Math.round(b.rarity * 100)} из 100 к шансу карты ранга Кузни. Например, 28 из 100 превращаются в 30 из 100 при бонусе +2.</p></div><div class="panel-actions"><button class="primary" data-back-atlas>К наборам</button></div>`,
+      `<div class="mastery-detail"><h3>Уровень ${l}</h3><p>${model.xp} опыта${l < 8 ? ` · ещё ${ceiling - model.xp} до следующего уровня` : " · высшая ступень"}</p>${meter(l === 8 ? 1 : model.xp - floor, l === 8 ? 1 : ceiling - floor, "Опыт мастерства")}<p>+12 опыта за новое открытие, +8 за повышение карты. Уровень отмечает твой путь; награды даются за наборы и создание мест.</p><p>Кузня: +${Math.round(b.speed * 100)}% скорости · +${Math.round(b.rarity * 100)} из 100 к шансу карты ранга Кузни. Например, 28 из 100 превращаются в 30 из 100 при бонусе +2.</p></div><div class="panel-actions"><button class="primary" data-back-atlas>К наборам</button></div>`,
       "mastery-panel",
     );
   }
@@ -1379,13 +1533,13 @@
       const ready = E.quoteOffer(model, o).ok;
       return `<article><div class="tr-cost">${items.join("")}</div>
         <button class="primary" data-deliver-offer="${o.id}" ${ready ? "" : "disabled"}
-          aria-label="Отдать карты за ${o.gold} золота">${ready ? "Отдать" : "Не хватает карт"} <span>+${o.gold}</span> ${ui.icon("gold")}</button></article>`;
+          aria-label="Выполнить заказ · ${coins(o.gold)}">${ready ? "Отдать" : "Не хватает карт"} <span>+${o.gold}</span> ${ui.icon("gold")}</button></article>`;
     });
     openPanel(
       "Дела",
-      `<div class="tr-heading"><b class="gold" title="Запас золота">${ui.icon("gold")} ${model.gold}</b>
+      `<div class="tr-heading"><b class="gold" title="Монеты для повышения карт">${ui.icon("gold")} ${coins(model.gold)}</b>
         <span class="tr-timer">${ui.icon("clock")} Новые заказы через <b data-offer-clock>${Math.ceil(model.offerTime)}</b> с</span></div>
-        <p class="tr-note">${orders.length ? "Отдай копии I ранга за золото для повышения карт." : "Все заказы выполнены. Можно продать лишние копии."}</p>
+        <p class="tr-note">${orders.length ? "Заказы принимают карты I ранга. В награду ты получишь монеты для повышения карт." : "Все заказы выполнены. Можно продать лишние копии."}</p>
         <div class="tr-orders">${orders.join("")}</div>
         <button class="secondary tr-sell" data-sale-open>${ui.icon("gold")} Продать карты ${ui.icon("arrow")}</button>`,
       "trade business-panel",
@@ -1422,7 +1576,7 @@
         ${letter}<span class="gold">${ui.icon("gold")}${(q + 1) ** 2}</span></button>`);
     openPanel(
       "Продажа",
-      `<div class="tr-heading"><b class="gold" title="Запас золота">${ui.icon("gold")} ${model.gold}</b>
+      `<div class="tr-heading"><b class="gold" title="Монеты для повышения карт">${ui.icon("gold")} ${coins(model.gold)}</b>
         <input type="search" class="tr-search" placeholder="Найти карту" aria-label="Найти карту" maxlength="35"></div>
         <div class="tr-ranks" role="group" aria-label="Ранг и цена за копию">${filters.join("")}</div>
         <div class="tr-grid"></div>
@@ -1480,7 +1634,7 @@
       more.disabled = !valid || last;
       all.disabled = last;
       submit.disabled = !valid;
-      submit.textContent = valid ? "Продать · +" + n * price + " золота" : "Продать";
+      submit.textContent = valid ? "Продать · +" + coins(n*price) : "Продать";
       $("#sale-left").classList.toggle("warn", !valid || last);
       $("#sale-left").textContent = !valid ? "Введи целое число от 1 до " + total
         : last ? "В руке не останется копий этого ранга." : "Останется в руке · " + (total - n);
@@ -1491,10 +1645,16 @@
     all.onclick = () => { input.value = total; updatePrice(); };
     updatePrice();
   }
+  let lastMusicRetry=-Infinity;
+  window.addEventListener("online",()=>{if(music?.error){lastMusicRetry=-Infinity;startMusic()}});
   function startMusic() {
     if (!musicOn || saveBlocked) return;
     music ??= new Audio(assets + "audio/forest.mp3");
     music.loop = true;
+    if(music.error && navigator.onLine!==false && performance.now()-lastMusicRetry>4000){
+      lastMusicRetry=performance.now();
+      music.load();
+    }
     music.volume = musicVolume;
     if (music.paused) music.play().catch(() => {});
   }
@@ -1504,7 +1664,7 @@
     if(desk?.practice)return;
     openPanel(
       "Настройки",
-      `<div class="settings-row"><span>Управление рукой</span><div class="mode-options"><button data-mode="lane" class="${mode === "lane" ? "active" : ""}">Свободный перенос</button><button data-mode="direction" class="${mode === "direction" ? "active" : ""}">Свайп и перенос</button></div><small>${mode === "lane" ? "Перенос с карты, листание дорожкой." : "Свайп вбок листает, вверх берёт карту."} Удержание открывает осмотр.</small></div><div class="settings-row"><span>Шрифт</span><div class="mode-options"><button data-font="Root">PT Root UI</button><button data-font="Golos">Golos Text</button></div></div><div class="settings-row"><span>Узоры стола</span><button class="secondary" data-table-motion>${document.body.classList.contains("still-table") ? "Включить мерцание" : "Остановить мерцание"}</button></div><div class="settings-row"><span>Звук и музыка</span><div class="panel-actions"><button class="secondary" data-sound>${sound ? "Выключить" : "Включить"} звук</button><button class="secondary" data-music>${musicOn ? "Выключить" : "Включить"} музыку</button></div><label class="audio-volume">Эффекты <input data-volume type="range" min="0" max="1" step=".05" value="${volume}" aria-label="Громкость эффектов" /></label><label class="audio-volume">Музыка <input data-music-volume type="range" min="0" max="1" step=".05" value="${musicVolume}" aria-label="Громкость музыки" /><output>${Math.round(musicVolume * 100)}%</output></label></div><div class="settings-row"><span>Экран</span><button class="secondary" data-fullscreen>Во весь экран</button></div>${playing ? saveControls() : `<details class="tester-controls"><summary>Тестовые состояния</summary><div class="panel-actions"><button class="secondary" data-reset>Начало</button><button class="secondary" data-rich>Все карты и ранги</button><button class="secondary" data-debug-world>Глава I завершена</button><button class="secondary" data-debug-low>Мало карт</button><button class="secondary" data-export>Журнал действий</button></div><p class="smallprint">Макет работает в памяти вкладки и не меняет сохранения игры. Баланс общего игрового ядра.</p></details>`}`,
+      `<div class="settings-row"><span>Управление рукой</span><div class="mode-options"><button data-mode="lane" class="${mode === "lane" ? "active" : ""}">Свободный перенос</button><button data-mode="direction" class="${mode === "direction" ? "active" : ""}">Свайп и перенос</button></div><small>${mode === "lane" ? "Перенос с карты, листание дорожкой." : "Свайп вбок листает, вверх берёт карту."} Удержание открывает осмотр.</small></div><div class="settings-row"><span>Шрифт</span><div class="mode-options"><button data-font="Root">PT Root UI</button><button data-font="Golos">Golos Text</button></div></div><div class="settings-row"><span>Узоры стола</span><button class="secondary" data-table-motion>${document.body.classList.contains("still-table") ? "Включить мерцание" : "Остановить мерцание"}</button></div><div class="settings-row"><span>Звук и музыка</span><div class="panel-actions"><button class="secondary" data-sound>${sound && volume > 0 ? "Выключить" : "Включить"} звук</button><button class="secondary" data-music>${musicOn && musicVolume > 0 ? "Выключить" : "Включить"} музыку</button></div><label class="audio-volume">Эффекты <input data-volume type="range" min="0" max="1" step=".01" value="${volume}" aria-label="Громкость эффектов" /><output>${Math.round(volume * 100)}%</output></label><label class="audio-volume">Музыка <input data-music-volume type="range" min="0" max="1" step=".01" value="${musicVolume}" aria-label="Громкость музыки" /><output>${Math.round(musicVolume * 100)}%</output></label></div><div class="settings-row"><span>Экран</span><button class="secondary" data-fullscreen>Во весь экран</button></div>${playing ? saveControls() : `<details class="tester-controls"><summary>Тестовые состояния</summary><div class="panel-actions"><button class="secondary" data-reset>Начало</button><button class="secondary" data-rich>Все карты и ранги</button><button class="secondary" data-debug-world>Глава I завершена</button><button class="secondary" data-debug-low>Мало карт</button><button class="secondary" data-export>Журнал действий</button></div><p class="smallprint">Макет работает в памяти вкладки и не меняет сохранения игры. Баланс общего игрового ядра.</p></details>`}`,
       "settings-panel",
     );
   }
@@ -1512,7 +1672,7 @@
   function help() {
     if(desk)return desk.help();
     if(expedition)return openPanel("Путь сквозь пепел",
-      "<p>Девять стражей унесли твоё имя. Их следы ведут за Завесу. Открой новую карту и собери руку для первого боя.</p><p><b>Стол.</b> Нажми на две карты и соедини. Перетащи стихию на место в Кузне, чтобы она производила копии. Перед заменой забери их.</p><p><b>Атлас.</b> Загадки подсказывают рецепты. Открой карту, чтобы повысить её ранг. Каждый ранг усиливает удар на 2.</p><p><b>Мир.</b> Первый очаг, Немой мост и Обсерватория открывают ранги II, III и IV. Оставляй запас для строительства.</p><p><b>Завеса.</b> Разыгранные карты сгорают. Победи двух стражей за поход, чтобы одна карта стала багровой. Первым ходом она получит +1 к удару.</p>","v-guide");
+      "<p>Последняя осень лишила мир весны. Девять стражей за Завесой хранят память о ней. Открой новую карту и собери руку для первого боя.</p><p><b>Стол.</b> Нажми на две карты и соедини. Перетащи стихию на место в Кузне, чтобы она производила копии. Перед заменой забери их.</p><p><b>Атлас.</b> Загадки подсказывают рецепты. Открой карту, чтобы повысить её ранг. Каждый ранг усиливает удар на 2.</p><p><b>Мир.</b> Первый очаг, Немой мост и Обсерватория открывают ранги II, III и IV. Оставляй запас для строительства.</p><p><b>Завеса.</b> Разыгранные карты сгорают. Победи двух стражей за поход, чтобы одна карта стала багровой. Первым ходом она получит +1 к удару.</p>","v-guide");
     openPanel(
       "Попробуй один круг",
       `<ol class="help-steps"><li>Забери карты из Кузни сверху.</li><li>Перетащи Воду на Огонь: изменится производство.</li><li>Дважды нажми Огонь и Землю в руке, затем «Соединить».</li><li>Повращай новую карту и вернись к столу.</li></ol><p>Удержание карты открывает её в Атласе. Ранг выбирается рядом со стопкой. После повышения новый ранг появляется там же.</p><p class="smallprint">Управление переключается в настройках. Игра сохраняется только в игровом запуске. Резервную копию можно скачать в настройках.</p><div class="panel-actions"><button class="primary" data-close>Попробовать</button></div>`,
@@ -1591,7 +1751,7 @@
       dy: pointer.y - r.y,
     };
     emit("drag-start", { id: drag.id, q: drag.q, mode });
-    tone(drag.q,"pick",drag.id);
+    tone(drag.q,"lift",drag.id);
     coach();
   }
   function endDrag(e, cancel = false) {
@@ -1622,7 +1782,7 @@
     if (target?.hasAttribute("data-slot")) put(+target.dataset.slot, d.id, d.q);
     else if (target?.hasAttribute("data-source"))
       replaceSource(+target.dataset.source, d.id, d.q);
-    else emit("drag-return", { id: d.id });
+    else { tone(d.q,"return",d.id); emit("drag-return", { id: d.id }); }
   }
   let atlasHold = null,
     suppressAtlasClick = false;
@@ -1680,7 +1840,7 @@
   document.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 || busy || pointer) return;
     const stage = e.target.closest(".inspect-stage");
-    if (stage && viewer) {
+    if (stage && viewer && !stage.closest(".a-reading")) {
       viewer.point = { id: e.pointerId, x: e.clientX, y: e.clientY };
       stage.setPointerCapture(e.pointerId);
       return;
@@ -1704,6 +1864,7 @@
       pointer.held = true;
       const { id, q } = pointer;
       pointer = null;
+      tone(q,"lift",id);
       inspect(id, q);
     }, 540);
   });
@@ -1890,7 +2051,7 @@
       if(saveBlocked||busy||!b.isConnected)return;
       if(b.dataset.veil==="open")return openVeil();
       if(b.dataset.veil.startsWith("look:")){
-        const [,id,q]=b.dataset.veil.split(":");return inspect(id,+q);
+        const [,id,q]=b.dataset.veil.split(":");tone(+q,"lift",id);return inspect(id,+q);
       }
       return expedition.action(b.dataset.veil);
     }
@@ -1950,11 +2111,12 @@
     if (b.dataset.specialization)
       return openPanel(
         b.dataset.specialization,
-        `<p>${b.dataset.specialization === "Существа" ? "Каждое существо ускоряет подходящие карты. Голем расширяет склад, Феникс позволяет разложить Лаву." : b.dataset.specialization === "Флора" ? "Каждое растение расширяет склад и ускоряет связанные с ним карты." : "Каждый дух ускоряет производство стихий из своей формулы."}</p><p class="smallprint">Выбранный помощник остаётся у стола; при смене его карта возвращается в руку.</p>`,
+        `<p>${b.dataset.specialization === "Существа" ? "Каждое существо ускоряет подходящие карты. Голем ускоряет Камень и Глину, Феникс позволяет разложить Лаву." : b.dataset.specialization === "Флора" ? "Каждое растение ускоряет связанные с ним карты." : "Каждый дух ускоряет производство стихий из своей формулы."}</p><p class="smallprint">Выбранный помощник остаётся у стола; при смене его карта возвращается в руку.</p>`,
       );
     if (b.id === "formula-size") {
       if (b.disabled) return;
       model.formulaSizeSeen = true;
+      if(desk)model.lifeGuideSeen = true;
       inputs = inputs.length === 2 ? [...inputs, null] : inputs.slice(0, 2);
       return render();
     }
@@ -1968,6 +2130,7 @@
       return;
     }
     if (b.hasAttribute("data-dismiss-catalyst")) {
+      if(modal)close();
       const c = model.catalyst;
       if (c) {
         if (!model.virtualCatalyst) model.stock[c.id][c.q]++;
@@ -1989,12 +2152,13 @@
       worldChapter = Math.max(0, worldChapter - 1);
       return world();
     }
-    if (b.id === "nav-business") return business();
+    if (b.id === "nav-business" || b.hasAttribute("data-business")) return business();
     if (b.hasAttribute("data-journal") || b.id === "journal-open")
       return journal();
     if (b.dataset.replayExperiment !== undefined) {
       const entry = model.experiments[+b.dataset.replayExperiment];
       inputs = entry.inputs.map((x) => ({ ...x }));
+      if(desk)for(const card of inputs)if(qty(card.id,card.q))model.q[card.id]=card.q;
       batch = 1;
       close();
       return render();
@@ -2031,7 +2195,8 @@
       return;
     }
     if (b.hasAttribute("data-music")) {
-      musicOn = !musicOn;
+      musicOn = !(musicOn && musicVolume > 0);
+      if (musicOn && !musicVolume) musicVolume = 0.14;
       if (musicOn) startMusic();
       else music?.pause();
       return settings();
@@ -2074,7 +2239,12 @@
       return;
     }
     if (b.id === "collect") return collect();
+    if (b.dataset.mix && b.closest('.a-mix') && b.isConnected) {
+      close();
+      return craft(b.dataset.mix);
+    }
     if (b.id === "craft") return craft();
+    if (b.id === "batch") return batchDialog();
     if (b.id === "minus") {
       batch = Math.max(1, batch - 1);
       return update();
@@ -2102,7 +2272,12 @@
     if (b.hasAttribute("data-game-reset")) return confirmNewGame();
     if (b.hasAttribute("data-game-reset-confirm")) {
       downloadSave();
-      saveSession.reset();
+      try { saveSession.reset(); }
+      catch (e) {
+        saveProblem(e.code==="conflict"?"Изменения в другой вкладке. Перезагрузи игру.":"Не удалось создать резерв. Твой прогресс сохранён.",true,e.code==="conflict");
+        close();
+        return;
+      }
       saveReady = false;
       fresh();
       saveReady = true;
@@ -2128,6 +2303,9 @@
       return close();
     }
     if (b.dataset.remove !== undefined) {
+      const c=inputs[+b.dataset.remove];
+      if(c)tone(c.q,"return",c.id);
+      batch=1;
       inputs[+b.dataset.remove] = null;
       return render();
     }
@@ -2138,11 +2316,14 @@
             R[+b.dataset.q] +
             ". Удержи карту и выбери «Повысить карты».",
         );
+      if(b.hasAttribute("data-mobile-rank"))close();
       model.q[b.dataset.rank] = +b.dataset.q;
+      tone(+b.dataset.q,"pick",b.dataset.rank);
+      if(desk)for(const card of inputs)if(card?.id===b.dataset.rank)card.q=+b.dataset.q;
       emit("rank", { id: b.dataset.rank, q: +b.dataset.q });
       return render();
     }
-    if (b.dataset.inspect) return inspect(b.dataset.inspect, +b.dataset.q);
+    if (b.dataset.inspect) {tone(+b.dataset.q,"lift",b.dataset.inspect);return inspect(b.dataset.inspect, +b.dataset.q);}
     if (b.dataset.atlasCard) return inspect(b.dataset.atlasCard, +b.dataset.q);
     if (b.dataset.mode) {
       mode = b.dataset.mode;
@@ -2154,7 +2335,7 @@
       return settings();
     }
     if (b.hasAttribute("data-sound")) {
-      setEffects(!sound);
+      setEffects(!(sound && volume > 0));
       return settings();
     }
     if (b.hasAttribute("data-reset") || b.hasAttribute("data-rich")) {
@@ -2280,7 +2461,7 @@
       return;
     }
     if (b.hasAttribute("data-listen")) {
-      if(desk && viewer)return desk.listen(b,viewer,()=>setEffects(true,false),tone);
+      if(desk)return;
       if (tutorialActive()) model.tutorial.step = 6;
       requestAnimationFrame(coach);
       $(".inspector").classList.add("long-story");
@@ -2301,7 +2482,7 @@
     if (b.hasAttribute("data-world-return")) return world();
     if (b.dataset.worldStart) return confirmWorld(b.dataset.worldStart);
     if (b.dataset.worldGoal) {
-      model.trackedWorld = b.dataset.worldGoal;
+      E.trackWorld(model,b.dataset.worldGoal,b.dataset.sparkCard);
       emit("world-goal", { id: b.dataset.worldGoal });
       close();
       render();
@@ -2310,9 +2491,9 @@
     }
     if (b.dataset.siteStory) return siteStory(b.dataset.siteStory);
     if (b.dataset.worldConfirm) {
-      const id = b.dataset.worldConfirm, result = E.startWorld(model, id, b.dataset.sparkCard);
+      const id = b.dataset.worldConfirm, result = E.startWorld(model, id, b.dataset.sparkCard,b.dataset.fullPrice==="true");
       if(!result.ok){toast(result.reason);return world()}
-      model.trackedWorld = null;
+      E.trackWorld(model);
       emit("world-start", { id, spark:b.dataset.sparkCard });
       checkLast();
       render();
@@ -2344,6 +2525,7 @@
     }
 
     if (e.key === "Escape") {
+      if (expedition && $(".va-rules[open]"))return expedition.action("hideRules");
       if (drag) {
         endDrag({}, true);
         if (pointer) clearTimeout(pointer.timer);
@@ -2353,10 +2535,10 @@
     }
     if (modal && e.key === "Tab") {
       const els = [
-          ...$("#overlay").querySelectorAll(
-            'button:not(:disabled),input:not(:disabled),[tabindex="0"]',
+          ...($(".va-rules[open]") || $("#overlay")).querySelectorAll(
+            'button:not(:disabled),input:not(:disabled),summary,[tabindex="0"]',
           ),
-        ],
+        ].filter(n=>n.getClientRects().length),
         first = els[0],
         last = els.at(-1);
       if (e.shiftKey && document.activeElement === first) {
@@ -2389,7 +2571,7 @@
       if(!desk?.toggle(e.target.dataset.hand,+e.target.dataset.q))choose(e.target.dataset.hand, +e.target.dataset.q);
     }
   });
-  let lastTick = performance.now();
+  let lastTick = performance.now(),clockDirty=false;
   function animate(now) {
     const dt = Math.min(0.05, (now - (rafTime || now)) / 1000);
     rafTime = now;
@@ -2448,7 +2630,7 @@
         const fit = Math.min(
           1,
           (visual.clientWidth - 28) / Math.max(1, pw),
-          (visual.clientHeight - 54) / Math.max(1, ph),
+          Math.max(1,visual.clientHeight - (visual.closest(".a-reading") ? 16 : 54)) / Math.max(1, ph),
         );
         rotor.style.transform = `scale(${fit}) rotateX(${viewer.x}deg) rotateY(${viewer.y}deg)`;
       }
@@ -2467,40 +2649,35 @@
     if (!saveBlocked && now - lastTick >= 100) {
       const seconds = Math.min(21600, (now - lastTick) / 1000);
       lastTick = now;
-      const wasRecovering = Object.keys(model.recovery).length,
-        worldCount = model.worldDone.length;
       advanceClock(seconds);
-      if (
-        wasRecovering !== Object.keys(model.recovery).length ||
-        worldCount !== model.worldDone.length
-      )
+      if (clockDirty) {
+        clockDirty=false;
         render();
+        if ($(".e-chronicle")) desk?.refreshChronicle();
+        if ($(".promotion-panel"))for(let q=0;q<3;q++)updatePromotionRow(q);
+      }
       if (model.worldJob)
-        document
-          .querySelectorAll(".world-countdown")
-          .forEach(
-            (n) =>
-              (n.textContent =
-                Math.max(0, Math.ceil(model.worldJob.remaining)) + " сек."),
-          );
+        document.querySelectorAll(".world-countdown").forEach(n=>
+          textIfChanged(n,Math.max(0, Math.ceil(model.worldJob.remaining)) + " сек."));
       if (
         model.pendingStory &&
         !busy &&
         !drag &&
-        (!modal || document.querySelector(".world-map-panel"))
+        ((!modal && !inputs.some(Boolean) && !pointer && !document.activeElement?.matches("input")) || document.querySelector(".world-map-panel"))
       ) {
         const id = model.pendingStory;
         model.pendingStory = null;
         siteStory(id);
       }
       if (!modal) updateProduction();
-      lifeAnnouncement();
+      else window.ArchiveWorld?.update?.();
+      if(!desk)lifeAnnouncement();
     }
     requestAnimationFrame(animate);
   }
   function lifeAnnouncement() {
     if (
-      !E.firstPageComplete(model) ||
+      !E.firstPageComplete(model) || (desk && model.veil.tips===false) ||
       model.lifeGuideSeen ||
       modal ||
       busy ||
@@ -2510,13 +2687,16 @@
     model.lifeGuideSeen = true;
     openPanel(
       "Третий ингредиент",
-      `<p>Первые 16 стихий собраны. Переключи стол на три карты, чтобы создать Жизнь.</p><div class="panel-actions"><button class="secondary" data-close>Попробовать самому</button><button class="primary" data-hint="life">Загадка Жизни</button></div>`,
+      `<p>Первые три листа Атласа заполнены. Нажми «2 карты» на столе, чтобы добавить третье место и создать Жизнь.</p><div class="panel-actions"><button class="secondary" data-close>Попробовать самому</button><button class="primary" data-hint="life">Загадка Жизни</button></div>`,
       "life-announcement",
     );
     persist();
   }
   function advanceClock(seconds) {
+    // Time can cross a threshold during autosave as well as an animation frame.
+    const before=model.worldDone.length,recovering=Object.keys(model.recovery).length;
     E.tick(model, seconds);
+    if(before!==model.worldDone.length||recovering!==Object.keys(model.recovery).length)clockDirty=true;
     if (!economy()) return;
     model.offerTime -= Math.min(21600, seconds);
     if (model.offerTime <= 0) {
@@ -2566,7 +2746,7 @@
     lastTick = performance.now();
     render();
   }
-  function saveProblem(message, blocking = false) {
+  function saveProblem(message, blocking = false, conflict = false) {
     saveBlocked = blocking;
     const n = $("#save-notice");
     n.hidden = false;
@@ -2575,7 +2755,7 @@
     button.textContent = "Скачать прогресс";
     button.onclick = downloadSave;
     n.append(button);
-    if (playing && saveSession) {
+    if (playing && saveSession && !conflict) {
       const restore = document.createElement("button");
       restore.textContent = "Восстановить резерв";
       restore.onclick = restoreBackup;
@@ -2619,6 +2799,24 @@
       $("#overlay").inert = true;
     }
   }
+  function preferencesForSave() {
+    return {
+      audioVersion: 1,
+      musicVersion: 1,
+      musicOn,
+      musicVolume,
+      mode,
+      sound,
+      volume,
+      still: document.body.classList.contains("still-table"),
+      font:
+        getComputedStyle(document.documentElement)
+          .getPropertyValue("--ui-font")
+          .trim() === "Golos"
+          ? "Golos"
+          : "Root",
+    };
+  }
   function persist() {
     if (!playing || !saveReady || saveBlocked || desk?.practice) return;
     try {
@@ -2630,28 +2828,13 @@
         model.tutorial.inputs = inputs;
         model.tutorial.batch = batch;
       }
-      saveSession.save(model, {
-        audioVersion: 1,
-        musicVersion: 1,
-        musicOn,
-        musicVolume,
-        mode,
-        sound,
-        volume,
-        still: document.body.classList.contains("still-table"),
-        font:
-          getComputedStyle(document.documentElement)
-            .getPropertyValue("--ui-font")
-            .trim() === "Golos"
-            ? "Golos"
-            : "Root",
-      });
+      saveSession.save(model, preferencesForSave());
     } catch (e) {
       saveProblem(
         e.code === "conflict"
           ? "Игра открыта в другой вкладке. Здесь прогресс остановлен, чтобы не перезаписать сохранение."
           : "Не удалось сохранить прогресс. Скачай его перед закрытием вкладки.",
-        true,
+        true, e.code==="conflict",
       );
     }
   }
@@ -2667,15 +2850,7 @@
     const text =
       saveInvalid && saveSession?.raw
         ? saveSession.raw
-        : window.NextStorage.encode(model, {
-            mode,
-            sound,
-            volume,
-            audioVersion: 1,
-            musicVersion: 1,
-            musicOn,
-            musicVolume,
-          });
+        : window.NextStorage.encode(model, preferencesForSave());
     const a = document.createElement("a"),
       u = URL.createObjectURL(new Blob([text], { type: "application/json" }));
     a.href = u;
@@ -2683,22 +2858,26 @@
     a.click();
     setTimeout(() => URL.revokeObjectURL(u), 1000);
   }
+  function resumeProfile() {
+    // Let the browser dispatch the save download before navigating away.
+    saveReady=false;
+    saveBlocked=true;
+    document.activeElement?.blur();
+    for(const node of document.querySelectorAll(".workbench,#overlay,#save-notice"))node.inert=true;
+    setTimeout(()=>location.reload(),350);
+  }
   function restoreBackup() {
-    if (
-      !confirm(
-        "Вернуть предыдущую резервную копию? Текущий прогресс будет скачан отдельно.",
-      )
-    )
-      return;
     try {
-      const backup = saveSession.backup();
-      if (!backup) return toast("Резервная копия пока не создана");
+      const backup=saveSession.backup();
+      if(!backup)return toast("Резервная копия пока не создана");
+      const recorded=NextStorage.decode(backup).state;
+      const label=recorded.seen.size+" карт · "+recorded.worldDone.length+" мест · "+(recorded.veil?.cleared||0)+" побед";
+      if(!confirm("Вернуть резервную копию? "+label+". Текущий прогресс будет скачан отдельно."))return;
       downloadSave();
       saveSession.replace(backup);
-      saveReady = false;
-      location.reload();
-    } catch {
-      toast("Резервная копия повреждена. Текущий прогресс сохранён.");
+      resumeProfile();
+    } catch (e) {
+      toast(e.code==="conflict" ? "Изменения в другой вкладке. Перезагрузи игру." : "Не удалось восстановить резерв. Текущий прогресс сохранён.");
     }
   }
   function confirmNewGame() {
@@ -2721,15 +2900,7 @@
         legacyOriginal = text;
         text = NextStorage.encode(
           old.state,
-          {
-            mode,
-            sound,
-            volume,
-            audioVersion: 1,
-            musicVersion: 1,
-            musicOn,
-            musicVolume,
-          },
+          preferencesForSave(),
           old.savedAt,
         );
       }
@@ -2743,8 +2914,7 @@
       if (legacyOriginal)
         localStorage.setItem(NextLegacy.archiveKey, legacyOriginal);
       saveSession.replace(text);
-      saveReady = false;
-      location.reload();
+      resumeProfile();
     } catch {
       toast("Файл не является сохранением этой версии. Прогресс не изменён.");
     }
@@ -2755,8 +2925,8 @@
     $(".brand small").textContent = "Игра · автосохранение";
     document.title = "Пепельный архив";
     if(expedition){
-      document.title+=" · За Завесой";
-      $(".brand small").textContent="За Завесой";
+      document.title="Пепельный архив · Последняя осень";
+      $(".brand small").textContent="Последняя осень";
     }
     try {
       if(desk?.practice){$(".brand small").textContent="Учебная партия";return;}
@@ -2799,15 +2969,20 @@
         setTimeout(atlas, 0);
       requestAnimationFrame(coach);
       saveReady = true;
+      if(desk && model.lesson){
+        const {id,q}=model.lesson;
+        if(model.seen.size===5 && model.seen.has(id) && qty(id,q) && model.veil.tips!==false && !model.veil.run)inspect(id,q,true);
+        else model.lesson=null;
+      }
       persist();
       window.addEventListener("storage", (e) => {
         if (
-          e.key === NextStorage.key &&
+          !saveBlocked && e.key === NextStorage.key &&
           localStorage.getItem(NextStorage.key) !== saveSession.raw
         )
           saveProblem(
             "Прогресс изменён другой вкладкой. Перезагрузи игру, чтобы продолжить с актуальным сохранением.",
-            true,
+            true, true,
           );
       });
     } catch {
@@ -2845,37 +3020,48 @@
     if (e.target.hasAttribute("data-music-volume")) {
       musicVolume = +e.target.value;
       if (music) music.volume = musicVolume;
+      if (musicVolume && !musicOn) { musicOn = true; startMusic(); }
+      $("[data-music]").textContent = musicOn && musicVolume ? "Выключить музыку" : "Включить музыку";
       e.target.parentElement.querySelector("output").textContent =
         Math.round(musicVolume * 100) + "%";
       persist();
     }
     if (e.target.hasAttribute("data-volume")) {
       volume = +e.target.value;
+      if (volume) sound = true;
+      e.target.parentElement.querySelector("output").textContent = Math.round(volume * 100) + "%";
+      $("[data-sound]").textContent = sound && volume ? "Выключить звук" : "Включить звук";
       if(!volume)window.ArchiveAudio?.stop?.();
+      else if(sound)window.ArchiveAudio?.setVolume?.(volume);
       desk?.audioLabel();
       persist();
     }
   });
   function openVeil(){
     if (busy||saveBlocked)return;
-    if(model.seen.size===4)return openPanel("Завеса молчит","<p>Девять стражей отняли твоё имя. Чтобы найти первого, создай карту. Соедини любые две разные стихии на столе.</p><div class='panel-actions'><button class='primary' data-close>К столу</button></div>","v-guide");
+    if(model.seen.size===4)return openPanel("Завеса молчит","<p>Девять стражей помнят Последнюю осень. Чтобы найти первого, создай карту. Соедини любые две разные стихии на столе.</p><div class='panel-actions'><button class='primary' data-close>К столу</button></div>","v-guide");
     atlasReturn=null;
     expedition.open();
   }
   const expedition=veilRules&&veilRules.mount({
-    state:()=>model,panel:openPanel,card,close,draw:render,save:persist,tone,inspect,
-    reset:()=>{inputs=[null,null];batch=1;},
+    state:()=>model,panel:openPanel,card,artFor,close,draw:render,save:persist,tone,inspect,
+    reset:()=>{if(!desk){inputs=[null,null];batch=1}},
     world:()=>{worldChapter=Math.min(2,Math.floor(model.worldDone.length/4));selectedSite=places[model.worldDone.length]?.id||"archive-heart";world()}
   });
   const desk = document.body.dataset.folio ? window.ArchiveDesk({
     $,card,artMarkup, names, R, E, expedition, state:()=>model, read:()=>({inputs,busy,saveBlocked,sound:sound&&volume>0}),
-    render, close, panel:openPanel, inspect, atlas, world:()=>{worldChapter=Math.min(2,Math.floor(model.worldDone.length/4));selectedSite=places[model.worldDone.length]?.id||"archive-heart";world()},
+    render, close, panel:openPanel, inspect, atlas, collect, world:()=>{worldChapter=Math.min(2,Math.floor(model.worldDone.length/4));selectedSite=places[model.worldDone.length]?.id||"archive-heart";world()},
     openVeil,replaceSource,recipeHint,persist,updateScroll,showAwakening,prepareCopies,tone,
     sound:()=>setEffects(!(sound&&volume>0)),
-    remove:i=>{inputs[i]=null;batch=1;render()},
-    clear:()=>{inputs=inputs.map(()=>null);batch=1;render()},
+    pick:choose,remove:i=>{if(inputs[i])tone(inputs[i].q,"return",inputs[i].id);inputs[i]=null;batch=1;render()},
+    clear:()=>{const c=inputs.find(Boolean);if(c)tone(c.q,"return",c.id);inputs=inputs.map(()=>null);batch=1;render()},
+    resizeFace:()=>{
+      if(!viewer)return;
+      if($(".inspector.a-reading"))Object.assign(viewer,{x:0,y:0,tx:0,ty:0,point:null});
+      viewer.drawn=false;
+    },
     flip:()=>{if(viewer)viewer.ty+=180},
-    untrack:()=>{model.trackedWorld=null;render()},
+    untrack:()=>{E.trackWorld(model);render();persist()},
   }):null;
   boot();
   setInterval(() => persist(), 2000);

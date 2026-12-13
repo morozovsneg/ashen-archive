@@ -6,7 +6,8 @@
 })(globalThis, function (E) {
   "use strict";
   const key = "ashen-archive.next.v1",
-    backupKey = key + ".backup";
+    backupKey = key + ".backup",
+    checkpointKey = key + ".checkpoint";
   const ids = Object.keys(E.content.names),
     booleans = [
       "collected",
@@ -16,6 +17,8 @@
       "atlasCoachSeen",
       "lifeGuideSeen",
       "formulaSizeSeen",
+      "mixedRanksSeen",
+      "springSeen",
     ];
   function preferences(p = {}) {
     return {
@@ -26,7 +29,7 @@
       musicOn: p.musicVersion === 1 ? p.musicOn !== false : true,
       musicVolume: Number.isFinite(p.musicVolume)
         ? Math.min(1, Math.max(0, p.musicVolume))
-        : 0.3,
+        : 0.14,
       volume: Number.isFinite(p.volume)
         ? Math.min(1, Math.max(0, p.volume))
         : 0.5,
@@ -39,6 +42,7 @@
       q: {},
       atlasRanks: {},
       tutorial: null,
+      lesson: null,
       experiments: [],
       trackedWorld: null,
       offers: [],
@@ -46,6 +50,11 @@
       offerTime: 120,
       offerEpoch: 0,
     };
+    if (ids.includes(d.lesson?.id) && Number.isInteger(d.lesson.q) &&
+        d.lesson.q >= 0 && d.lesson.q <= 3 && [0,1,2].includes(d.lesson.step)) {
+      const { id, q, step } = d.lesson;
+      u.lesson = {id, q, step};
+    }
     for (const g of E.content.sets) {
       const q = d.atlasRanks?.[g.id];
       u.atlasRanks[g.id] = Number.isInteger(q) && q >= 0 && q < 4 ? q : 0;
@@ -178,6 +187,13 @@
     function check() {
       if (storage.getItem(key) !== raw) conflict();
     }
+    // A user-triggered import, restore or reset must stay reversible after autosaves.
+    // Never let an unreadable primary replace a known-good checkpoint.
+    function checkpoint() {
+      if (!raw) return;
+      try { decode(raw); } catch { return; }
+      storage.setItem(checkpointKey, raw);
+    }
     return {
       get raw() {
         return raw;
@@ -194,6 +210,10 @@
         raw = next;
       },
       backup() {
+        const pinned = storage.getItem(checkpointKey);
+        if (pinned) {
+          try { decode(pinned); return pinned; } catch { /* use the automatic copy */ }
+        }
         const b = storage.getItem(backupKey);
         if (b) decode(b);
         return b;
@@ -201,17 +221,17 @@
       replace(text) {
         decode(text);
         check();
-        if (raw) storage.setItem(backupKey, raw);
+        checkpoint();
         storage.setItem(key, text);
         raw = text;
       },
       reset() {
         check();
-        if (raw) storage.setItem(backupKey, raw);
+        checkpoint();
         storage.removeItem(key);
         raw = null;
       },
     };
   }
-  return { key, backupKey, encode, decode, open };
+  return { key, backupKey, checkpointKey, encode, decode, open };
 });

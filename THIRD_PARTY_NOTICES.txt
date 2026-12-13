@@ -1,8 +1,8 @@
-Ashen Archive 5.7.0 web build. No Python runtime is bundled.
+Ashen Archive 5.9.0 web build. No Python runtime is bundled.
 
 Fonts — individual SIL OFL license files in assets/fonts.
 Music — congusbongus, Cathedral in the forest, CC0. See ASSET_SOURCES.txt.
-Card sound effects — original procedural code in tools/make_sfx.py.
+Card sound effects — original procedural code in tools/make_sfx.py and ui/audio.js.
 
 Playwright 1.65.1 is a test dependency only, not needed to run the game.
 https://github.com/microsoft/playwright

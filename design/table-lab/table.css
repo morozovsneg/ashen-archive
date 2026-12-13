@@ -980,7 +980,7 @@ button svg {
   transform: rotateY(180deg) translateZ(2px);
   background:
     linear-gradient(125deg, #b3a47219, #06110d44),
-    url("../../assets/runtime/scales-shared.webp") center/cover;
+    url("verso.webp") center/cover;
   border: 2px solid #8c9169;
   box-shadow:
     inset 0 0 0 5px #121b12,
@@ -2476,7 +2476,7 @@ button svg {
 .back {
   background:
     linear-gradient(125deg, #b3a47214, #0f101144),
-    url("../../assets/runtime/scales-shared.webp") center/cover;
+    url("verso.webp") center/cover;
   border-color: #8f886d;
   box-shadow:
     inset 0 0 0 5px #181711,

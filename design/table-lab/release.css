@@ -69,7 +69,7 @@ input {
   border-radius: var(--card-radius);
   background:
     linear-gradient(#1b1a1555, #15140f99),
-    url("../../assets/runtime/scales-shared.webp") center/cover;
+    url("verso.webp") center/cover;
   border: 1px solid #8c856c88;
 }
 .stack > .card {

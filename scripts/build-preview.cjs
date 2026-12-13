@@ -63,7 +63,6 @@ function validateArt(art, catalog) {
       )
         throw Error(`Invalid art camera: ${id}`);
     }
-    if (input === null && catalog.newIDs?.includes(id)) continue;
     if (typeof input !== "string") throw Error(`Missing art: ${id}`);
     const p = path.resolve(root, lab, input),
       base = path.resolve(root, "assets");
@@ -80,62 +79,52 @@ function validateArt(art, catalog) {
 function build() {
   const catalog = readGlobal(lab + "/catalog.js", "LabCatalog"),
     art = readGlobal(lab + "/art-manifest.js", "LabArt");
+  // Keep the two deployed entry points as the dependency roots. E4's data
+  // reader is still needed for migration, but no older UI is distributed.
   const files = new Set([
-    lab + "/index.html",
-    lab + "/table.css",
-    lab + "/release.css",
-    lab + "/polish.css",
-    lab + "/catalog.js",
-    lab + "/art-manifest.js",
-    lab + "/table.js",
-    "ui/kit.js",
-    "ui/audio.js",
-    "ui/assets.js",
-    lab + "/atlas54.css",
-    "next/content.js",
-    "next/narrative.js",
-    "next/engine.js",
-    "next/storage.js",
-    "next/legacy.js",
     "index.html",
     "game.html",
-    "legacy-game.html",
-    "website.css",
-    "website.js",
-    "content.js",
-    "engine.js",
-    "storage.js",
-    "client.js",
-    "client.css",
-    "ui/theme.css",
-    "assets/frames/neutral.png",
+    ".nojekyll",
+    "ASSET_SOURCES.txt",
+    "THIRD_PARTY_NOTICES.txt",
+    ...["Cormorant-Garamond", "Cormorant-SC", "Golos-Text", "PT-Root-UI"]
+      .map((font) => "assets/fonts/" + font + "-OFL.txt"),
     "assets/audio/forest.mp3",
-    ...validateArt(art, catalog),
-    ...Object.keys(catalog.names)
-      .filter((id) => !catalog.newIDs.includes(id))
-      .map((id) => "assets/art/" + id + ".webp"),
+    ...["stone", "bronze", "silver", "gold"].map((tone) => "assets/audio/card-" + tone + ".wav"),
+    // The play surface and the Veil use the compact first encounter pair.
+    ...validateArt(art, catalog).filter(f=>!["assets/art/lava.webp","assets/art/golem.webp"].includes(f)),
   ]);
-  for (const style of ["table.css", "release.css", "polish.css"]) {
-    const css = fs.readFileSync(path.join(root, lab, style), "utf8");
-    for (const m of css.matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
-      if (m[1].startsWith("data:")) continue;
-      const p = path.resolve(root, lab, m[1]);
-      if (!p.startsWith(root + path.sep))
-        throw Error("Asset outside repository");
-      files.add(path.relative(root, p).replaceAll("\\", "/"));
+  const relative = (p) => path.relative(root, p).replaceAll("\\", "/");
+  function include(source, ref) {
+    if (ref.startsWith("#") || ref.startsWith("data:")) return;
+    const link = ref.split(/[?#]/)[0];
+    const resolved = path.resolve(root, path.dirname(source), link);
+    if (!resolved.startsWith(root + path.sep) || !fs.existsSync(resolved) ||
+        !fs.statSync(resolved).isFile() ||
+        !fs.realpathSync(resolved).startsWith(fs.realpathSync(root) + path.sep)) {
+      throw Error("Invalid or missing dependency in " + source + ": " + link);
     }
+    const file = relative(resolved);
+    if (file.endsWith(".html") && !["index.html", "game.html"].includes(file))
+      throw Error("Unexpected entry point: " + file);
+    files.add(file);
   }
-  function assetsIn(dir) {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const abs = path.join(dir, entry.name);
-      if (entry.isDirectory()) assetsIn(abs);
-      else if (
-        /\.(png|webp|jpe?g|svg|mp3|wav|ogg|ttf|woff2?)$/i.test(entry.name)
-      )
-        files.add(path.relative(root, abs).replaceAll("\\", "/"));
-    }
+  for (const asset of ["lava.webp","golem.webp"])include(lab+"/table.js",asset);
+  for (const page of ["index.html", "game.html"]) {
+    const html = fs.readFileSync(path.join(root, page), "utf8");
+    for (const m of html.matchAll(/<(?:link|script|img|a|source|audio)\b[^>]*?\s(?:href|src)=["']([^"']+)["']/gi))
+      include(page, m[1]);
   }
-  assetsIn(path.join(root, "assets"));
+  for (const file of files) {
+    if (!file.endsWith(".css")) continue;
+    const css = fs.readFileSync(path.join(root, file), "utf8");
+    for (const m of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g))
+      include(file, m[1]);
+  }
+  for (const asset of ["trade.css", "world.js", "world.css", "vellum.webp", "showcase.webp",
+      "cloister.webp", "autumn.css", "rim.webp", "lava.webp", "golem.webp", "verso.webp", "spring.webp", "story.js", "folio.js", "folio.css", "veil.js", "veil.css", "table.js"])
+    if (!files.has(lab + "/" + asset))
+      throw Error("Required release dependency not referenced: " + asset);
   const entries = [...files].sort().map((file) => {
     const data = fs.readFileSync(path.join(root, file));
     return {
@@ -156,19 +145,14 @@ function build() {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.copyFileSync(path.join(root, e.file), dest);
   }
-  const html = path.join(output, lab, "index.html");
-  fs.writeFileSync(
-    html,
-    fs.readFileSync(html, "utf8").replaceAll(/build=[\w.]+/g, "build=" + hash),
-  );
   const info = {
     kind: "public-site-and-game",
-    version: "5.4.6",
+    version: require("../package.json").version,
     hash,
     entry: "index.html",
     game: "game.html",
+    practice: "game.html?learn=1",
     persistentSave: true,
-    productionReady: true,
     totalBytes: entries.reduce((n, e) => n + e.bytes, 0),
     artIDs: Object.keys(catalog.names),
     sourceFiles: entries,
@@ -184,7 +168,6 @@ function build() {
         hash,
         files: entries.length,
         bytes: info.totalBytes,
-        productionReady: true,
       },
       null,
       2,

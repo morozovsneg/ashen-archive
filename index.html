@@ -4,26 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a0c11">
-  <title>Пепельный архив · За Завесой</title>
-  <meta name="description" content="Карточная алхимия в мире тёмного фэнтези. Создавай карты из стихий, сражайся с девятью стражами и верни своё имя. Играй в браузере.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23191510'/%3E%3Cpath fill='none' stroke='%23e4bf79' stroke-width='1.8' d='M18 3 31 26H5ZM18 33 5 10H31ZM18 11 22 18 18 25 14 18Z'/%3E%3C/svg%3E">
+    <title>Пепельный архив · Последняя осень</title>
+  <meta name="description" content="После Последней осени мир обратился в пепел. Соединяй карты, возвращай к жизни забытые земли и сражайся с девятью стражами. Карточная алхимия в браузере.">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Пепельный архив · За Завесой">
-  <meta property="og:description" content="Четыре стихии. Девять стражей. Одно утраченное имя.">
+  <meta property="og:title" content="Пепельный архив · Последняя осень">
+  <meta property="og:description" content="Однажды наступила осень, после которой не пришла весна. Собери погибший мир из карт.">
   <meta property="og:image" content="https://morozovsneg.github.io/ashen-archive/design/table-lab/cloister.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:image:alt" content="Заброшенная обитель Пепельного архива в лунном свете">
   <link rel="icon" href="assets/icon.svg">
   <link rel="preload" href="assets/runtime/Cormorant-Garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/runtime/PT-Root-UI.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="design/table-lab/cloister.webp" as="image">
   <link rel="preload" href="design/table-lab/showcase.webp" as="image">
-  <link rel="stylesheet" href="website.css?build=5.8.0">
-  <script defer src="website.js?build=5.8.0"></script>
+  <link rel="stylesheet" href="website.css?build=5.9.0">
+  <script defer src="website.js?build=5.9.0"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
     <symbol id="star" viewBox="0 0 24 24">
       <path d="M12 0C14 9 15 10 24 12C15 14 14 15 12 24C10 15 9 14 0 12C9 10 10 9 12 0Z" fill="currentColor" stroke="none"/>
     </symbol>
+    <symbol id="filigree" viewBox="0 0 120 22">
+      <g stroke-width="1">
+        <path d="M1 11h37q9 0 12-6L60 1 70 5q3 6 12 6h37M12 14h21q6 0 12-4l6 7 9 4 9-4 6-7q6 4 12 4h21"/>
+        <path d="M21 7h15m48 0h15M43 11l-4-4-4 4 4 4zm34 0 4 4 4-4-4-4z"/>
+      </g>
+      <use href="#star" x="52" y="3" width="16" height="16"/>
+    </symbol>
     <symbol id="atlas" viewBox="0 0 24 24"><path d="M3 4Q8 3 12 6Q16 3 21 4V19Q16 18 12 21Q8 18 3 19ZM12 6V21M6 8L9 9M6 12L9 13M15 9L18 8M15 13L18 12"/></symbol>
     <symbol id="veil" viewBox="0 0 24 24"><path d="M12 1L22 12L12 23L2 12ZM2 12Q12 2 22 12Q12 22 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><path d="M2 5l6-3 8 3 6-3v17l-6 3-8-3-6 3zM8 2v17M16 5v17"/></symbol>
     <symbol id="alchemy" viewBox="0 0 24 24"><path d="M9 2H15M10 2V9L3.5 18Q2 21 5 21H19Q22 21 20.5 18L14 9V2M6.5 14Q10 12 12 14T17.5 14M10 17H10.1M14 18H14.1"/></symbol>
     <symbol id="arrow" viewBox="0 0 30 24"><path d="M1 12H28M20 5L28 12L20 19"/></symbol>
   </svg>
@@ -36,7 +48,7 @@
           <path d="M30 1L53 42H7ZM30 59L7 18H53ZM30 4V56M1 30H59M30 17L37 30L30 43L23 30Z"/>
           <use href="#star" x="21" y="21" width="18" height="18"/>
         </svg>
-        <span>За Завесой</span>
+        <span>Последняя осень</span>
       </div>
       <div class="thread"><svg aria-hidden="true"><use href="#star"/></svg></div>
       <button id="music" aria-label="Музыка" aria-pressed="false" title="Включить музыку" hidden>
@@ -48,10 +60,10 @@
       <section class="story" aria-labelledby="name">
         <div class="kicker">Карточная алхимия</div>
         <h1 id="name">Пепельный <span>архив</span></h1>
-        <p id="premise" aria-live="polite">Ты хранитель Архива. В ночь пожара твоя сестра Ива осталась за Завесой. Верни своё имя у девяти стражей и выведи её домой.</p>
+        <p id="premise" aria-live="polite">Весна не пришла. Собери из карт погибший мир и узнай, почему девять стражей помнят тебя.</p>
         <div class="actions">
-          <a class="play" href="game.html?build=5.8.0"><span>Играть</span> <svg aria-hidden="true" viewBox="0 0 30 24"><use href="#arrow"/></svg></a>
-          <a class="practice" href="game.html?learn=1&amp;build=5.8.0"><svg aria-hidden="true"><use href="#atlas"/></svg> Обучение</a>
+          <a class="play" href="game.html?build=5.9.0"><span><strong>Играть</strong><small>С подсказками</small></span> <svg aria-hidden="true" viewBox="0 0 30 24"><use href="#arrow"/></svg></a>
+          <a class="practice" href="game.html?learn=1&amp;build=5.9.0"><svg aria-hidden="true"><use href="#atlas"/></svg><span><strong>Тренировка</strong><small>Без сохранения</small></span></a>
         </div>
         <noscript>Для игры включи JavaScript в браузере.</noscript>
       </section>
@@ -106,10 +118,11 @@
         <button data-chapter="2" aria-pressed="false"><svg aria-hidden="true"><use href="#atlas"/></svg>Атлас</button>
       </nav>
       <div class="journey" title="Прогресс в этом браузере" hidden>
-        <span><svg aria-hidden="true"><use href="#atlas"/></svg><progress id="known" aria-label="Открыто карт" max="55"></progress><small></small></span>
         <span><svg aria-hidden="true"><use href="#veil"/></svg><progress id="fallen" aria-label="Побеждено стражей" max="9"></progress><small></small></span>
+        <span><svg aria-hidden="true"><use href="#world"/></svg><progress id="restored" aria-label="Восстановлено мест" max="12"></progress><small></small></span>
+        <span><svg aria-hidden="true"><use href="#atlas"/></svg><progress id="known" aria-label="Открыто карт" max="55"></progress><small></small></span>
       </div>
-      <span class="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3H19V21L12 16L5 21Z"/><use href="#star" x="8" y="5" width="8" height="8"/></svg> Прогресс хранится в этом браузере</span>
+      <span class="save" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3H19V21L12 16L5 21Z"/><use href="#star" x="8" y="5" width="8" height="8"/></svg><span>Прогресс хранится в этом браузере</span></span>
     </footer>
   </div>
 </body>

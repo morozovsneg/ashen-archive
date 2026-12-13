@@ -9,6 +9,48 @@
   const ids = Object.keys(C.names),
     validQ = (q) => Number.isInteger(q) && q >= 0 && q <= 3;
   const integer = (n) => Number.isSafeInteger(n) && n >= 0;
+  // The shared content files also describe the previous economy. Replace the
+  // affected entries here so the live catalogue and the simulation agree.
+  // The Veil has always allowed these two discoveries from rank I. Set the
+  // rules before any UI scripts run, leaving the E4 importer on its own table.
+  C.recipeRanks = {...C.recipeRanks, energy: 0, stone: 0};
+  const oldTimes = new Map(C.world.map(site => [site.id, site.seconds]));
+  const times = {
+    hearth: 8, bridge: 20, tower: 35, garden: 35, rainwell: 30,
+    greenhouse: 35, refuge: 40, "returning-grove": 45, "silent-gate": 35,
+    "deep-belfry": 40, "star-hall": 45, "archive-heart": 60,
+  };
+  const gates = {
+    hearth: "Повышение карт до II ранга",
+    bridge: "Повышение карт до III ранга · третье место в Кузне",
+    tower: "Повышение карт до IV ранга",
+  };
+  function forgeBonus({capacity = 0, speed = 0, ...rest} = {}, upgrade = false) {
+    const points = upgrade ? {96: 2, 144: 3, 192: 4} : {144: 5, 288: 10, 576: 15};
+    return {...rest, speed: (Math.round(speed * 100) + (points[capacity] || 0)) / 100};
+  }
+  function rewardText({speed, rarity, helper}) {
+    return [
+      speed && "Скорость Кузни +" + Math.round(100 * speed) + "%",
+      helper && "Сила помощников +" + Math.round(100 * helper) + "%",
+      rarity && "Шанс получить ранг источника +" + Math.round(100 * rarity) + " из 100",
+    ].filter(Boolean).join(" · ");
+  }
+  C.world = C.world.map(site => {
+    const bonus = forgeBonus(site.bonus);
+    const upgradeBonus = forgeBonus(site.upgradeBonus, true);
+    return {
+      ...site, bonus, upgradeBonus,
+      // After the garden, the greenhouse uses the kiln instead of repeating moss.
+      cost:site.id==="greenhouse"?[["earth",80],["brick",12],["life",4]]:site.cost,
+      seconds: times[site.id] ?? site.seconds,
+      reward: [gates[site.id], rewardText(bonus)].filter(Boolean).join(" · "),
+      upgradeEffect: rewardText(upgradeBonus) + " за ступень",
+    };
+  });
+  C.helpers = Object.fromEntries(Object.entries(C.helpers).map(([id, {capacity, ...h}]) =>
+    [id, capacity ? {...h, speed: (Math.round(h.speed * 100) + 10) / 100} : h]
+  ));
   function create(seed = 12345) {
     const s = {
       economyVersion: 2,
@@ -19,12 +61,14 @@
       awake: new Set(["fire", "earth", "water", "air"]),
       sources: [],
       catalyst: null,
-      capacity: 1440,
+      capacity: 1440, // Retained for save compatibility. Production has no storage upgrade.
       xp: 0,
       gold: 0,
       seed: seed >>> 0,
       recovery: {},
       rescued: false,
+      trackedWorld: null,
+      trackedSpark: null,
       worldDone: [],
       thirdUnlocked: false,
       worldJob: null,
@@ -74,7 +118,7 @@
       return {
         ok: false,
         reason:
-          "Сначала открой первые 16 стихий. Затем станут доступны Жизнь и три ингредиента.",
+          "Заполни первые три листа Атласа. Тогда сможешь соединять три карты и создать Жизнь.",
       };
     const cost = {};
     for (const x of inputs) {
@@ -101,7 +145,7 @@
         if (!inputs.some((i) => i.id === x && i.q >= q))
           return {
             ok: false,
-            reason: `Нужна ${C.names[x]} ${["I", "II", "III", "IV"][q]}`,
+            reason: `Нужна карта «${C.names[x]}» ${["I", "II", "III", "IV"][q]} ранга`,
           };
     }
     return {
@@ -111,6 +155,29 @@
       count,
       cost,
     };
+  }
+  // A rank-I building order has a fixed price. Reserve the other bars first,
+  // then choose the least expensive full stacks allowed by the formula.
+  function planRecipe(s,id,count=1,reserve=null){
+    if (!s.seen.has(id) || !integer(count) || count<1 || count>100)return null;
+    const formula=C.recipes.find(r=>r.at(-1)===id);
+    if(!formula)return null;
+    const min=C.rules[id]?.requires||{},rank=C.recipeRanks[id]||0;
+    const budget=(key,q)=>s.stock[key][q]-(q===0&&reserve?reserve.find(([k])=>k===key)?.[1]||0:0);
+    const pick=(key,lo)=>s.stock[key].findIndex((n,i)=>i>=lo&&budget(key,i)>=count);
+    const choices=formula.slice(0,-1).map(key=>({id:key,q:pick(key,min[key]||0)}));
+    if(choices.some(c=>c.q<0))return null;
+    if(!choices.some(c=>c.q>=rank)){
+      const upgrade=choices.map(c=>({c,q:pick(c.id,rank)}))
+        .filter(x=>x.q>=rank).sort((a,b)=>a.q-b.q || b.c.q-a.c.q)[0];
+      if(!upgrade)return null;
+      upgrade.c.q=upgrade.q;
+    }
+    const result=quote(s,choices,count);
+    if(!result.ok||result.id!==id)return null;
+    // World shortcuts shouldn't suggest higher ranks just because they exist.
+    if(reserve&&(result.q!==0||choices.some(c=>c.q>Math.max(rank,min[c.id]||0))))return null;
+    return choices;
   }
   function craft(s, inputs, count = 1) {
     const q = quote(s, inputs, count);
@@ -123,6 +190,7 @@
     if (q.id) {
       s.stock[q.id][q.q] += count;
       s.seen.add(q.id);
+      if(first && q.id==="gold")s.gold=Math.min(Number.MAX_SAFE_INTEGER,s.gold+20);
       s.records[q.id] = Math.max(s.records[q.id] ?? -1, q.q);
       if (first) s.xp += 12;
     }
@@ -211,7 +279,7 @@
           s.stock[id][q] < cards
             ? "Не хватает карт ранга " + ["I", "II", "III"][q]
             : s.gold < gold
-              ? "Не хватает золота"
+              ? "Не хватает монет"
               : "Слишком большое количество карт",
       };
     if (apply) {
@@ -227,15 +295,12 @@
     return Math.min(...set.cards.map((id) => s.records[id] ?? -1));
   }
   function bonuses(s) {
-    let speed = 0,
-      capacity = 0,
-      rarity = 0;
+    let speed = 0, rarity = 0;
     for (const set of C.sets) {
       const q = setRank(s, set);
-      if (q >= 0) capacity += 36;
+      if (q >= 0) speed += 0.03;
       if (q >= 1) speed += 0.05;
       if (q >= 2) rarity += 0.02;
-      if (q >= 3) capacity += 144;
     }
     for (const site of C.world) {
       if (!s.worldDone.includes(site.id)) continue;
@@ -243,14 +308,13 @@
         u = site.upgradeBonus || {},
         level = s.worldUpgrades?.[site.id] || 0;
       speed += (bonus.speed || 0) + (u.speed || 0) * level;
-      capacity += (bonus.capacity || 0) + (u.capacity || 0) * level;
       rarity += (bonus.rarity || 0) + (u.rarity || 0) * level;
     }
-    return { speed, capacity, rarity };
+    return { speed, rarity };
   }
-  function helperScale(s) {
+  function helperScale(s, id) {
     const affinity = C.sets.some(
-      (g) => g.cards.includes(s.catalyst?.id) && setRank(s, g) >= 3,
+      (g) => g.cards.includes(id) && setRank(s, g) >= 3,
     );
     let scale = 1 + (affinity ? 0.25 : 0);
     for (const site of C.world)
@@ -262,39 +326,47 @@
   }
 
   function bonusText(set, q) {
-    if (q === 0) return "+36 карт на складе";
+    if (q === 0) return "+3% скорости Кузни";
     if (q === 1) return "+5% скорости Кузни";
     if (q === 2) return "Шанс карты ранга Кузни выше на 2 из 100";
-    return (
-      "+144 склада · " +
-      (set.cards.every((id) => C.helpers[id])
-        ? "помощники набора сильнее на 25%"
-        : "каждый 10-й цикл набора: +1 карта")
-    );
+    return set.cards.every((id) => C.helpers[id])
+      ? "Помощники набора сильнее на 25%"
+      : "Каждый десятый выпуск карт набора даёт вдвое больше копий";
   }
-  function helper(s) {
-    return C.helpers[s.catalyst?.id] || {};
+  function helperBoost(s, id, q) {
+    return C.helpers[id].speed * (1 + q * 0.15) * helperScale(s, id);
   }
-  function cap(s) {
+  function helperDescription(s, id, q = 0) {
+    const h = C.helpers[id];
+    if (!h || !validQ(q)) return "";
+    const cards = h.targets.map(key => C.names[key]).join(", ");
+    const value = Math.round(helperBoost(s, id, q) * 100);
+    return cards + " · скорость +" + value + "%" +
+      (id === "phoenix" ? " · Лава → Огонь + Земля" : "");
+  }
+  // Keep the old API for legacy consumers. The only limit is numeric precision.
+  function cap() {
+    return Number.MAX_SAFE_INTEGER;
+  }
+  const coolingAt = 120;
+  // Only ready, unclaimed copies slow this source. Nothing ever stops. Clamp
+  // the multiplier so a large legacy balance cannot create a years-long timer.
+  function cooling(source) {
+    return Math.min(5, Math.max(1, (source.bank || 0) / coolingAt)) ** 3;
+  }
+  function hotCycle(s, source, speed) {
+    const base = C.rules[source.id]?.cycle || 6;
+    const h = C.helpers[s.catalyst?.id];
+    const boost = h?.targets.includes(source.id)
+      ? helperBoost(s, s.catalyst.id, s.catalyst.q)
+      : 0;
     return (
-      (s.capacity || 180) +
-      bonuses(s).capacity +
-      Math.floor(
-        (helper(s).capacity || 0) * (1 + (s.catalyst?.q || 0)) * helperScale(s),
-      )
+      (base * [1, 1, 1.05, 1.1][source.q]) / (1 + speed + boost) /
+      (1 + Math.min(9, s.veil?.cleared || 0) * 0.15)
     );
   }
   function cycle(s, source) {
-    const base = C.rules[source.id]?.cycle || 6;
-    const h = helper(s),
-      boost =
-        (h.targets?.includes(source.id) ? h.speed || 0 : 0) *
-        (1 + (s.catalyst?.q || 0) * 0.15) *
-        helperScale(s);
-    return (
-      (base * [1, 1, 1.05, 1.1][source.q]) / (1 + bonuses(s).speed + boost) /
-      (1 + Math.min(9, s.veil?.cleared || 0) * 0.15)
-    );
+    return hotCycle(s, source, bonuses(s).speed) * cooling(source);
   }
   const weights = [
     [1],
@@ -306,59 +378,78 @@
     s.seed = ((s.seed ?? 12345) * 1664525 + 1013904223) >>> 0;
     return s.seed / 4294967296;
   }
-  function outputRank(s, q) {
-    let v = random(s);
+  function outputWeights(q, rarity) {
     const w = weights[q].slice(),
-      extra = q ? Math.min(0.7 - w[q], bonuses(s).rarity) : 0;
+      extra = q ? Math.min(0.7 - w[q], rarity) : 0;
     if (q) {
       for (let i = 0; i < q; i++) w[i] *= (1 - w[q] - extra) / (1 - w[q]);
       w[q] += extra;
     }
-    for (let i = 0; i <= q; i++) {
+    return w;
+  }
+  function outputRank(s, w) {
+    let v = random(s);
+    for (let i = 0; i < w.length; i++) {
       v -= w[i];
       if (v < 0) return i;
     }
-    return q;
+    return w.length - 1;
   }
-  function tick(s, seconds) {
-    if (!Number.isFinite(seconds) || seconds < 0)
-      throw Error("Invalid elapsed time");
-    seconds = Math.min(seconds, 6 * 3600);
+  function produce(s, seconds) {
+    if (!s.sources.length || !seconds) return 0;
     let made = 0;
-    const limit = cap(s);
+    const {speed, rarity} = bonuses(s);
+    const limit = cap();
     for (const source of s.sources) {
       if (source.bank >= limit) continue;
-      source.progress += seconds / cycle(s, source);
-      while (source.progress >= 1 && source.bank < limit) {
-        source.progress--;
-        let q = outputRank(s, source.q);
+      // Express remaining time in full-heat cycles. Crossing a threshold,
+      // including a double release, changes the price of the next cycle.
+      let duration = cooling(source);
+      let time = source.progress * duration + seconds / hotCycle(s, source, speed);
+      if (time < duration) {
+        source.progress = time / duration;
+        continue;
+      }
+      // These values do not change between consecutive releases. Compute once
+      // even when a six-hour offline interval yields thousands of copies.
+      const distribution = outputWeights(source.q, rarity);
+      const mastery = C.sets.some((g) => g.cards.includes(source.id) && setRank(s, g) >= 3);
+      const outs = source.origins && source.id === "lava" && s.catalyst?.id === "phoenix"
+        ? ["fire", "earth"] : [source.id];
+      const extra = mastery ? [...outs, ...outs] : outs;
+      source.cargo ??= {};
+      while (time >= duration && source.bank < limit) {
+        time -= duration;
+        let q = outputRank(s, distribution);
         source.drought = q === source.q ? 0 : (source.drought || 0) + 1;
         if (source.drought >= 8) {
           q = source.q;
           source.drought = 0;
         }
-        const outs =
-          source.origins && source.id === "lava" && s.catalyst?.id === "phoenix"
-            ? ["fire", "earth"]
-            : [source.id];
         source.cycles = ((source.cycles || 0) + 1) % 10;
-        const doubled =
-          source.cycles === 0 &&
-          C.sets.some((g) => g.cards.includes(source.id) && setRank(s, g) >= 3);
-        source.cargo ??= {};
-        for (const id of doubled ? [...outs, ...outs] : outs) {
+        for (const id of source.cycles === 0 ? extra : outs) {
           if (source.bank >= limit) break;
           const k = id + ":" + q;
           source.cargo[k] = (source.cargo[k] || 0) + 1;
           source.bank++;
           made++;
         }
+        duration = cooling(source);
       }
-      if (source.bank >= limit) source.progress = 0;
+      source.progress = source.bank >= limit ? 0 : time / duration;
     }
+    return made;
+  }
+  function tick(s, seconds) {
+    if (!Number.isFinite(seconds) || seconds < 0)
+      throw Error("Invalid elapsed time");
+    seconds = Math.min(seconds, 6 * 3600);
+    const before = s.worldJob ? Math.min(seconds, s.worldJob.remaining) : seconds;
+    const made = produce(s, before);
     advanceRecovery(s, seconds);
     advanceWorld(s, seconds);
-    return made;
+    // Crossing a construction deadline while away earns the new bonus too.
+    return made + produce(s, seconds - before);
   }
   function collect(s) {
     let n = 0;
@@ -456,12 +547,38 @@
       return { ok: false, reason: "Не хватает карт", cost };
     return { ok: true, site, cost };
   }
-  function startWorld(s, id, sparkCard) {
+  // Pinning is a plan, never a reservation. The same spark can still be spent
+  // elsewhere. A lost discount cannot turn into a silent full-price purchase.
+  function trackWorld(s, id, sparkCard) {
+    if (id == null) {
+      s.trackedWorld = s.trackedSpark = null;
+      return true;
+    }
+    if (!quoteWorld(s, id, sparkCard).cost) return false;
+    s.trackedWorld = id;
+    s.trackedSpark = sparkCard ?? null;
+    return true;
+  }
+  function trackedWorld(s) {
+    if (!s.trackedWorld) return null;
+    const site = C.world.find(p => p.id === s.trackedWorld);
+    if (!site) return null;
+    const spark = s.trackedSpark ?? undefined;
+    const quote = quoteWorld(s, site.id, spark);
+    const cost = quote.cost || quoteWorld(s, site.id).cost;
+    if (!cost) return null;
+    const missingSpark = !!spark && !quote.cost;
+    return {...site, cost, sparkCard: missingSpark ? undefined : spark, missingSpark};
+  }
+  function startWorld(s, id, sparkCard, fullPrice = false) {
+    if (s.trackedWorld === id && s.trackedSpark && sparkCard === undefined && fullPrice !== true)
+      return {ok:false, reason:"Подтверди полную цену без искры"};
     const quote = quoteWorld(s, id, sparkCard);
     if (!quote.ok) return quote;
     for (const [key, n] of quote.cost) s.stock[key][0] -= n;
     if (sparkCard !== undefined) s.veil.sparks--;
     s.worldJob = { id, remaining: quote.site.seconds };
+    trackWorld(s);
     return { ok: true };
   }
   function quoteUpgrade(s, id) {
@@ -609,6 +726,14 @@
     s.worldDone = Array.isArray(d.worldDone) ? d.worldDone.slice() : [];
     if (s.worldDone.some((id, i) => C.world[i]?.id !== id))
       throw Error("Invalid world progression");
+    // Balances are restored separately. Validate the planned material without
+    // requiring the player to still own the spark.
+    const goal=C.world[s.worldDone.length];
+    if (goal && !d.worldJob && goal.id===d.trackedWorld) {
+      s.trackedWorld=goal.id;
+      if (s.seen.has(d.trackedSpark) && goal.cost.some(([id,n])=>id===d.trackedSpark && n>1))
+        s.trackedSpark=d.trackedSpark;
+    }
     if (d.worldJob) {
       const site = C.world.find((x) => x.id === d.worldJob.id);
       if (
@@ -618,10 +743,11 @@
           !s.worldDone.includes(C.world[C.world.indexOf(site) - 1].id)) ||
         !Number.isFinite(d.worldJob.remaining) ||
         d.worldJob.remaining <= 0 ||
-        d.worldJob.remaining > site.seconds
+        d.worldJob.remaining > oldTimes.get(site.id)
       )
         throw Error("Invalid world job");
-      s.worldJob = { ...d.worldJob };
+      // Earlier builds took longer. Keep their cards and elapsed progress.
+      s.worldJob = { ...d.worldJob, remaining: Math.min(d.worldJob.remaining, site.seconds) };
     }
     s.rescued = !!d.rescued;
     s.recovery = {};
@@ -667,6 +793,7 @@
     create,
     recipe,
     quote,
+    planRecipe,
     firstPageComplete,
     triplesUnlocked,
     craft,
@@ -675,8 +802,11 @@
     quoteOffer,
     deliverOffer,
     cycle,
+    coolingAt,
+    cooling,
     cap,
     bonuses,
+    helperDescription,
     setRank,
     bonusText,
     quoteUpgrade,
@@ -691,6 +821,8 @@
     load,
     recoverMissing,
     quoteWorld,
+    trackWorld,
+    trackedWorld,
     startWorld,
   };
 });

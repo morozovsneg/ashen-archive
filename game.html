@@ -7,8 +7,12 @@
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
     <meta name="theme-color" content="#080f18" />
+    <link rel="preload" as="image" href="design/table-lab/rim.webp" fetchpriority="high" />
     <link rel="preload" href="design/table-lab/cloister.webp" as="image" />
-    <title>Пепельный архив · За Завесой</title>
+    <link rel="preload" as="image" href="design/table-lab/vellum.webp" fetchpriority="low" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23191510'/%3E%3Cpath fill='none' stroke='%23e4bf79' stroke-width='1.8' d='M18 3 31 26H5ZM18 33 5 10H31ZM18 11 22 18 18 25 14 18Z'/%3E%3C/svg%3E">
+    <title>Пепельный архив · Последняя осень</title>
+    <meta name="description" content="Пепел помнит всё, чем был. Соединяй карты, пробуди мир и узнай, почему после Последней осени не пришла весна." />
     <script>
       // A partial load must not write a save without the expedition extension.
       window.addEventListener("error", function (event) {
@@ -26,31 +30,32 @@
         failure.showModal();
       });
     </script>
-    <link rel="stylesheet" href="design/table-lab/table.css?build=5.4.6" />
-    <link rel="stylesheet" href="design/table-lab/release.css?build=5.4.6" />
+    <link rel="stylesheet" href="design/table-lab/table.css?build=5.9.0" />
+    <link rel="stylesheet" href="design/table-lab/release.css?build=5.9.0" />
     <script defer src="ui/kit.js?build=5.4.6"></script>
     <script defer src="next/narrative.js?build=5.4.6"></script>
     <script defer src="next/content.js?build=5.4.6"></script>
-    <script defer src="next/engine.js?build=5.8.0"></script>
-    <script defer src="next/storage.js?build=5.4.6"></script>
+    <script defer src="next/engine.js?build=5.9.0"></script>
+    <script defer src="next/storage.js?build=5.9.0"></script>
     <script defer src="content.js?v=5.4.6"></script>
     <script defer src="engine.js?v=5.4.6"></script>
     <script defer src="next/legacy.js?v=5.4.6"></script>
     <script defer src="design/table-lab/catalog.js?build=5.4.6"></script>
     <script defer src="design/table-lab/art-manifest.js?build=5.4.6"></script>
     <link rel="stylesheet" href="design/table-lab/polish.css?build=5.4.6" />
-    <script defer src="ui/audio.js?build=5.8.0"></script>
+    <script defer src="ui/audio.js?build=5.9.0"></script>
     <script defer src="ui/assets.js?build=5.4.6"></script>
-    <script defer src="design/table-lab/story.js?build=5.8.0"></script>
-    <script defer src="design/table-lab/veil.js?build=5.8.0"></script>
-    <script defer src="design/table-lab/folio.js?build=5.8.0"></script>
-    <script defer src="design/table-lab/world.js?build=5.8.0"></script>
-    <script defer src="design/table-lab/table.js?build=5.8.0"></script>
-    <link rel="stylesheet" href="design/table-lab/atlas54.css?build=5.4.6" />
-    <link rel="stylesheet" href="design/table-lab/veil.css?build=5.8.0" />
-    <link rel="stylesheet" href="design/table-lab/folio.css?build=5.8.0" />
-    <link rel="stylesheet" href="design/table-lab/trade.css?build=5.8.0" />
-    <link rel="stylesheet" href="design/table-lab/world.css?build=5.8.0" />
+    <script defer src="design/table-lab/story.js?build=5.9.0"></script>
+    <script defer src="design/table-lab/veil.js?build=5.9.0"></script>
+    <script defer src="design/table-lab/folio.js?build=5.9.0"></script>
+    <script defer src="design/table-lab/world.js?build=5.9.0"></script>
+    <script defer src="design/table-lab/table.js?build=5.9.0"></script>
+    <link rel="stylesheet" href="design/table-lab/atlas54.css?build=5.9.0" />
+    <link rel="stylesheet" href="design/table-lab/veil.css?build=5.9.0" />
+    <link rel="stylesheet" href="design/table-lab/folio.css?build=5.9.0" />
+    <link rel="stylesheet" href="design/table-lab/trade.css?build=5.9.0" />
+    <link rel="stylesheet" href="design/table-lab/world.css?build=5.9.0" />
+    <link rel="stylesheet" href="design/table-lab/autumn.css?build=5.9.0" />
   </head>
   <body data-play="true" data-veil="true" data-folio="true" class="assets-pending">
     <div
@@ -69,7 +74,7 @@
       <header class="topbar">
         <div class="brand">
           <span class="seal">✧</span
-          ><span>Пепельный архив<small>За Завесой</small></span>
+          ><span>Пепельный архив<small>Последняя осень</small></span>
         </div>
         <button
           id="progress-open"
@@ -134,7 +139,7 @@
               </button>
               <div class="stepper">
                 <button id="minus" aria-label="На одну карту меньше">−</button
-                ><output id="batch">1</output
+                ><button id="batch" aria-label="Выбрать количество карт" title="Ввести количество">1</button
                 ><button id="plus" aria-label="На одну карту больше">+</button>
               </div>
             </div>

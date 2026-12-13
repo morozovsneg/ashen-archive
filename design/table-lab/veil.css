@@ -11,6 +11,23 @@ body[data-veil] .card[data-blood] .shine{background:linear-gradient(125deg,#d717
 .v-sigil{color:#dfc185;font-size:15px;line-height:1.4;margin:0 auto 10px;text-wrap:balance}
 .v-guide p{font-size:16px;line-height:1.55;color:#d4ccb7}
 .v-guide b{color:#e7cc88}
+/* Card schools use the same order and colours on the table and in the Veil. */
+body[data-veil] {
+  .va-glyph{display:inline-block;width:19px;height:19px;vertical-align:middle;flex-shrink:0;pointer-events:none}
+  .va-g0{color:#f09867}.va-g1{color:#f1d391}.va-g2{color:#87c5ee}.va-g3{color:#91d2c2}
+  .va-gheart{color:#ee8a79}.va-glamp,.va-ggold,.va-gweakness,.va-gspark{color:#f5cd7c}
+  .va-ghit{color:#ecc888;width:15px;height:15px}
+  .va-gstock{width:14px;height:14px}
+  .va-badges{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;column-gap:3px;row-gap:2px;font:500 15px/1.1 Root,sans-serif;color:var(--leaf,#f4dfb1);width:100%;font-variant-numeric:tabular-nums}
+  .va-badges>span,.va-badges>small,.va-badges>b{display:inline-flex;align-items:center;gap:2px;font-weight:500;white-space:nowrap}
+  .va-badges>small{font-size:13px;color:var(--ash,#d5cdbc)}
+  @media(max-width:850px){
+    .va-badges{font-size:14px;column-gap:2px}
+    .va-badges .va-glyph{width:15px;height:15px}
+    .va-badges .va-gstock,.va-badges .va-ghit{width:12px;height:12px}
+    .va-badges>small{font-size:12px}
+  }
+}
 /* The same school signs, meters and turn tokens are used at rest and in combat. */
 body[data-veil] #overlay .panel.v-panel{
   --ash:#c8c0b5;--leaf:#f4dfb1;--rim:#c1a06b44;--paper:#f0e9d8;
@@ -37,11 +54,6 @@ body[data-veil] #overlay .panel.v-panel{
     cursor:pointer;list-style:none;
     &:hover{border-color:var(--leaf)!important}
   }
-  .va-glyph{display:inline-block;width:19px;height:19px;vertical-align:middle;flex-shrink:0;pointer-events:none}
-  .va-g0{color:#f09867}.va-g1{color:#f1d391}.va-g2{color:#87c5ee}.va-g3{color:#91d2c2}
-  .va-gheart{color:#ee8a79}.va-glamp,.va-ggold,.va-gweakness{color:#f5cd7c}
-  .va-ghit{color:#ecc888;width:15px;height:15px}
-  .va-gstock{width:14px;height:14px}
   .va-rules summary{position:absolute!important;right:54px;top:10px;z-index:7}
   summary::-webkit-details-marker{display:none}
   .va-rules[open] summary{border-color:var(--leaf)!important}
@@ -111,10 +123,19 @@ body[data-veil] #overlay .panel.v-panel{
   .is-weak .va-piece:not(.is-chosen)>.card{box-shadow:0 0 22px #efb35666;outline:1px solid #c49854;outline-offset:2px}
   .va-check{position:absolute;z-index:4;top:-8px;right:-8px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f4d69e;color:#2e2112;box-shadow:0 2px 10px #0007;pointer-events:none}
   .va-check svg{width:15px;height:15px;stroke-width:2.5}
-  .va-values{display:flex;align-items:center;justify-content:space-evenly;gap:3px;font-size:15px;color:var(--leaf);width:100%;margin-top:5px}
-  .va-values span,.va-values small,.va-values b{display:inline-flex;align-items:center;gap:2px;font-weight:500}
-  .va-values small{font-size:13px;color:var(--ash)}
-  .va-fight .va-values{justify-content:center;gap:9px}
+  .va-bounty{display:inline-flex;justify-self:start;align-items:center;gap:7px;color:var(--leaf);font-size:15px}
+  .va-gspark{filter:drop-shadow(0 0 6px #f4bc42ac)}
+  .va-verse{font:400 clamp(18px,1.9vw,22px)/1.14 Book,Georgia,serif;color:#f4dfbf;width:91%;margin:12px auto;text-wrap:balance}
+  &.v-camp .va-verse{margin:0 auto}
+  .va-sparks{display:grid;justify-items:center;gap:5px;margin-inline:4%;padding:11px 6px;border-block:1px solid var(--rim);background:radial-gradient(ellipse at center,#a2793423,transparent 76%)}
+  .va-sparks>span{display:flex;align-items:center;gap:9px;font:400 29px/1.1 Book,Georgia,serif;color:#ffe0a2}
+  .va-sparks .va-gspark{width:24px;height:24px;color:#ffdc89}
+  .va-sparks>small{font:400 15px/1.3 Root,sans-serif;color:#e4dac9;text-wrap:balance}
+  .va-values{margin-top:5px}
+  .va-fight .va-values{justify-content:center;column-gap:7px}
+  &.va-return{gap:10px;padding-block:26px 18px}
+  &.va-return .va-trophy{width:clamp(72px,14vh,165px)}
+  &.va-return .va-caption-line{font-size:15px}
   .va-grades{margin-top:2px;display:flex;width:100%;justify-content:center;gap:1px}
   .va-grades button{padding:5px 0;flex:1;font-size:14px}
   .va-bottom,.va-row{display:flex;align-items:center;justify-content:center;gap:14px}
@@ -187,12 +208,18 @@ body[data-veil] #overlay .panel.v-panel{
     .va-piece,.va-move{gap:4px}
     .va-check{width:18px;height:18px;top:-7px;right:-6px}
     .va-check svg{width:12px;height:12px}
-    .va-values{font-size:14px}
-    .va-values .va-glyph{width:15px;height:15px}
-    .va-values .va-gstock,.va-values .va-ghit{width:12px;height:12px}
-    .va-values small{font-size:12px}
+    .va-bounty{font-size:13px;gap:5px}
+    .va-sparks{padding-block:8px}
+    .va-sparks>span{font-size:25px}
+    .va-sparks>small{font-size:14px}
+    .va-verse{font-size:18px;margin-block:8px}
+    &.v-camp{gap:10px}
+    &.va-return{padding-top:32px}
+    .va-fight .va-badges{gap:2px}
+    .va-fight .va-badges>small{flex:1 0 100%;justify-content:center}
+    .va-fight .va-badges>span{width:14px}
+    .va-fight .va-badges>b{gap:0}
     .va-fight{--weight:calc((100% - var(--gap)*4 - 6px)/5);--gap:10px;flex:none}
-    .va-fight .va-values{gap:2px}
     .va-fight .va-piece{flex-basis:auto;width:100%}
     .va-fight .va-move{max-width:98px}
     .va-fight .va-check{right:-2px}
@@ -229,6 +256,9 @@ body[data-veil] #overlay .panel.v-panel{
     .va-fight{--weight:calc((100% - var(--gap)*4 - 6px)/5)}
     .va-banner{min-height:0;padding:14px 10px 8px}
     .va-glossary{font-size:14px}
+    .va-verse{font-size:16px;margin-block:6px}
+    .va-bounty{font-size:12px}
+    .va-sparks{padding-block:5px}
     .va-name h3{font-size:23px}
     .va-steps{display:none}
     .va-filters button{font-size:13px;padding:5px}
@@ -241,15 +271,41 @@ body[data-veil] #overlay .panel.v-panel{
     .va-fight{min-height:158px}
   }
 }
-@media(max-height:700px) and (max-width:600px){
- body[data-veil] #overlay .panel.v-panel.va-prepare{
-    --weight:clamp(61px,9.3vh,74px);--gap:12px;
-    &:has(.va-filters){--weight:clamp(76px,23vw,106px)}
-    .va-values{gap:1px}
-    .va-values .va-glyph{width:12px;height:12px}
-    .va-grid{row-gap:9px}
+@media(max-width:600px){
+ body[data-veil] #overlay .panel.v-panel.va-prepare:not(:has(.va-filters)){
+    --weight:clamp(70px,8.5dvh,106px);--gap:12px;
+    .va-grid{row-gap:11px}
+    @media(min-height:821px) and (min-width:341px){
+      .va-grid:has(>.va-piece:nth-child(5)){max-width:calc(var(--weight)*3 + var(--gap)*2 + 5px);margin-inline:auto}
+    }
     .va-values{margin-top:0}
     .va-roster{padding-block:11px}
+    @media(max-height:820px) or (max-width:340px) {
+      --weight:calc((100% - var(--gap)*4 - 6px)/5);--gap:10px;
+      .va-values{column-gap:2px;justify-content:center}
+      .va-values>small{flex:1 0 100%;justify-content:center}
+      .va-values .va-glyph{width:12px;height:12px}
+      .va-check{right:-2px}
+    }
+ }
+}
+@media(max-height:700px) and (max-width:600px){
+ body[data-veil] #overlay .panel.v-panel.v-camp{
+    &.va-return{
+      gap:7px;padding-top:24px;
+      .va-trophy{width:clamp(64px,12dvh,84px)}
+    }
+    .va-memorial{padding-block:18px 14px}
+    .va-memorial h3{margin-block:5px 9px;font-size:26px}
+ }
+ body[data-veil] #overlay .panel.v-panel.va-prize{
+    --weight:clamp(62px,10dvh,72px);--gap:13px;padding-top:33px;gap:7px;
+    .va-grid:has(>.va-piece:nth-child(4):last-child){max-width:calc(var(--weight)*2 + var(--gap) + 2px);margin-inline:auto}
+    .va-grid{row-gap:13px}
+    .va-reclaim{font-size:14px}
+    .va-roster{padding-block:8px}
+ }
+ body[data-veil] #overlay .panel.v-panel.va-prepare{
     .va-deckhead{padding-block:0}
     .va-bottom{gap:6px;padding-block:6px}
  }

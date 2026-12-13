@@ -423,8 +423,16 @@
       2300,
     );
   }
-  function tone(q = 0) {
-    if (sound) window.ArchiveAudio?.play(q, volume);
+  function tone(q = 0, kind = 'pick', id) {
+    if (sound && volume > 0) return window.ArchiveAudio?.play(q, volume, kind, id);
+  }
+  function setEffects(enabled, preview=true) {
+    sound=enabled;
+    if(sound && !volume)volume=.5;
+    if(!sound)window.ArchiveAudio?.stop?.();
+    else if(preview)tone(1);
+    desk?.audioLabel();
+    persist();
   }
   function render() {
     if (veilRules) {
@@ -479,7 +487,7 @@
           model.q[id] = q;
         }
         const n = qty(id, q);
-        return `<div class="stack ${n === 1 ? "last" : n === 2 ? "low" : ""}" style="--stack:${Math.min(10, n)}"><span class="stock-aura" aria-hidden="true"></span>${card(id, q, `data-hand="${id}" data-q="${q}"`)}<span class="quantity" data-digits="${String(n).length}">${n}</span>${!model.awake.has(id) && LabCatalog.elements.includes(id) ? `<button class="moon-awaken" data-awake-open="${id}" data-q="${q}" aria-label="Пробудить ${names[id]}" title="Пробудить карту для Кузни">${ui.icon("moon")}</button>` : ""}<div class="rank-switch" role="group" aria-label="Ранг ${names[id]}">${R.map((r, v) => `<button data-rank="${id}" data-q="${v}" aria-label="${names[id]}, ранг ${r}, ${qty(id, v)} карт" aria-pressed="${v === q}" aria-disabled="${qty(id, v) === 0}" title="${qty(id, v) ? names[id] + " " + r + ": " + qty(id, v) : "Нет карт ранга " + r + ". Повысь карты в окне осмотра."}">${r}</button>`).join("")}</div></div>`;
+        return `<div class="stack ${n === 1 ? "last" : n === 2 ? "low" : ""}" style="--stack:${Math.min(10, n)}"><span class="stock-aura" aria-hidden="true"></span>${card(id, q, `data-hand="${id}" data-q="${q}"`)}<span class="quantity" data-digits="${String(n).length}">${n}</span>${!model.awake.has(id) && (LabCatalog.elements.includes(id)||id==="life") ? `<button class="moon-awaken" data-awake-open="${id}" data-q="${q}" aria-label="Пробудить ${names[id]}" title="Пробудить карту для Кузни">${ui.icon("moon")}</button>` : ""}<div class="rank-switch" role="group" aria-label="Ранг ${names[id]}">${R.map((r, v) => `<button data-rank="${id}" data-q="${v}" aria-label="${names[id]}, ранг ${r}, ${qty(id, v)} карт" aria-pressed="${v === q}" aria-disabled="${qty(id, v) === 0}" title="${qty(id, v) ? names[id] + " " + r + ": " + qty(id, v) : "Нет карт ранга " + r + ". Повысь карты в окне осмотра."}">${r}</button>`).join("")}</div></div>`;
       })
       .join("");
     $("#hand-rail").scrollLeft = scroll;
@@ -703,7 +711,7 @@
     if (tutorialActive() && model.tutorial.step === 2 && id === "earth")
       model.tutorial.step = 3;
     emit("ingredient", { id, q, slot: at });
-    tone(q);
+    tone(q,"pick",id);
     render();
   }
   function put(slot, id, q) {
@@ -729,7 +737,7 @@
     )
       model.tutorial.step = 2;
     emit("ingredient", { id, q, slot, drag: true });
-    tone(q);
+    tone(q,"pick",id);
     render();
   }
   function replaceSource(i, id, q, confirmed = false) {
@@ -776,17 +784,37 @@
     model.replaced = true;
     model.q[id] = q;
     emit("replace", { slot: i, id, q, lost: old.bank });
-    tone(q);
+    tone(q,"pick",id);
     render();
     toast(names[id] + " теперь производит карты");
   }
-  function showAwakening(i, id, q) {
+  function showAwakening(i,id,q){
+    if(desk && !busy && !saveBlocked && qty(id,q)>0)return desk.awaken(i,id,q);
+    if(desk)return;
     const total = model.stock[id].reduce((n, v) => n + v, 0),
       can = total >= 4;
     openPanel(
       "Открыть производство",
       `<div class="action-summary"><div class="action-card">${card(id, q)}</div><div><p>Потратить <b>3 карты</b></p><small>Ещё одна останется в Кузне.</small></div></div><div class="panel-actions"><button class="primary" data-awake="${i}" data-id="${id}" data-q="${q}" ${can ? "" : "disabled"}>Открыть · 3 карты</button><button class="secondary" data-close>Вернуться</button></div>${can ? "" : "<p>Нужно всего 4 карты, включая карту для Кузни.</p>"}`,
     );
+  }
+  function prepareCopies(id,missing){
+    const formula=recipes.find(r=>r.at(-1)===id);
+    if(!formula || !model.seen.has(id))return;
+    const min=E.content.rules[id]?.requires||{},rank=E.content.recipeRanks[id]||0;
+    const choices=formula.slice(0,-1).map(k=>({id:k,q:model.stock[k].findIndex((n,i)=>n&&i>=(min[k]||0))}));
+    if(choices.some(c=>c.q<0))return recipeHint(id);
+    if(!choices.some(c=>c.q>=rank)){
+      const upgrade=choices.find(c=>model.stock[c.id].some((n,i)=>n&&i>=rank));
+      if(!upgrade)return recipeHint(id);
+      upgrade.q=model.stock[upgrade.id].findIndex((n,i)=>n&&i>=rank);
+    }
+    if(!E.quote(model,choices).ok)return recipeHint(id);
+    inputs=choices;
+    batch=Math.max(1,Math.min(missing,maxBatch()));
+    close();
+    render();
+    toast("Проверь ранг и количество перед слиянием");
   }
   function recoverable() {
     return ["fire", "earth", "water", "air"].filter(
@@ -820,7 +848,7 @@
     emit("craft-start", { inputs: used, count, success: !!result.id });
     $(".ritual").classList.add("forging");
     update();
-    tone(result.q);
+    tone(result.q,"pick",result.id);
     setTimeout(() => {
       if (ticket !== generation) return;
       busy = false;
@@ -834,7 +862,7 @@
         model.crafted = true;
         checkLast();
         render();
-        tone(q, "new");
+        tone(q, first?(desk&&model.seen.size===5?"call":"new"):"pick",id);
         emit("craft-end", { id, q, count, first });
         if (first) inspect(id, q, true);
         else toast(names[id] + " " + R[q] + " · +" + count);
@@ -945,7 +973,7 @@
           ${expedition&&discovery&&!model.veil.cleared&&!model.veil.run&&model.seen.size===5?'<button class="primary" data-veil="open">Войти за Завесу</button>':''}<button class="secondary" data-close>${back}</button></div>
       </div></section>`);
     if(expedition && discovery && !model.veil.cleared && !model.veil.run && model.seen.size===5){
-      $(".inspector [data-listen]")?.remove();
+      if(!desk)$(".inspector [data-listen]")?.remove();
       $(".inspector .lore").textContent="Твой оттиск разбудил стража. Сыграй эту карту в бою или сбереги её для другого рецепта. За победу получишь Огонь и Землю для Первого очага.";
     }
     viewer = { id, q, discovery, x: -5, y: -12, tx: -5, ty: -12, point: null };
@@ -1130,7 +1158,7 @@
       unlocked &&
       !model.worldJob &&
       site.cost.every(([id, n]) => qty(id, 0) >= n);
-    if(desk && window.ArchiveWorld)return window.ArchiveWorld({model,E,site,chapter,worldChapter,pagePlaces,places,index,done,unlocked,running,can,qty,card,assets,ui,names,openPanel,worldUpgrade,emit});
+    if(desk && window.ArchiveWorld)return window.ArchiveWorld({model,E,expedition,site,chapter,worldChapter,pagePlaces,places,index,done,unlocked,running,can,qty,card,assets,ui,names,openPanel,worldUpgrade,emit});
     openPanel(
       "Мир из пустоты",
       chapters() +
@@ -1563,7 +1591,7 @@
       dy: pointer.y - r.y,
     };
     emit("drag-start", { id: drag.id, q: drag.q, mode });
-    tone(drag.q);
+    tone(drag.q,"pick",drag.id);
     coach();
   }
   function endDrag(e, cancel = false) {
@@ -2126,9 +2154,7 @@
       return settings();
     }
     if (b.hasAttribute("data-sound")) {
-      sound = !sound;
-      desk?.audioLabel();
-      tone(1);
+      setEffects(!sound);
       return settings();
     }
     if (b.hasAttribute("data-reset") || b.hasAttribute("data-rich")) {
@@ -2183,7 +2209,7 @@
       close();
       return replaceSource(i, id, q, true);
     }
-    if (b.dataset.awake !== undefined) {
+    if (!desk && b.dataset.awake !== undefined) {
       const i = +b.dataset.awake,
         id = b.dataset.id,
         q = +b.dataset.q;
@@ -2204,6 +2230,24 @@
       if (i >= 0) return replaceSource(i, id, q);
       render();
       toast("Карта пробуждена для Кузни");
+      return;
+    }
+    if(b.dataset.awake!==undefined){
+      if(saveBlocked||busy||!b.isConnected)return;
+      const slot=+b.dataset.awake,id=b.dataset.id,q=+b.dataset.q,spark=b.dataset.pay==="spark";
+      const result=E.awakening(model,id,q,slot,spark,true);
+      if(!result.ok){toast(result.reason);return}
+      model.q[id]=q;
+      model.replaced=true;
+      model.collected||=result.collected>0;
+      inputs=inputs.map(c=>c?.id===id&&!qty(id,c.q)?null:c);
+      emit("awake",{id,q,slot,spark});
+      checkLast();
+      close();
+      render();
+      persist();
+      tone(q,'new',id);
+      toast(names[id]+" теперь в Кузне. Производство открыто навсегда.");
       return;
     }
     if (b.dataset.inspectRank !== undefined && viewer) {
@@ -2236,6 +2280,7 @@
       return;
     }
     if (b.hasAttribute("data-listen")) {
+      if(desk && viewer)return desk.listen(b,viewer,()=>setEffects(true,false),tone);
       if (tutorialActive()) model.tutorial.step = 6;
       requestAnimationFrame(coach);
       $(".inspector").classList.add("long-story");
@@ -2265,21 +2310,10 @@
     }
     if (b.dataset.siteStory) return siteStory(b.dataset.siteStory);
     if (b.dataset.worldConfirm) {
-      const site = places.find((p) => p.id === b.dataset.worldConfirm),
-        i = places.indexOf(site);
-      if (
-        !site ||
-        model.worldJob ||
-        model.worldDone.includes(site.id) ||
-        (i > 0 && !model.worldDone.includes(places[i - 1].id)) ||
-        !site.cost.every(([id, n]) => qty(id, 0) >= n)
-      ) {
-        toast("Недостаточно карт для создания");
-        return;
-      }
-      if (!E.startWorld(model, site.id).ok) return;
+      const id = b.dataset.worldConfirm, result = E.startWorld(model, id, b.dataset.sparkCard);
+      if(!result.ok){toast(result.reason);return world()}
       model.trackedWorld = null;
-      emit("world-start", { id: site.id });
+      emit("world-start", { id, spark:b.dataset.sparkCard });
       checkLast();
       render();
       return world();
@@ -2817,6 +2851,9 @@
     }
     if (e.target.hasAttribute("data-volume")) {
       volume = +e.target.value;
+      if(!volume)window.ArchiveAudio?.stop?.();
+      desk?.audioLabel();
+      persist();
     }
   });
   function openVeil(){
@@ -2828,13 +2865,13 @@
   const expedition=veilRules&&veilRules.mount({
     state:()=>model,panel:openPanel,card,close,draw:render,save:persist,tone,inspect,
     reset:()=>{inputs=[null,null];batch=1;},
-    world:()=>{selectedSite="hearth";worldChapter=0;world();}
+    world:()=>{worldChapter=Math.min(2,Math.floor(model.worldDone.length/4));selectedSite=places[model.worldDone.length]?.id||"archive-heart";world()}
   });
   const desk = document.body.dataset.folio ? window.ArchiveDesk({
-    $,card,artMarkup, names, R, E, state:()=>model, read:()=>({inputs,busy,sound}),
+    $,card,artMarkup, names, R, E, expedition, state:()=>model, read:()=>({inputs,busy,saveBlocked,sound:sound&&volume>0}),
     render, close, panel:openPanel, inspect, atlas, world:()=>{worldChapter=Math.min(2,Math.floor(model.worldDone.length/4));selectedSite=places[model.worldDone.length]?.id||"archive-heart";world()},
-    openVeil,replaceSource,recipeHint,persist,updateScroll,
-    sound:()=>{sound=!sound;if(sound)tone(0);persist()},
+    openVeil,replaceSource,recipeHint,persist,updateScroll,showAwakening,prepareCopies,tone,
+    sound:()=>setEffects(!(sound&&volume>0)),
     remove:i=>{inputs[i]=null;batch=1;render()},
     clear:()=>{inputs=inputs.map(()=>null);batch=1;render()},
     flip:()=>{if(viewer)viewer.ty+=180},

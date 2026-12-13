@@ -33,11 +33,11 @@ window.ArchiveDesk=function(api){
   const phases=['Открытие','Кузня','Поход','Школы','Трофей','Ранг','Дела','Финал'];
   const stages=[
     ['Соедини стихии','Нажми на две разные карты. Для первой пробы возьми Огонь и Землю. Нажми «Соединить». Открытие останется в Атласе, а ингредиенты спишутся.'],
-    ['Обеспечь запас','Кузня создаёт копии поставленных карт даже во время боя. Нажми «Забрать» или выбери источник, чтобы сменить его. Для пробуждения стихии нужны четыре копии. Каждый из девяти стражей ускоряет Кузню на 15%.'],
-    ['Переживи встречу','Собери от трёх до пяти разных карт. Выбери одну, посмотри прогноз, затем подтверди ход. Победи стража, пока горит лампа. Сыгранная копия сгорит.'],
-    ['Подбери школу','Пламя наносит сильный удар. Камень блокирует до трёх единиц урона. Влага возвращает два огонька до ответа. Ветер усиливает следующий удар на три. Слабость стража даёт ещё два к урону.'],
-    ['Реши, когда вернуться','Можно забрать добычу сразу. За две победы подряд ты сможешь сделать сыгранную карту багровой. Проиграешь по дороге — добыча исчезнет.'],
-    ['Усиль карту','В Мире создай Первый очаг. В Атласе открой карту и нажми «Повысить карты». Четыре копии I ранга дадут одну II ранга. Поставь стихию II ранга в Кузню и забирай копии того же ранга. Мост и Обсерватория откроют III и IV.'],
+    ['Пусть Кузня делает копии','Для первого запуска нужны 4 одинаковые карты. Три сгорят, четвёртая останется в Кузне и будет давать копии. Сменишь источник — карта вернётся в руку. Чтобы начать, нажми на огонёк на карте.'],
+    ['Переживи встречу','Собери от трёх до пяти разных карт. Выбери одну, посмотри прогноз, затем подтверди ход. Победи стража, пока горит лампа. Сыгранная копия сгорит, кроме багровой на первом ходу.'],
+    ['Читай карту слева направо','Под картой указаны школа, урон и запас. Нажми на значки, чтобы узнать эффект карты. Попадание в слабость стража добавляет 2 урона.'],
+    ['Забрать или рискнуть','За каждого стража получишь искру. Ею можно разжечь Кузню или вдвое сократить расход одного материала в Мире. Две победы за поход дают багровую карту. На первом ходу она наносит ещё 1 урон и не сгорает. Если проиграешь, добыча похода пропадёт.'],
+    ['Усиль карту','В Мире создай Первый очаг. В Атласе открой карту и нажми «Повысить карты». Четыре копии I ранга дадут одну II ранга. В Кузне стихия II ранга даёт копии I и II. Минимум раз за восемь циклов выпадет II. Мост и Обсерватория откроют III и IV.'],
     ['Трать с умом','Открой карту Золото, чтобы брать заказы и продавать излишки в Делах. Сравни награду с ценой карт. Золото понадобится для повышения ранга.'],
     ['Собери Архив','Верни свет в 12 мест, победи 9 стражей и открой все 55 карт. Каждая шкала на столе ведёт к своей цели. Когда все три заполнятся, откроется эпилог.']
   ];
@@ -65,16 +65,18 @@ window.ArchiveDesk=function(api){
     const target=v.run?.phase==='camp'?'Добыча':v.run?'Поход':'Завеса';
     $('#nav-table').innerHTML=icon('veil')+target;
     $('#nav-world').hidden=false;
+    $('#nav-table').title='Сражайся за части имени и искры';
+    $('#nav-world').title='Восстанови дорогу домой и открой ранги';
     $('#nav-atlas').innerHTML=icon('atlas')+'Атлас <small>'+s.seen.size+'</small>';
     $('#journal-open').innerHTML=icon('quill');$('#journal-open').title='Журнал опытов';
     $('#settings-open').innerHTML=icon('tools');
-    $('.brand small').textContent=practice?'Учебная партия':'За Завесой';
-    $('.forge-mark').innerHTML=icon('forge')+'Кузня';
+    $('.brand small').innerHTML=first()?(practice?'Учебная партия':'За Завесой'):btn('story',(practice?'Тренировка · ':'')+'Дорога домой '+icon('next'),'e-story');
+    $('.forge-mark').innerHTML=btn('coach:1',icon('forge')+'Кузня','e-key');
     $('#collect span').textContent='Забрать';
     $('#recipe-tip').innerHTML=icon('help');
     $('#recipe-tip').title='Загадка о рецепте';
-    $('#hand-instruction').textContent='Удерживай карту для осмотра';
-    $('.hand-heading h1').textContent='Твоя рука';
+    $('#hand-instruction').innerHTML=emblem('hit')+' Урон　'+emblem('stock')+' Запас　·　Нажми на значки под картой';
+    $('.hand-heading h1').innerHTML='<button class="e-key" data-desk="coach:3" aria-label="Рука · обозначения карт">Рука '+icon('help')+'</button>';
     if(!practice)audioLabel();
     const catalyst=$('[data-catalyst-help]');
     if(catalyst&&!$('.catalyst-seat.locked'))catalyst.innerHTML=icon('spark')+'Помощник';
@@ -85,11 +87,27 @@ window.ArchiveDesk=function(api){
       n.insertAdjacentHTML('beforeend',btn('forge:'+i,N[src.id]+icon('swap'),'d-change'));
     }
     document.querySelectorAll('.source-vacant:not(.locked)').forEach(n=>n.dataset.desk='forge:'+n.dataset.source);
-    $('.d-smith').innerHTML=guided()&&!s.collected&&!v.cleared?'Забери готовые копии.':v.cleared?btn('coach:1',icon('forge')+' Скорость +'+Math.min(9,v.cleared)*15+'%','d-text'):'Выбери карту для замены.';
+    $('.d-smith').innerHTML=v.cleared?btn('coach:1',icon('forge')+' +'+Math.min(9,v.cleared)*15+'%','d-text')+btn('coach:4',emblem('spark')+' Искры · '+sparks(),'d-text'):
+      btn('coach:1',guided()?'Новый источник · 3 на розжиг + 1 в Кузню':'Как запустить Кузню?','d-text');
     for(const tile of document.querySelectorAll('.hand .stack')){
       const c=tile.querySelector('[data-hand]'),id=c.dataset.hand;
       if(s.stock[id].filter(Boolean).length<2)tile.classList.add('one-tier');
       tile.dataset.id=id;
+      const q=Number(c.dataset.q),n=s.stock[id][q];
+      const count=tile.querySelector('.quantity');
+      if(!first()&&api.expedition?.badges){
+        const hint=api.expedition.desc({id,q})+' В руке '+n+'. Нажми на значки для осмотра.';
+        if(count)count.outerHTML='<button data-desk="glance:'+id+':'+q+'" class="e-peek" aria-label="Свойства · '+N[id]+'. '+hint+'" title="'+hint+'">'+api.expedition.badges({id,q},n)+'</button>';
+        const wake=tile.querySelector('[data-awake-open]');
+        if(wake){
+          const stock=s.stock[id].reduce((a,v)=>a+v,0);
+          wake.innerHTML=icon('forge')+'<span>'+Math.min(stock,4)+'/4</span>';
+          wake.classList.toggle('e-can',stock>=4||sparks()>0);
+          wake.title='Открыть производство · '+stock+' из 4'+(sparks()?' или за искру':'');
+          wake.setAttribute('aria-label','Пробудить '+N[id]+'. '+wake.title);
+        }
+      }
+
       tile.insertAdjacentHTML('beforeend','<span class="d-cardname">'+N[id]+'</span>');
     }
     $('#d-search').hidden=$('#hand-rail').childElementCount<8;
@@ -108,14 +126,14 @@ window.ArchiveDesk=function(api){
       ['atlas','Атлас',found,ordered.length]
     ];
     let title=boss.title,art=boss.image,next='За Завесу',key='veil',tag='Страж '+(boss.index+1)+' из 9';
-    let detail=!v.cleared?'Победи стража, чтобы разжечь очаг.':'Слабость на старте — '+AshVeil.signs[boss.weak[0]]+'.';
+    let detail=!v.cleared?'Верни часть имени и добудь искру.':v.cleared<9?'Следующая часть имени · слабость — '+AshVeil.signs[boss.weak[0]]+'.':'Добудь искры для восстановления Мира.';
     if(run){
       next='Продолжить';tag='Поход';
       if(run.phase==='camp'){title='У костра';detail='Забери добычу или рискни ею.'}
       else if(run.phase==='lost'){title='Лампа погасла';detail='Смени тактику и начни новый поход.'}
       else detail='Бой приостановлен. Твой ход.';
     }else if(complete){
-      tag='Эпилог';title='Пепельный архив';detail='Все страницы на месте.';next='Прочесть финал';key='ending';art='phoenix';
+      tag='Эпилог';title='Ива ждёт';detail='Ты слышишь три удара в переплёт.';next='Прочесть финал';key='ending';art='phoenix';
     }else if(found===4){
       tag='Первый опыт';title='Пробуди Завесу';detail='Соедини две разные стихии.';next='Обучение';key='help';
     }else if((guided()&&v.cleared&&!done&&!s.worldJob)||(v.cleared>=9&&done<steps[1][3])){
@@ -125,7 +143,7 @@ window.ArchiveDesk=function(api){
       tag='Атлас';title='Второй ранг';art='lava';next='Открыть Атлас';key='atlas';
       detail='Повысь ранг карты из четырёх копий.';
     }else if(v.cleared>=9&&found<ordered.length){
-      tag='Атлас';title='Утраченные листы';detail='Открой недостающие карты.';next='Искать в Атласе';key='atlas';art='moon';
+      tag='Атлас';title='Утраченные листы';detail='Собери образы дома, чтобы вывести Иву.';next='Искать в Атласе';key='atlas';art='moon';
     }
     const target=!run&&E.content.world.find(place=>place.id===s.trackedWorld&&!s.worldDone.includes(place.id));
     if(target){
@@ -143,9 +161,10 @@ window.ArchiveDesk=function(api){
   function ending(){
     const s=state();
     if(s.veil.cleared<9||s.worldDone.length<E.content.world.length||s.seen.size<ordered.length)return;
+    api.tone(3,'home','phoenix');
     panel('Последний лист','<div class="d-coda">'+brow('Эпилог')+'<h2>Имя хранителя</h2>'+
-      copy('В девятый раз Завеса дрогнула и расступилась. За ней лежал тот же стол, две пустые оправы и книга. На обложке проступило твоё имя.')+
-      copy('Ты вернул свет во все двенадцать мест. Теперь страницы Архива помнят каждую из твоих находок.')+
+      copy('В обложку стучат трижды. Веди домой. Ты вписываешь девять букв своего имени в последнюю строку, и переплёт поддаётся.')+
+      copy('По мосту идут люди с узлами. Последней выходит Ива и кладёт в твою ладонь глиняную птицу. «Одной не хватало, — говорит она. — Твоей».')+
       '<div>'+icon('veil')+' 9 / 9　'+icon('world')+' 12 / 12　'+icon('atlas')+' 55 / 55</div></div>'+
       copy('Походы продолжаются. Собрано багровых карт — '+s.veil.red.length+' из '+ordered.length+'.')+
       '<div class="panel-actions"><button class="secondary" data-close>К столу</button>'+btn('veil','Новый поход','primary')+'</div>','d-ending');
@@ -166,7 +185,7 @@ window.ArchiveDesk=function(api){
       promoTier=available.includes(backQ)?backQ:available[0]??Math.min(2,backQ);
     }
     const label=preserve?'Ранг повышен. '+N[id]+' '+R[promoTier+1]+' в руке.':
-      E.content.elements.includes(id)?'Поставь новую карту в Кузню, чтобы получать копии её ранга.':'Каждый ранг усиливает удар на 2.';
+      E.content.elements.includes(id)?'В Кузне новая карта даёт копии своего ранга или ниже.':'Каждый ранг усиливает удар на 2.';
     $('.promotion-intro').outerHTML='<div class="p-example"></div>'+copy(label)+
       '<div class="p-switch" data-card="'+id+'">'+[0,1,2].map(n=>btn('upgrade:'+n,R[n]+' → '+R[n+1])).join('')+'</div>';
     if(fromShelf)$('.promotion-panel .panel-actions [data-close]').textContent='В Атлас';
@@ -224,8 +243,8 @@ window.ArchiveDesk=function(api){
     if(first()){
       const x=used[0]?.id,idx=Math.min(2,used.length);
       const note=ready?'Обе стихии выбраны. Нажми «Соединить».':x?x==='fire'?'Теперь добавь Землю, чтобы создать Лаву.':'Попробуй добавить Огонь.':'Выбери Огонь или другую стихию.';
-      const story='Девять стражей отняли твоё имя. Создай карту, чтобы найти первого.';
-      put($('.d-opening'),brow(practice?'Тренировка':'Пролог')+'<h1>Пробуди Завесу</h1>'+copy(story)+'<div class="d-steps">'+[0,1,2].map(n=>'<i class="'+(idx>=n?'lit':'')+'"></i>').join('')+'</div><div class="d-tutor">'+(busy?'Идёт слияние…':note)+'</div>');
+      const story=['Ты — хранитель Архива. После пожара твоя сестра Ива осталась за Завесой.','Твоё имя открывает путь к Иве. Девять стражей разделили его между собой.','В переплёте что-то стучит. Создай карту, и первый страж услышит тебя.'][idx];
+      put($('.d-opening'),brow(practice?'Тренировка':'Пролог')+'<h1>Верни Иву домой</h1>'+copy(story)+'<div class="d-steps">'+[0,1,2].map(n=>'<i class="'+(idx>=n?'lit':'')+'"></i>').join('')+'</div><div class="d-tutor">'+(busy?'Идёт слияние…':note)+'</div>');
       $('#craft').textContent=busy?'Слияние…':ready?'Соединить':idx?'Выбери вторую карту':'Выбери первую карту';
       if(ready&&(!quote.ok||!quote.id))$('#craft').disabled=true;
     }else{
@@ -256,8 +275,14 @@ window.ArchiveDesk=function(api){
 
   function help(){
     const [title,detail]=stages[coach];
+    const helpMarks=coach===3?
+      '<div class="e-legend">'+[['hit','Базовый урон карты. В бою учтены бонусы.'],['stock','Копии этого ранга в руке.'],['lamp','Лампа — твоя жизнь. На нуле поход окончен.'],[0,'Пламя наносит больше урона.'],[1,'Камень блокирует до 3 урона.'],[2,'Влага восстанавливает до 2 делений лампы.'],[3,'Ветер усиливает следующий удар на 3.']].map(([k,t])=>'<span>'+emblem(k)+t+'</span>').join('')+'</div>':
+      coach===1?'<div class="e-legend"><span>'+icon('forge')+' Число под картой показывает, сколько из четырёх копий уже есть.</span><span>'+emblem('spark')+' Одна искра заменит три расходные копии.</span></div>':
+      coach===0||coach===7?btn('story','Зачем идти за Завесу? '+icon('next'),'d-text'):
+      coach===4&&state().veil.cleared>=9?copy('В Атласе можно нанести багровый оттиск на открытую карту за три искры.'):'';
+
     panel('Обучение','<div class="d-tabs">'+phases.map((p,i)=>btn('coach:'+i,p,i===coach?'active':'')).join('')+'</div>'+
-      '<div class="d-lesson">'+brow('Урок '+(coach+1)+' из '+stages.length)+'<h3>'+title+'</h3>'+copy(detail)+'</div>'+
+      '<div class="d-lesson">'+brow('Урок '+(coach+1)+' из '+stages.length)+'<h3>'+title+'</h3>'+copy(detail)+helpMarks+'</div>'+
       '<div class="d-controls">'+btn('tips',guided()?'Убрать подсказки':'Включить подсказки','d-text')+
       (coach<stages.length-1?btn('coach:'+(coach+1),'Дальше '+icon('next'),'primary'):'<button data-close class="primary">Понятно</button>')+'</div>'+
       '<div class="d-replay">'+copy(practice?'Учебная партия идёт отдельно. При выходе ты вернёшься к своему сохранению.':'Пройди слияние и бой без риска для своей коллекции. Учебная партия не сохраняется.')+
@@ -311,7 +336,7 @@ window.ArchiveDesk=function(api){
     page=Math.max(0,Math.min(page,sheets.length-1));
     const set=sheets[page],ids=set?.cards||[],known=ids.filter(id=>s.seen.has(id));
     const hero=ids.includes(highlight)&&s.seen.has(highlight)?highlight:known.at(-1);
-    const description=tab==='red'?'Две победы за поход приносят багровый оттиск. Он усиливает первый удар.':'Выбери карту для осмотра и повышения ранга.';
+    const description=tab==='red'?(s.veil.cleared>=9?'Две победы за поход или 3 искры на открытой карте.':'Две победы за поход. Первым ходом — +1 урон без потери карты.'):'Выбери карту для осмотра и повышения ранга.';
     const sub=hero?E.content.lore[hero]||N[hero]:set?'В каждой рубашке спрятана загадка. Открой её, чтобы найти рецепт.':description;
     const featured=hero?card(hero,s.records[hero]||0,'data-desk="hero:'+hero+'"'):icon('crest');
     const front='<div class="b-page b-left"><div class="b-front">'+featured+'</div><h3>'+(hero?N[hero]:'Пепельный архив')+'</h3><p>'+sub+'</p></div>';
@@ -320,11 +345,11 @@ window.ArchiveDesk=function(api){
     const n=setMode?ids.filter(id=>(s.records[id]??-1)>=grade).length:tab==='red'?s.veil.red.length:s.seen.size;
     const max=setMode?ids.length:ordered.length;
     const reward=setMode?'<div class="b-rewards">'+R.map((r,q)=>'<button data-desk="reward:'+q+'" aria-label="Бонус собрания ранга '+r+'" aria-pressed="'+(q===grade)+'">'+r+(q<=rank?' ✓':'')+'</button>').join('')+'</div><small>'+(rank>=grade?'Получено · ':'За набор · ')+E.bonusText(set,grade)+'</small>':
-      '<small>'+(tab==='red'?description:'Коснись карты для осмотра')+'</small>';
+      '<small>'+(tab==='red'?description:s.veil.cleared>=9&&s.veil.red.length<s.seen.size?'Оттиск на карте · цена 3 искры':'Коснись карты для осмотра')+'</small>';
     const plates=ids.map(id=>{
       if(!s.seen.has(id))return '<div class="b-entry">'+btn('hint:'+id,icon('crest')+'<span>Загадка</span>','b-locked')+'</div>';
       const best=s.records[id]||0;
-      return '<div class="b-entry '+(best<grade&&setMode?'b-faint':'')+'" data-plate="'+id+'">'+card(id,best,'data-desk="look:'+id+'"')+'<span class="b-count">'+s.stock[id].reduce((a,v)=>a+v,0)+'</span></div>';
+      return '<div class="b-entry '+(best<grade&&setMode?'b-faint':'')+'" data-plate="'+id+'">'+card(id,best,'data-desk="look:'+id+'"')+'<span class="b-count" aria-label="Копий всех рангов">'+emblem('stock')+s.stock[id].reduce((a,v)=>a+v,0)+'</span></div>';
     }).join('');
     const empty=query?'Нет совпадений':tab==='red'?'Здесь будут храниться багровые карты':'Открой карту за столом';
     const right='<div class="b-page b-right"><h3>'+(set?.name||'Атлас')+'</h3>'+
@@ -358,18 +383,31 @@ window.ArchiveDesk=function(api){
     const s=state();
     const list=[...new Set([...LabCatalog.elements,'life'])].flatMap(id=>s.stock[id].map((n,q)=>{
       if(!n)return '';
-      return '<div>'+card(id,q,'data-desk="source:'+i+':'+id+':'+q+'"')+'<span>'+N[id]+' '+R[q]+'</span><small>В руке '+n+'</small></div>';
+      return '<div>'+card(id,q,'data-desk="source:'+i+':'+id+':'+q+'"')+'<span>'+N[id]+' '+R[q]+'</span><small>'+(s.awake.has(id)?'В руке '+n:'Розжиг · '+Math.min(4,s.stock[id].reduce((a,v)=>a+v,0))+'/4')+'</small></div>';
     })).join('');
-    panel('Источник Кузни',copy('Кузня копирует карту вместе с её рангом. Прежняя карта вернётся в руку.')+
+    panel('Источник Кузни',copy('Выбери источник. Копии могут быть рангом ниже. Для нового вида нужно 4 карты или 1 карта и искра.')+
       '<div class="d-grid">'+(list||copy('Забери готовые копии, чтобы поставить их в Кузню.'))+'</div>','d-forge');
   }
   function handle(b){
-    if(b.hasAttribute('data-hint-table')||b.dataset.veil)fromShelf=false;
+    if(b.hasAttribute('data-hint-table')||b.dataset.veil||b.dataset.awakeOpen)fromShelf=false;
     const command=b.dataset.desk||(b.id==='nav-atlas'?'atlas':'');
     if(!command)return false;
     if(read().busy||!b.isConnected)return true;
     const [action,a,id,q]=command.split(':');
     switch(action){
+      case 'story':chronicle();break;
+      case 'install':awaken(+a,id,+q);break;
+      case 'repeat':api.prepareCopies(id,+a);break;
+      case 'imprint':{
+        if(!read().saveBlocked&&AshVeil.imprint(state(),a)){
+          api.persist();
+          render();
+          api.inspect(a,+id);
+          api.tone(+id,'new',a);
+        }
+        break;
+      }
+      case 'glance':fromShelf=false;api.inspect(a,+id);break;
       case 'sound':api.sound();audioLabel();break;
       case 'table':api.clear();break;
       case 'skip':state().veil.tips=false;api.persist();render();break;
@@ -410,6 +448,99 @@ window.ArchiveDesk=function(api){
       insert('.v-camp','beforeend','<div class="d-finish">'+copy('Тренировка пройдена. Продолжи здесь, чтобы опробовать ранги, или вернись к своей партии.')+btn('leave','Завершить тренировку','d-text')+'</div>');
     }
   }
+  const makes=id=>E.content.elements.includes(id)||id==='life';
+  const sparks=()=>state().veil.sparks||0;
+  const emblem=k=>api.expedition.icon(k);
+  function awaken(slot,id,q){
+    const s=state(),quote=E.awakening(s,id,q,slot);
+    if(!quote.cost)return;
+    const available=s.stock[id].reduce((n,x)=>n+x,0),ready=quote.missing===0;
+    const spark=E.awakening(s,id,q,slot,true);
+    const spare=Array.from({length:3},(_,i)=>quote.cost[i]===undefined?
+      '<span class="e-absent">'+icon('spark')+'</span>':card(id,quote.cost[i],'disabled')).join('');
+    const button=(how,label,on)=>'<button class="'+(how==='copies'&&ready||how==='spark'&&!ready?'primary':'secondary')+
+      '" data-awake="'+slot+'" data-id="'+id+'" data-q="'+q+'" data-pay="'+how+'" '+(on?'':'disabled')+'>'+label+'</button>';
+    const sources=Array.from({length:Math.min(s.sources.length+1,s.thirdUnlocked?3:2)},(_,i)=>{
+      const source=s.sources[i];
+      return '<button class="secondary" data-desk="install:'+i+':'+id+':'+q+'" aria-pressed="'+(slot===i)+'">'+
+        (source?N[source.id]+' '+R[source.q]:'Свободно')+'</button>';
+    }).join('');
+    fromShelf=false;
+    panel('Кузня · '+N[id],'<p class="e-intent">Создать карту можно сразу. Для автоматических копий нужен источник.</p>'+
+      '<div class="e-cost"><div><div>'+card(id,q,'disabled')+'</div><strong>1 в Кузню</strong></div>'+
+      '<b>+</b><div><div>'+spare+'</div><strong>3 на розжиг</strong></div></div>'+
+      '<div class="e-balance"><span>В руке '+Math.min(available,4)+' из 4</span><span>'+emblem('spark')+' Искры · '+sparks()+'</span></div>'+
+      copy('Вместо трёх карт можно отдать одну искру за победу над стражем. Повторный запуск бесплатный.')+
+      (!ready?btn('repeat:'+quote.missing+':'+id,'Ещё '+quote.missing+' · К рецепту '+icon('next'),'d-text'):'')+
+      (ready||sparks()?'<div class="e-slots"><strong>Куда поставить источник?</strong><div>'+sources+'</div>'+
+        '<small>Заберём готовые карты и вернём прежний источник в руку.</small></div>'+
+        '<div class="panel-actions">'+(ready?button('copies','Потратить 3 карты',quote.ok):'')+
+        (sparks()?button('spark',emblem('spark')+' Потратить искру',spark.ok):'')+'</div>':
+        '<div class="panel-actions"><button class="secondary" data-close>К столу</button>'+btn('veil','В бой за искрой','primary')+'</div>'),'e-awaken');
+  }
+  function chronicle(){
+    const s=state(),v=s.veil,story=window.AshStory;
+    const complete=v.cleared>=9&&s.worldDone.length===12&&s.seen.size===55;
+    const objectives=[
+      ['veil','Завеса','Побеждай стражей, чтобы вернуть своё имя. Забери добычу, иначе при поражении потеряешь искры.',Math.min(v.cleared,9),9],
+      ['world','Мир','Восстанавливай дорогу домой картами. Очаг, мост и обсерватория открывают новые ранги.',s.worldDone.length,12],
+      ['atlas','Атлас','Открой образы сгоревшего дома. В рубашках спрятаны подсказки к рецептам.',s.seen.size,55]
+    ];
+    const trail=objectives.map(([key,title,desc,n,max])=>btn(key,icon(key)+
+      '<span><strong>'+title+'<small>'+n+' / '+max+'</small></strong>'+desc+'</span>'+icon('next'),'e-link')).join('');
+    const records=(title,rows,n,names)=>!n?'':'<details class="e-pages"><summary>'+title+'</summary>'+
+      rows.slice(0,n).map((scene,i)=>'<p><b>'+names[i]+'</b>'+scene.after+'</p>').join('')+'</details>';
+    panel('Дорога домой','<div class="e-letter">'+brow('Из книги хранителя')+
+      '<blockquote>«Слышишь? Два стука — я здесь. Три — веди домой».<br>— Ива</blockquote></div>'+
+      copy('Ты хранил Пепельный архив. В ночь пожара твоя сестра Ива увела людей на страницы книги. Имя хранителя открывает выход, но девять стражей разделили его между собой.')+
+      '<div class="e-journey">'+trail+'</div>'+
+      (complete?btn('ending','Прочесть финал','primary'):'')+
+      (story?records('Память стражей',story.guardians,v.cleared,AshVeil.guardians.map(g=>g[1]))+
+        records('Память мест',story.places,s.worldDone.length,E.content.world.map(p=>p.name)):'')+
+      '<div class="panel-actions"><button class="secondary" data-close>К столу</button>'+btn('help','Как играть','d-text')+'</div>','e-chronicle');
+  }
+  function cardFacts(id,q){
+    const s=state(),a=AshVeil.stats({id,q}),n=s.stock[id][q];
+    const role=[
+      'У Пламени выше базовый урон. Бонус уже учтён.',
+      'Камень поглощает до 3 единиц урона от ответного удара.',
+      'Лампа — твоя жизнь в бою. До ответа стража Влага вернёт до 2 делений.',
+      'Ветер добавляет 3 к урону следующей карты.'
+    ][a.type];
+    const marked=s.veil.red.includes(id);
+    return '<div class="e-icons"><span>'+emblem(a.type)+AshVeil.signs[a.type]+'</span><span>'+emblem('hit')+'Урон '+a.power+'</span><span>'+emblem('stock')+'В руке '+n+'</span></div>'+
+      '<p class="e-role">'+role+'</p>'+
+      (marked?'<p class="e-red">На первом ходу наносит ещё 1 урон и остаётся в запасе.</p>':'');
+  }
+  async function listen(button,viewer,enable,tone){
+    if(!button.isConnected||button.disabled)return;
+    const {id,q}=viewer,quote=window.AshStory?.whispers[id]||E.content.stories[id]||E.content.lore[id];
+    const lore=$('.inspector .lore');
+    // Keep a readable memory even when the device cannot play audio.
+    lore.textContent='Ива\u2002'+quote;
+    lore.classList.add('e-whisper');
+    lore.setAttribute('role','status');
+    if(button.dataset.enable==='1')enable();
+    if(!read().sound){
+      button.dataset.enable='1';
+      button.innerHTML=icon('mute')+' Включить и послушать';
+      button.title='Звук игры выключен';
+      return;
+    }
+    button.removeAttribute('data-enable');
+    button.disabled=true;
+    button.title='Послушать мотив карты';
+    button.innerHTML='<span class="e-notes" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Звучит карта';
+    let started=false;
+    try{started=await tone(q,'listen',id)}catch{}
+    if(!button.isConnected)return;
+    const reset=()=>{
+      button.disabled=false;
+      button.innerHTML=icon('sound')+(started?' Ещё раз':' Звук недоступен · Повторить');
+    };
+    if(started)setTimeout(reset,2500);
+    else reset();
+  }
   function inspected(id,q,discovery){
     const firstFind=discovery&&state().seen.size===5;
     if(discovery){
@@ -422,12 +553,34 @@ window.ArchiveDesk=function(api){
     }
     insert('.inspect-details','afterbegin','<div class="d-inspectTitle">'+brow(discovery?'Новое открытие':state().veil.red.includes(id)?'Багровая карта':'Ранг '+R[q])+'<h2>'+N[id]+'</h2></div>');
     insert('.inspect-visual','beforeend',btn('flip',icon('swap')+'Перевернуть','d-text'));
+    const s=state(),sigil=$('.inspector .v-sigil');
+    if(sigil)sigil.outerHTML='<div class="e-facts">'+cardFacts(id,q)+'</div>';
+    const listenButton=$('.inspector [data-listen]');
+    if(listenButton){
+      listenButton.innerHTML=icon('sound')+' Прислушаться';
+      listenButton.className='d-text e-listen';
+      $('.inspector .lore').after(listenButton);
+    }
+    if(makes(id)&&!s.awake.has(id)&&s.stock[id][q]>0){
+      const n=s.stock[id].reduce((sum,c)=>sum+c,0);
+      listenButton.insertAdjacentHTML('afterend','<button class="e-launch" data-awake-open="'+id+'" data-q="'+q+'">'+
+        icon('forge')+' Кузня · копии '+Math.min(4,n)+' из 4'+(sparks()?' или 1 искра':'')+icon('next')+'</button>');
+    }
+    if(s.veil.cleared>=AshVeil.guardians.length&&!s.veil.red.includes(id)&&s.seen.has(id)){
+      const cost=AshVeil.imprintPrice;
+      const pay=s.veil.run?copy('Сначала заверши поход.'):sparks()<cost?
+        copy('У тебя '+sparks()+' из '+cost+' искр. За каждого побеждённого стража получишь ещё одну.'):
+        btn('imprint:'+id+':'+q,'Нанести оттиск за '+cost+' искры','primary');
+      insert('.inspector .e-facts','beforeend','<details class="e-print"><summary>'+emblem('spark')+
+        ' Багровый оттиск · '+cost+' искры</summary>'+copy('Все копии этой карты навсегда станут багровыми. На первом ходу она получит +1 к урону и останется в руке.')+pay+'</details>');
+    }
     if(firstFind&&guided()){
-      $('.inspector .lore').textContent='Образ останется в Атласе навсегда. '+(id==='lava'?'Потрать Лаву на сильный удар по стражу или вернись к столу и остуди её Водой, чтобы получить Камень.':'Сыграй карту против стража или сбереги копию для нового открытия за столом.');
-
+      $('.inspector .lore').textContent='Два стука. Ива жива! За Завесой победи стража и верни часть имени. В Мире разожги очаг, чтобы открыть ранг II.';
+      const tableButton=$('.inspector .panel-actions [data-close]');
+      tableButton.textContent='К столу';
     }
     if(discovery&&guided()&&id==='gold')$('.inspector .lore').textContent='Открылись Дела. Выполняй заказы или продавай лишние копии. Теперь повышение ранга стоит золота.';
     if(fromShelf){$('.inspector .panel-actions [data-close]').textContent='В Атлас';$('.inspector .close').setAttribute('aria-label','В Атлас')}
   }
-  return {practice,shelf,promotion,layout,update,handle,toggle,help,panelReady,inspected,goBack,beforeCraft,audioLabel};
+  return {practice,shelf,promotion,listen,awaken,layout,update,handle,toggle,help,panelReady,inspected,goBack,beforeCraft,audioLabel};
 };

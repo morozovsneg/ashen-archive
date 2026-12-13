@@ -111,15 +111,21 @@ test("storage quota failure is surfaced, not silently reported as saved", () => 
   assert.throws(() => s.save(E.create()), /quota/);
   assert.equal(s.raw, null);
 });
-test("early stock fills in two hours; finite warehouse and rank cargo survive reload", () => {
+test("sources keep producing beyond old capacity and preserve every copy after a reload", () => {
   const s = E.create();
-  s.sources = [{ id: "fire", q: 0, bank: 0, progress: 0 }];
-  E.tick(s, 7200);
-  assert.equal(s.sources[0].bank, 1440);
-  E.tick(s, 10000);
-  assert.equal(s.sources[0].bank, E.cap(s));
-  const back = S.decode(S.encode(s), Date.now());
-  assert.equal(back.state.sources[0].bank, E.cap(s));
+  s.sources = [{ id: "fire", q: 0, bank: s.capacity, progress: 0 }];
+  const added = E.tick(s, 7200);
+  const expected = s.capacity+added;
+  assert(added > 0);
+  assert.equal(s.sources[0].bank, expected);
+  const back = S.decode(S.encode(s, {}, 1000), 86401000);
+  assert.equal(back.elapsed, 21600);
+  assert.deepEqual(back.state.sources, s.sources);
+  const more = E.tick(back.state, back.elapsed);
+  assert(more > added * 2);
+  assert.equal(E.collect(back.state), expected + more);
+  assert.equal(back.state.stock.fire[0], 4 + expected + more);
+  assert.equal(E.collect(back.state), 0);
 });
 test("imported order IDs cannot inject markup", () => {
   const s = E.create();

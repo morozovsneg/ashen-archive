@@ -1,0 +1,507 @@
+/* Last autumn. Onboarding marks and story panels. */
+
+@keyframes mark-path{
+  0%,100%{outline-color:#deb56a;box-shadow:0 0 0 4px #f4c27429,0 0 14px #f3ac4459}
+  50%{outline-color:#fff2b0;box-shadow:0 0 0 5px #f4c27440,0 0 24px #f3ac44a8}
+}
+body[data-folio] :is(#table,#overlay,.navigation) .a-focus,
+body.apprentice[data-folio] #table #craft:enabled{
+  outline:2px solid #ffdc8d!important;
+  outline-offset:2px;
+  animation:mark-path 2.2s ease-in-out infinite;
+  z-index:6
+}
+body[data-folio] #table .stack .card .va-quantity{
+  background:#16130fed;border-color:#967951;font-size:clamp(12px,13cqw,17px);
+  bottom:2px;right:2px;line-height:1.04;min-width:21px;padding:3px
+}
+body[data-folio] #table .stack .card .va-quantity[data-digits="4"]{font-size:clamp(11px,12cqw,15px)}
+body[data-folio] #table .hand .stack .moon-awaken{width:24px!important;border-radius:4px!important;padding:0}
+body[data-folio] #table .e-peek{gap:6px;min-height:31px}
+body[data-folio] #table .e-peek .va-badges{gap:8px;font-size:15px}
+body[data-folio] #table .e-peek .va-badges .va-glyph{width:16px;height:16px}
+body[data-folio] #table .e-peek .va-badges .va-ghit{width:13px}
+body[data-folio] #table #hand-rail .stack:has(.e-peek){min-height:calc(var(--plate)*1.82 + 38px)!important}
+body[data-folio] #table #hand-rail .stack:not(.one-tier):has(.e-peek){min-height:calc(var(--plate)*1.82 + 74px)!important}
+body[data-folio] #table .stack:has(.e-peek:hover) .va-badges{color:#ffdc91}
+body[data-folio] #overlay{
+  .inspector .face.front .va-quantity{right:4%;bottom:3%;font:600 clamp(16px,2.2vh,28px)/1 Root,sans-serif;min-width:1.72em;padding:.35em}
+  .inspector .e-icons{border-radius:8px;margin:auto;width:fit-content;padding:6px 12px;gap:12px 24px;font-size:17px}
+  .inspector .lore,.inspector .a-voice{color:#ecd9b5;font:normal clamp(20px,2.6vh,28px)/1.16 var(--book);text-wrap:balance;max-width:38ch;margin:.4em auto}
+  .inspector .a-voice{color:#f2ada0}
+  .inspector .a-signs{display:inline-flex;align-items:center;gap:6px;margin:auto;font-size:14px;min-height:36px}
+  .inspector .a-signs svg{width:16px;height:16px}
+  .inspector .a-why{max-width:39ch;color:#ffe8b1;margin:8px auto;font:15px/1.35 Root,sans-serif;text-wrap:pretty}
+  .inspector .e-role{font-size:16px;line-height:1.38}
+  .inspector.a-reading .inspect-details>:not(.d-inspectTitle,.e-facts,.a-teach),
+  .inspector.a-reading .inspect-visual [data-desk=flip],.a-reading .e-print{display:none!important}
+  .a-reading .inspect-stage{pointer-events:none}
+  .a-reading .card .rank-mark.a-focus{outline-offset:-1px!important}
+  .a-teach{max-width:27em;margin:12px auto 0;padding-top:22px;border-top:1px solid var(--line)}
+  .a-teach h3{margin:14px auto 6px;font:normal 32px/1.04 var(--book);color:var(--pearl)}
+  .a-teach .d-copy{font-size:16px;line-height:1.4;margin:0 auto 18px;max-width:36ch;min-height:4.2em;text-wrap:pretty}
+  .a-teach>div:last-child{display:flex;align-items:center;justify-content:center;gap:24px}
+  .a-teach .primary{padding:10px 24px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .a-teach .primary svg{height:16px;width:16px}
+}
+@media (max-width:760px){
+  body[data-folio] #overlay .inspector.a-reading .e-role, body[data-folio] #overlay .a-teach .d-copy{font-size:14px}
+  body[data-folio] #overlay .inspector .e-icons{font-size:15px}
+  body[data-folio] #overlay .a-teach{padding-top:12px;margin:6px auto}
+  body[data-folio] #overlay .a-teach h3{font-size:26px;margin:7px auto}
+  body[data-folio] #overlay .a-teach .primary{font-size:15px;padding:7px 12px}
+  body[data-folio] #overlay .a-teach>div:last-child{gap:10px}
+  body[data-folio] #overlay .inspector .lore{font-size:20px}
+}
+@media (max-height:700px) and (max-width:760px){
+  body[data-folio] #overlay .inspector.a-reading .d-inspectTitle .d-brow{display:none}
+}
+@media (prefers-reduced-motion:reduce){body[data-folio] :is(#table,#overlay,.navigation) .a-focus,body.apprentice[data-folio] #table #craft:enabled{animation:none!important}}
+body.still-table[data-folio] .a-focus{animation:none!important}
+/* The last leaf stays outside the recipe catalogue. */
+@keyframes autumn-read{from{opacity:0;transform:translateY(7px)}}
+body[data-folio] #overlay .panel.d-ending{
+  width:min(940px,96vw);max-height:95dvh;padding:clamp(16px,2.4vw,36px);
+  display:block;overflow:auto;text-align:center;
+  background:radial-gradient(ellipse at 32% 42%,#46351f80,transparent 58%),linear-gradient(115deg,#16120ff2,#100e0bf7),url(cloister.webp) 75% center/cover
+}
+.a-coda{
+  display:grid;grid-template-columns:42% 1fr;gap:4%;justify-items:center;align-items:center;
+  padding:clamp(20px,4vw,48px) 2%;perspective:1300px
+}
+body[data-folio] #overlay button.a-leaf{
+  width:min(99%,38dvh);aspect-ratio:2/3;padding:0;display:block;position:relative;
+  border:0;background:transparent;overflow:visible;opacity:1;filter:none;border-radius:4%;
+  transform:rotateY(-7deg) rotateZ(-2deg);transform-style:preserve-3d;
+  transition:transform 1.15s cubic-bezier(.3,0,.2,1);box-shadow:0 12px 52px #0504039c
+}
+body[data-folio] #overlay button.a-leaf.turned{transform:rotateY(180deg);cursor:default}
+.a-leaf span{
+  position:absolute;inset:0;display:grid;place-items:center;
+  border:1px solid #d5ab66;border-radius:inherit;color:#ffe9bb;backface-visibility:hidden;
+  box-shadow:inset 0 0 0 5px #1f191195,inset 0 0 0 6px #dbae6d92,inset 0 0 22px #090706
+}
+.a-leaf span:before,.a-leaf span:after{
+  content:'';position:absolute;inset:3.8% 5.4%;border:1px solid #cca268ae;border-radius:25% 4%
+}
+.a-leaf span:after{border-radius:4% 25%}
+.a-leaf-back{background:radial-gradient(ellipse,#9a6d3488,#241b14e8 72%),url(vellum.webp) 30% center/cover}
+.a-leaf-back svg.d-icon{width:44%;height:auto;opacity:.92}
+.a-leaf .a-leaf-front{
+  transform:rotateY(180deg);background:#292217 url(spring.webp) center/cover;
+  align-items:end;padding-bottom:13%;font:600 clamp(28px,4vw,54px)/1 var(--book);
+  text-shadow:0 2px 6px #000;letter-spacing:.05em
+}
+.a-finale section{animation:autumn-read .48s both}
+.d-ending[data-passage="1"] .a-finale section{animation-delay:.45s}
+.a-finale h3{margin:12px auto;font:500 clamp(31px,4vw,56px)/1.08 var(--book);color:var(--pearl)}
+.a-finale p{max-width:29ch;color:#e3d4bb;margin:20px auto 28px;font:normal clamp(22px,2vw,29px)/1.28 var(--book);text-wrap:pretty}
+.a-finale em{display:block;color:#ffdf9a;margin:15px auto 0;font:500 1.4em var(--book)}
+.a-finale button,.a-promoted button{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:44px}
+.a-finale button svg,.a-promoted svg{width:18px}
+.a-promoted{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px auto}
+body[data-folio] .d-forge .d-grid [data-wanted]{outline:2px solid #f4d28d;outline-offset:3px}
+body[data-folio] #overlay .d-forge .d-grid .card:disabled{opacity:.55}
+.a-tip{border-top:1px solid var(--line);margin:14px auto 0;padding-top:10px}
+.a-tip summary{color:var(--gold);cursor:pointer;padding:8px 0}
+body[data-folio] #table .source .source-quantity:is([data-digits="4"],[data-digits="5"],[data-digits="6"]){
+  right:1px!important;bottom:1px!important;left:auto!important;transform:none!important;padding:3px!important;
+  font-size:clamp(10px,1vw,13px)!important;width:auto!important;min-width:0!important;line-height:1!important;letter-spacing:-.03em
+}
+@media (max-width:650px) and (orientation:portrait){
+  .a-coda{grid-template-columns:100%;padding:10px 0;gap:18px}
+  body[data-folio] #overlay button.a-leaf{width:min(42vw,26dvh)}
+  .a-finale p{font-size:21px;margin:10px auto 16px}
+  .a-finale h3{margin:8px auto}
+  .a-leaf .a-leaf-front{font-size:26px}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .a-coda{padding:10px 0;grid-template-columns:29% 1fr}
+  .a-finale h3{margin:0 auto;font-size:26px}
+  .a-finale p{max-width:42ch;font-size:18px;margin:7px auto 10px}
+  .a-finale .d-brow{display:none}
+  .a-leaf .a-leaf-front{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-folio] #overlay button.a-leaf{transition:none!important}
+  .a-finale section{animation:none}
+}
+body.still-table .a-finale section{animation:none}
+body.still-table[data-folio] #overlay .a-leaf{transition:none!important}
+body[data-folio] #table #recipe-hint.a-warn{color:#ffd69e}
+body[data-folio] #table .source.a-cold .source-progress i{background:#9ac8de!important}
+body[data-folio] #table .source.a-cold small{color:#a7d2e8}
+body[data-folio] #table #collect.a-cool{background:linear-gradient(95deg,#bac9c9,#f4dea8 68%,#d1ae6d);font-size:clamp(12px,1vw,15px)}
+body[data-folio] #toast{bottom:auto;top:calc(env(safe-area-inset-top) + 10px);pointer-events:none;max-width:min(95vw,620px);text-wrap:balance;text-align:center;width:max-content}
+body[data-folio] #overlay .panel.a-mix{width:min(94vw,540px);text-align:center;display:block}
+.a-mix .a-cost{display:flex;justify-content:center;align-items:center;margin:15px auto;gap:14px}
+.a-mix .a-cost div{display:grid;justify-items:center;gap:5px;color:var(--gold)}
+body[data-folio] #overlay .a-mix .card{width:min(19vw,12dvh);opacity:1}
+.a-mix h3{margin:0 auto 15px;font:500 30px/1.1 var(--book)}
+body[data-folio] #overlay .a-mix p{margin:0 auto 12px;color:#ddd2c1;font-size:16px;line-height:1.4;max-width:41ch;text-wrap:pretty}
+.a-mix b{color:var(--gold)}
+@media(max-width:620px){
+  body[data-folio] #table #collect.a-cool{font-size:11px!important;display:flex;flex-direction:column;line-height:1.05;gap:1px;max-width:88px!important}
+  body[data-folio] #toast{font-size:13px;border-radius:4px;padding:7px 10px}
+}
+body[data-folio] #overlay .a-topics>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px auto}
+body[data-folio] #overlay .a-topics button{min-height:39px;padding:4px;border:1px solid var(--line);font-size:14px;background:#1a16107d;color:#e5d7bf;border-radius:4px}
+body[data-folio] #overlay .a-topics button:is(:hover,.active,:focus-visible){color:#ffe2a2;background:#dfb66319;border-color:#e2bf7b93}
+body[data-folio] #overlay .d-lesson{min-height:0}
+body[data-folio] #overlay .d-guide .d-controls .primary{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px}
+body[data-folio] #overlay .d-guide .d-controls .primary svg{height:17px}
+body[data-folio] #overlay .a-teach{padding-bottom:8px}
+body[data-folio] #overlay .inspect-details button.a-focus{outline-offset:-3px!important;outline-color:#fff1b7!important}
+body[data-folio] #overlay .inspect-details .e-icons.a-focus{outline-offset:0!important}
+@media(max-width:450px){
+  body[data-folio] #overlay .a-topics>div{grid-template-columns:repeat(2,1fr)}
+  body[data-folio] #overlay .d-guide .d-controls .primary{font-size:14px}
+}
+/* The teaching panel and the post-discovery panel share the same visual track.
+   A size-contained element with auto height collapses on narrow screens. */
+body[data-folio] #overlay .card-inspector .inspect-details{
+  min-height:0;max-height:100%;overflow:auto;align-self:stretch;
+  justify-content:safe center;padding-block:12px;scroll-padding:8px;overscroll-behavior:contain
+}
+body[data-folio] #overlay .card-inspector .inspect-details>*{flex:none}
+body[data-folio] #overlay .card-inspector .inspect-details .lore{
+  overflow:visible;max-height:none;min-height:auto;flex:none
+}
+body[data-folio] #overlay .card-inspector .inspect-visual{
+  width:100%;height:100%!important;min-height:0;justify-content:center;align-items:center
+}
+body[data-folio] #overlay .card-inspector .inspect-stage{
+  width:min(calc(100cqw - 26px),calc((100cqh - 52px)*.5496),430px)!important;
+  max-height:100%;height:auto!important;flex:none!important;aspect-ratio:930/1692
+}
+body[data-folio] #overlay .card-inspector.a-reading .inspect-stage{
+  width:min(calc(100cqw - 32px),calc((100cqh - 16px)*.5496),430px)!important
+}
+body[data-folio] #overlay .card-inspector .a-why{text-wrap:pretty;margin:4px auto;line-height:1.32}
+@media (max-width:800px) and (min-height:481px){
+  body[data-folio] #overlay .card-inspector.inspector{
+    height:min(96dvh,920px);grid-template-rows:minmax(0,1fr) minmax(0,min(420px,57dvh));
+    padding:13px;gap:6px;max-height:96dvh
+  }
+  body[data-folio] #overlay .card-inspector.inspector.a-reading{grid-template-rows:minmax(0,1fr) minmax(0,min(354px,54dvh))}
+  body[data-folio] #overlay .card-inspector .inspect-details{
+    gap:4px;padding-block:4px;max-height:100%;overflow-y:auto!important;justify-content:safe center
+  }
+  body[data-folio] #overlay .card-inspector .d-inspectTitle{margin:0 auto}
+  body[data-folio] #overlay .card-inspector .d-inspectTitle h2{margin:1px auto;font-size:30px}
+  body[data-folio] #overlay .card-inspector .d-inspectTitle .d-brow{font-size:11px}
+  body[data-folio] #overlay .card-inspector .inspect-stage{margin:auto}
+  body[data-folio] #overlay .card-inspector .e-icons{font-size:15px;padding:3px 7px;gap:8px}
+  body[data-folio] #overlay .card-inspector .e-role{margin:5px auto 0}
+  body[data-folio] #overlay .card-inspector .a-teach{margin:5px auto 0;padding-top:8px;padding-bottom:4px}
+  body[data-folio] #overlay .card-inspector .a-teach .d-copy{margin-bottom:10px;min-height:3em}
+  body[data-folio] #overlay .card-inspector .inspect-details .panel-actions{margin-top:5px;flex-wrap:nowrap}
+  body[data-folio] #overlay .card-inspector .panel-actions button{padding:5px 8px;min-height:43px;line-height:1.18;font-size:14px}
+}
+@media(max-height:700px) and (max-width:800px) and (min-height:481px){
+  body[data-folio] #overlay .card-inspector .d-inspectTitle .d-brow{display:none}
+  body[data-folio] #overlay .card-inspector .inspect-details .lore{font-size:18px;margin:6px auto}
+  body[data-folio] #overlay .card-inspector .d-inspectTitle h2{font-size:26px}
+  body[data-folio] #overlay .card-inspector :is(.a-signs,.e-launch){min-height:32px;margin:1px auto}
+  body[data-folio] #overlay .card-inspector .a-why{font-size:13px;margin:2px auto}
+}
+@media(max-height:480px){
+  body[data-folio] #overlay .card-inspector.inspector{max-height:95dvh;padding:10px;gap:11px;grid-template-columns:37% minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  body[data-folio] #overlay .card-inspector .inspect-details{
+    align-self:stretch;padding:7px 3px;max-height:100%;gap:3px;overflow-y:auto!important;justify-content:safe center
+  }
+  body[data-folio] #overlay .card-inspector .inspect-details .d-inspectTitle{margin:0 auto}
+  body[data-folio] #overlay .card-inspector .inspect-details .d-inspectTitle h2{font-size:25px;margin:1px auto}
+  body[data-folio] #overlay .card-inspector .inspect-details .d-inspectTitle .d-brow{display:none}
+  body[data-folio] #overlay .card-inspector .inspect-details .lore{font-size:18px;margin:3px auto}
+  body[data-folio] #overlay .card-inspector .inspect-details .e-icons{font-size:14px;padding:1px 5px}
+  body[data-folio] #overlay .card-inspector .inspect-details .e-role{font-size:13px;margin:3px auto}
+  body[data-folio] #overlay .card-inspector .a-teach{padding:7px 0;margin:3px auto}
+  body[data-folio] #overlay .card-inspector .a-teach h3{margin:3px auto 5px;font-size:23px}
+  body[data-folio] #overlay .card-inspector .a-teach .d-copy{font-size:14px;margin:0 auto 6px;max-width:46ch;min-height:2em}
+  body[data-folio] #overlay .card-inspector .a-teach .primary{padding:5px 9px;min-height:39px;font-size:14px}
+  body[data-folio] #overlay .card-inspector .a-why{margin:2px auto;font-size:13px}
+  body[data-folio] #overlay .card-inspector :is(.a-signs,.e-launch){min-height:32px;margin:1px auto}
+  body[data-folio] #overlay .card-inspector .panel-actions button{font-size:14px;padding:4px}
+}
+body[data-folio] #overlay .inspector .lore .a-voice{display:block;font:inherit;margin:7px auto 0}
+.e-pages p>i{display:block;color:#cead77;margin-block:7px;line-height:1.4;font-style:normal}
+@media (max-width:355px) and (max-height:605px) and (min-height:481px){
+  body[data-folio] #overlay .card-inspector .inspect-details{gap:2px}
+  body[data-folio] #overlay .card-inspector .inspect-details .lore{margin-block:2px}
+  body[data-folio] #overlay .card-inspector .inspect-details .d-inspectTitle h2{font-size:23px}
+  body[data-folio] #overlay .card-inspector .inspect-details .a-why{font-size:13px}
+}
+body[data-folio] #table .stepper #batch{min-width:0;width:100%;padding-inline:0;color:var(--pearl);font:500 16px Root,sans-serif}
+body[data-folio] #table .stepper #batch:enabled{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c49f66b0}
+body[data-folio] #overlay .panel.a-batch{max-width:min(440px,96vw);text-align:center;display:block}
+.a-quantity label{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;padding:12px 0;color:var(--gold);font:500 24px/1.1 var(--book)}
+.a-quantity input{max-width:112px;padding:8px 10px;background:#0b0a09;border:1px solid #ba9962;border-radius:4px;color:#ffe5b6;font:18px Root,sans-serif;text-align:center}
+.a-quantity input[aria-invalid=true]{border-color:#e48c74}
+.a-quantity>div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-block:8px}
+.a-quantity button[data-amount]{min-height:40px;padding:7px 12px}
+#overlay .a-quantity p{margin:12px auto;font-size:15px;line-height:1.55;color:#e3d5bc}
+.a-quantity .primary{width:100%}
+body[data-folio] #overlay .w-reward .a-helper{display:inline-flex!important;min-height:32px;width:32px;border-radius:50%;border:1px solid var(--w-line);margin-left:0;justify-content:center;align-items:center}
+
+/* Keep the forge compact when a companion joins. */
+body[data-folio] #table .a-familiar{display:none}
+@media(min-width:751px){
+ body[data-folio]:not(.apprentice) #table{
+    gap:clamp(7px,1.4dvh,19px) 2vw!important;
+    padding-block:clamp(6px,1.25dvh,20px)!important;
+    grid-template-rows:minmax(min-content,1fr) auto!important;
+ }
+ body[data-folio]:not(.apprentice) #table .production{
+    display:grid!important;
+    grid-template-columns:1fr;
+    align-content:center;justify-items:center;
+    padding:clamp(8px,1.25vh,16px)!important;
+    gap:clamp(5px,.85vh,12px)!important
+ }
+ body[data-folio]:not(.apprentice) #table .production:has(.catalyst-seat:not(.locked)){
+    grid-template-columns:1fr minmax(0,1.1fr);
+ }
+ body[data-folio] #table .production :is(.production-plinth,#collect){grid-column:1/-1}
+ body[data-folio] #table .production .production-plinth{gap:clamp(5px,.8vh,10px)!important}
+ body[data-folio] #table .production #catalyst-mount:has(.occupied){width:100%;height:44px!important;max-width:170px!important;aspect-ratio:auto!important}
+ body[data-folio] #table .production #catalyst-mount .catalyst-seat.occupied{
+    width:100%!important;height:44px!important;min-height:0!important;
+    display:flex!important;align-items:center;justify-content:center;gap:4px;aspect-ratio:auto;
+ }
+ body[data-folio] #table .production #catalyst-mount .occupied .card{
+    position:relative!important;inset:auto!important;margin:0!important;transform:none!important;
+    width:23px!important;min-width:23px!important;max-width:23px!important;height:42px!important;min-height:0!important
+ }
+ body[data-folio] #table .production .occupied .remove{
+    position:static!important;flex-shrink:0;transform:none!important;margin:0;
+    height:29px;width:28px;display:grid;place-items:center
+ }
+ body[data-folio] #table .a-familiar{display:block;color:#ecd3a0;text-align:center;padding:0;line-height:1.2;font-size:13px;overflow-wrap:anywhere}
+ body[data-folio] #table .production:has(.catalyst-seat:not(.locked)) .d-smith{display:grid;gap:0;justify-items:start}
+ body[data-folio] #table .production:has(.catalyst-seat:not(.locked)) .d-smith button{min-height:22px}
+ body[data-folio]:not(.apprentice) #table .hand{--plate:clamp(72px,11.65vh,150px)}
+ body[data-folio]:not(.apprentice) #table .hand-heading{padding:5px 0}
+}
+@media(min-width:751px) and (max-width:1040px){
+ body[data-folio] #table .occupied .card{visibility:hidden}
+ body[data-folio] #table .production #catalyst-mount .occupied .card{display:none!important}
+}
+@media(min-width:751px) and (max-height:740px){
+ body[data-folio]:not(.apprentice) #table .production .source{max-width:7.45vh!important;gap:4px}
+ body[data-folio]:not(.apprentice) #table .production #collect{height:36px!important}
+ body[data-folio]:not(.apprentice) #table .ritual{gap:7px!important}
+ body[data-folio]:not(.apprentice) #table .hand{--plate:clamp(66px,11.2vh,82px)}
+}
+@media(max-width:750px) and (min-height:740px){
+ body[data-folio] #overlay .card-inspector.inspector:has(.a-voice):not(.a-reading){grid-template-rows:minmax(0,1fr) minmax(0,min(480px,60dvh))}
+}
+
+
+body[data-folio] #overlay .inspector .face.back{
+  background:repeating-linear-gradient(45deg,#39352b 0 1px,#191711 1px 7px);
+  overflow:hidden
+}
+body[data-folio] #overlay .inspector .face.back>img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none
+}
+body[data-folio] #overlay .inspector .face.back:after{
+  mix-blend-mode:normal;background:radial-gradient(ellipse at 28% 10%,#f8dca525,transparent 55%),linear-gradient(125deg,#b3a47214,#0f101144)
+}
+body[data-folio] #table .production .occupied .remove{order:3}
+@media(min-width:751px) and (max-height:675px){
+ body[data-folio]:not(.apprentice) #table .hand{--plate:clamp(61px,10.4vh,70px)}
+ body[data-folio]:not(.apprentice) #table .hand-heading{padding:1px 0}
+ body[data-folio]:not(.apprentice) #table .production .source{max-width:7vh!important}
+ body[data-folio]:not(.apprentice) #table .d-mission{gap:4px!important;padding:8px!important}
+}
+@media(min-width:751px) and (max-width:800px) and (min-height:880px){
+ body[data-folio] #overlay .card-inspector.inspector:has(.a-voice):not(.a-reading){grid-template-rows:minmax(0,1fr) minmax(0,min(540px,53dvh))}
+}
+@media(max-width:750px) and (max-height:760px) and (min-height:481px){
+ body[data-folio] #overlay .card-inspector .inspect-details .lore{font-size:17px;line-height:1.16}
+ body[data-folio] #overlay .card-inspector .inspect-details .e-role{font-size:13px;margin:3px}
+ body[data-folio] #overlay .card-inspector .inspect-details .panel-actions{padding:3px 0}
+}
+
+
+body[data-folio] #overlay .inspector .a-manual{display:flex;align-items:center;justify-content:center;gap:12px;margin:auto;flex-wrap:wrap}
+body[data-folio] #overlay .inspector .a-manual .a-signs{margin:0;padding:2px;white-space:nowrap;line-height:1.15}
+body[data-folio] #overlay .inspector .a-recall{color:#eed7a6}
+body[data-folio] #overlay .h-formula .a-have{font-size:13px;color:#c5c6ad}
+body[data-folio] #overlay .h-formula .a-short{color:#efb993}
+body[data-folio] #overlay .h-formula [data-raise]{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:3px 0}
+body[data-folio] #overlay .h-formula>p{font-size:15px;margin:12px auto}
+body[data-folio] #overlay .h-formula [data-nested-hint]:is(:focus-visible,:hover){outline:1px solid #fff3ad;outline-offset:3px}
+body[data-folio] #overlay .h-formula small{overflow-wrap:anywhere;line-height:1.2}
+
+
+body[data-folio] #overlay .panel .a-coins{display:inline-block;margin-left:4px;padding:3px 6px;text-decoration:underline;text-underline-offset:3px;font-size:14px;color:#edce8f}
+body[data-folio] #overlay .tr-heading b.gold{flex:none}
+@media(max-width:450px){
+ body[data-folio] #overlay .tr-heading{gap:7px;flex-wrap:wrap}
+ body[data-folio] #overlay .tr-heading b.gold{font-size:15px}
+ body[data-folio] #overlay .tr-heading .tr-search{max-width:100%}
+}
+
+
+body[data-folio] #overlay .va-rules .va-resume{width:100%;margin-top:12px;min-height:44px}
+body[data-folio] #overlay .va-rules[open] summary{color:#181411!important;background:#f2d89e!important}
+
+
+body[data-folio] #overlay .inspector .a-seal{width:min(100%,42ch);margin:7px auto;color:#e8c996}
+body[data-folio] #overlay .inspector .a-seal summary{color:#e8c996;cursor:pointer;line-height:1.35;padding:5px}
+body[data-folio] #overlay .inspector .a-seal .d-copy{font:italic 20px/1.26 var(--book);color:#e8d4af;margin:6px auto}
+@media(max-height:790px),(max-width:760px){body[data-folio] #overlay .inspector .a-seal .d-copy{font-size:17px}}
+
+
+/* Let the hand and the forge share a portrait viewport with the fixed nav. */
+@media(max-width:750px) and (max-height:900px) and (min-height:481px) {
+  body[data-folio]:not(.apprentice){
+    #table{gap:4px!important;padding-top:5px!important}
+    #table .d-mission{padding:6px 9px!important;gap:4px!important}
+    #table .d-brief h2{font-size:clamp(19px,2.7dvh,23px);line-height:1.04}
+    #table .d-brief .d-brow{font-size:10px;line-height:1.14;letter-spacing:.08em}
+    #table .d-brief .d-forward{min-height:34px}
+    #table .d-brief .d-copy{font-size:13px;line-height:1.22}
+    #table .d-road{gap:4px}
+    #table .ritual{padding:0!important;gap:4px!important}
+    #table #ingredients .ingredient{width:clamp(39px,6.45dvh,57px)!important}
+    #table .hand-heading{padding:1px 0}
+    #table .hand:has(.stack:not(.one-tier)) .stack{--plate:clamp(72px,min(22vw,9.95dvh),91px)}
+    #table .hand #hand-rail{padding-block:5px!important;gap:10px!important}
+    #table .production{padding:5px 8px!important;gap:5px!important}
+    #table #sources .source{max-width:clamp(25px,3.8dvh,35px)!important;gap:3px}
+    #table .production #collect{min-height:44px!important;height:auto!important;gap:2px!important;flex-direction:column;line-height:1.1;max-width:90px;padding:4px 9px!important;white-space:normal!important}
+    #table .production #collect span{white-space:normal!important}
+    #table .production #catalyst-mount{max-width:84px}
+    #table .production .catalyst-seat.occupied .card{max-height:56px!important;width:31px!important}
+  }
+}
+@media(max-width:750px) and (max-height:780px) and (min-height:481px){
+  body[data-folio]:not(.apprentice) #table .production .d-smith{display:none!important}
+  body[data-folio]:not(.apprentice) #table .hand #hand-rail .stack{gap:2px!important}
+  body[data-folio]:not(.apprentice) #table .hand #hand-rail .stack .e-peek{height:28px!important;min-height:28px!important}
+  body[data-folio]:not(.apprentice) #table #hand-rail .stack:not(.one-tier):has(.e-peek){min-height:calc(var(--plate)*1.82 + 65px)!important}
+}
+
+
+body[data-folio] .navigation .a-forge-link,body[data-folio] #table .stack .a-rank-pick{display:none!important}
+body[data-folio] #overlay .a-quantity .d-text[data-amount]{text-decoration:underline;text-underline-offset:4px;color:#edce8f}
+@media(max-width:750px){
+ body[data-folio] #table .stack:has(.a-rank-pick) .rank-switch{display:none!important}
+ body[data-folio] #table .stack .a-rank-pick{
+   color:#f5dcad;display:block!important;background:#58412994;width:100%;height:32px;margin:0;
+   padding:0;border:1px solid #bd975673;border-radius:4px;line-height:1;font-size:12px
+ }
+}
+body[data-folio] #overlay .panel.a-ranks{max-width:min(95vw,415px)}
+.a-options{display:grid;gap:7px}
+.a-options button.secondary{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:51px}
+.a-options button[aria-pressed=true]{border-color:#f5dcad;color:#f5dcad;background:#5e462c}
+.a-options button>b{font:22px var(--book);min-width:28px}
+.a-options .va-badges{display:inline-flex;gap:3px;align-items:center}
+.a-options .va-glyph{width:17px;height:17px}
+@media(max-width:750px) and (max-height:779px){
+ body[data-folio]:not(.apprentice) .navigation .a-forge-link{display:flex!important}
+ body[data-folio] .navigation:has(.a-forge-link) button{padding-inline:1px!important;flex:1;min-width:0!important;font-size:clamp(10px,2.9vw,13px)!important}
+ body[data-folio] #table .d-mission .d-road .d-meter{min-height:24px}
+ body[data-folio] #table .d-mission .d-brief .d-copy{font-size:12px}
+ body[data-folio] #table .d-mission .d-brief .d-forward{min-height:32px;padding:3px 6px}
+ body[data-folio]:not(.apprentice) #table .production{padding-block:3px!important}
+ body[data-folio]:not(.apprentice) #table #ingredients .ingredient{width:clamp(38px,5.75dvh,46px)!important}
+}
+
+
+body[data-folio] #overlay .a-options button.secondary{
+  display:grid;grid-template-columns:30px minmax(0,1fr) max-content;gap:6px;min-height:54px;
+  padding:10px;font-size:14px;white-space:nowrap;line-height:1.15
+}
+body[data-folio] #overlay .a-options .va-badges{max-width:100%;width:auto;justify-self:center;gap:4px}
+body[data-folio] #overlay .a-options button.secondary>span:last-child{min-width:92px;text-align:right}
+
+
+body[data-folio] #overlay .inspector .panel-actions.a-placement{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:stretch
+}
+body[data-folio] #overlay .inspector.a-reading .panel-actions.a-placement{display:none!important}
+body[data-folio] #overlay .inspector .a-placement button{width:100%;margin:0;min-width:0}
+body[data-folio] #overlay .inspector .helper-effect{margin:4px auto;line-height:1.28;text-wrap:pretty}
+@media(min-height:481px) and (max-width:800px){
+ body[data-folio] #overlay .card-inspector.inspector:has(.helper-effect):not(.a-reading){
+   grid-template-rows:minmax(0,1fr) minmax(0,min(510px,60dvh))
+ }
+ body[data-folio] #overlay .card-inspector.inspector:has(.helper-effect) .helper-effect{font-size:14px}
+ body[data-folio] #overlay .card-inspector.inspector:has(.a-seal[open]):not(.a-reading){
+   grid-template-rows:minmax(0,1fr) minmax(0,min(570px,66dvh))
+ }
+}
+@media(max-height:700px) and (min-height:481px) and (max-width:800px){
+ body[data-folio] #overlay .card-inspector.inspector:not(.a-reading) .inspect-details{
+    scrollbar-width:thin;scrollbar-color:#b08e58 #53452f
+ }
+}
+
+
+/* Hold the three actions in place as damage and guard labels change. */
+@media(max-width:465px){
+ body[data-veil] #overlay .panel.v-panel.va-battle .va-row{
+   display:grid;grid-template-columns:0.87fr 1.09fr 1.18fr;width:100%;gap:4px
+ }
+ body[data-veil] #overlay .panel.v-panel.va-battle .va-row>button{
+   padding-inline:1px;gap:3px;white-space:nowrap;min-width:0;font-size:clamp(12px,3.8vw,14px)
+ }
+ body[data-veil] #overlay .panel.v-panel.va-battle .va-row .va-glyph{width:15px;height:15px}
+}
+@media(max-width:355px){
+ body[data-veil] #overlay .panel.v-panel.va-battle .va-row{grid-template-columns:0.90fr 1fr 1.27fr}
+}
+
+
+/* Filtering should keep the search field and workbench stationary. */
+body[data-folio]:not(.apprentice) #table .hand:has(#d-search:not(:placeholder-shown)){
+  #hand-rail .d-none{min-height:calc(var(--plate)*1.82 + 38px);display:grid;place-items:center}
+  #hand-rail:has(.stack:not(.one-tier)) :is(.stack.one-tier,.d-none){
+    min-height:calc(var(--plate)*1.82 + 74px)!important
+  }
+  @media(max-width:750px) and (max-height:780px) and (min-height:481px){
+    #hand-rail:has(.stack:not(.one-tier)) :is(.stack.one-tier,.d-none){
+      --plate:clamp(72px,min(22vw,9.95dvh),91px);
+      min-height:calc(var(--plate)*1.82 + 65px)!important
+    }
+  }
+}
+
+/* The first reading of a completed leaf includes an extra passage. */
+@media(min-width:801px) and (max-height:850px){
+ body[data-folio] #overlay .card-inspector.inspector .inspect-details:has(.a-seal){
+   gap:clamp(4px,1vh,8px);padding-block:4px;
+   .d-inspectTitle,.lore,.inspect-ranks,.a-seal,.panel-actions,.helper-effect,.e-facts,.a-signs,.a-manual{margin-block:0}
+   justify-content:safe center;
+   .d-inspectTitle h2{margin-block:3px;font-size:clamp(32px,5.6vh,46px)}
+   .lore{max-width:37ch;font-size:clamp(18px,2.7vh,21px)}
+   .a-seal{padding-block:6px}
+   .a-seal .d-copy{margin-block:5px 0}
+   .e-role,.e-print{margin-block:4px}
+ }
+}
+
+@media(max-width:800px) and (min-height:481px){
+ body[data-folio] #overlay .card-inspector.inspector .inspect-details:has(.a-seal){
+   .lore,.inspect-ranks,.a-seal,.panel-actions,.helper-effect,.e-facts,.a-manual{margin-block:0}
+   .lore{font-size:18px;line-height:1.16}
+   .e-role,.e-print{margin-block:2px}
+   .a-seal{padding-block:3px}
+   .a-seal .d-copy{margin-block:4px;font-size:17px}
+ }
+}
+
+@media(max-height:700px){
+ body[data-folio] #overlay .card-inspector.inspector .inspect-details:has(.a-seal) .panel-actions{
+   position:sticky;bottom:-4px;z-index:2;background:#181614;
+   box-shadow:0 -6px 12px #181614;padding-block:4px
+ }
+ body[data-folio] #overlay .card-inspector.inspector .inspect-details:has(.a-seal){
+   scroll-padding-bottom:70px;scrollbar-width:thin;scrollbar-color:#b08e58 #53452f
+ }
+}

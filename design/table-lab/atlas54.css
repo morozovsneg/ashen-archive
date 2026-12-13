@@ -1000,7 +1000,7 @@ button:focus-visible,
     #ffeda1 82%,
     #b47a3c 100%
   );
-  mask: url("../../assets/runtime/neutral.webp") center/100% 100% no-repeat;
+  mask: url("rim.webp") center/100% 100% no-repeat;
   mix-blend-mode: hard-light;
   opacity: 0.5;
 }

@@ -381,6 +381,30 @@
     }
     return n;
   }
+  // Three cheapest spare copies pay for a permanent unlock. The chosen source is never spent.
+  function awakening(s, id, q, slot, spark = false, apply = false) {
+    if ((!C.elements.includes(id) && id !== "life") || !s.seen.has(id) || !validQ(q) ||
+        !s.stock[id][q] || s.awake.has(id) || typeof spark !== "boolean")
+      return {ok:false, reason:"Выбери спящую стихию из руки"};
+    const spare = s.stock[id].slice(), cost = [];
+    spare[q]--;
+    for(let i=0;i<4;i++) for(let j=0;j<spare[i] && cost.length<3;j++) cost.push(i);
+    const plan = {cost, missing:3-cost.length, spark};
+    if(spark && (!integer(s.veil?.sparks) || s.veil.sparks<1))
+      return {...plan, ok:false, reason:"За победу над стражем ты получишь искру"};
+    if(!spark && plan.missing) return {...plan, ok:false, reason:"Нужны четыре копии одной карты"};
+    if(!Number.isInteger(slot) || slot<0 || slot>2 || slot>s.sources.length || (slot===2&&!s.thirdUnlocked))
+      return {...plan, ok:false, reason:"Выбери место в Кузне"};
+    if(apply) {
+      // All input and slot preconditions of replace are validated above.
+      if(spark)s.veil.sparks--;
+      else for(const i of cost)s.stock[id][i]--;
+      s.awake.add(id);
+      plan.collected=collect(s);
+      replace(s,slot,id,q);
+    }
+    return {...plan, ok:true};
+  }
   function replace(s, i, id, q) {
     if (
       !ids.includes(id) ||
@@ -410,7 +434,7 @@
     s.catalyst = { id, q };
     return true;
   }
-  function quoteWorld(s, id) {
+  function quoteWorld(s, id, sparkCard) {
     const i = C.world.findIndex((x) => x.id === id),
       site = C.world[i];
     if (
@@ -420,14 +444,23 @@
       (i > 0 && !s.worldDone.includes(C.world[i - 1].id))
     )
       return { ok: false, reason: "Место ещё недоступно" };
-    if (site.cost.some(([id, n]) => s.stock[id][0] < n))
-      return { ok: false, reason: "Не хватает карт" };
-    return { ok: true, site };
+    let cost = site.cost;
+    if (sparkCard !== undefined) {
+      if (!integer(s.veil?.sparks) || s.veil.sparks < 1)
+        return { ok: false, reason: "Нужна искра из Завесы" };
+      if (!s.seen.has(sparkCard) || !cost.some(([key, n]) => key === sparkCard && n > 1))
+        return { ok: false, reason: "Выбери открытую карту, которой нужно хотя бы две копии" };
+      cost = cost.map(([key, n]) => [key, key === sparkCard ? Math.ceil(n / 2) : n]);
+    }
+    if (cost.some(([key, n]) => s.stock[key][0] < n))
+      return { ok: false, reason: "Не хватает карт", cost };
+    return { ok: true, site, cost };
   }
-  function startWorld(s, id) {
-    const quote = quoteWorld(s, id);
+  function startWorld(s, id, sparkCard) {
+    const quote = quoteWorld(s, id, sparkCard);
     if (!quote.ok) return quote;
-    for (const [id, n] of quote.site.cost) s.stock[id][0] -= n;
+    for (const [key, n] of quote.cost) s.stock[key][0] -= n;
+    if (sparkCard !== undefined) s.veil.sparks--;
     s.worldJob = { id, remaining: quote.site.seconds };
     return { ok: true };
   }
@@ -652,6 +685,7 @@
     tick,
     collect,
     replace,
+    awakening,
     equip,
     serialize,
     load,

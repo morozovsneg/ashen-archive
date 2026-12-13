@@ -1,0 +1,553 @@
+/* Legacy · the cloister. Keep the engraved plates and card interactions from the table. */
+body[data-folio] {
+  --gold:#e6c287; --line:#b8cce52e; --muted:#a6bbc9; --green:#b7d9d4; --ink:#09121d; --pearl:#fbf1db;
+  --glass:linear-gradient(145deg,#172737ee,#08111ded);
+  --header:76px; --nav:0px; --gutter:clamp(22px,4vw,85px);
+  --book:Book,Georgia,serif;
+  color:#e4ebf0;background:#060d16;font:16px/1.4 Root,sans-serif;
+  &::after,&::before,.workbench::after,.workbench::before,.topbar::before,.topbar::after,.production::before,.production::after,.hand::before,.hand::after,.ritual::before,.ritual::after,.navigation::before,.navigation::after,.lab-note,#goal,#progress-open,.stock-aura,.rotate-cue {display:none!important}
+  & [hidden]{display:none!important}
+  .workbench{
+    display:flex!important;flex-direction:column;position:relative;isolation:isolate;
+    height:100dvh!important;width:100%!important;max-width:none!important;min-height:0!important;
+    padding:0!important;gap:0!important;margin:0!important;overflow:auto!important;
+    background:linear-gradient(#050c18aa 0%,#060d1677 43%,#060c16d9 95%),url(cloister.webp) center center/cover no-repeat!important;
+  }
+  .d-icon{width:20px;height:20px;display:inline-block;flex:none;vertical-align:middle}
+  .topbar{
+    flex:none;display:flex!important;justify-content:space-between;align-items:center;
+    position:relative!important;z-index:5;height:var(--header)!important;margin:0!important;
+    padding:0 var(--gutter)!important;gap:5px;border:0!important;border-bottom:1px solid var(--line)!important;
+    background:linear-gradient(#050c17b3,#08111e57)!important;box-shadow:none!important;
+  }
+  .brand{display:flex;align-items:center;gap:12px;font:normal clamp(21px,2.1vw,30px)/1 var(--book)!important;letter-spacing:-.02em;color:var(--pearl)}
+  .brand small{display:block;font:11px/1.3 Root,sans-serif!important;letter-spacing:.18em!important;text-transform:uppercase;color:var(--gold)!important;margin:5px 0 0!important}
+  .brand .seal{position:static!important;display:grid!important;place-items:center;transform:none!important;width:auto;height:auto;border:0;background:none;color:var(--gold)}
+  .seal .d-icon{width:42px;height:42px;filter:drop-shadow(0 0 10px #f0bf6b66)}
+  .d-tools,.d-actions,.d-tabs,.d-controls,.d-bar{display:flex;align-items:center;gap:8px}
+  .d-tool,#help,#settings-open,#journal-open,#recipe-tip,#overlay .close{
+    display:inline-grid!important;place-items:center!important;flex:none;width:40px!important;height:40px!important;
+    min-width:0!important;min-height:0!important;border:1px solid #c9cdd535!important;border-radius:50%!important;padding:0!important;
+    background:#101f3077!important;color:#e3d4b8!important;margin:0!important;box-shadow:none!important;
+    &:hover:enabled{color:var(--pearl)!important;background:#38415499!important;border-color:var(--gold)!important}
+  }
+  .d-tools #help,.d-tools #settings-open,#recipe-tip,#journal-open{position:static!important;transform:none!important}
+  #help .d-icon,#settings-open .d-icon,#journal-open .d-icon,#recipe-tip .d-icon{width:20px!important;height:20px!important}
+  .navigation{
+    position:absolute!important;z-index:6!important;inset:0 auto auto 50%!important;transform:translateX(-50%)!important;
+    display:flex!important;align-items:stretch;justify-content:center;gap:clamp(6px,1vw,24px)!important;
+    height:var(--header)!important;width:auto!important;margin:0!important;padding:0!important;background:none!important;
+    box-shadow:none!important;border:none!important;
+    button{display:inline-flex!important;flex-direction:row!important;justify-content:center;align-items:center;gap:8px;position:relative;
+      color:#c6d4df!important;font:16px Root,sans-serif!important;height:100%!important;width:auto!important;
+      margin:0!important;white-space:nowrap;letter-spacing:0;text-shadow:none!important;border:0!important;background:none!important;padding:0 12px!important;
+    }
+    button:hover,button.d-tab,button.summon{color:var(--gold)!important}
+    .d-tab{box-shadow:inset 0 -2px var(--gold);background:linear-gradient(transparent,#e0ba7017)!important}
+    small{color:#d7be92;font-size:12px}
+  }
+  .d-brow{font:600 12px/1.4 Root,sans-serif;letter-spacing:.21em;color:var(--gold);text-transform:uppercase}
+  .d-copy{margin:0 auto;line-height:1.45;color:#c2d0db;text-wrap:balance}
+  .d-text,.d-forward{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;color:#c9d4dd;font-size:15px;text-underline-offset:5px}
+  .d-forward{color:var(--gold)}
+  .d-text:hover,.d-forward:hover{text-decoration:underline}
+  #craft,#overlay .primary,#collect{
+    border:1px solid #f5d894!important;outline-offset:3px;
+    background:linear-gradient(105deg,#d9af71,#f8e1ae 49%,#dfb779)!important;color:#271a0e!important;
+    text-shadow:none!important;box-shadow:inset 0 0 0 3px #60350b2b,0 6px 25px #0004!important;
+    font-family:Root,sans-serif!important;font-weight:650!important;border-radius:7px!important;letter-spacing:.01em;
+    &:enabled:hover{filter:brightness(1.1);box-shadow:0 0 25px #f1c47944!important}
+    &:disabled{border-color:#a6bcd041!important;background:#182737cc!important;color:#a6b6c4!important;opacity:1!important;box-shadow:none!important}
+  }
+  #table{
+    display:grid!important;flex:1;align-content:stretch;position:relative!important;margin:auto!important;
+    padding:clamp(12px,3vh,44px) var(--gutter) 14px!important;
+    width:100%!important;max-width:1800px!important;height:auto!important;min-height:min-content!important;
+    gap:clamp(12px,2vw,38px)!important;grid-template-areas:"forge ritual mission" "hand hand hand"!important;
+    grid-template-columns:minmax(232px,1fr) minmax(350px,1.7fr) minmax(232px,1fr)!important;
+    grid-template-rows:minmax(340px,1fr) auto!important;overflow:visible!important;
+  }
+  .d-opening,.d-intro-end{display:none}
+  #table .hand,#table .production,#table .ritual{
+    position:relative!important;inset:auto!important;margin:0!important;padding:0!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px!important;overflow:visible!important;transform:none!important;
+    background:none!important;border:none!important;box-shadow:none!important;
+  }
+  #table .hand{grid-area:hand!important;gap:0!important;--plate:clamp(87px,min(13.5vh,12vw),169px)}
+  #table .hand-heading{display:flex;align-items:center;gap:15px;width:100%;height:auto;margin:0;padding:9px 0;border-top:1px solid #dac89a50}
+  #table .hand-heading h1{flex:none;color:var(--pearl);margin:0;font:normal 29px/1 var(--book)}
+  #hand-instruction{display:block;color:var(--muted);font:14px Root,sans-serif}
+  .d-actions{margin-left:auto}
+  #table #hand-rail{
+    display:flex!important;flex-direction:row;align-items:start;justify-content:safe center!important;gap:clamp(12px,1.65vw,34px)!important;
+    width:100%!important;min-height:0!important;height:auto!important;max-height:none!important;padding:12px 9px 8px!important;
+    margin:0!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;mask-image:none!important;
+  }
+  #table #hand-rail .stack{
+    position:relative;display:flex!important;flex-direction:column;align-items:center;
+    flex:0 0 var(--plate)!important;width:var(--plate)!important;min-width:0!important;max-width:none!important;
+    height:auto!important;max-height:none!important;margin:0!important;padding:0!important;
+    gap:6px;isolation:isolate;overflow:visible;transition:transform .28s ease;
+    &[hidden]{display:none!important}
+    &::before,&::after{display:none!important}
+    &>.card{width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;flex:none;aspect-ratio:930/1692;transform:none!important;transition:filter .25s ease;filter:drop-shadow(0 7px 10px #0009)}
+    &.d-selected>.card{filter:brightness(1.14) drop-shadow(0 0 9px #eeba6da3);outline:2px solid #ffdc93;outline-offset:3px;border-radius:6%}
+    &.one-tier .rank-switch{display:none!important}
+  }
+  #table .d-cardname{display:none}
+  #table .stack>.quantity,#table .source-quantity{background:#101a26!important;border:1px solid #ba9b69!important;color:#ffdea6!important;font:600 14px/1 Root,sans-serif!important;box-shadow:0 3px 6px #0009!important}
+  #table .stack>.quantity{inset:calc(var(--plate)*1.82 - 25px) -5px auto auto!important;transform:none!important}
+  #table #scroll-lane{height:10px;margin:0;width:100%;max-width:460px}
+  @media(hover:hover){
+    #table #hand-rail .stack:hover{transform:translateY(-6px);z-index:4}
+    #table #hand-rail .stack:hover>.card{filter:brightness(1.19) drop-shadow(0 7px 13px #000a)}
+  }
+
+  /* First discovery */
+  &.apprentice{
+    .workbench{background:linear-gradient(180deg,#050c18aa 0%,#060d1622 57%,#060c16a8),url(cloister.webp) center center/cover no-repeat!important}
+    #table{display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:0!important;padding:14px 0!important;min-height:min-content!important}
+    .navigation,#table .production,#table .d-mission,#table .hand-heading,#table #scroll-lane,#table .ritual>:not(.craft-bottom),#table .recipe-line,#table .craft-actions>:not(#craft),#table .stack>:not(.card,.d-cardname){display:none!important}
+    .d-opening{display:block;order:1;text-align:center;padding:0 12px;text-shadow:0 2px 12px #020508,0 1px 4px #000}
+    .d-brow{display:flex;align-items:center;justify-content:center;gap:14px}
+    .d-brow::before,.d-brow::after{content:"";height:1px;width:62px;background:linear-gradient(90deg,transparent,#e6c287)}
+    .d-brow::after{transform:rotate(180deg)}
+    h1{font:normal clamp(48px,min(7vw,9.3vh),105px)/1 var(--book);letter-spacing:-.025em;color:#fff4d9;margin:6px auto 10px}
+    .d-copy{font-size:clamp(16px,1.26vw,21px);color:#e0e9ed}
+    .d-steps{display:flex;justify-content:center;gap:15px;margin:clamp(15px,2.6vh,36px) 0 15px}
+    .d-steps i{display:block;transform:rotate(45deg);width:8px;height:8px;border:1px solid #d6be8f}
+    .d-steps .lit{background:#ffdf9a;box-shadow:0 0 12px #ffba43}
+    .d-tutor{font-size:clamp(16px,1.28vw,22px);color:#ffdc9b;text-wrap:balance}
+    #table .hand{order:2;--plate:clamp(98px,min(18vw,22.2vh),235px);margin:clamp(15px,3.8vh,60px) 0 clamp(16px,3.8vh,56px)!important}
+    #table #hand-rail{overflow:visible!important;gap:clamp(18px,2.3vw,53px)!important;padding:4px 0!important}
+    #table #hand-rail .stack{
+      &.d-advice>.card{filter:drop-shadow(0 0 16px #f6b44988) brightness(1.13)}
+      &.d-advice::before{content:"";display:block!important;position:absolute;inset:-5px;border:1px solid #ffd586;border-radius:6%;background:none;box-shadow:0 0 25px #f6c76c40;animation:folio-breathe 2.5s ease-in-out infinite;pointer-events:none}
+      &.d-selected::after{display:grid!important;place-items:center;content:"✓";position:absolute;inset:-10px -8px auto auto;z-index:5;width:29px;height:29px;border:1px solid #ffe4a8;border-radius:50%;font:bold 20px/1 Root,sans-serif;background:#f8d895;color:#342312;box-shadow:0 4px 10px #0007}
+      &.d-selected{transform:translateY(-8px);z-index:5}
+    }
+    #table .ritual{order:3;flex:none}
+    #table .craft-bottom,#table .craft-actions{display:flex!important;width:auto!important;margin:0!important;padding:0!important;position:static!important;transform:none!important;align-items:center;justify-content:center}
+    #table #craft{width:min(310px,80vw)!important;height:52px!important;flex:none!important;font-size:18px!important;animation:none!important}
+    .d-intro-end{order:4;display:block;margin:8px auto 0}
+    .d-intro-end .d-text{font-size:14px;color:#c3d0db;text-shadow:0 1px 3px #000}
+  }
+  /* The active table */
+  #table .production,.d-mission{
+    align-self:center;gap:13px!important;border:1px solid #bead8750!important;
+    padding:clamp(13px,1.3vw,25px)!important;
+    background:linear-gradient(150deg,#1b2b3acc,#09131edf)!important;box-shadow:0 15px 40px #0106134d!important;border-radius:14px;
+    text-align:center;min-width:0;
+  }
+  #table .production{grid-area:forge!important}
+  #table .production-plinth{display:flex;flex-direction:column;align-items:center;gap:13px;background:none;border:none;position:static;transform:none;overflow:visible;width:100%;height:auto;margin:0;padding:0}
+  #table .forge-mark{display:flex!important;align-items:center;justify-content:center;gap:8px;color:var(--pearl);font:normal 28px/1 var(--book);position:static!important;margin:0;transform:none}
+  .forge-mark .d-icon{color:var(--gold)}
+  #table #sources{display:flex!important;width:100%;height:auto!important;justify-content:center;align-items:start;gap:13px;overflow:visible;margin:0}
+  #table .source{position:relative;display:flex;align-items:center;flex-direction:column;gap:7px;flex:0 1 clamp(48px,9vh,100px)!important;width:auto!important;height:auto!important;min-width:0;max-height:none;max-width:none;transform:none!important;padding:0;margin:0}
+  #table .source-visual,#table .source .card{width:100%!important;height:auto!important;max-width:none;max-height:none;aspect-ratio:930/1692}
+  #table .source-vacant{aspect-ratio:930/1692;justify-content:center;border-color:var(--line)}
+  #table .source-vacant.locked{display:none!important}
+  #table .source-progress{display:block;height:4px!important;inset:auto!important;margin:0!important;width:100%;border:0;background:#405064;border-radius:3px;position:relative!important}
+  #table .source-progress i{background:var(--gold)}
+  .d-change{color:#d8e1e6;display:flex;gap:3px;justify-content:center;align-items:center;font-size:14px;padding:0}
+  .d-change svg{height:13px;width:13px;color:var(--gold)}
+  #table #collect{width:100%!important;min-width:0;height:40px!important;margin:0!important;position:static;transform:none;font-size:15px;display:flex;gap:7px;justify-content:center;align-items:center}
+  #collect b{color:inherit}
+  .d-smith{font-size:14px;line-height:1.35;color:#bdd0db;text-wrap:balance}
+  #catalyst-mount:empty{display:none}
+  .d-mission{grid-area:mission;display:flex;flex-direction:column;align-items:center}
+  .d-figure{width:clamp(59px,10.6vh,126px);filter:drop-shadow(0 0 23px #dca35f30)}
+  .d-figure .card{width:100%;height:auto;opacity:1}
+  .d-brief h2,.d-lesson h3,.d-inspectTitle h2{color:var(--pearl);font:normal clamp(26px,2.3vw,39px)/1.07 var(--book);text-wrap:balance;margin:6px auto 9px}
+  .d-brief .d-copy{font-size:15px}
+  .d-brief .d-forward{margin:8px auto 0;border-top:1px solid var(--line);width:100%;padding-top:8px}
+  #table .ritual{grid-area:ritual!important;text-align:center;isolation:isolate;gap:clamp(10px,2vh,28px)!important}
+  #table .ritual-wheel{display:block!important;position:absolute!important;width:min(98%,52vh);height:auto;inset:43% auto auto 50%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;color:#f6cb83;opacity:.22!important}
+  #table #ingredients{display:flex;position:relative!important;inset:auto!important;transform:none!important;width:100%!important;height:auto!important;margin:0!important;padding:0;align-items:center;justify-content:center;gap:clamp(9px,1.6vw,32px)}
+  #table .ingredient{display:grid;place-items:center;position:relative;inset:auto!important;width:clamp(86px,22%,148px)!important;max-width:16vh;height:auto!important;min-height:0!important;aspect-ratio:930/1692;flex:0 1 auto;padding:0;transform:none!important;background:linear-gradient(165deg,#172636cc,#07111fc7);border:1px solid #d6b37388;border-radius:8%;box-shadow:inset 0 0 0 4px #09111ec2,inset 0 0 0 5px #cba56541,0 5px 25px #0003}
+  #table .ingredient:has(.card){border:none}
+  #table .ingredient .card{width:100%!important;height:auto!important}
+  .d-slot{color:#eac484;display:grid;justify-items:center;gap:8px;opacity:.82}
+  .d-slot svg{width:28px;height:28px}
+  .ingredient-plus{color:var(--gold);font:30px var(--book)}
+  #table .craft-bottom,#table .recipe-line,#table .craft-actions{width:100%;display:flex;position:static!important;justify-content:center;align-items:center;gap:10px;padding:0;margin:0;transform:none!important}
+  #table .craft-bottom{flex-direction:column}
+  #table #recipe-hint{margin:0;color:#e3eaf0;text-wrap:balance;font:16px/1.3 Root,sans-serif;text-shadow:0 1px 5px #000}
+  #table #recipe-tip{height:32px!important;width:32px!important}
+  #table #craft{width:auto!important;min-width:0;max-width:250px;flex:1;height:46px;font-size:17px}
+  #table .stepper,#table .formula-size{height:44px;background:#0d1925aa;border:1px solid var(--line);border-radius:8px;color:var(--pearl)}
+  #table .stepper button{color:var(--gold)}
+
+  /* Dialog surfaces */
+  #overlay{
+    background:#020812b8!important;backdrop-filter:blur(8px);color:#e2ebf0;
+    .panel{
+      --bone:#e4e9ec;--dust:#abbfce;--rim:#b9c9e133;
+      color:#e4ebf0!important;border:1px solid #c9ab736e!important;border-radius:16px!important;
+      background:radial-gradient(ellipse at 10% 0%,#293c4b8c,transparent 58%),linear-gradient(145deg,#132130,#070f19)!important;
+      box-shadow:0 25px 100px #000b!important;scrollbar-color:#586778 transparent;scrollbar-width:thin;
+    }
+    .panel-header{border-color:var(--line)!important;background:none!important}
+    .panel-header h2{color:var(--pearl)!important;font-family:var(--book)!important;font-weight:400!important}
+    .panel-header h2 small{font:15px Root,sans-serif;color:var(--gold);white-space:nowrap;margin-left:10px}
+    .secondary,.inspect-ranks button,.v-chips button,.v-tabs button{border:1px solid #b1c6de48!important;background:#1a2c3da3!important;color:#e0e9f1!important;border-radius:7px!important}
+    .secondary:hover:enabled,.inspect-ranks button.active{border-color:#e5c183!important;color:var(--gold)!important}
+    .close{font:25px Root,sans-serif!important}
+    .v-attack,.v-omen,.v-sigil{color:#f3cf92}
+    .v-portrait:before{background:radial-gradient(ellipse,#ecbc702b,transparent 67%)}
+    .v-track{background:#324454}
+    .v-track i{background:linear-gradient(90deg,#ac3742,#f28a64)}
+    .v-report,.v-preview{color:#dbe7f0}
+    .v-preview,.v-hoard{border-color:var(--line)}
+    .v-move.resonant .card{filter:drop-shadow(0 0 8px #fbc66f99);outline:1px solid #e8bb73;outline-offset:1px}
+    .v-move.chosen .card,.v-pick.chosen .card{outline:2px solid #ffdc94;outline-offset:3px;box-shadow:0 0 14px #f4ba5e59}
+    .v-panel .v-sequence,.v-panel .v-link,.v-panel .v-copy,.v-pick small{color:#c6d6e0}
+    .v-move b,.v-pick>span{color:var(--gold)}
+    .v-foot{background:none;border-color:var(--line)}
+    .v-law,.v-hoard,.v-next,.v-preview{background:#050e1988;border-radius:8px;padding:10px}
+    .v-panel .v-row{margin-top:0}
+    .inspect-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+    .inspect-details{text-align:center}
+    .inspector .lore{color:#d9e3eb;font:17px/1.5 Root,sans-serif;text-wrap:pretty}
+    .d-inspectTitle h2{font-size:clamp(34px,4vw,60px)}
+    .d-inspectTitle{margin:0 auto 15px}
+    .d-inspectTitle .d-brow{font-size:12px}
+    .inspector .v-sigil{color:var(--gold);font-size:15px}
+    .inspect-stage{animation:folio-reveal .6s ease-out both}
+    .panel:is(.d-guide,.d-shelf,.d-forge){display:block;width:min(940px,94vw);padding:clamp(16px,3vw,34px);max-height:93dvh;overflow-y:auto;text-align:left}
+    .panel.d-guide{width:min(600px,94vw)}
+    .panel.d-forge{width:min(680px,94vw)}
+    .d-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:22px 16px;text-align:center;margin-top:24px}
+    .d-grid .card,.d-mystery{width:100%!important;height:auto!important;aspect-ratio:930/1692;touch-action:manipulation}
+    .d-grid .card:hover,.d-mystery:hover{filter:brightness(1.16);transform:translateY(-3px)}
+    .d-grid>div{min-width:0}
+    .d-grid span:not(.card *),.d-grid small{display:block;color:#e5dfcd;font-size:15px;line-height:1.15;margin:6px auto 0}
+    .d-grid small{color:var(--muted);font-size:13px}
+    .d-grid>.d-copy{grid-column:1/-1}
+    .d-mystery{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;box-shadow:inset 0 0 0 4px #0f1823,inset 0 0 0 5px #b3975c45;color:#ccb588;font:15px Root,sans-serif;background:radial-gradient(ellipse,#273847,#0b131e);border:1px solid #ddbd7759;border-radius:7px}
+    .d-mystery svg{width:42%;height:auto}
+    .d-tabs{flex-wrap:wrap;gap:6px}
+    .d-tabs button{font:15px/1.4 Root,sans-serif;padding:9px 13px;border:1px solid #adbed432;border-radius:8px;color:#c2d0db}
+    .d-tabs button.active,.d-tabs button:hover{color:#fee1a8;background:#c99c4519;border-color:#cdb07b88}
+    .d-bar,.d-controls,.d-replay{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin:18px 0}
+    .d-lesson{margin:22px auto;padding:24px 0 12px;border-top:1px solid var(--line);min-height:180px}
+    .d-lesson h3{margin:10px 0;font-size:34px}
+    .d-replay{padding-top:18px;border-top:1px solid var(--line);margin-bottom:0}
+    .d-replay p{font-size:15px}
+    .d-replay button,.d-controls .primary{padding:10px 16px;min-height:42px}
+  }
+  input:is(#d-search,#d-find){border:1px solid #b5cbe33d;border-radius:20px;background:#07101aa3;color:var(--pearl);height:40px;width:185px;padding:0 15px;font-size:15px}
+  input::placeholder{color:#b4c3ce}
+  #toast{color:#f0dfbd;background:#112030f5;border:1px solid #c6a57573;border-radius:9px;font:15px/1.35 Root,sans-serif}
+  @media(max-width:1100px){
+    &{--gutter:20px}
+    .navigation{gap:0!important}
+    .navigation button{padding:0 9px!important;font-size:15px!important}
+    #table{gap:14px!important;grid-template-columns:minmax(189px,1fr) minmax(316px,1.8fr) minmax(189px,1fr)!important}
+  }
+  @media(max-width:950px){
+    &{--header:62px;--nav:66px;--gutter:16px}
+    .navigation{
+      position:fixed!important;inset:auto 0 0!important;transform:none!important;justify-content:space-evenly;
+      height:calc(var(--nav) + env(safe-area-inset-bottom))!important;padding:0 0 env(safe-area-inset-bottom)!important;
+      background:#08131ff7!important;box-shadow:0 -4px 24px #02050840!important;border-top:1px solid #b4cce534!important;
+      button{flex-direction:column!important;flex:1;gap:4px;padding:0!important;font-size:13px!important}
+      .d-tab{box-shadow:inset 0 2px var(--gold);background:linear-gradient(#e0ba7017,transparent)!important}
+      small{display:none}
+    }
+    #table{padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 10px)!important}
+    &.apprentice #table{padding:12px 0!important}
+    .brand{gap:7px}
+    .brand .seal svg{width:31px;height:31px}
+    .brand small{font-size:9px!important}
+    .d-tools,.d-actions{gap:5px}
+    .d-tool,#help,#settings-open,#journal-open{height:35px!important;width:35px!important}
+    #hand-instruction{display:none}
+  }
+  @media(max-width:750px){
+    &{--gutter:12px;--header:58px;--nav:60px}
+    .workbench{background-position:76% 50%!important}
+    #table{grid-template-columns:100%!important;grid-template-areas:"mission" "ritual" "hand" "forge"!important;grid-template-rows:auto 1fr auto auto!important;gap:10px!important;padding-top:10px!important}
+    .d-mission,#table .production{width:100%;display:flex;flex-direction:row;align-items:center;gap:12px!important;padding:10px 13px!important;border-radius:11px}
+    .d-figure{display:none}
+    .d-brief{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 6px;width:100%;text-align:left}
+    .d-brief .d-brow{font-size:10px;letter-spacing:.13em}
+    .d-brief h2{font-size:23px;margin:0;text-wrap:initial}
+    .d-brief .d-copy{margin:0;grid-column:1/-1;font-size:14px;text-wrap:initial}
+    .d-brief .d-forward{grid-column:2;grid-row:1/3;border:none;padding:0;margin:0;gap:3px;font-size:14px}
+    .d-brief .d-icon{width:16px}
+    .d-alchemy{display:none}
+    #table .ritual{gap:10px!important;padding:5px 0!important}
+    #table .ritual-wheel{width:min(68vw,30vh);opacity:.2!important}
+    #table #ingredients{gap:18px}
+    #table .ingredient{width:clamp(54px,min(20vw,9.3vh),92px)!important}
+    #table #recipe-hint{font-size:14px}
+    #table .craft-actions,#table .craft-bottom{gap:7px}
+    #table #craft{font-size:16px;height:42px}
+    #table .stepper,#table .formula-size{height:42px}
+    #table .hand{--plate:clamp(74px,min(21vw,11vh),110px)}
+    #table .hand-heading{gap:6px;padding:5px 0}
+    #table .hand-heading h1{font-size:23px}
+    #table #hand-rail{gap:14px!important;padding:7px 5px!important}
+    #table .stack>.quantity,#table .source-quantity{font-size:12px!important}
+    #table .d-actions #d-search{width:min(29vw,140px);height:34px;padding:0 8px;font-size:14px}
+    #table #scroll-lane{height:7px}
+    #table .production{flex-wrap:wrap;justify-content:space-between;gap:7px!important}
+    #table .production-plinth{display:contents}
+    #table .forge-mark{font-size:22px;gap:3px}
+    #table #sources{gap:8px;width:auto;flex:1;align-items:center}
+    #table .source{flex:1 1 43px!important;max-width:50px;gap:5px}
+    #table .source-vacant{max-width:32px}
+    #table .source .d-change{display:none}
+    #table #collect{width:auto!important;padding:0 9px;min-width:0!important;font-size:14px;height:38px!important}
+    .d-smith{width:100%;font-size:13px;text-wrap:initial}
+    #overlay .panel:is(.d-guide,.d-forge,.d-shelf){width:96vw;padding:15px}
+    #overlay .d-grid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:16px 10px}
+    #overlay .d-tabs button{font-size:14px;padding:8px}
+    #overlay .d-lesson{min-height:0;margin:14px 0;padding:16px 0 0}
+    #overlay .d-bar{gap:10px;margin:10px 0}
+    #overlay #d-find{width:100%}
+    #overlay .d-grid span:not(.card *){font-size:13px;overflow-wrap:anywhere}
+    #overlay .d-controls{gap:8px}
+    #overlay .d-controls .primary{font-size:15px}
+    #overlay .inspect-visual{gap:4px}
+    #overlay .inspect-visual .d-text{min-height:32px;font-size:14px}
+    #overlay .inspector .lore{font-size:15px;line-height:1.35;margin:10px auto}
+    #overlay .d-inspectTitle{margin-bottom:6px}
+    #overlay .d-inspectTitle h2{font-size:32px;margin:2px auto}
+    #overlay .d-inspectTitle .d-brow{font-size:10px}
+    #overlay .v-panel .v-preview,#overlay .v-hoard{padding:7px}
+    #overlay .v-panel .v-copy,#overlay .v-panel .v-report{font-size:14px}
+    #overlay .v-panel .v-row{gap:7px}
+  }
+
+  @media(max-width:620px) and (orientation:portrait){
+    &.apprentice{
+      .workbench{background-position:72% center!important}
+      #table{gap:0!important;padding:10px 0!important}
+      .d-opening h1{font-size:clamp(35px,10.8vw,56px);margin:4px auto 8px}
+      .d-opening .d-copy{font-size:15px;line-height:1.28}
+      .d-opening .d-brow{font-size:10px}
+      .d-steps{margin:14px auto 10px}
+      .d-tutor{line-height:1.25;font-size:15px;min-height:2.5em}
+      #table .hand{--plate:clamp(76px,min(34vw,calc((100dvh - 376px)/3.64)),171px);margin:10px auto 15px!important}
+      #table #hand-rail{display:grid!important;grid-template-columns:repeat(2,var(--plate));gap:15px 25px!important}
+      #table #hand-rail .stack.d-selected{transform:none}
+      #table #craft{height:46px!important;font-size:16px!important}
+      .d-intro-end{margin:3px auto 0}
+    }
+  }
+  @media(max-height:700px){
+    &{--header:52px}
+    .d-figure{width:63px}
+    #table .production,.d-mission{gap:8px!important}
+    #table .hand{--plate:78px}
+    #table .hand-heading{padding:4px 0}
+    #table .ritual{gap:8px!important}
+    #table .d-alchemy{display:none}
+    #table .d-smith{font-size:12px}
+    #overlay .v-panel .v-copy,#overlay .v-panel .v-report{font-size:13px}
+    &.apprentice .d-opening .d-brow{display:none}
+    &.apprentice .d-opening .d-copy{font-size:14px}
+    &.apprentice .d-steps{margin:9px auto}
+    &.apprentice .d-tutor{font-size:14px}
+    &.apprentice #table .hand{margin:10px auto 13px!important}
+    &.apprentice #table #craft{height:40px!important}
+  }
+  @media(max-width:360px){
+    &{--gutter:8px}
+    .brand{font-size:19px!important;gap:4px}
+    .brand .seal svg{width:26px;height:26px}
+    .d-tool,#help,#settings-open,#journal-open{height:32px!important;width:32px!important}
+    #table .hand-heading h1{font-size:20px}
+    #table .forge-mark .d-icon{display:none}
+    #table .d-actions #d-search{width:81px;font-size:12px}
+    #overlay .v-panel .v-row .primary,#overlay .v-panel .v-row .secondary{padding:8px;font-size:14px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  }
+}
+@keyframes folio-breathe{50%{box-shadow:0 0 32px #ffc06794;opacity:.72}}
+@keyframes folio-reveal{from{opacity:0;filter:brightness(2);scale:.8}to{opacity:1;filter:none;scale:1}}
+
+
+body[data-folio] {
+  #settings-open[hidden],#table #formula-size[hidden],.navigation button[hidden],#table .d-actions [hidden],#table #recipe-tip[hidden],#table #tracked-quest[hidden],#table #d-search[hidden],#overlay .panel [hidden]{display:none!important}
+  .navigation{flex-direction:row!important;max-width:none!important;min-width:0!important;align-items:center!important}
+  .navigation button{flex-shrink:0;min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important}
+  #table #hand-rail .stack>.card{position:relative!important;inset:auto!important;margin:0!important}
+  #table #hand-rail .stack{min-height:calc(var(--plate)*1.82)!important}
+  #table #hand-rail{flex:none!important;contain:none!important}
+  #table .production-plinth{max-width:none!important;max-height:none!important;display:flex!important;flex-direction:column!important}
+  #table .forge-mark{height:auto!important;inset:auto!important;padding:0!important;width:auto!important}
+  #table #sources{max-width:none!important;position:relative!important;inset:auto!important;transform:none!important;padding:0!important}
+  #table .source-visual{position:relative!important}
+  #table #catalyst-mount{position:static!important;inset:auto!important;transform:none!important;max-width:70px;margin:0}
+  #table #catalyst-mount:has(.locked){display:none!important}
+  #table .catalyst-seat{position:relative!important;inset:auto!important;width:54px!important;transform:none!important}
+  #table .ritual{justify-content:center!important}
+  #table #ingredients{flex:none!important;min-height:0!important;background:none!important;border:none!important}
+  #table #ingredients::before,#table #ingredients::after{display:none!important}
+  #table .craft-bottom{flex:none!important}
+  &.apprentice #table .hand{flex:none!important}
+  &.apprentice #table .ritual{padding:0!important}
+  &.apprentice #table #craft{max-width:100%!important}
+  &.apprentice #table .craft-actions,&.apprentice #table .craft-bottom{width:100%!important}
+  @media(max-width:750px){
+    #table .production-plinth{display:contents!important}
+    #table .source{flex-basis:40px!important;max-width:40px!important}
+    #table .source time{white-space:nowrap}
+    #table .production{padding:8px!important}
+    #table .source-visual{max-height:73px}
+  }
+}
+
+body[data-folio] #table #hand-rail{container-type:normal!important}
+body[data-folio] #table .stack{container-type:inline-size}
+body[data-folio] #table .production-plinth{width:100%!important;height:auto!important;align-items:center!important;gap:12px!important;margin:0!important;padding:0!important}
+body[data-folio] #table .production-plinth .forge-mark{font:normal 26px/1 Book,serif!important;position:static!important;inset:auto!important;margin:0!important}
+body[data-folio] #table #sources{width:100%!important}
+@media(max-width:750px){
+ body[data-folio] #table #sources{width:auto!important}
+ body[data-folio] #table .production-plinth .forge-mark{font-size:21px!important}
+}
+
+
+body[data-folio] {
+  #overlay .v-track>div{background:linear-gradient(90deg,#ac3742,#f28a64)}
+  #overlay .settings-row{border-color:var(--line)}
+  #overlay .settings-row small,#overlay .settings-row label{color:#bdccda}
+  #overlay .mode-options button{background:#0b1522;color:#c5d5e0;border-color:var(--line);border-radius:6px}
+  #overlay .mode-options button.active,#overlay .v-grades .active,#overlay .v-filters .active{color:#ffe2a0;background:#cda15022;border-color:#cda75f8a}
+  #overlay .d-finish{border-top:1px solid var(--line);padding-top:10px}
+  #table #ingredients{outline:none!important;box-shadow:none!important}
+  #table #ingredients .ingredient{outline:none}
+  #table .stack .rank-switch{position:relative;inset:auto;margin:0 auto;width:100%;display:flex;justify-content:center;transform:none;border-radius:6px;background:#091320cf}
+  #table .stack .rank-switch button{min-width:0;flex:1;padding:0;min-height:28px;font-size:13px}
+  #table .stack .rank-switch button.active{background:#91663466;color:#ffe0a2}
+  #table .stack .moon-awaken{top:calc(var(--plate)*1.82 - 25px);bottom:auto}
+  #table .d-change{white-space:normal;line-height:1.2}
+  #table .stepper button{min-height:32px}
+  #table #scroll-lane{border-radius:5px;background:#8194aa35}
+  #table #scroll-thumb{border-radius:4px;background:var(--gold)}
+  &.still-table #table .stack.d-advice::before{animation:none!important}
+  @media(max-width:750px){
+    #table .d-smith{line-height:1.15}
+    #table .d-brief .d-copy{font-size:13px}
+    #table #ingredients{gap:15px}
+    #table .ingredient{width:clamp(50px,min(18vw,8.5vh),88px)!important}
+    #table .source{max-width:36px!important;flex-basis:36px!important}
+    #table .production{gap:5px!important}
+    #table .ritual{gap:6px!important;padding:0!important}
+    #table .hand{--plate:clamp(72px,min(20vw,10vh),106px)}
+    #table .craft-actions{gap:8px}
+    #table{gap:8px!important}
+    #table .stepper{max-width:95px}
+    #table #craft{max-width:230px}
+    #table .d-brief .d-forward{min-height:38px}
+    #table .d-actions .d-tool{display:none!important}
+    #table .d-actions .d-tool:not([hidden]){display:inline-grid!important}
+    .navigation{z-index:12!important}
+  }
+  @media(max-width:620px) and (orientation:portrait){
+    &.apprentice #table .hand{--plate:clamp(76px,min(33vw,calc((100dvh - 398px)/3.64)),171px)}
+  }
+  @media(max-width:750px) and (max-height:760px){
+    #table .d-smith{display:none}
+    #table .source{flex-basis:30px!important;max-width:30px!important}
+    #table .source-progress{display:block}
+    #table #ingredients .ingredient{width:50px!important}
+    #table .d-brief .d-copy{font-size:12px}
+    #table .hand-heading h1{font-size:21px}
+    #table .d-brief h2{font-size:21px}
+    #table .hand-heading{padding:1px 0}
+    #table .production,#table .d-mission{padding:6px 9px!important}
+    #table #recipe-hint{font-size:13px}
+  }
+  @media(max-width:950px) and (orientation:landscape) and (max-height:540px){
+    &.apprentice #table{justify-content:flex-start!important}
+    &.apprentice #table .hand{--plate:clamp(58px,19vh,96px)}
+    &.apprentice .d-opening h1{font-size:30px;margin:0 0 4px}
+    &.apprentice .d-opening .d-copy{font-size:13px}
+    &.apprentice .d-steps{display:none}
+    &.apprentice .d-intro-end{margin:0}
+  }
+}
+
+/* Late-game controls stay in flow as the collection grows. */
+body[data-folio] {
+  #table .stack .rank-switch{height:30px!important;flex-direction:row;align-items:stretch;inset:auto!important;gap:1px}
+  #table .stack .rank-switch button{height:100%!important;width:auto!important;background:#192739;color:#c5d3de}
+  #table .stack .rank-switch button[aria-pressed=true]{background:#665031;color:#ffe4ae;border-radius:4px}
+  #table .stack .rank-switch button[aria-disabled=true]{display:none}
+  #table #catalyst-mount:has([data-catalyst-help]){width:100%;max-width:none;flex-basis:auto}
+  #table #catalyst-mount .catalyst-seat:has([data-catalyst-help]){
+    width:100%!important;height:34px!important;aspect-ratio:auto!important;background:none;border:0;margin:0
+  }
+  #table [data-catalyst-help]{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;min-height:34px;width:100%;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--gold)}
+  #table [data-catalyst-help] .d-icon{width:16px;height:16px}
+  #table #catalyst-mount:has(.occupied){align-self:center;margin:auto}
+  #table .catalyst-seat.occupied{aspect-ratio:930/1692;height:auto!important}
+  #overlay .v-filters{background:#101d2a}
+  #overlay .v-filters button,#overlay .v-grades button{border-radius:6px;border-color:#96adca52;color:#c0d0e0}
+  #overlay .site-detail :is(.site-recipe,.site-reward),#overlay .v-grades button{background:#0b1522b8;border-color:#b9c9de38}
+  #overlay .site-detail :is(.site-intro,.site-reward),#overlay .chapter-intro{color:#c6d6df}
+  #overlay .quest-node.locked{opacity:.82;color:#e3e5e6;text-shadow:0 1px 5px #000}
+  #overlay .world-map-panel .quest-map{border-radius:12px;border:1px solid #cabc9b44}
+  #overlay .world-map-panel .quest-node{font-family:var(--book)}
+  #overlay .world-map-panel .quest-node small{font-family:Root,sans-serif}
+  #overlay .site-detail h3{color:var(--pearl)}
+  #overlay .d-guide .d-tabs{display:grid;grid-template-columns:repeat(3,1fr)}
+  #overlay .d-guide .d-tabs button{padding-inline:3px}
+  #overlay .d-tabs button{min-height:38px}
+  #overlay .d-controls .primary{display:inline-flex;align-items:center;gap:5px}
+  @media(max-width:750px){
+    #table .hand:has(.stack:not(.one-tier)) .stack{--plate:clamp(86px,22vw,115px)}
+    #table .hand:has(.stack:not(.one-tier)) .stack .rank-switch{height:32px!important}
+    #table #hand-rail:has(.rank-switch button[aria-pressed=true]){scroll-padding-inline:6px}
+    #table .production:has(#catalyst-mount .catalyst-seat:not(.locked)) .d-smith{display:none}
+    #table .production:has(.catalyst-seat:not(.locked)) .production-plinth .forge-mark{display:none!important}
+    #table .production:has(.catalyst-seat:not(.locked)) #catalyst-mount{min-height:0!important;height:auto!important;max-height:70px!important;aspect-ratio:auto!important}
+    #table #catalyst-mount .catalyst-seat:has([data-catalyst-help]){min-height:0!important;align-self:center;max-height:40px!important}
+    #table #catalyst-mount .catalyst-seat [data-catalyst-help]{height:38px!important}
+    #table:has(.stack:not(.one-tier)) .ingredient{max-width:59px!important}
+    #table .production:has(.catalyst-seat:not(.locked)) .source{min-height:0!important;max-width:34px!important}
+    #table .production:has(.catalyst-seat:not(.locked)) .source-vacant{max-width:28px!important}
+    #table .production:has(.catalyst-seat:not(.locked)) #sources{gap:4px!important}
+    #table .production:has(.catalyst-seat:not(.locked)) .forge-mark svg{display:none}
+    #table .production:has(.catalyst-seat:not(.locked)) #sources{gap:7px;justify-content:start}
+    #table .production:has(.catalyst-seat:not(.locked)) #collect{font-size:13px;padding:0 7px}
+    #table #catalyst-mount:has([data-catalyst-help]){flex:0 1 92px}
+    #table [data-catalyst-help]{font-size:13px;gap:1px;padding:0 4px;min-height:38px}
+    #table #catalyst-mount .catalyst-seat.occupied{width:35px!important}
+    #overlay .world-map-panel .quest-map{height:clamp(188px,27vh,247px);min-height:188px;max-height:247px;aspect-ratio:auto}
+    #overlay .world-map-panel .site-hero{display:none}
+    #overlay .world-map-panel .site-recipe .recipe-card{max-width:54px;justify-self:center}
+    #overlay .world-map-panel .site-recipe{display:flex;align-items:center;justify-content:space-evenly;gap:8px;flex-wrap:wrap}
+    #overlay .world-map-panel .site-detail{gap:7px}
+    #overlay .world-map-panel .site-command{margin-top:4px}
+    #overlay .world-map-panel .site-reward{font-size:13px;padding:8px}
+    #overlay .world-map-panel .site-detail .site-intro{font-size:13px}
+    #overlay .world-map-panel .quest-node{font-size:14px}
+    #overlay .world-map-panel .quest-node small{font-size:10px}
+    #overlay .world-map-panel .chapter-intro{margin:8px 0;font-size:14px}
+    #overlay .world-map-panel .site-detail h3{margin:6px 0;font-size:28px}
+    #overlay .world-map-panel .site-detail .site-intro{margin:5px 0}
+  }
+  @media(min-width:751px) and (max-width:970px){
+    #table .d-change{font-size:12px}
+    #table .d-change svg{display:none}
+    #table #sources{gap:8px}
+    #table .production{padding:10px!important}
+  }
+}
+body[data-folio] #table #hand-rail .stack:not(.one-tier){min-height:calc(var(--plate)*1.82 + 38px)!important}
+body[data-folio] #table #hand-rail .stack .rank-switch{flex:none!important;align-self:stretch}
+body[data-folio] #table #catalyst-mount{align-self:center!important;display:flex;align-items:center;justify-content:center;height:auto!important}
+body[data-folio] #table #catalyst-mount:has(.locked){display:none!important}
+body[data-folio] #table #hand-rail .stack.d-selected>.card{outline-offset:1px}
+body[data-folio] #table .stack .rank-switch button[aria-disabled=true]{display:none!important}

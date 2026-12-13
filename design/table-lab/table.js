@@ -2,6 +2,7 @@
 (() => {
   "use strict";
   if (document.body.dataset.veil && (window.archiveLoadFailed || !window.LabArt || !window.AshVeil)) return;
+  if(document.body.dataset.folio && !window.ArchiveDesk)return;
   const { names, recipes, lore, hints } = window.LabCatalog;
   const E = window.NextEngine,
     totalCards = Object.keys(names).length;
@@ -488,6 +489,7 @@
     $("#progress-open").removeAttribute("aria-label");
     $("#progress-open").innerHTML =
       `<span class="book-spine" aria-hidden="true">✧</span><span class="book-title"><strong>Атлас</strong><span>${model.seen.size} / ${totalCards} открытий</span>${meter(model.seen.size, totalCards, "Открытия Атласа")}</span>`;
+    desk?.layout();
     update();
     requestAnimationFrame(updateScroll);
     window.ArchiveAssets?.check();
@@ -644,8 +646,9 @@
           !model.worldDone.length&&!model.worldJob?"Первый очаг в Мире откроет ранг II.":
           model.worldJob?"Кузня работает. Готовь карты для похода.":"За Завесой · "+veilRules.boss(v).title;
       } else if(!complete) $("#recipe-hint").textContent="Выбери ещё одну карту.";
-      $("#hand-instruction").textContent="Перетащи карту в Кузню, чтобы получать копии";
+      if(!desk)$("#hand-instruction").textContent="Перетащи карту в Кузню, чтобы получать копии";
       if(model.seen.size===4&&complete&&max) $("#craft").classList.add("guided");
+      desk?.update();
       return;
     }
     if (!model.collected) $("#collect").classList.add("guided");
@@ -765,10 +768,10 @@
       showAwakening(i, id, q);
       return;
     }
-    if (old.bank > 0 && !model.warned && !confirmed) {
+    if (old.bank > 0 && (desk||!model.warned) && !confirmed) {
       openPanel(
         "Сначала забери карты",
-        `<div class="action-summary"><div class="action-card">${card(old.id, old.q)}<span class="quantity">${old.bank}</span></div><div><p><b class="loss-count">При замене карты пропадут.</b></p><small>Предупредим только в первый раз.</small></div></div><div class="panel-actions"><button class="primary" data-collect-replace="${i}" data-id="${id}" data-q="${q}">Собрать всё и заменить</button><button class="secondary" data-force-replace="${i}" data-id="${id}" data-q="${q}">Заменить с потерей</button></div>`,
+        `<div class="action-summary"><div class="action-card">${card(old.id, old.q)}<span class="quantity">${old.bank}</span></div><div><p><b class="loss-count">При замене карты пропадут.</b></p><small>Забери накопленные копии перед заменой.</small></div></div><div class="panel-actions"><button class="primary" data-collect-replace="${i}" data-id="${id}" data-q="${q}">Собрать всё и заменить</button><button class="secondary" data-force-replace="${i}" data-id="${id}" data-q="${q}">Заменить с потерей</button></div>`,
       );
       return;
     }
@@ -808,6 +811,7 @@
   }
   function craft() {
     if (saveBlocked || busy || !maxBatch()) return;
+    desk?.beforeCraft();
     const used = inputs.map((x) => ({ ...x })),
       count = batch,
       result = E.craft(model, used, count);
@@ -844,12 +848,13 @@
         model.experiments.push({ inputs: used, id: null });
         emit("craft-failed");
       }
-    }, 1250);
+    }, desk ? (matchMedia("(prefers-reduced-motion: reduce)").matches||document.body.classList.contains("still-table")?70:result.first?900:430) : 1250);
   }
   function openHTML(html) {
     restoreFocus = document.activeElement;
     $("#overlay").innerHTML = html;
     $("#overlay").hidden = false;
+    desk?.panelReady();
     $(".workbench").inert = true;
     modal = true;
     $("#overlay button")?.focus({ preventScroll: true });
@@ -878,6 +883,7 @@
   }
   function close() {
     if (!modal) return;
+    if(desk?.goBack())return;
     const promotionPanel = !!$(".promotion-panel");
     if (promotionPanel) promotionContext = null;
     if (
@@ -946,6 +952,7 @@
       $(".inspector .lore").textContent="Твой оттиск разбудил стража. Сыграй эту карту в бою или сбереги её для другого рецепта. За победу получишь Огонь и Землю для Первого очага.";
     }
     viewer = { id, q, discovery, x: -5, y: -12, tx: -5, ty: -12, point: null };
+    desk?.inspected(id,q,discovery);
     emit("inspect", { id, q, discovery });
   }
 
@@ -1359,6 +1366,7 @@
   document.addEventListener("pointerdown", startMusic, { passive: true });
   document.addEventListener("keydown", startMusic);
   function settings() {
+    if(desk?.practice)return;
     openPanel(
       "Настройки",
       `<div class="settings-row"><span>Управление рукой</span><div class="mode-options"><button data-mode="lane" class="${mode === "lane" ? "active" : ""}">Свободный перенос</button><button data-mode="direction" class="${mode === "direction" ? "active" : ""}">Свайп и перенос</button></div><small>${mode === "lane" ? "Перенос с карты, листание дорожкой." : "Свайп вбок листает, вверх берёт карту."} Удержание открывает осмотр.</small></div><div class="settings-row"><span>Шрифт</span><div class="mode-options"><button data-font="Root">PT Root UI</button><button data-font="Golos">Golos Text</button></div></div><div class="settings-row"><span>Узоры стола</span><button class="secondary" data-table-motion>${document.body.classList.contains("still-table") ? "Включить мерцание" : "Остановить мерцание"}</button></div><div class="settings-row"><span>Звук и музыка</span><div class="panel-actions"><button class="secondary" data-sound>${sound ? "Выключить" : "Включить"} звук</button><button class="secondary" data-music>${musicOn ? "Выключить" : "Включить"} музыку</button></div><label class="audio-volume">Эффекты <input data-volume type="range" min="0" max="1" step=".05" value="${volume}" aria-label="Громкость эффектов" /></label><label class="audio-volume">Музыка <input data-music-volume type="range" min="0" max="1" step=".05" value="${musicVolume}" aria-label="Громкость музыки" /><output>${Math.round(musicVolume * 100)}%</output></label></div><div class="settings-row"><span>Экран · ${innerWidth} × ${innerHeight}</span><button class="secondary" data-fullscreen>Во весь экран</button></div>${playing ? saveControls() + `<div class="settings-row"><span>Разработчик</span><button class="secondary" data-developer-open>Настройки разработчика</button></div>` : `<details class="tester-controls"><summary>Тестовые состояния</summary><div class="panel-actions"><button class="secondary" data-reset>Начало</button><button class="secondary" data-rich>Все карты и ранги</button><button class="secondary" data-debug-world>Глава I завершена</button><button class="secondary" data-debug-low>Мало карт</button><button class="secondary" data-export>Журнал действий</button></div><p class="smallprint">Макет работает в памяти вкладки и не меняет сохранения игры. Баланс общего игрового ядра.</p></details>`}`,
@@ -1548,6 +1556,7 @@
   }
 
   function help() {
+    if(desk)return desk.help();
     if(expedition)return openPanel("Путь сквозь пепел",
       "<p>Девять стражей унесли твоё имя. Их следы ведут за Завесу. Открой новую карту и собери руку для первого боя.</p><p><b>Стол.</b> Нажми на две карты и соедини. Перетащи стихию на место в Кузне, чтобы она производила копии. Перед заменой забери их.</p><p><b>Атлас.</b> Загадки подсказывают рецепты. Открой карту, чтобы повысить её ранг. Каждый ранг усиливает удар на 2.</p><p><b>Мир.</b> Первый очаг, Немой мост и Обсерватория открывают ранги II, III и IV. Оставляй запас для строительства.</p><p><b>Завеса.</b> Разыгранные карты сгорают. Победи двух стражей за поход, чтобы одна карта стала багровой. Первым ходом она получит +1 к удару.</p>","v-guide");
     openPanel(
@@ -1560,9 +1569,10 @@
       width = rail.clientWidth,
       total = rail.scrollWidth,
       range = total - width;
-    $("#scroll-thumb").style.width = Math.max(12, (width / total) * 100) + "%";
+    const percent = total ? Math.max(12, (width / total) * 100) : 100;
+    $("#scroll-thumb").style.width = percent + "%";
     $("#scroll-thumb").style.left =
-      (total ? (rail.scrollLeft / total) * 100 : 0) + "%";
+      (range > 0 ? (rail.scrollLeft / range) * (100 - percent) : 0) + "%";
     $("#scroll-lane").setAttribute(
       "aria-valuenow",
       range ? Math.round((rail.scrollLeft / range) * 100) : 0,
@@ -1647,6 +1657,13 @@
     const target = document
       .elementFromPoint(e.clientX, e.clientY)
       ?.closest("[data-slot],[data-source],[data-catalyst]");
+    if(desk && document.body.classList.contains("apprentice")){
+      const over=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-hand]");
+      if(over && over.dataset.hand!==d.id && inputs.every(x=>!x)){
+        choose(d.id,d.q);choose(over.dataset.hand,+over.dataset.q);
+      }else if(!inputs.some(x=>x?.id===d.id))choose(d.id,d.q);
+      return;
+    }
     if (target?.hasAttribute("data-catalyst")) return setCatalyst(d.id, d.q);
     if (target?.hasAttribute("data-slot")) put(+target.dataset.slot, d.id, d.q);
     else if (target?.hasAttribute("data-source"))
@@ -1802,6 +1819,7 @@
     if (drag) endDrag(e, cancel);
     else if (p.state === "pending" && !cancel) {
       if(expedition){
+        if(desk?.toggle(p.id,p.q))return;
         if(!inputs.some(x=>x?.id===p.id))choose(p.id,p.q);
         else toast("Эта карта уже на столе. Выбери другую.");
         return;
@@ -1913,6 +1931,7 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
+    if(desk&&desk.handle(b))return;
     if(expedition&&b.dataset.veil){
       if(saveBlocked||busy||!b.isConnected)return;
       if(b.dataset.veil==="open")return openVeil();
@@ -2202,6 +2221,7 @@
     }
     if (b.hasAttribute("data-sound")) {
       sound = !sound;
+      desk?.audioLabel();
       tone(1);
       return settings();
     }
@@ -2425,7 +2445,7 @@
     }
     if (e.target.matches("[data-hand]") && ["Enter", " "].includes(e.key)) {
       e.preventDefault();
-      choose(e.target.dataset.hand, +e.target.dataset.q);
+      if(!desk?.toggle(e.target.dataset.hand,+e.target.dataset.q))choose(e.target.dataset.hand, +e.target.dataset.q);
     }
   });
   let lastTick = performance.now();
@@ -2663,7 +2683,7 @@
     }
   }
   function persist() {
-    if (!playing || !saveReady || saveBlocked) return;
+    if (!playing || !saveReady || saveBlocked || desk?.practice) return;
     try {
       const now = performance.now();
       const elapsed = Math.max(0, (now - lastTick) / 1000);
@@ -2802,6 +2822,7 @@
       $(".brand small").textContent="За Завесой";
     }
     try {
+      if(desk?.practice){$(".brand small").textContent="Учебная партия";return;}
       saveSession = NextStorage.open(localStorage);
       let loaded = saveSession.read();
       if (!loaded && window.NextLegacy) {
@@ -2906,6 +2927,16 @@
     reset:()=>{inputs=[null,null];batch=1;},
     world:()=>{selectedSite="hearth";worldChapter=0;world();}
   });
+  const desk = document.body.dataset.folio ? window.ArchiveDesk({
+    $,card, names, R, E, state:()=>model, read:()=>({inputs,busy,sound}),
+    render, close, panel:openPanel, inspect, atlas, world:()=>{worldChapter=Math.min(2,Math.floor(model.worldDone.length/4));selectedSite=places[model.worldDone.length]?.id||"archive-heart";world()},
+    openVeil,replaceSource,recipeHint,persist,updateScroll,
+    sound:()=>{sound=!sound;if(sound)tone(0);persist()},
+    remove:i=>{inputs[i]=null;batch=1;render()},
+    clear:()=>{inputs=inputs.map(()=>null);batch=1;render()},
+    flip:()=>{if(viewer)viewer.ty+=180},
+    untrack:()=>{model.trackedWorld=null;render()},
+  }):null;
   boot();
   setInterval(() => persist(), 2000);
   window.addEventListener("pagehide", () => persist());

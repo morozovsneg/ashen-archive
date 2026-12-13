@@ -13,6 +13,7 @@
     return s;
   };
   E.content.recipeRanks.energy=0;
+  E.content.recipeRanks.stone=0;
 })(globalThis,function(E){
   'use strict';
   const C=E.content,ids=Object.keys(C.names),base=ids.slice(0,4);
@@ -139,117 +140,209 @@
 
 
 if(typeof window!=='undefined') window.AshVeil.mount=function(api){
-  const V=window.AshVeil,C=NextEngine.content,N=C.names,R=['I','II','III','IV'];
-  const {panel,card,close,draw,tone,world,reset}=api;
-  const state=api.state;
-  let deck=[],tiers={},rest=false,filter=-1,log='',marked=-1;
-  const btn=(key,text,cl='secondary',off=false)=>'<button data-veil="'+key+'" class="'+cl+'" '+(off?'disabled':'')+'>'+text+'</button>';
+  'use strict';
+  const V=window.AshVeil,N=NextEngine.content.names,R=['I','II','III','IV'];
+  const {panel,card,close,draw,tone,world,reset,state}=api;
+  let deck=[],tiers={},rest=false,filter=-1,log='',marked=-1,pending=null;
+  const btn=(key,text,cl='secondary',off=false,attrs='')=>'<button data-veil="'+key+'" class="'+cl+'" '+(off?'disabled ':'')+attrs+'>'+text+'</button>';
   const plate=(c,key,extra='')=>card(c.id,c.q,'data-veil="'+key+'" '+extra);
-  const title=x=>'<div class="v-kicker">'+x+'</div>';
-  const line=x=>'<p class="v-copy">'+x+'</p>';
-  const row=x=>'<div class="v-row">'+x+'</div>';
+  const title=x=>'<div class="va-caption">'+x+'</div>';
+  const line=x=>'<p class="va-caption-line">'+x+'</p>';
+  const row=x=>'<div class="va-row">'+x+'</div>';
   const name=c=>N[c.id]+' '+R[c.q];
-  const art=(b,q)=>'<div class="v-portrait" aria-hidden="true">'+card(b.image,q,'disabled tabindex="-1"')+'</div>';
-  function effect(c){
-    const t=V.stats(c);
-    return ['Сильный удар','Блок до 3','Свет +2 до ответа','Следующий удар +3'][t.type];
-  }
+  const shapes={
+    0:'M12 2c2 6-5 8-3 13-2-1-3-3-3-5-7 12 13 17 13 4 0-5-3-7-3-7s1 3-1 4c1-5-3-9-3-9ZM12 14c-6 7 6 8 0 0Z',
+    1:'M2 14 6 6 13 3 19 7 22 15 16 21 7 20ZM2 14l6 1 4-5 7-3M8 15l-1 5m5-10L6 6m6 4 4 11',
+    2:'M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0C19 10 14 6 12 2ZM8 15q0 3 3 3',
+    3:'M3 9h9a3 3 0 1 0-3-3M2 13h16a3 3 0 1 0-3-3M5 17h8a2.5 2.5 0 1 1-2.5 2.5',
+    lamp:'M9 5a3 3 0 1 1 6 0M5 9l4-4h6l4 4H5ZM7 9v9l-2 3h14l-2-3V9M7 18h10M12 11c-2 3-3 5 0 5s2-2 0-5',
+    heart:'M12 21 3 12c-5-7 4-14 9-7 5-7 14 0 9 7Z',
+    hit:'M2 16 14 2l-3 8h10L9 22l3-8Z',
+    stock:'M6 3h12v15H6ZM2 7v15h12',
+    gold:'M12 2 22 12 12 22 2 12ZM12 7l4 5-4 5-4-5Z',
+    mark:'M4 13l5 5L20 6',
+    arrow:'m9 6 6 6-6 6',
+    danger:'M12 3 2 21h20ZM12 10v4m0 3v.2',
+    guide:'M12 22A10 10 0 1 0 12 2a10 10 0 1 0 0 20ZM9 9a3 3 0 1 1 4 3q-1 .4-1 2M12 17v.4',
+    weakness:'M12 2 22 12 12 22 2 12ZM12 7v10M7 12h10'
+  };
+  const icon=i=>'<svg class="va-glyph va-g'+i+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+shapes[i]+'"/></svg>';
+  const roles=['Сильный удар','Блок до 3','Свет +2 до ответа','Следующий удар +3'];
   function desc(c){
     const a=V.stats(c);
-    return V.signs[a.type]+' · Удар '+a.power+(a.type?' · '+effect(c):'');
+    return V.signs[a.type]+' · Удар '+a.power+(a.type?' · '+roles[a.type]:'');
   }
-  function summary(b){
-    return '<div class="v-encounter">'+art(b,Math.min(3,Math.floor(b.index/3)+1))+'<div>'+title('Страж '+(b.index+1)+' из девяти')+'<h3>'+b.title+'</h3>'+line(b.lore)+'<div class="v-omen">Силы '+b.hp+' · Слабость на старте — '+V.signs[b.weak[0]]+'</div></div></div>';
+  function rules(b){
+    return '<details class="va-rules"><summary aria-label="Обозначения и правила боя" title="Обозначения и правила боя">'+icon('guide')+'</summary>'+
+      '<div class="va-glossary"><h3>Правила Завесы</h3>'+
+      line('Погаси сердце стража, пока горит лампа. За каждый удар сгорает копия карты. На победный удар страж не ответит.')+
+      '<dl>'+['heart','lamp','hit','stock','weakness',0,1,2,3].map((k,i)=>'<dt>'+icon(k)+(['Сердце','Лампа','Удар','Запас','Слабость'][i]||V.signs[k])+'</dt><dd>'+
+      (['Силы стража. Штриховка показывает прогноз.','Потеря света при ответе.','Урон в текущий ход. В наборе указана базовая сила.','Копии этого ранга в руке.','Совпадение школы даёт +2 к удару.'][i]||roles[k])+'</dd>').join('')+
+      '</dl>'+line('Очередь ходов читается слева направо. Возле школы указана сила ответа. Багровая карта получает +1 к первому удару.')+
+      '<h4>'+b.title+'</h4>'+line(b.lore)+'</div></details>';
   }
-  function available(){
-    const s=state();
-    return [...s.seen].flatMap(id=>s.stock[id].map((n,q)=>({id,q,n})).filter(c=>c.n)).reverse();
+  function meter(key,text,n,total,after=n){
+    const label=text+' '+n+' из '+total+(n===after?'':', после хода '+after);
+    const paint='--base:'+100*Math.min(n,after)/total+'%;--diff:'+100*Math.abs(n-after)/total+'%';
+    return '<div class="va-meter va-'+key+(after>n?' va-gain':'')+'" aria-label="'+label+'">'+
+      '<span>'+icon(key)+text+'</span><span class="va-track" style="'+paint+'"><i></i><b></b></span>'+
+      '<strong>'+n+(n!==after?icon('arrow')+after:'<small> / '+total+'</small>')+'</strong></div>';
   }
+  function portrait(b){
+    const img=LabArt.cards[b.image],coords=[24,32,23,23,25,24,31,34,32];
+    // Use the same URLs as the card rail, including the final guardian's atlas crop.
+    const src='design/table-lab/'+(typeof img==='string'?img:img.sheet);
+    const art=typeof img==='string'?'<img data-archive-src="'+src+'" style="object-position:50% '+coords[b.index]+'%" alt="">':
+      '<svg viewBox="'+img.rect.join(' ')+'" preserveAspectRatio="xMidYMid slice"><image data-archive-src="'+src+'" width="'+img.size[0]+'" height="'+img.size[1]+'"/></svg>';
+    return '<div aria-hidden="true" class="va-art">'+art+'</div>';
+  }
+  function banner(b,hp,light,p){
+    return '<div class="va-banner">'+portrait(b)+'<div class="va-name">'+title('Страж '+(b.index+1)+' / 9')+
+      '<h3>'+b.title+'</h3><div class="va-steps" aria-hidden="true">'+V.guardians.map((_,i)=>'<i class="'+(i===b.index?'here':i<b.index?'passed':'')+'"></i>').join('')+
+      '</div></div><div class="va-meters">'+meter('heart','Сердце',hp,b.hp,p?.hp)+meter('lamp','Лампа',light,6,p?.light)+'</div></div>'+rules(b);
+  }
+  function queue(b,t,length,p){
+    return '<div class="va-timeline" aria-label="Слабость и сила ответа по ходам">'+b.weak.slice(t,t+length).map((w,j)=>{
+      const hit=b.hits[j+t],value=!j&&p?p.loss:hit,info='Слабость — '+V.signs[w]+'. Ответ — '+value;
+      return '<span class="va-turn" title="'+info+'" aria-label="'+info+'">'+(!j?'<span>Сейчас</span>':'')+icon(w)+'<b>'+value+'</b></span>';
+    }).join(icon('arrow'))+'</div>';
+  }
+  const available=()=>[...state().seen].flatMap(id=>state().stock[id].map((n,q)=>({id,q,n})).filter(c=>c.n)).reverse();
   function prepare(heal=false){
-    rest=heal;filter=-1;log='';
+    rest=heal;filter=-1;log='';pending=null;
     const s=state(),cards=available();
     deck=s.veil.deck.filter(c=>s.stock[c.id][c.q]);
     if(!deck.length&&cards.length<=5&&new Set(cards.map(c=>c.id)).size===cards.length)deck=cards.map(({id,q})=>({id,q}));
     tiers=Object.fromEntries(deck.map(c=>[c.id,c.q]));
     selection();
   }
+  function face(c,key,chosen,power,more='',attr=''){
+    const a=V.school(c.id);
+    return '<div class="va-piece'+(chosen?' is-chosen':'')+'">'+
+      plate(c,key,'aria-pressed="'+chosen+'" '+attr)+
+      (chosen?'<i class="va-check">'+icon('mark')+'</i>':'')+
+      '<div class="va-values" title="'+V.signs[a]+' · '+roles[a]+'">'+
+      '<span aria-label="'+V.signs[a]+'">'+icon(a)+'</span><b title="Удар" aria-label="Удар '+power+'">'+icon('hit')+power+'</b>'+
+      (c.n?'<small title="В запасе" aria-label="Копий '+c.n+'">'+icon('stock')+c.n+'</small>':'')+'</div>'+more+'</div>';
+  }
   function selection(spot=0){
     const s=state(),v=s.veil,r=v.run,b=V.boss(v);
-    const pool=available(),groups=new Map();
-    for(const c of pool){
+    const groups=new Map();
+    for(const c of available()){
       if(!groups.has(c.id))groups.set(c.id,[]);
       groups.get(c.id).unshift(c);
     }
-    const pick=[...groups].filter(([id])=>filter===-1||V.school(id)===filter)
+    const inDeck=id=>deck.some(c=>c.id===id);
+    const pick=[...groups].filter(([id])=>pending||filter===4?inDeck(id):filter===-1||V.school(id)===filter)
       .map(([id,cards])=>cards.find(c=>c.q===tiers[id])||cards[0]);
-    const recommended=b.index>=6?3:b.index>=3?2:1;
-    const first=!v.cleared&&!r;
-    const strip=groups.size>5?'<div class="v-filters">'+['Все',...V.signs].map((x,i)=>btn('filter:'+(i-1),x,filter===i-1?'active':'')).join('')+'</div>':'';
+    const first=!v.cleared&&!r&&v.tips!==false;
+    const strip=pending?btn('cancel','Отмена','va-plain'):groups.size>5?
+      '<nav class="va-filters" aria-label="Школы">'+[-1,0,1,2,3,4].map(i=>btn('filter:'+i,i===-1?'Все':i===4?'Рука':icon(i)+'<span>'+V.signs[i]+'</span>',filter===i?'on':'',false,'aria-label="'+(i===-1?'Все':i===4?'Выбранные':V.signs[i])+'" aria-pressed="'+(filter===i)+'"')).join('')+'</nav>':'';
     const items=pick.map(c=>{
-      const active=deck.some(x=>x.id===c.id&&x.q===c.q);
       const ranks=groups.get(c.id);
-      const grades=ranks.length>1?'<div class="v-grades">'+ranks.map(g=>btn('rank:'+g.id+':'+g.q,R[g.q],g.q===c.q?'active':'')).join('')+'</div>':'';
-      return '<div class="v-pick '+(active?'chosen':'')+'">'+plate(c,'choose:'+c.id+':'+c.q,'aria-pressed="'+active+'"')+'<span>'+V.signs[V.school(c.id)]+' · '+V.stats(c).power+'</span><small>Запас '+c.n+'</small>'+grades+'</div>';
+      const grades=!pending&&ranks.length>1?'<div class="va-grades">'+ranks.map(g=>btn('rank:'+g.id+':'+g.q,R[g.q],g.q===c.q?'on':'',false,'aria-label="'+name(g)+'" aria-pressed="'+(g.q===c.q)+'"')).join('')+'</div>':'';
+      return face(c,'choose:'+c.id+':'+c.q,inDeck(c.id)&&!pending,V.stats(c).power,grades);
     }).join('');
     const light=(!r||rest)?6:r.light;
-    const notes=first?'Победи, пока горит лампа. Сыгранные карты сгорят, остальные останутся в руке.'+(s.worldDone.length?'':' Награда — топливо для Первого очага.'):'Сыгранные копии сгорят. Свет '+light+' из 6. '+(b.index>=3?'Желателен ранг '+R[recommended-1]+' или выше.':'');
-    const onDeck=deck.length?deck.map(c=>btn('choose:'+c.id+':'+c.q,name(c)+' ×','v-token')).join(''):'Возьми от трёх до пяти разных карт.';
-    panel('За Завесой',summary(b)+(b.law?'<div class="v-law">'+b.law+'</div>':'')+line(notes)+
-      '<div class="v-roster '+(pool.length<=5?'v-compact':'')+'">'+strip+'<div class="v-pool">'+(items||line('Нет карт этой школы в руке.'))+'</div></div>'+
-      '<div class="v-foot"><div class="v-chips">'+onDeck+'</div>'+
-      (log?line(log):pool.length<3?line('Вернись к столу и пополни запас в Кузне.'):line(first?deck.length===pool.length?'Цифра рядом со школой — сила удара. Нажми на карту, чтобы снять её.':'Выбери от трёх до пяти карт. Нажми на карту для замены.':'Под картой указаны школа и удар. Ранг можно сменить до боя.'))+
-      row(btn(r?'open':'return',r?'К добыче':'К столу')+btn('start','Начать бой · '+deck.length+' / 5','primary',deck.length<3))+'</div>','v-panel v-prepare');
-    document.querySelector('.v-roster').scrollTop=spot;
+    const w=b.weak[0];
+    const danger=deck.length>=3&&!pending&&!possible(s,deck,light,b.hp);
+    const hint=pending?'На чьё место встанет «'+N[pending.id]+'»?':
+      groups.size<3?'Нужны три разные карты. Пополни запас в Кузне.':
+      deck.length<3?'Возьми от трёх до пяти разных карт.':
+      danger?'Этой рукой не победить. '+(deck.length<5?'Добавь карту.':b.index===8?'Возьми две карты Камня или повысь ранг.':'Замени карты или повысь их ранг.'):
+      first?'Нажми карту, чтобы снять её. Сгорят только сыгранные копии.':
+      rest?'Лампа полна. За заправку получишь на 8 карт каждой стихии меньше.':
+      b.index>=3?'Желателен ранг '+(b.index>=6?'III':'II')+' или выше. Сгорят только сыгранные копии.':'Сгорят только сыгранные копии.';
+    const meterHand='<div class="va-slots" aria-label="В руке '+deck.length+' из 5">'+Array.from({length:5},(_,i)=>'<i class="'+(deck[i]?'filled':'')+'"></i>').join('')+'</div>';
+    panel('За Завесой',banner(b,b.hp,light)+
+      '<div class="va-trait">'+icon('weakness')+'Слабость '+icon(w)+'<strong>'+V.signs[w]+'</strong>'+(b.law?' <span>'+b.law+'</span>':'')+'</div>'+
+      '<div class="va-deckhead"><strong>'+(pending?'Замена':'Твоя рука')+'</strong>'+meterHand+strip+'</div>'+
+      '<div class="va-roster"><div class="va-grid">'+(items||line('Здесь пока нет карт.'))+'</div></div>'+
+      '<div class="va-bottom"><p role="status" class="'+(danger?'va-warning':'')+'">'+(danger?icon('danger'):'')+hint+'</p>'+
+      row(btn(r?'open':'return',r?'К добыче':'К столу','va-plain')+btn('start','Начать бой','primary',deck.length<3||!!pending))+'</div>','v-panel va-prepare');
+    document.querySelector('.va-roster').scrollTop=spot;
+  }
+
+  // Simulate each order without touching the actual run, inventory or timers.
+  // By rule, every card in the hand has a different id and can only be used once.
+  function possible(s,hand,light,hp){
+    const tryTurn=run=>run.hand.some((c,i)=>{
+      const p=V.preview({stock:s.stock,veil:{...s.veil,run}},i);
+      if(!p||!p.light)return false;
+      if(!p.hp)return true;
+      return tryTurn({...run,turn:run.turn+1,hand:run.hand.filter((_,k)=>k!==i),
+        played:[...run.played,c],hp:p.hp,light:p.light,wind:p.wind,reborn:run.reborn||p.rises});
+    });
+    return tryTurn({hand,light,hp,phase:'battle',turn:0,wind:0,wins:s.veil.run?.wins||0,played:[]});
   }
   function battle(){
     const s=state(),v=s.veil,r=v.run,b=V.boss(v),t=r.turn;
-    const target=V.signs[b.weak[t]];
-    const chosen=r.hand[marked],p=V.preview(s,marked);
-    const text=chosen?(p?name(chosen)+' · '+effect(chosen)+(p.weak?' · Уязвимость +2':'')+(p.red?' · Багрянец +1':''):'Копии больше нет в запасе. Создай её за столом.'):'Выбери карту, чтобы увидеть исход хода.';
-    const hint=p?(!p.hp?'Страж падёт без ответного удара.':!p.light?'Лампа погаснет. Ты потеряешь добычу.':r.hand.length===1?'Последняя карта. Силы удара не хватит.':(p.rises?'Страж возродится. ':'')+'Силы стража · '+p.hp+'. Свет лампы · '+p.light+' из 6.'):'Победи до того, как погаснет свет или кончатся карты.';
+    const c=r.hand[marked],p=V.preview(s,marked);
     const hand=r.hand.map((c,i)=>{
-      const a=V.preview(s,i),z=V.stats(c);
-      return '<div class="v-move '+(marked===i?'chosen ':'')+(a?.weak?'resonant':'')+'">'+plate(c,'aim:'+i,'aria-pressed="'+(marked===i)+'"')+'<span>'+V.kinds[z.type]+'</span><b>'+(a?'Удар '+a.damage:'Пусто')+'</b></div>';
+      const a=V.preview(s,i);
+      return '<div class="va-move'+(a?.weak?' is-weak':'')+'">'+
+        face(c,'aim:'+i,marked===i,a?a.damage:'—')+'</div>';
     }).join('');
-    const pattern=b.hits.slice(t+1,t+r.hand.length).map((hit,i)=>'<span>'+hit+' · '+V.signs[b.weak[t+1+i]]+'</span>').join('<i>›</i>');
-    const lamp=Array.from({length:6},(_,i)=>'<i class="'+(i<r.light?'lit':'')+'"></i>').join('');
-    panel(b.title,'<div class="v-duel">'+art(b,Math.min(3,Math.floor(b.index/3)+1))+
-      '<div class="v-enemy"><div class="v-vitals">Силы стража <b>'+r.hp+' / '+b.hp+'</b></div><div class="v-track"><div style="width:'+100*r.hp/b.hp+'%"></div></div>'+
-      '<div class="v-vitals">Свет лампы <b>'+r.light+' / 6</b></div><div class="v-lamp">'+lamp+'</div>'+
-      '<div class="v-attack">Ответит на '+b.hits[t]+' · '+target+' бьёт на 2 сильнее</div></div></div>'+
-      (r.hand.length>1?'<div class="v-sequence">Далее '+pattern+'</div>':'')+
-      (b.law?'<div class="v-law">'+b.law+'</div>':'')+'<div class="v-report" role="status">'+(log||'Каждая карта играется один раз. Смотри, как меняется слабость стража.')+(r.wind?' Ветер · удар +3.':'')+'</div>'+
-      '<div class="v-hand">'+hand+'</div><div class="v-preview">'+line(text)+line(hint)+'</div>'+
-      row(btn('retreat','Отступить','v-link')+btn('play',p?'Сыграть · удар '+p.damage:'Выбери карту','primary',!p)),'v-panel v-battle');
+    const lost=p?.hp&&(!p.light||r.hand.length===1);
+    const first=!v.cleared&&!r.wins&&v.tips!==false;
+    const coach=first&&!t?'Погаси сердце, пока горит лампа. Выбери карту для прогноза.':
+      first&&t===1?'Слабость меняется. Победный удар спасёт лампу от ответа.':'Выбери карту для прогноза.';
+    let hint=log||coach;
+    if(c){
+      hint=!p?'Запас иссяк. Закрой бой и создай ещё копию.':
+        !p.hp?'Страж падёт без ответного удара.':
+        lost?(p.light?'Последний удар не добьёт стража. Добыча пропадёт.':'Лампа погаснет. Ты потеряешь добычу.'):
+        p.rises?'Страж возродится с пятью силами.':
+        first&&!t?'Штриховка показывает исход. Можно сменить карту.':
+        roles[p.type]+(p.weak?' · Слабость +2':'')+(p.red?' · Багрянец +1':'');
+    }
+    panel(b.title,banner(b,r.hp,r.light,p)+queue(b,t,r.hand.length,p)+
+      (b.law?'<div class="va-law">'+b.law+'</div>':'')+
+      '<div class="va-deckhead"><strong>Ход '+(t+1)+'</strong><span class="va-weak">'+icon('weakness')+'Слабость '+icon(b.weak[t])+V.signs[b.weak[t]]+
+      (r.wind?' <span class="va-wind">'+icon(3)+'+3</span>':'')+'</span></div>'+
+      '<div class="va-fight">'+hand+'</div>'+
+      '<div class="va-bottom"><p role="status" class="'+(lost?'va-warning':'')+'">'+(lost?icon('danger'):'')+hint+'</p>'+
+      row(btn('retreat','Отступить','va-plain')+btn('play',p?'Ударить '+icon('hit')+p.damage:'Выбери карту','primary',!p))+'</div>','v-panel va-battle');
+  }
+  function rewards(loot,s){
+    return '<div class="va-rewards">'+Object.entries(loot.stock).map(([id,n])=>'<span title="'+N[id]+'">'+icon(V.school(id))+'<span>'+N[id]+'</span> ×'+n+'</span>').join('')+
+      (s.seen.has('gold')?'<span title="Золото">'+icon('gold')+' ×'+loot.gold+'</span>':'')+'</div>';
   }
   function camp(){
     const s=state(),v=s.veil,r=v.run,b=V.boss(v,r.wins-1),next=V.boss(v);
     const loot=V.spoils(r);
-    const extras=r.wins===1?'Победи второго стража за один поход, чтобы окрасить сыгранную карту багрянцем.':'Можно навсегда сделать одну сыгранную карту багровой. Первым ходом она бьёт на единицу сильнее.';
-    const lootText=Object.keys(loot.stock).map(id=>N[id]+' ×'+loot.stock[id]).join(' · ')+(s.seen.has('gold')?' · Золото ×'+loot.gold:'');
-    const more=r.wins<3?'<div class="v-next">'+title('Дальше · '+next.title)+line('Свет '+r.light+' из 6. Если проиграешь, лишишься всей добычи этого похода.')+row(btn('deeper','Рискнуть добычей')+(r.light<6?btn('rest','Заправить и идти','secondary'):''))+(r.light<6?line('Заправка уменьшит награду на 8 карт каждой стихии.'):line('Лампа полна.'))+'</div>':'';
-    panel('Страж повержен',title(b.title+' · Побед в походе '+r.wins)+'<div class="v-hoard">'+line(lootText)+line('Верни '+['','одну копию','две копии','три копии'][r.wins]+' любой сыгранной карты.')+'</div>'+line(extras)+row(btn('prize','Забрать добычу','primary'))+more,'v-panel v-camp');
+    const more=r.wins<3?'<div class="va-crossroad">'+title('Дальше · '+next.title)+
+      line('Проиграешь — потеряешь всю добычу. Сыгранные карты сгорят.')+
+      row(btn('deeper','Идти дальше')+(r.light<6?btn('rest','Заправить и идти'):''))+
+      (r.light<6?'<small>Полная лампа стоит 8 карт каждой стихии из будущей награды.</small>':'')+'</div>':'';
+    panel('Страж повержен','<div class="va-memorial">'+portrait(b)+title('Страж повержен · '+r.wins+' / 3')+
+      '<h3>'+b.title+'</h3>'+meter('lamp','Лампа',r.light,6)+'</div>'+rewards(loot,s)+
+      line(r.wins===1?'Забери одну сыгранную карту. Вторая победа откроет багровый оттиск.':'Верни '+(r.wins===2?'две':'три')+' копии одной карты и получи багровый оттиск.')+
+      row(btn('prize','Забрать добычу','primary'))+more,'v-panel v-camp');
   }
   function prize(){
     const s=state(),r=s.veil.run,loot=V.spoils(r);
-    const options=r.played.map((c,i)=>r.played.findIndex(x=>x.id===c.id&&x.q===c.q)!==i?'':'<div class="v-pick">'+plate(c,'take:'+i)+'<span>'+(s.veil.red.includes(c.id)?'Багровая':N[c.id])+' ×'+loot.copies+'</span></div>').join('');
-    panel('Раздел добычи',line('Нажми на карту, чтобы завершить поход и вернуть её в запас.'+(loot.red?' Она получит багровую рамку навсегда.':''))+'<div class="v-pool">'+options+'</div>'+row(btn('open','Назад')),'v-panel');
+    const options=r.played.map((c,i)=>r.played.findIndex(x=>x.id===c.id&&x.q===c.q)!==i?'':'<div class="va-piece">'+plate(c,'take:'+i)+'<div class="va-reclaim">'+N[c.id]+' ×'+loot.copies+(s.veil.red.includes(c.id)?'<small>Уже багровая</small>':'')+'</div></div>').join('');
+    panel('Раздел добычи','<h3>'+(loot.red?'Багровый оттиск':'Твой трофей')+'</h3>'+
+      line('Нажми на карту, чтобы завершить поход.'+(loot.red?' Багровая рамка навсегда даст +1 к удару на первом ходу.':''))+
+      '<div class="va-roster"><div class="va-grid">'+options+'</div></div>'+row(btn('open','Назад','va-plain')),'v-panel va-prize');
   }
   function exit(lost){
     const v=state().veil,r=v.run,b=V.boss(v);
     const advice=[
-      'Камень поглотит до трёх единиц удара. Ветер усилит следующую карту, а Влага вернёт свет.',
-      'Оставь Камень на второй ход, чтобы блокировать тяжёлый удар. Можно восстановить свет Влагой.',
-      'Следи за чешуёй. В каждый ход полезна другая школа. Возьми две разные карты Камня и повысь их ранг в Атласе.',
-      'Избегай лечения корней. Возьми ещё одну карту Камня вместо второй карты Влаги.',
-      'Чередуй школы, даже когда на руках два сильных Пламени. Оставь блок на второй удар.',
+      'Попробуй Лаву против первой слабости. Камень блокирует до трёх единиц ответа.',
+      'Оставь Камень на второй ход, чтобы блокировать тяжёлый удар. Влага восстановит свет.',
+      'Попадай в слабость. Возьми две разные карты Камня и повысь их ранг в Атласе.',
+      'Влага лечит корни. Возьми ещё одну карту Камня вместо второй карты Влаги.',
+      'Чередуй школы и оставь блок на второй удар.',
       'Начни с Ветра. Он пройдёт сквозь песню и усилит второй удар.',
-      'Смени школу после каждого хода. Два разных названия ещё не означают разные школы.',
-      'Сбереги Влагу или Камень для последнего удара. Две карты Камня могут удержать свет до конца.',
-      'Посмотри, какая слабость будет у доспеха через ход. Сохрани подходящую карту для последнего удара.'
+      'Меняй школу после каждого хода. Следи за значками под картами.',
+      'Сбереги Влагу или Камень для последнего удара. Возьми две карты Камня.',
+      'Возьми две карты Камня. Сохрани Пламя для четвёртого хода.'
     ];
-    panel(lost?(r.light?'Карты иссякли':'Лампа погасла'):'Покинуть Завесу?',
-      line(lost?'Страж унёс добычу. Все несыгранные карты у тебя. Кузня продолжала работать.':'Сыгранные копии и добыча пропадут. Нажми крестик, чтобы просто отложить бой.')+
+    const label=lost?(r.light?'Карты иссякли':'Лампа погасла'):'Покинуть Завесу?';
+    panel(label,'<div class="va-memorial">'+portrait(b)+title(b.title)+'<h3>'+label+'</h3></div>'+
+      line(lost?'Страж унёс добычу. Несыгранные карты остались у тебя.':'Сыгранные копии не вернуть, добыча пропадёт. Закрой окно, чтобы отложить бой.')+
       (lost?line(advice[b.index]): '')+
       row((lost?'':btn('open','К бою'))+btn('abandon',lost?'К столу':'Отступить','primary')),'v-panel v-camp');
   }
@@ -268,19 +361,21 @@ if(typeof window!=='undefined') window.AshVeil.mount=function(api){
     if(op==='world')return world();
     if(op==='rest'||op==='deeper')return prepare(op==='rest');
     if(op==='filter'){filter=+a;return selection()}
+    if(op==='cancel'){pending=null;return selection()}
     if(op==='rank'){
-      const y=document.querySelector('.v-roster').scrollTop;
+      const y=document.querySelector('.va-roster').scrollTop;
       tiers[a]=+b;
       deck=deck.map(c=>c.id===a?{id:a,q:+b}:c);
       return selection(y);
     }
     if(op==='choose'){
-      const i=deck.findIndex(c=>c.id===a),y=document.querySelector('.v-roster').scrollTop;
-      log='';
-      if(i>=0&&deck[i].q===+b)deck.splice(i,1);
+      const i=deck.findIndex(c=>c.id===a),y=document.querySelector('.va-roster').scrollTop;
+      if(pending&&i>=0){
+        deck[i]=pending;pending=null;
+      }else if(i>=0&&deck[i].q===+b)deck.splice(i,1);
       else if(i>=0)deck[i]={id:a,q:+b};
       else if(deck.length<5)deck.push({id:a,q:+b});
-      else log='Все места заняты. Убери одну карту из набора.';
+      else pending={id:a,q:+b};
       tone(0);return selection(y);
     }
     if(op==='start'){
@@ -292,29 +387,34 @@ if(typeof window!=='undefined') window.AshVeil.mount=function(api){
     if(op==='play'){
       const c=r.hand[marked],p=V.play(s,marked);
       if(!p)return open();
-      tone(c.q,'new');log=N[c.id]+' · удар '+p.damage+'. '+(p.loss?'Страж погасил '+p.loss+' ед. света.':'Свет не пострадал.');
+      tone(c.q,'new');log=N[c.id]+' · Удар '+p.damage+'. '+(p.loss?'Ответ '+p.loss+'.':'Без потерь света.');
+      if(!v.cleared&&!r.wins&&v.tips!==false&&r.turn===1)log='';
       marked=-1;draw();
       if(r.phase!=='battle')return open();
       battle();
-      const visual=document.querySelector('.v-duel');
+      const visual=document.querySelector('.va-banner');
       if(!document.body.classList.contains('still-table')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
-        visual.animate([{filter:'brightness(1.9)',transform:'translateX(4px)'},{transform:'translateX(-3px)'},{filter:'brightness(1)',transform:'none'}],{duration:320});
+        visual.animate([{filter:'brightness(1.7)',transform:'translateX(4px)'},{transform:'translateX(-3px)'},{filter:'brightness(1)',transform:'none'}],{duration:320});
       return;
     }
     if(op==='retreat')return exit(false);
     if(op==='abandon'){v.run=null;close();draw();return}
     if(op==='prize')return prize();
     if(op==='take'){
-      const won=V.bank(s,+a);if(!won)return;
+      const before=v.cleared,won=V.bank(s,+a);if(!won)return;
       const c=won.card;
+      const gain=Math.min(9,v.cleared)-Math.min(9,before);
+      const finish=s.seen.size===55&&s.worldDone.length>=12?'Имя, Атлас и двенадцать мест вновь едины. Вернись к столу.':'Открой все 55 карт и восстанови 12 мест, чтобы прочесть последнюю страницу.';
       draw();tone(c.q,'new');
       const first=!s.worldDone.length&&!s.worldJob;
       const ready=NextEngine.quoteWorld(s,'hearth').ok;
-      panel(won.ending?'Имя возвращено':'Ты вернулся',title(won.red?'Багровый оттиск':'Трофей')+
-        '<div class="v-trophy">'+plate(c,'look:'+c.id+':'+c.q)+'</div>'+
-        line(name(c)+' ×'+won.copies+' · Добыча добавлена в запас.')+
-        line(won.ending?'Ты узнаёшь себя в пустом шлеме и вписываешь своё имя в переплёт. За последним листом снова шевелится тень. В новом круге стражи сильнее и меняют тактику.':first?(ready?'Сложи Первый очаг из Огня и Земли. Он откроет ранг II. В Атласе можно будет сплавить четыре одинаковые карты в одну сильную.':'Для Первого очага нужно по восемь карт Огня и Земли. Забери недостающие из Кузни. Очаг откроет ранг II в Атласе.'):'Следующий страж — '+V.boss(v).title+'. Подготовь карты в Кузне или повысь их ранг в Атласе.')+
-        row(btn('return','К столу',first?'secondary':'primary')+(first?btn('world','К Первому очагу','primary'):'')),'v-panel v-camp');
+      const label=won.ending?'Имя возвращено':won.red?'Багровый оттиск':'Ты вернулся';
+      panel(label,title(won.ending?'Круг завершён':'Добыча получена')+'<h3>'+label+'</h3>'+
+        '<div class="va-trophy">'+plate(c,'look:'+c.id+':'+c.q)+'</div>'+
+        line(name(c)+' ×'+won.copies)+rewards(won,s)+
+        (gain?title('Скорость Кузни +'+gain*15+'%'):'')+
+        line(won.ending?'В пустом шлеме ты узнаёшь себя. '+finish:first?(ready?'Сложи Первый очаг. В Атласе можно будет сплавить четыре одинаковые карты в одну сильную.':'Для Первого очага нужно по восемь карт Огня и Земли. Забери недостающие из Кузни.'):'Следующий страж — '+V.boss(v).title+'.')+
+        row(btn('return','К столу',first?'va-plain':'primary')+(first?btn('world','К Первому очагу','primary'):'')),'v-panel v-camp va-return');
     }
   }
   return {open,action,desc};

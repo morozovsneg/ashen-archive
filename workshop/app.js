@@ -28,9 +28,9 @@ function load(){
  try{const raw=localStorage.getItem(k)
   if(!raw)return Lab.fresh()
   const data=JSON.parse(raw)
-  if(Lab.valid(data))return data
+  if(Lab.valid(data))return safeImport(raw)
   broken=true
- }catch(e){if(e.name==='SyntaxError')broken=true;else temporary=true}
+ }catch(e){if(e.name!=='SecurityError')broken=true;else temporary=true}
  return Lab.fresh()
 }
 let s=load(),tab='table',picked=null,busy=false,search='',filter='all',tipTimer,audio,viewCard,duoMode='quest',ritual=0,role=0,peer='',selectedTrade=[],drag=null
@@ -45,6 +45,7 @@ function warn(){
  else if(temporary)toast('Браузер блокирует сохранение. Скачайте резервную копию в справке.',8000)
 }
 function save(){
+ if(replay)return
  if(broken||conflict){warn();return}
  try{
  const raw=localStorage.getItem(k)
@@ -85,7 +86,7 @@ function card(id,action,cl='',qty=false,unknown=false){
  <span class="surface"><span class="picture"></span><span class="foil"></span><span class="frame"></span>
  <span class="corners"></span><span class="medal">${unknown?'?':ico(mark,26)}</span>
  ${!unknown&&r>1?'<span class="rank">'+rank[r]+'</span>':''}
- <span class="rune">${unknown?'✧':ico('star',18)}</span><span class="name ${name.length>9?'long':''}">${name}</span>
+ <span class="rune">${unknown?'✧':ico('star',18)}</span><span class="name ${name.length>9?'long':''} ${name.includes(' ')?'twolines':''}">${name}</span>
  ${qty?'<span class="qty">'+(num===Infinity?'∞':'×'+num)+'</span>':''}
  ${s.equipped===id?'<span class="activeMark">✦</span>':''}</span></button>`
 }
@@ -97,105 +98,216 @@ function pop(content,kind=''){
 function panel(title,body,kind=''){
  pop(`<div class="cap"><h2 id="modalName">${title}</h2>${iconBtn('close','Закрыть','close')}</div>${body}`,kind)
 }
-const navNames={table:'Алхимия',album:'Альбом',mastery:'Мастерство',duo:'Вдвоём'}
+// A skyline drawn from the current save. Buildings light up as their residents return.
+function skyline(s,large=false){
+ const progress=s.town,lit=progress.map((n,i)=>n===districts[i].jobs.length)
+ const [gate,harbor,grove,forge,sky]=lit,day=sky?'#db9461':harbor?'#7a6571':'#39556b'
+ const seed=i=>Math.abs(Math.sin(i*66.13+5.7))
+ const series=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('')
+ const path=(d,fill)=>'<path d="'+d+'" fill="'+fill+'"/>'
+ const ridge=(base,amp,color,k)=>path('M0 242 '+series(55,i=>'L'+(i*21)+' '+(base+Math.round(amp*(seed(i+k)-.6))+Math.round(30*Math.sin(i*.13)))+' ')+'V242Z',color)
+ const light=(x,y,r,c='#ffd996')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+ const roof=(w,h)=>path('M-3 0 L'+(w*.5)+' -'+h+' L'+(w+3)+' 0Z','#0c1e30')
+ const windows=(w,h,on,wide=3)=>series(Math.floor(h/16),r=>series(Math.floor(w/10),c=>'<rect rx="1.4" x="'+(c*10+4)+'" y="'+(r*14+7)+'" width="'+wide+'" height="6" fill="'+(on&&seed(c+r*w)>.26?'#ffda8a':'#34495a')+'"/>'))
+ const tower=(x,y,w,h,on)=>'<g transform="translate('+x+' '+y+')"><rect width="'+w+'" height="'+h+'" fill="#122636"/>'+roof(w,w*.95)+windows(w,h,on)+'</g>'
+ const halo=(x,y,w)=>'<circle class="warm" cx="'+x+'" cy="'+y+'" r="'+w+'" fill="url(#glow)"/>'
+ const tree=(x,y,h)=>'<g transform="translate('+x+' '+y+') scale('+h/100+')">'+path('M0 0l-2-15 -18 2 10-15 -8 2 10-18 -7 2 11-25 -5 3L0-100 9-65 5-66 16-42 8-45 20-24 12-28 24-12 2-15 2 0Z',grove?'#123831':'#102333')+'</g>'
+ const boughs=series(30,i=>tree(370+i*4,193+seed(i)*17,23+seed(i+4)*56))
+ const arch=path('M0 190H1100V250H0Z','#081723')
+ const awakened=gate?5:s.stage
+ const gold='#fac780'
+ const banner=sky?['#344572','#ede1ae']:['#071529',day]
+ return `<svg class="skyline ${large?'large':''}" role="img" aria-label="Город у моря. ${gate?'Ворота открыты.':'Ворота закрыты.'} ${harbor?'Маяк горит.':''} ${grove?'Сад цветёт.':''} ${forge?'В кузне горит огонь.':''} ${sky?'Солнце взошло.':''}" viewBox="0 0 1100 246" preserveAspectRatio="xMidYMid meet">
+ <defs>
+ <linearGradient id="airsky" x2="0" y2="1"><stop stop-color="${banner[0]}"/><stop offset=".8" stop-color="${banner[1]}"/></linearGradient>
+ <linearGradient id="waterline" x2="0" y2="1"><stop stop-color="#294255"/><stop offset="1" stop-color="#081422"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffce77" stop-opacity=".68"/><stop offset="1" stop-color="#ff9924" stop-opacity="0"/></radialGradient>
+ <linearGradient id="beam"><stop stop-color="#fff4b8" stop-opacity=".7"/><stop offset="1" stop-color="#fff4b8" stop-opacity="0"/></linearGradient>
+ </defs>
+ <rect width="1100" height="246" fill="url(#airsky)"/>
+ ${series(74,i=>light(seed(i)*1100,seed(2*i)*128,i%4?.65:1,'#fff9dbac'))}
+ ${halo(685,74,sky?130:58)}${light(685,74,sky?36:22,'#ffe8b8')}
+ ${ridge(132,75,'#29394a',16)}${ridge(158,50,'#1c3042',28)}
+ ${series(44,i=>tower(i*26,166-seed(i+4)*32,25,69,lit[[1,2,0,3,4][Math.floor(i/9)]]))}
+ ${series(17,i=>tree(i*20,188,seed(i)*52+35))}
+ <g transform="translate(884 87)"><path d="M-46 26A46 46 0 0 1 46 26Z" fill="#132537" stroke="#d7b883"/><path d="M-50 28H50L56 116H-56Z" fill="#102535"/><path d="M-31 27Q0-64 31 27M0-20V-52" fill="none" stroke="#d7b883"/><g transform="translate(-37 30)">${windows(73,77,sky)}</g>${sky?halo(0,-43,54)+light(0,-43,5):''}</g>
+ ${tower(763,83,19,110,forge)}${tower(716,98,21,90,forge)}
+ <g transform="translate(690 129)">${roof(111,43)}<rect width="111" height="72" fill="#101e29"/>${windows(108,67,forge||s.stage>0,5)}</g>
+ ${forge?halo(773,68,64)+series(14,i=>light(754+seed(i)*39,30+seed(i+5)*46,1.6)):''}
+ ${boughs}${grove?series(48,i=>light(365+seed(i)*122,144+seed(i+4)*44,1.5+seed(i),i%2?'#fba98c':'#9ae8bb')):''}
+ ${tower(473,80,42,128,gate)}${tower(585,80,42,128,gate)}
+ <path d="M508 196V104H592V196H573V148Q550 103 527 148V196Z" fill="#0b1b28" fill-rule="evenodd"/>
+ ${gate?halo(550,171,50)+'<path d="M527 200V148Q550 103 573 148V200Z" fill="#ffc97d"/><path d="M530 201V151Q550 111 570 151V201Z" fill="#513739"/>':series(6,i=>'<path d="M'+(530+8*i)+' 143v54" stroke="#0b1928" stroke-width="5"/>')}
+ ${series(5,i=>light(522+i*14,115,3,awakened>i?gold:'#43596a'))}
+ <g transform="translate(244 61)">
+ <path d="M-25 131H25L12 13H-12Z" fill="#132837"/><rect x="-12" y="-9" width="24" height="23" fill="${harbor?gold:'#33475c'}"/><path d="M-17-9L0-26 17-9ZM-19 12H19V16H-19Z" fill="#081523"/>
+ ${harbor?halo(0,0,66)+'<path class="beam" d="M0-5L257-43V37L0 5Z" fill="url(#beam)"/>':''}</g>
+ ${arch}
+ <rect y="199" width="1100" height="50" fill="url(#waterline)"/>
+ ${series(140,i=>'<path d="M'+(seed(i)*1100)+' '+(201+seed(i+2)*45)+'h'+(3+seed(i+17)*35)+'" stroke="#80a7be33"/>')}
+ ${[550,244,425,749,884].map((x,j)=>lit[j]?series(17,i=>'<path d="M'+(x-27+seed(i)*42)+' '+(201+i*2.4)+'h'+(4+seed(i+5)*20)+'" stroke="#ffc278" opacity="'+(.9-i*.05)+'"/>'):'').join('')}
+ <g class="ship" transform="translate(${harbor?326:100} 208)"><path d="M-30-9H30L20 0H-19ZM-1-10V-52L-26-11ZM2-46L22-12H2Z" fill="${harbor?'#eac994':'#0c1825'}"/>${light(-19,-12,2)}</g>
+ ${series(7,i=>tree(i*18,238,55+seed(i+2)*92)+tree(1100-i*21,232,62+seed(i)*70))}
+ ${forge?'<path d="M707 40q-27-20-54-5 28 0 41 21l10-4 21 5-5-8q23-25 49-23-38-13-62 14Z" fill="#081421"/>':''}
+ </svg>`
+}
+const {migrate,districts,letters,openSites,task,route,imprint,useCard,lift,complete,clues,tales}=Lab
+const navNames={table:'Город',album:'Альбом',free:'Алхимия',duo:'С другом'}
+icons.free=icons.table
+icons.table='<path d="M3 21V8l4-5 4 5v13M13 21V8l4-5 4 5v13M2 21h20M7 11v3m10-3v3M11 10h2"/>'
+let explicit=false,wrong='',replay=null
+function navTabs(){
+ if(s.stage<6)return []
+ let a=['table','album']
+ if(complete(s,1)||tab==='free'||s.pending.length)a.push('free','duo')
+ return a
+}
 function render(){
  document.body.classList.toggle('still',minimal())
- const intro=s.stage<6&&tab==='table'
- const nav=s.stage===0?'':`<nav>${Object.keys(navNames).slice(0,s.stage<6?2:4).map(t=>btn('tab:'+t,ico(t)+navNames[t],tab===t?'current':'',tab===t?'aria-current="page"':'')).join('')}</nav>`
- page.className=(intro?'opening ':'')+(s.stage?'withnav':'')
+ const tabs=navTabs()
+ const nav=tabs.length?`<nav>${tabs.map(t=>btn('tab:'+t,ico(t)+navNames[t],tab===t?'current':'',tab===t?'aria-current="page"':'')).join('')}</nav>`:''
+ page.className=(s.stage<6?'opening ':'')+(tabs.length?'withnav':'')
  page.innerHTML=`<header><div class="brand">${ico('logo',40)}<span>Пепельный архив</span></div>${nav}<div class="tools">${iconBtn('sound',s.sound?'Выключить звук':'Включить звук',s.sound?'sound':'mute')}${iconBtn('help','Помощь и сохранения','help')}</div></header>
- <main class="${tab}">${({table:tableView,album:albumView,mastery:masterView,duo:duoView})[tab]()}</main>`
+ <main class="${tab}">${({table:tableView,album:albumView,free:freeView,duo:duoView})[tab]()}</main>`
+ if(tab==='album'){$('#find').value=search;$('#sort').value=filter}
 }
 const lessons=[
- ['Первая искра','Соедините две стихии','Перетащите одну карту на другую или нажмите на обе.'],
- ['Новая стихия','Остудите Лаву','Теперь у вас есть Вода. Стихии бесконечны, а копия Лавы уйдёт на создание Камня.'],
- ['Путь к Голему · 1 из 3','Выплавьте Металл','Огонь раскроет силу Камня. Его рисунок останется в альбоме.'],
- ['Путь к Голему · 2 из 3','Замесите Глину','Металл уже в запасе. Соедините Землю и Воду для тела Голема.'],
- ['Путь к Голему · 3 из 3','Пробудите Голема','Соберите первую редкую карту. За этот опыт вы получите сразу две копии.'],
- ['Первое улучшение','Усильте Голема','Нажмите на карту. Две копии можно превратить в постоянный ранг II.']
+ ['Первая искра','Создайте лаву','Пепел завалил ворота. Из лавы мы добудем сердце Голема. Он откроет жителям путь домой.'],
+ ['Сердце Голема','Остудите лаву','Под коркой камня спрятана руда. Вода остудит лаву.'],
+ ['Сердце Голема','Выплавьте металл','Из руды получится крепкое сердце. Верните камень в огонь.'],
+ ['Тело Голема','Замесите глину','Сердце готово. Слепите для него тело из сырой земли.'],
+ ['Страж ворот','Оживите Голема','Соедините глиняное тело с металлическим сердцем.'],
+ ['У городских ворот','Поднимите решётку','Один Голем не справится. Соедините два оттиска в одну сильную карту.']
 ]
-function tableView(){
- if(s.stage<6){
- const [label,title,hint]=lessons[s.stage],pair=book[path[s.stage]]?.pair
- const draw=i=>card(pair[i],'pick:'+pair[i],'hero '+(picked===pair[i]?'picked':''))
- return `<section class="lesson">${ring()}<div class="head">${nTitle(label)}<h1>${title}</h1></div>
- <div class="pair">${pair?draw(0)+'<div class="plus"><span>+</span></div>'+draw(1):card('golem','look:golem','hero single',true)}</div>
- <div class="coach"><span>${ico('hand',23)}</span><p>${picked?'Теперь выберите вторую карту.':hint}</p></div></section>`
- }
- let goal=s.goal,steps=plan(s,goal),next=steps[0],pair=next?book[next].pair:[]
- const options=ids.filter(i=>count(s,i)>0)
- const usable=id=>picked&&!!mix[key(picked,id)]
- options.sort((a,b)=>Number(usable(b))-Number(usable(a))||Number(pair.includes(b))-Number(pair.includes(a))||Number(!s.made[a])-Number(!s.made[b]))
- return `<section class="bench">${ring()}<div class="head">${nTitle(goal?'Цель · '+names(goal)+' · осталось '+steps.length:'Мастерская')}
- <h1>${next?pair.map(names).join(' + '):picked?'Выберите пару':'Соедините карты'}</h1>
- <p>${next?'Следующий результат — '+names(next)+'. '+btn('cancelgoal','Снять цель','link'):picked?'Подсвечены подходящие карты. Повторное нажатие отменит выбор.':'Выберите две карты из запаса или наметьте цель в альбоме.'}</p></div>
- <div class="slots">${[0,1].map(i=>{
- const id=i===0?picked:null,ghost=pair.filter(x=>x!==picked)[i-(picked?1:0)]
- return i===0&&id?card(id,'pick:'+id,'slotcard picked'):ghost&&count(s,ghost)?card(ghost,'pick:'+ghost,'slotcard wanted'):`<div class="empty">${ico('star',34)}${i?'Вторая карта':'Первая карта'}</div>`
- }).join('<div class="plus"><span>+</span></div>')}</div></section>
- <div class="bar"><h2>Запас <small>${options.length}</small></h2>${btn('goals','Выбрать рецепт','sub')}</div>
- <div class="grid">${options.map(id=>card(id,'pick:'+id,(picked===id?'picked ':usable(id)||!picked&&pair.includes(id)?'suggest ':picked?'dim ':'')+'mini',true)).join('')}</div>`
+const plus='<div class="plus"><span>+</span></div>'
+function lesson(){
+ const [label,title,story]=lessons[s.stage],pair=book[path[s.stage]]?.pair||['golem','golem']
+ const draw=i=>card(pair[i],s.stage===5?'join:'+i:'pick:'+pair[i],'hero '+(picked===(s.stage===5?String(i):pair[i])?'picked':''))
+ return `<section class="lesson">${ring()}<div class="head">${nTitle(label)}<h1>${title}</h1><p>${story}</p></div>
+ <div class="pair">${draw(0)}${plus}${draw(1)}</div>
+ <div class="coach"><span>${ico('hand',23)}</span><p>${picked?'Теперь выберите вторую карту.':s.stage===0?'Перетащите Огонь на Землю или нажмите на обе карты.':s.stage===5?'Соедините карты, чтобы Голем открыл ворота.':clues[path[s.stage]]}</p></div></section>`
 }
-function albumView(){
- return `<div class="head">${nTitle('Открыто '+Object.keys(s.ranks).length+' из '+ids.length)}<h1>Альбом</h1><p>Ценность коллекции · ${score(s)} ✦</p></div>
- <div class="filters"><input id="find" placeholder="Найти карту" aria-label="Найти карту" maxlength="40"><select id="sort" aria-label="Фильтр"><option value="all">Все карты</option><option value="own">Открытые</option><option value="new">Новые рецепты</option><option value="up">Можно улучшить</option><option value="red">Багровые</option></select></div>
- <div id="albumGrid" class="grid">${albumGrid()}</div>`
+function order(list,n){
+ const out=list.slice()
+ for(let i=out.length-1;i>0;i--){n=(n*1664525+1013904223)>>>0;const j=n%(i+1);[out[i],out[j]]=[out[j],out[i]]}
+ return out
 }
-function albumGrid(){
- const list=ids.filter(id=>{
+function nextPuzzle(){
+ const job=task(s)
+ if(tab==='table'&&(!job||count(s,job[0])))return
+ const target=tab==='table'?job[0]:s.goal
+ if(!target)return
+ const id=route(s,target)[0],pair=book[id].pair
+ const distractors=ids.filter(x=>s.ranks[x]&&!pair.includes(x))
+ const seed=(ids.indexOf(id)+1)*5749
  const known=!!s.ranks[id]
- return (!search||names(id).toLowerCase().includes(search.toLowerCase()))&&({all:true,own:known,new:!known,up:!!rankCost(s,id)&&count(s,material(id))>=rankCost(s,id),red:s.crimson.includes(id)})[filter]
- }).sort((a,b)=>Lab.power(s,b)-Lab.power(s,a)||depth(a)-depth(b))
- return list.map(id=>card(id,'look:'+id,'mini',!!s.ranks[id],!s.ranks[id])).join('')||'<p class="none">По этому фильтру карт нет.</p>'
+ let extra=known?0:complete(s,1)?(complete(s,4)?3:2):s.town[1]||id==='crystal'?1:0
+ const pool=order(distractors,seed)
+ // After the beacon, arrange a second real discovery when the album allows it.
+ if(extra>=2){
+  const other=Object.keys(book).find(x=>x!==id&&x!==target&&!s.ranks[x]&&book[x].pair.every(y=>s.ranks[y]))
+  if(other)for(const x of book[other].pair)if(pool.includes(x))pool.unshift(...pool.splice(pool.indexOf(x),1))
+ }
+ return {id,target,pair,known,hand:order([...pair,...pool.slice(0,extra)],seed+11)}
 }
-function confirmHelp(id,title,txt){
- if(s.seen[id])return
- s.seen[id]=true;save()
- panel(title,`<p>${txt}</p>${btn('close','Понятно','primary')}`,'small')
+function puzzle(p){
+ const {id,target,pair,known,hand}=p
+ const clue=clues[id]||'Соедините карту «Смерть» с картой «'+names(pair.find(x=>x!=='death'))+'».'
+ const show=explicit||known||hand.length===2
+ const hint=show?pair.map(names).join(' + '):clue
+ return `<div class="riddle"><h2>${id===target?'Создайте карту':'Сначала нужна карта'} «${names(id)}»</h2>
+ <p class="clue" aria-live="polite">${wrong||hint}</p>
+ <div class="hand h${hand.length}">${hand.map(x=>card(x,'pick:'+x,'piece '+(picked===x?'picked ':'')+(show&&!pair.includes(x)?'dim':''))).join('')}</div>
+ <div class="controls">${!show?btn('hint','Показать пару','link'):picked?'Теперь нажмите на вторую карту.':known?'Голем вспомнил рецепт. Соедините эти карты.':'Соедините эти две карты.'}</div></div>`
+}
+function townHead(){
+ const final=complete(s,4),d=districts[s.district],job=task(s)
+ if(final&&!job)return '<div class="head">'+nTitle('Все письма прочитаны')+'<h1>Город снова живёт</h1><p>Вы вернули жителей домой и помогли каждому, кто вам писал.</p></div>'
+ if(!job)return '<div class="head">'+nTitle('Гавань ожила')+'<h1>Куда пойдём?</h1><p>Кузнецу нужно согреть дома, а садовнику — накормить людей. Вы успеете помочь обоим.</p></div>'
+ return `<div class="head">${nTitle(final?'Письмо из города':d.name)}<h1>${job[1]}</h1><p>${job[2]}</p></div>`
+}
+function tableView(){
+ if(s.stage<6)return lesson()
+ const job=task(s),p=nextPuzzle(),final=complete(s,4)
+ const landscape=skyline(s)
+ let body
+ if(!job&&final){
+ const missing=ids.find(id=>!s.ranks[id])
+ body='<div class="finish">'+(missing?btn('goal:'+missing,'Открыть карту «'+names(missing)+'»','primary'):btn('tab:album','Посмотреть коллекцию','primary'))+btn('challenge','Загадка дня','sub')+'</div>'
+ }else if(!job){
+ body='<div class="fork">'+[2,3].map(i=>btn('branch:'+i,`<span>${ico(i===2?'earth':'fire',30)}</span><b>${i===2?'Вырастить сад':'Разжечь кузню'}</b><small>${i===2?'Сначала дадим людям еду':'Сначала согреем дома'}</small>`)).join('')+'</div>'
+ }else if(!p){
+ body=`<div class="ready">${card(job[0],'use','display')}<p>Вложите одну копию. Карта останется в альбоме.</p>${btn('use',job[3],'primary')}</div>`
+ }else body=puzzle(p)
+ return `<section class="city">${townHead()}${landscape}${body}
+ ${job&&!final?btn('city','Что изменилось в городе?','link aboutTown'):''}
+ ${final&&job?btn('challenge','Загадка дня','link aboutTown'):''}</section>`
+}
+function panorama(){
+ const history=districts.flatMap((d,i)=>d.jobs.slice(0,s.town[i]))
+ const latest=(history.find(j=>j[0]===s.lastJob)||history.at(-1))?.[4]
+ const current=task(s)
+ panel('Ваш город',skyline(s,true)+'<p>'+(latest||'За воротами ждут жители.')+'</p><p>'+(current?current[1]+'. За район вы получите багровую карту «'+names(districts[s.district].prize)+'».':'Выберите, кому помочь дальше.')+'</p>'+btn('close','Вернуться','primary'),'panorama')
+}
+function aftermath(r){
+ save();render();scrollTo(0,0);play('rank')
+ const {won,i,prize,unlocked,letter,job}=r
+ const ending=i===4&&won
+ let title=letter?'Письмо доставлено':won?['Ворота открыты','Маяк горит','Сад расцвёл','Кузня пылает','Город проснулся'][i]:'Готово'
+ let caption=letter?s.letters===letters.length?'Вернуться в город':'Следующее письмо':ending?'Открыть первое письмо':!task(s)?'Выбрать путь':task(s)[1]
+ let gift=won?`<div class="gift">${card(prize,'gleam','display crimson')}<div><h3>Багровая карта «${names(prize)}»</h3><p>${unlocked?'Она уже в альбоме. Нажмите на неё, чтобы увидеть блеск.':'Этот вариант уже есть в альбоме.'}</p></div></div>`:''
+ let tip=i===0?'Теперь Голем воссоздаёт знакомые ингредиенты. В городе тратится только карта, которую вы примените.':i===1&&won?'Теперь в задании можно найти и другие рецепты. Любое новое открытие останется у вас.':''
+ pop(`<section class="aftermath"><h2 id="modalName">${title}</h2>${skyline(s,true)}<p>${job[4]}</p>${gift}${tip?'<p class="muted">'+tip+'</p>':''}${btn('close',caption,'primary')}</section>`,'panorama')
+ if(prize)burst()
 }
 function go(t){
- note.classList.remove('visible')
- modal.close();tab=t;picked=null;search='';filter='all';render();scrollTo(0,0)
- if(t==='album')confirmHelp('album','Ваш альбом','Открытые карты останутся здесь навсегда. Нажмите на карту, чтобы рассмотреть её и перевернуть. Число в углу показывает запас копий.')
- if(t==='mastery')confirmHelp('skill','Четыре школы','У каждой карты своя школа. Каждое создание даёт ей опыт. Чем выше ступень, тем чаще получаете вторую копию. Соберите четыре печати, чтобы восстановить Архив.')
- if(t==='duo')confirmHelp('friends','Два мастера','Откройте игру на двух устройствах и пройдите обучение. Каждый собирает свою половину ритуала. Для связи нужно обменяться короткими кодами. Работает и за одним столом, и на расстоянии.')
+ if(t!=='free')returnDuo=false
+ if(t==='duo'&&s.crimson.includes(rituals[ritual][3])){
+  const next=rituals.findIndex(r=>!s.crimson.includes(r[3]))
+  if(next!==-1)ritual=next
+ }
+ modal.close();note.classList.remove('visible');tab=t;picked=null;wrong='';explicit=false;search='';filter='all';render();scrollTo(0,0)
+ if(t==='duo'&&!s.seen.friendGuide){
+ s.seen.friendGuide=true;save()
+ panel('Помощь друга','<p>Все багровые карты можно получить одному, восстанавливая город. Здесь можно получить их раньше или обменяться копиями с другом.</p><p>Выберите один ритуал на двоих и разные стороны. Каждый создаёт свои карты, вводит номер друга и передаёт ему код.</p>'+btn('close','Понятно','primary'),'small')
+ }
 }
 function guide(id){
  if(s.stage<6)return go('table')
- s.goal=id;save();go('table')
+ s.goal=id;save();go('free')
+}
+function freeView(){
+ const p=nextPuzzle()
+ if(p)return `<section class="city"><div class="head">${nTitle('Свободная алхимия')}<h1>${names(p.target)}</h1><p>Открытые карты служат образцами. Они останутся у вас.</p></div>${puzzle(p)}${btn('cancelgoal','Отложить рецепт','link aboutTown')}</section>`
+ const order=ids.filter(id=>s.ranks[id]).sort((a,b)=>(s.made[b]||0)-(s.made[a]||0))
+ return `<div class="head">${nTitle('Свободная алхимия')}<h1>${picked?'Карта «'+names(picked)+'»':'Что получится?'}</h1>
+ <p>${wrong||(picked?'С чем её соединить? Повторное нажатие отменит выбор.':'Пробуйте любые пары из альбома. Образцы не расходуются.')}</p></div>
+ <div class="controls">${btn('recipes','Подсказать открытие','sub')}${btn('challenge','Загадка дня','sub')}</div>
+ <div class="grid handgrid">${order.map(id=>card(id,'pick:'+id,'mini '+(picked===id?'picked':explicit&&!mix[key(picked,id)]?'dim':''))).join('')}</div>`
 }
 function recipes(){
- const list=Object.keys(book).sort((a,b)=>Number(!!s.ranks[a])-Number(!!s.ranks[b])||plan(s,a).length-plan(s,b).length)
- panel('Путеводитель','<p>Выберите цель. Стол проведёт по всей цепочке с учётом запаса.</p><div class="rows">'+list.map(id=>btn('goal:'+id,`<b>${names(id)}${s.ranks[id]?'':' ✧'}</b><small>${book[id].pair.map(names).join(' + ')}</small><em>×${plan(s,id).length}</em>`,'row')).join('')+'</div>')
+ const list=Object.keys(book).filter(x=>!s.ranks[x]).sort((a,b)=>route(s,a).length-route(s,b).length).slice(0,3)
+ panel('Следующее открытие',list.length?'<p>Выберите одну карту. Голем подскажет, с чего начать.</p>'+list.map(id=>btn('goal:'+id,names(id),'sub idea')).join(''):'<p>Все карты открыты. Попробуйте загадку дня.</p>'+btn('challenge','Играть','primary'),'small')
 }
-function detail(id,back=false){
- viewCard=id
- const r=s.ranks[id],c=book[id],cost=rankCost(s,id),qty=count(s,id),level=depth(id)
- if(!r){
- panel(c?names(id):'Стихия',c?`<p>${schools[c.school]} · ${plan(s,id).length} соединений до цели</p><h3>${c.pair.map(names).join(' + ')}</h3>${s.stage===6?btn('goal:'+id,'Собрать по шагам','primary'):'<p>Завершите первое улучшение, чтобы открыть путеводитель.</p>'}`:'<p>Эта стихия откроется в ходе обучения.</p>','small');return
- }
- const info=c?yieldFor(s,id):null
- const text=c?`<strong>${names(id)}</strong><span>${c.pair.map(names).join(' + ')}</span><span>${schools[c.school]} · +${info.xp} опыта</span><span>Бонусная копия каждые ${info.period} созд.</span>`:`<strong>${names(id)}</strong><span>Стихия</span><span>Не расходуется при создании карт.</span>`
- const spend=material(id),held=count(s,spend)
- const upgrade=cost&&(s.stage===6||id==='golem')?`<p>Ранг ${rank[r+1]} · +${(level+1)*(2*r+1)} ✦ и +1 опыта ${c?'при создании этой карты':'в рецептах с этой стихией'}.<br>Цена · ${names(spend)} ×${cost}</p>${held>=cost?btn('upgrade:'+id,'Повысить ранг','primary'):btn('goal:'+spend,'Создать ещё · нужно '+(cost-held),'primary')}`:''
- panel(names(id),`<div class="detail"><div class="turn ${back?'back':''}">${card(id,'flip','display')}<button class="reverse" data-a="flip" aria-label="Лицевая сторона">${ico('logo',57)}${text}</button></div>
+function albumView(){
+ return `<div class="head">${nTitle('Ваша коллекция')}<h1>Альбом</h1><p>Нажмите на карту, чтобы рассмотреть её или сделать копию.</p></div>
+ <div class="filters"><input id="find" placeholder="Найти карту" aria-label="Найти карту" maxlength="40"><select id="sort" aria-label="Фильтр"><option value="all">Все открытые</option><option value="up">Улучшения</option><option value="red">Багровые</option></select></div>
+ <div id="albumGrid" class="grid">${albumGrid()}</div>`
+}
+function albumGrid(){
+ const list=ids.filter(id=>s.ranks[id]&&(!search||names(id).toLowerCase().includes(search.toLowerCase()))&&({all:true,up:!!rankCost(s,id)&&count(s,material(id))>=rankCost(s,id),red:s.crimson.includes(id)})[filter]).sort((a,b)=>Number(s.crimson.includes(b))-Number(s.crimson.includes(a))||Lab.power(s,b)-Lab.power(s,a))
+ return list.map(id=>card(id,'look:'+id,'mini')).join('')||'<p class="none">Таких карт пока нет.</p>'
+}
+function detail(id){
+ const r=s.ranks[id],c=book[id],cost=rankCost(s,id),qty=count(s,id),spend=material(id),held=count(s,spend)
+ const text=c?`<strong>${names(id)}</strong><span>${c.pair.map(names).join(' + ')}</span><span>${schools[c.school]}</span>`:`<strong>${names(id)}</strong><span>Стихия</span><span>Всегда под рукой</span>`
+ const upgrade=cost?`<p>${c?'После улучшения вы будете получать не меньше '+(r+1)+' копий за одно создание.':'С этой стихией быстрее растёт навык школы.'}</p><p>Нужно для улучшения · ${names(spend)} ×${cost}</p>${held>=cost?btn('upgrade:'+id,'Улучшить карту','primary'):btn('goal:'+spend,'Сделать копию «'+names(spend)+'»','sub')}`:'<p>Карта полностью улучшена.</p>'
+ panel(names(id),`<div class="detail"><div class="turn">${card(id,'flip','display')}<button class="reverse" data-a="flip" aria-label="Лицевая сторона">${ico('logo',43)}${text}</button></div>
  ${btn('flip',ico('flip',17)+' Перевернуть','link flip')}
- <div class="meta">${c?schools[c.school]+' · Ранг '+rank[r]+' · '+qty+' коп.':'Стихия · '+rank[r]+' · ∞'} · ${Lab.power(s,id)} ✦</div>
- ${upgrade}
- ${c&&s.stage===6?`<div class="actions">${r>1?btn('equip:'+id,s.equipped===id?'Снять талисман':'Носить как талисман','sub'):''}${btn('goal:'+id,'Создать копию','sub')}${s.crimson.includes(id)?btn('foil:'+id,s.foil[id]?'Обычный вид':'Багровый вид','sub'):''}</div>${r>1?'<p>Талисман сокращает интервал бонуса всей школы на '+(r-1)+'. Активен один талисман.</p>':''}`:''}</div>`,'details')
-}
-function masterView(){
- const win=s.seals.length===4
- return `<div class="head">${nTitle('Печати · '+s.seals.length+' из 4')}<h1>${win?'Архив пробуждён':'Четыре школы'}</h1>
- <p>${win?'Все четыре печати горят. Ваша следующая цель — полная коллекция.':'Принесите карты к четырём алтарям, чтобы пробудить Архив.'}</p>
- <p>Талисман · ${s.equipped?names(s.equipped)+' '+rank[s.ranks[s.equipped]]:'не выбран'}</p></div>
- <div class="schools">${schools.map((school,i)=>{
- const level=tier(s,i),xp=s.xp[i],to=levelXP[level],from=levelXP[level-1],seal=s.seals.includes(i),[altar,items]=altars[i]
- return `<article><div class="bar"><h2>${ico(['fire','water','earth','air'][i])} ${school}</h2><strong>T${level}</strong></div>
- <progress max="${to?to-from:1}" value="${to?xp-from:1}"></progress><p>${xp}${to?' / '+to:''} опыта · ${to?'На T'+(level+1)+' бонус на один ход чаще (предел — раз в два хода).':'Мастер · +1 копия при каждом создании.'}</p>
- ${btn('school:'+i,'Рецепты школы','link')}<hr><h3>${altar} ${seal?'✦':''}</h3>
- ${seal?'<p>Печать зажжена · +25 опыта</p>':needs(items)+btn('seal:'+i,'Вложить карты · +25 опыта','sub',enough(s,items)?'':'disabled')}</article>`
- }).join('')}</div>`
+ ${c?'<p class="inStock">Копий в запасе · '+qty+'</p>':''}
+ <div class="actions">${c?btn('goal:'+id,'Создать ещё','primary'):''}${s.crimson.includes(id)?btn('foil:'+id,s.foil[id]?'Обычный вид':'Багровый вид','sub'):''}</div>
+ <details><summary>Улучшение карты</summary>${upgrade}</details>
+ ${c?'<details><summary>Мастерство · '+schools[c.school]+'</summary><p>Чем чаще вы создаёте карты этой школы, тем чаще получаете лишнюю копию.</p><p>Следующее создание даст '+(r-1+yieldFor(s,id).qty)+' шт.</p>'+(r>1?btn('equip:'+id,s.equipped===id?'Снять талисман':'Носить как талисман','sub')+'<p>Ваш единственный талисман ускоряет бонус своей школы.</p>':'')+'</details>':''}</div>`,'details')
 }
 function needs(items){
  return '<div class="needs">'+items.map(id=>btn('goal:'+id,(count(s,id)?'✓ ':'＋ ')+names(id),count(s,id)?'done':'')).join('')+'</div>'
@@ -215,7 +327,7 @@ function duoView(){
  const setup=exchange?`<h2>Обмен копиями</h2><p>Вы отдаёте одну копию. Напарник вводит код и отдаёт свою карту. Введите его ответ, чтобы получить её.</p>
  ${stock.length?`<label>Отдаю<select id="give">${options(stock,selectedTrade[0])}</select></label><label>Хочу получить<select id="want">${options(Object.keys(book),selectedTrade[1])}</select></label>`:'<p>В запасе пусто. Создайте карту для обмена.</p>'}`:
  `<label>Совместный ритуал<select id="ritual">${rituals.map(([n,,,id],i)=>`<option value="${i}" ${i===ritual?'selected':''}>${s.crimson.includes(id)?'✓ ':''}${n}</option>`).join('')}</select></label>
- <div class="prize">${card(prize,'preview:'+prize,'crimson')}<div><h2>${names(prize)}</h2><p>Багровый вариант · +25 ✦</p><p>${finished?'Уже в альбоме.':'Доступен только за этот ритуал.'}</p></div></div>
+ <div class="prize">${card(prize,'preview:'+prize,'crimson')}<div><h2>${names(prize)}</h2><p>Багровый вариант</p><p>${finished?'Уже в альбоме.':'Можно получить и в одиночку, помогая городу.'}</p></div></div>
  ${finished?'':sent?'<p>Ваша часть готова. Передайте код напарнику и введите его код в ответ.</p>'+ticket(sent.code):
  `<p>Выберите один ритуал на двоих и разные роли. Каждый собирает и вкладывает свои карты.</p>
  <div class="switch">${[0,1].map(i=>btn('role:'+i,i?'Правая печать':'Левая печать',i===role?'active':'')).join('')}</div>
@@ -254,14 +366,122 @@ function checkCode(){
  let ok=d.type!=='T'||count(s,ids[d.b])
  panel('От мастера '+d.from,`<p>${d.type==='R'?'Завершить ритуал «'+rituals[d.a][0]+'» и получить багровый вариант?':d.type==='A'?'Вам передают «'+names(ids[d.b])+'».':'Получите «'+names(ids[d.a])+'». Потратите «'+names(ids[d.b])+'». Передайте ответный код другу.'}</p>${ok?btn('accept','Подтвердить','primary'):btn('goal:'+ids[d.b],'Сначала создать '+names(ids[d.b]),'sub')}`,'small')
 }
+let trial=null
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function challenge(){
+ const day=today(),index=Math.floor(Date.UTC(...day.split('-').map((n,i)=>+n-(i===1?1:0)))/86400000)
+ const candidates=Object.keys(book).filter(id=>depth(id)>=3)
+ const target=candidates[index%candidates.length]
+ if(s.daily===day)return panel('Загадка решена','<p>Карта «'+names(target)+'» уже у вас. Завтра будет другая задача.</p>'+btn('close','Вернуться','primary'),'small')
+ trial={day,target,hand:[...start],first:null,line:'В начале доступны только четыре стихии. Открывайте новые сочетания, пока не получите нужную карту.',hint:false}
+ playTrial()
+}
+function playTrial(){
+ const t=trial
+ const next=route({ranks:Object.fromEntries(t.hand.map(x=>[x,1]))},t.target)[0]
+ const tips=t.hint?'Попробуйте пару «'+book[next].pair.map(names).join('» и «')+'».':t.line
+ panel('Найдите карту «'+names(t.target)+'»','<p>Загадка дня · Награда останется в альбоме.</p><p aria-live="polite">'+tips+'</p>'+btn('trialHint','Подсказка','link')+'<div class="trial">'+t.hand.map(id=>card(id,'trial:'+id,'mini '+(t.first===id?'picked':''))).join('')+'</div>','daily')
+}
+function trialPick(id){
+ const t=trial
+ if(!t||!t.hand.includes(id))return
+ if(t.first&&t.first!==id){
+ const result=mix[key(t.first,id)]
+ t.first=null;t.hint=false
+ if(result===t.target){
+ if(s.daily===t.day)return modal.close()
+ Lab.grant(s,result);s.daily=t.day;trial=null;save();render()
+ return reward(result,'Загадка решена','Карта останется в альбоме. Завтра вас ждёт другая загадка.','close','Забрать')
+ }
+ if(result&&!t.hand.includes(result)){t.hand.unshift(result);t.line='Получилось! Теперь доступна карта «'+names(result)+'».';play('rank')}
+ else{t.line=result?'Эта карта уже на столе.':'Попробуйте другую пару. Все карты на месте.';play('bad')}
+ }else t.first=t.first?null:id
+ playTrial()
+}
+function introReturn(){
+ const text='Голем уже открыл ворота. В альбоме вас ждёт багровая Лава. Зажгите маяк, чтобы лодки с жителями нашли путь домой.'
+ panel('Город ждёт',skyline(s,true)+'<p>'+text+'</p><p>Ваши карты, улучшения и обмены сохранены.</p>'+btn('close','К маяку','primary')+btn('replay','Вспомнить начало','link replay'),'panorama')
+}
+function restartStory(){
+ replay=s;s=Lab.fresh(s.id);s.sound=replay.sound;s.reduce=replay.reduce;migrate(s)
+ go('table')
+}
+function returnStory(){
+ const old=replay;replay=null;s=old;go('table')
+}
 function help(){
- panel('Мастерская',`<p>Соедините две карты перетаскиванием или нажатием. Если рецепт не найден, карты остаются у вас.</p>
- ${s.stage?'<p>Стихии бесконечны. Остальные карты расходуются по одной копии. В альбоме рисунки и ранги сохраняются. Нажмите на карту и переверните её, чтобы увидеть рецепт.</p>':''}
- ${s.stage===6?'<p>Укажите цель в альбоме или выберите рецепт на столе. Нажимайте на подсвеченные карты, чтобы пройти цепочку. Повторные соединения дают запас для улучшений.</p><p>На рангах II–IV карту можно носить как талисман. Её школа чаще даёт бонусные копии. Сила талисмана равна рангу минус один. Ценность карты равна квадрату ранга, умноженному на число уровней в цепочке.</p><p>Выполните четыре задания в мастерстве. Багровые варианты открываются только в совместных ритуалах.</p>':''}
+ panel('Путь домой',`<p>Помогите жителям вернуться в город. Выберите две карты или перетащите одну на другую. Ошибка ничего не отнимает.</p>
+ ${s.stage===6?'<p>В городе Голем запоминает рецепты. Карты можно соединять снова без затрат. Только помощь жителю расходует копию. Открытие навсегда останется в альбоме.</p><p>Восстанавливайте город, чтобы собрать все пять багровых карт. Играть можно одному.</p>':''}
  ${btn('reduce',s.reduce?'Вернуть анимацию':'Уменьшить движение','sub')}
- <hr><h3>Сохранение на устройстве</h3><p>Номер мастера · ${s.id}. Для переноса прогресса скачайте файл. В новой игре используйте загрузку файла.</p>
- <div class="actions">${btn('export','Скачать','sub')}<label class="sub file">Загрузить<input type="file" id="import" accept=".json,application/json"></label></div>
+ ${replay?btn('leave','Вернуться к сохранению','sub'):s.stage===6?btn('replay','Повторить начало без потери прогресса','sub'):''}
+ ${!replay?'<hr><h3>Сохранение на устройстве</h3><p>Скачайте файл перед переходом на другой телефон или браузер.</p><div class="actions">'+btn('export','Скачать','sub')+'<label class="sub file">Загрузить<input type="file" id="import" accept=".json,application/json"></label></div>':''}
  <p>Иллюстрации из «Пепельного архива». Шрифты <a href="display-OFL.txt">Cormorant Garamond</a> и <a href="body-OFL.txt">Golos Text</a>.</p>`)
+}
+function wrongPair(a,b){
+ picked=null;play('bad')
+ const p=nextPuzzle()
+ if(p){
+ const id=mix[key(a,b)]
+ wrong=(id?'Получилась бы карта «'+names(id)+'». ':'Эти карты не соединяются. ')+'Попробуйте другую пару.'
+ }else wrong='Попробуйте другую пару. Все карты на месте.'
+ render()
+}
+function nextHint(id){
+ if(s.stage<6)return tales[id]
+ const job=task(s)
+ if(tab==='table'&&job){
+ if(job[0]===id)return 'Карта готова. '+(complete(s,4)?'Пора ответить на письмо.':'Примените её в городе. В альбоме она сохранится.')
+ const next=nextPuzzle()
+ if(next)return 'Следующая карта — «'+names(next.id)+'». '+(next.id!==job[0]?'Она поможет создать карту «'+names(job[0])+'».':'Теперь вы можете завершить дело.')
+ }
+ return s.goal?'Продолжайте путь к карте «'+names(s.goal)+'».':'Карта добавлена в альбом. Её можно использовать в других сочетаниях.'
+}
+function creation(r){
+ const {id,first}=r,job=task(s)
+ if(s.stage===5)return reward(id,'Вы создали',tales[id],'close','Соединить оттиски')
+ if(s.stage<5)return reward(id,'Вы создали',tales[id],'close',['','Остудить лаву','Выплавить металл','Слепить тело','Оживить Голема'][s.stage])
+ if(tab==='table'&&job&&id===job[0])return reward(id,'Вы создали',nextHint(id),'use',job[3])
+ if(tab==='free'&&!s.goal&&returnDuo){
+  const back=returnDuo;returnDuo=false
+  return reward(id,'Карта готова','Копия уже в запасе. Можно вернуться к другу.',back?'tab:duo':'close','К другу')
+ }
+ if(first&&tab==='table'&&nextPuzzle()&&nextPuzzle().id===r.detour)return reward(id,'Тайное открытие','Карта уже в альбоме. Для города всё ещё нужна карта «'+names(nextPuzzle().id)+'».','close','Вернуться к заданию')
+ if(first||tab==='table')reward(id,'Вы создали',nextHint(id),'close',tab==='table'?'Продолжить':'Забрать')
+ else{play('rank');toast('В запасе · '+names(id)+' ×'+count(s,id))}
+}
+let returnDuo=false
+async function join(index){
+ if(s.stage!==5||busy)return
+ if(picked===null||picked===index){picked=picked===index?null:index;render();play('tap');return}
+ busy=true;play('craft')
+ const duo=document.querySelectorAll('.pair .card')
+ if(!minimal()){
+  const distance=(duo[1].getBoundingClientRect().left-duo[0].getBoundingClientRect().left)/2
+  duo.forEach((e,i)=>e.animate([{transform:'translateX(0)'},{transform:'translateX('+(i?-distance:distance)+'px) scale(.95)',filter:'brightness(2.6)'}],{duration:510,easing:'ease-in',fill:'forwards'}))
+  await pause(510)
+ }
+ picked=null;busy=false
+ const result=lift(s)
+ if(!result)return
+ if(replay){returnStory();play('rank');return panel('Ворота открыты','<p>Голем поднял решётку. Вы вернулись к своему сохранению.</p>'+btn('close','Продолжить','primary'),'small')}
+ aftermath(result)
+}
+function storyEvent(a,v){
+ if(a==='join')join(v)
+ else if(a==='replay')restartStory()
+ else if(a==='leave')returnStory()
+ else if(a==='branch'&&openSites(s).includes(+v)){s.district=+v;save();go('table')}
+ else if(a==='city')panorama()
+ else if(a==='hint'){explicit=true;wrong='';picked=null;render()}
+ else if(a==='use'){
+  const r=useCard(s);if(r){picked=null;explicit=false;wrong='';aftermath(r)}
+ }
+ else if(a==='recipes')recipes()
+ else if(a==='challenge')challenge()
+ else if(a==='trial')trialPick(v)
+ else if(a==='trialHint'&&trial){trial.hint=true;trial.first=null;playTrial()}
+ else return false
+ return true
 }
 function burst(){
  if(minimal())return
@@ -281,21 +501,26 @@ const pause=t=>new Promise(r=>setTimeout(r,t))
 async function combine(a,b){
  if(busy)return
  const id=mix[key(a,b)],els=[a,b].map(x=>document.querySelector('.pair [data-id="'+x+'"],.slots [data-id="'+x+'"]')||document.querySelector('[data-id="'+x+'"]'))
- if(!id||s.stage<5&&id!==path[s.stage]||!enough(s,[a,b])){
+ if(conflict||broken){warn();return}
+ const puzzleNow=s.stage===6?nextPuzzle():null
+ const sideRecipe=puzzleNow&&id!==puzzleNow.id
+ if(s.stage===6&&(!id||sideRecipe&&(!complete(s,1)||s.ranks[id])))return wrongPair(a,b)
+ if(!id||s.stage<5&&id!==path[s.stage]||s.stage<6&&!enough(s,[a,b])){
  play('bad');picked=null;render()
  return toast('Эти карты не соединяются. Запас сохранён.')
  }
  busy=true
- const r=craft(s,a,b);picked=null
+ const r=s.stage===6?imprint(s,a,b):craft(s,a,b);picked=null;explicit=false;wrong=''
  if(!r){busy=false;return}
+ if(sideRecipe)r.detour=puzzleNow.id
  note.classList.remove('visible')
  save();play('craft')
  const quick=!r.first&&s.stage===6
  try{
  if(!minimal()&&els.every(Boolean)){
  const boxes=els.map(e=>e.getBoundingClientRect())
- const dest=document.querySelector('.slots,.pair').getBoundingClientRect()
- const x=dest.x+dest.width/2,y=dest.bottom<50?innerHeight/2:dest.y+dest.height/2
+ const dest=document.querySelector('.hand,.handgrid,.pair').getBoundingClientRect()
+ const x=dest.x+dest.width/2,y=dest.height>innerHeight*.75?innerHeight/2:dest.y+dest.height/2
  const ms=quick?290:690
  els.forEach((el,i)=>{
  const box=boxes[i],clone=el.cloneNode(true)
@@ -313,16 +538,12 @@ async function combine(a,b){
  }finally{
  document.querySelectorAll('.flying').forEach(x=>x.remove());busy=false;render();scrollTo(0,0)
  }
- if(r.first||s.stage<6){
- const hint=['','Ваша первая карта навсегда в альбоме. Вы открыли новую стихию — Воду.','Камень хранит металл. Из него вы создадите Голема.','Первая часть Голема готова. Теперь нужна Глина.','Обе части готовы. Время их соединить.','Первая редкая карта. Обе копии уже в вашем запасе.'][s.stage]
- reward(id,'Вы создали',hint||schools[book[id].school]+' · +'+r.xp+' опыта'+(r.promoted?' · Новая ступень!':'')+(r.qty>1?' · ×'+r.qty:''),s.stage===5?'look:golem':'close',s.stage===5?'Улучшить Голема':s.stage===1?'Забрать карту':'Продолжить')
- }else{toast(names(id)+' ×'+r.qty+'  ·  '+schools[book[id].school]+' +'+r.xp+(r.promoted?'  ·  T'+tier(s,book[id].school):''));play('rank')}
- warn()
+ creation(r);warn()
 }
 function pick(id){
  if(picked&&picked!==id)return combine(picked,id)
- picked=picked?null:id;play('tap');render()
- if(s.stage===6)scrollTo(0,0)
+ picked=picked?null:id;wrong='';play('tap');render()
+ if(tab==='free'&&!s.goal)scrollTo(0,0)
 }
 let imported
 function safeImport(raw){
@@ -332,13 +553,14 @@ function safeImport(raw){
  if(a.goal&&!ids.includes(a.goal)||a.equipped&&!book[a.equipped]||a.equipped&&!ids.includes(a.equipped)||!a.ranks.earth||a.stage>0&&!a.ranks.water||a.stage===6&&!a.ranks.air||a.stage===5&&count(a,'golem')<2||a.stage<5&&!enough(a,book[path[a.stage]].pair))throw Error()
  a.pending=a.pending.map(x=>{const d=Lab.decode(x.code);if(!d||d.from!==a.id||d.type==='A')throw Error();return d})
  for(const h of a.history)if(!ids.includes(h.id)||typeof h.from!=='string'||!/^[0-9A-Z]{5}$/.test(h.from)||typeof h.reply!=='string'||!Lab.decode(h.reply))throw Error()
- return a
+ return Lab.migrate(a)
 }
 async function act(action,el){
  if(busy)return
  const [a,v]=action.split(':')
  if(conflict&&a!=='close'){warn();return}
  if(broken&&!['help','close','export','restore'].includes(a)){warn();return}
+ if(storyEvent(a,v))return
  if(a==='pick')return pick(v)
  if(a==='close')return modal.close()
  if(a==='help')return help()
@@ -346,32 +568,21 @@ async function act(action,el){
  if(a==='look')return detail(v)
  if(a==='flip'){modal.querySelector('.turn').classList.toggle('back');play('tap');return}
  if(a==='gleam'){burst();play('tap');return}
- if(a==='goal')return guide(v)
+ if(a==='goal'){returnDuo=tab==='duo';return guide(v)}
  if(a==='goals')return recipes()
- if(a==='cancelgoal'){s.goal=null;save();return go('table')}
+ if(a==='cancelgoal'){returnDuo=false;s.goal=null;save();return go('free')}
  if(a==='sound'){s.sound=!s.sound;save();play('tap');render();return}
  if(a==='reduce'){s.reduce=!s.reduce;save();render();return help()}
- if(a==='upgrade'){
- const first=s.stage===5
- if(Lab.upgrade(s,v)){
- save();render();play('rank')
- reward(v,'Ранг '+rank[s.ranks[v]],first?'Голем теперь ваш талисман. Он ускоряет бонус Кузни. На столе появился Воздух. Выберите следующий рецепт.':'Усиление сохранено в альбоме.',first?'goals':'close',first?'Выбрать рецепт':'Готово')
- }return
+ if(a==='upgrade'&&Lab.upgrade(s,v)){
+ save();render();play('rank');return reward(v,'Карта усилена',book[v]?'Каждый раз вы получите не меньше '+s.ranks[v]+' копий.':'Эта стихия ускоряет обучение при создании карт.','close','Готово')
  }
  if(a==='equip'){s.equipped=s.equipped===v?null:v;save();render();return detail(v)}
  if(a==='foil'){s.foil[v]=!s.foil[v];save();render();return detail(v)}
- if(a==='school'){
- const list=Object.keys(book).filter(id=>book[id].school===+v)
- return panel(schools[v],'<p>Выберите карту для создания. Более длинные цепочки и высокие ранги дают больше опыта.</p>'+list.map(id=>btn('goal:'+id,'<b>'+names(id)+'</b><small>+'+yieldFor(s,id).xp+' опыта</small><em>×'+plan(s,id).length+'</em>','row')).join(''))
- }
- if(a==='seal'&&Lab.seal(s,+v)){
- save();render();play('rank')
- return panel(s.seals.length===4?'Архив пробуждён':'Печать зажжена',nTitle(altars[v][0])+'<p>'+(s.seals.length===4?'Четыре очага снова горят. В альбоме '+Object.keys(s.ranks).length+' карт. Собирайте недостающие варианты и продолжайте путь к Т8.':'Школа получила 25 опыта. Печатей собрано '+s.seals.length+' из 4.')+'</p>'+btn('close','Продолжить','primary'),'small')
- }
+
  if(a==='mode'){duoMode=v;render();return}
  if(a==='role'){role=+v;render();return}
  if(a==='copy'){try{await navigator.clipboard.writeText(v);toast('Код скопирован')}catch{toast('Выделите код и скопируйте вручную.')}return}
- if(a==='preview')return panel('Багровая карта','<div class="detail">'+card(v,'gleam','display crimson')+'<p>Багровый вариант карты «'+names(v)+'» за ритуал. Переключать вид можно в альбоме.</p></div>','small')
+ if(a==='preview')return panel('Багровая карта','<div class="detail">'+card(v,'gleam','display crimson')+'<p>Багровый вариант карты «'+names(v)+'». Получите её за ритуал или за помощь городу. Переключать вид можно в альбоме.</p></div>','small')
  if(a==='offer')return offer()
  if(a==='check')return checkCode()
  if(a==='send'){
@@ -415,7 +626,7 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('pointerdown',e=>{
  const card=e.target.closest('.card')
- if(!card||busy||!e.isPrimary||e.button!==0||!card.dataset.a.startsWith('pick:')||modal.open)return
+ if(!card||busy||!e.isPrimary||e.button!==0||!card.dataset.a.match(/^(pick|join):/)||modal.open)return
  const r=card.getBoundingClientRect()
  drag={card,x:e.clientX,y:e.clientY,w:r.width,h:r.height,p:e.pointerId}
 })
@@ -444,12 +655,14 @@ document.addEventListener('pointermove',e=>{
 })
 document.addEventListener('pointerup',e=>{
  if(!drag||drag.p!==e.pointerId)return
- const a=drag.card.dataset.id,moved=drag.clone
+ const a=drag.card.dataset.id,moved=drag.clone,source=drag.card
  resetDrag();if(!moved)return
  suppressUntil=performance.now()+350
+ if(s.stage===5){const dest=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-a^="join:"]');if(dest&&dest!==source){picked=source.dataset.a.split(':')[1];join(dest.dataset.a.split(':')[1])}return}
  const other=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-a^="pick:"]')?.dataset.id
  if(other&&other!==a)combine(a,other)
- else if(!other&&document.elementFromPoint(e.clientX,e.clientY)?.closest('.slots'))pick(a)
+
 })
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open&&!busy){picked=null;render()}})
-render();warn()
+migrate(s);render();warn()
+if(s.welcome&&!broken){s.welcome=false;save();introReturn()}

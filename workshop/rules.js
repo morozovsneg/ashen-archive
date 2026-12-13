@@ -119,7 +119,7 @@ function inspect(s,value){
  if(!d||s.stage!==6||d.to!==s.id||d.from===s.id||s.used.includes(d.code))return
  const p=s.pending.find(x=>x.to===d.from&&x.a===d.a&&(d.type==='R'?x.type==='R'&&x.b===1-d.b:x.type==='T'&&x.nonce===d.nonce&&x.b===d.b))
  if(d.type!=='T'&&!p)return
- if(d.type==='R'&&s.crimson.includes(rituals[d.a][3]))return
+
  return {...d,p}
 }
 function accept(s,value){
@@ -134,10 +134,133 @@ function accept(s,value){
  }else{
   s.pending.splice(s.pending.indexOf(p),1)
   if(type==='A')grant(s,id=ids[b])
-  else{grant(s,id=rituals[a][3]);s.crimson.push(id);s.foil[id]=true}
+  else{grant(s,id=rituals[a][3]);if(!s.crimson.includes(id))s.crimson.push(id);s.foil[id]=true}
  }
  s.used.push(d.code);s.history.unshift({id,from,reply:reply||p.code})
  return {id,reply,red:type==='R'}
 }
 globalThis.Lab={start,book,ids,schools,mix,key,levelXP,depth,path,altars,rituals,fresh,valid,count,tier,power,score,material,rankCost,enough,grant,plan,focus,yieldFor,craft,upgrade,seal,send,decode,inspect,accept}
+// Each commission has a concrete use and an aftermath. Branches reunite at the observatory.
+const districts=[
+ {name:'Ворота',prize:'lava',jobs:[
+ ['golem','Откройте ворота','Ворота засыпало пеплом. Лодки с жителями ждут у берега. Только Голем поднимет решётку.','Поднять ворота','Голем поднял решётку и остался у входа. За стеной темно. Лодкам нужен свет маяка.']]},
+ {name:'Маяк',prize:'golem',jobs:[
+ ['crystal','Соберите линзу','Смотрительница нашла осколки старой линзы. Вырастите Кристалл, чтобы собрать свет в один луч.','Вставить линзу','Линза на месте. В ней отражается море, но в фонаре нет огня.'],
+ ['wisp','Зажгите маяк','Сырой ветер тушит обычный огонь. В тумане живёт Болотный фонарь. Поселите его в линзе.','Зажечь маяк','Первый парус вошёл в гавань. Жителям нужны еда и тепло. Решите, куда идти сначала.']]},
+ {name:'Сад',prize:'phoenix',jobs:[
+ ['ivy','Укрепите водовод','Из трещин уходит вода. Плющ оплетёт камни и удержит их вместе.','Оплести арки','Вода дошла до сада. Под слоем пепла ещё целы корни.'],
+ ['dryad','Разбудите корни','Старый садовник зовёт Дриаду. Только она слышит спящие под землёй деревья.','Позвать Дриаду','Показались ростки. Чем согреть их в долгую ночь?'],
+ ['fireflower','Согрейте ростки','Открытое пламя сожжёт листья. Вырастите Огнецвет, чтобы сад согрелся изнутри.','Посадить Огнецвет','На ветках за одну ночь поспели яблоки. Садовник раздаёт их на пристани.']]},
+ {name:'Кузня',prize:'dragon',jobs:[
+ ['brick','Сложите очаг','В печи пробоина. Обожгите Кирпич, чтобы огонь не вырвался наружу.','Заложить брешь','Печь цела. Осталось провести тепло от горна к домам.'],
+ ['copper','Проведите тепло','Кузнец просит Медь. Из неё он сделает трубы до самых дальних домов.','Протянуть трубы','Трубы дошли до крайних домов. Осталось разжечь горн.'],
+ ['dragon','Разожгите горн','Одной искры городу мало. Пробудите Дракона, который будет дышать в печь до рассвета.','Позвать Дракона','От крыш поднимается пар. Впервые со дня извержения в домах тепло.']]},
+ {name:'Обсерватория',prize:'moon',jobs:[
+ ['magnet','Найдите север','Последняя лодка сбилась с курса. Соберите Магнит, чтобы повернуть трубу к северной бухте.','Настроить компас','На севере виден крошечный огонёк. Это фонарь пропавшей лодки!'],
+ ['moon','Осветите бухту','Между лодкой и пристанью рифы. Верните Луну, и на воде проступит безопасный путь.','Поднять Луну','Последняя лодка причалила. Над городом всё ещё висит пепельная туча.'],
+ ['sylph','Развейте пепел','Призовите Сильфа. Его ветер откроет небо над крышами.','Отпустить ветер','На востоке забрезжила полоса света. Чего-то не хватает для рассвета.'],
+ ['phoenix','Верните рассвет','Из последней искры вырастите Феникса. Он перенесёт огонь города за горизонт.','Выпустить Феникса','Над крышами встало солнце. Все лодки дома. В окнах снова видно людей.']]}
+]
+const letters=[
+ ['leviathan','Старый рыбак','Сеть зацепилась за дно. Кто из морских великанов вытащит её?','Левиафан поднял сеть вместе с затонувшим сундуком.'],
+ ['gold','Часовщик','Морская соль разъедает стрелки часов. Нужен благородный металл.','Новые стрелки заблестели на башне. В полдень город услышал бой часов.'],
+ ['orchid','Садовник','Хочу подарить смотрительнице цветок, похожий на линзу маяка.','Орхидея преломила свет. По потолку побежали радуги.'],
+ ['chimera','Хранитель','Голему нужен спутник для ночного дозора. Создайте Химеру.','У ворот появились две пары следов. Голем больше не один.'],
+ ['sea','Картограф','На моей карте остался белый край. Верните туда море.','На карте обозначились острова. С них уже виден маяк.'],
+ ['moonflower','Смотрительница','Какой цветок раскроется под лунным светом?','Белые чашечки раскрылись на ступенях маяка.'],
+ ['saltplant','Повар','В солёной почве у причала не растут травы. Мне нужен Солерос.','На пристани теперь пекут хлеб с морской травой.'],
+ ['mandrake','Знахарка','Хочу вырастить корень, который кричит, когда его выкапывают.','Знахарка заткнула уши. На улице проснулись все коты.'],
+ ['drowned','Водолаз','Помогите вернуть со дна Колокол глубин.','Колокол зазвонил в такт волнам. Кто-то ответил из тумана.'],
+ ['ice-spirit','Лесничий','В снегу остались следы Инейного оленя. Позовите его домой.','Олень прошёл по воде, оставив за собой ледяной мост.'],
+ ['thunder-spirit','Часовщик','Башенные часы встали. Грозовая рысь сможет запустить механизм.','Один прыжок, и маятник ожил.'],
+ ['ember-spirit','Кузнец','Пока Дракон спит, Углесаламандра присмотрит за углями.','В золе зажглись два любопытных глаза.'],
+ ['dust-spirit','Библиотекарь','В переплётах скопился пепел. Пыльник поможет очистить страницы.','Под пылью обнаружился атлас звёзд.'],
+ ['wind-spirit','Звонарь','Для органа нужен Ветроголос. Башне пора запеть.','Музыка перелетела через залив.'],
+ ['salt-spirit','Жемчужница','На рифах мне понадобится Соляной панцирь.','Внутри панциря пряталась розовая жемчужина.'],
+ ['rust-spirit','Страж','Соберите Пустой доспех для забытых ворот.','Доспех встал на пост и отсалютовал Голему.'],
+ ['star-spirit','Астроном','Кто сможет прочитать звёздный атлас? Призовите Звездочёта.','В атласе появилось созвездие маленькой лодки.'],
+ ['aurora-spirit','Ткачиха','Я видела северное сияние. Прядильщица знает, как сплести его из света.','Над водой протянулись цветные ленты. Город запомнит эту ночь.']
+]
+const clues={
+ lava:'Пусть земля расплавится в огне.',stone:'Остудите поток лавы водой.',metal:'Сильный огонь вытянет руду из камня.',clay:'Пропитайте землю водой.',golem:'Заключите металлическое сердце в глиняное тело.',
+ steam:'Нагрейте воду до кипения.',energy:'Раздуйте пламя порывом воздуха.',dust:'Пусть ветер подхватит сухую землю.',mist:'Рассыпьте воду в воздухе.',lightning:'Дайте металлу электрический заряд.',brick:'Обожгите сырую глину.',cloud:'Поднимите пар в воздух.',moss:'Пусть туман осядет на земле.',life:'Дайте крошечному мху заряд энергии.',
+ dragon:'Оживите расплавленную породу.',phoenix:'Вдохните жизнь в обычное пламя.',sylph:'Поселите живое существо в облаке.',leviathan:'Оживите саму воду.',dryad:'Разбудите жизнь в зелёном мху.',chimera:'Вдохните жизнь в удар молнии.',wisp:'Пусть сам туман оживёт.',crystal:'Наполните камень энергией.',coal:'Оставьте мох в огне.',sulfur:'Присыпьте лаву сухой пылью.',copper:'Вплавьте пыль в металл.',magnet:'Удар молнии намагнитит металл.',gold:'Соедините медь с жёлтой серой.',acid:'Растворите серу в воде.',ice:'Дайте воде кристаллическую форму.',salt:'Выпарите море огнём.',sea:'Соберите воду у каменных берегов.',silver:'Закалите металл во льду.',moon:'Поднимите серебро к облакам.',poison:'Пропитайте мох кислотой.',death:'Добавьте яд в источник жизни.',ivy:'Дайте мху взобраться на камень.',moonflower:'Оживите лунный свет.',fireflower:'Вплетите огонь в стебли плюща.',orchid:'Оживите кристалл.',saltplant:'Зародите жизнь в соли.',mandrake:'Замесите глину с ядом.'
+}
+const tales={lava:'Сердце Голема скрыто в лаве. Охладите её, чтобы добраться до руды.',stone:'В камне проступили жилы металла. Пора вернуть его в огонь.',metal:'Сердце готово. Для тела Голема нужна мягкая глина.',clay:'Вложите сердце в глину. За воротами уже слышны голоса.',golem:'В ваших руках две карты Голема. Соедините их, чтобы страж смог поднять ворота.'}
+function migrate(s){
+ if(!Array.isArray(s.town)){
+  s.town=[s.stage===6?1:0,0,0,0,0]
+  s.district=s.stage===6?1:0;s.letters=0
+  s.welcome=s.stage===6
+  if(s.welcome&&!s.crimson.includes('lava')){
+   grant(s,'lava');s.crimson.push('lava');s.foil.lava=true
+  }
+ }
+ if(s.town.length!==districts.length||s.town.some((n,i)=>!Number.isInteger(n)||n<0||n>districts[i].jobs.length)||!Number.isInteger(s.letters)||s.letters<0||s.letters>letters.length||!Number.isInteger(s.district)||s.district<0||s.district>4||s.town[0]!==Number(s.stage===6))throw Error('town')
+ const choices=openSites(s)
+ if(!choices.includes(s.district))s.district=choices.length===1?choices[0]:0
+ return s
+}
+const complete=(s,i)=>s.town[i]===districts[i].jobs.length
+function openSites(s){
+ if(!complete(s,0))return []
+ if(!complete(s,1))return [1]
+ const forks=[2,3].filter(i=>!complete(s,i))
+ return forks.length?forks:complete(s,4)?[]:[4]
+}
+function task(s){
+ if(s.stage<6)return districts[0].jobs[0]
+ if(complete(s,4)){
+ const l=letters[s.letters]
+ return l?[l[0],l[1],l[2],'Передать карту',l[3]]:null
+ }
+ return districts[s.district].jobs[s.town[s.district]]||null
+}
+function route(s,target){
+ const done=new Set(Object.keys(s.ranks)),list=[]
+ function visit(id,force=false){
+  if(!book[id]||!force&&done.has(id))return
+  book[id].pair.forEach(x=>visit(x))
+  done.add(id);list.push(id)
+ }
+ visit(target,true)
+ return list
+}
+// The Golem remembers known recipes. In the city, ingredients are impressions, only deliveries cost copies.
+function imprint(s,a,b){
+ if(s.stage<6||!s.ranks[a]||!s.ranks[b])return null
+ const id=mix[key(a,b)]
+ if(!id)return null
+ const result=yieldFor(s,id),i=book[id].school,first=!s.ranks[id]
+ result.qty+=(s.ranks[id]||1)-1
+ Lab.grant(s,id,result.qty);s.made[id]=(s.made[id]||0)+1;s.xp[i]+=result.xp
+ if(s.goal===id)s.goal=null
+ return {id,first,...result}
+}
+function useCard(s){
+ const job=task(s)
+ if(s.stage!==6||!job||!count(s,job[0]))return
+ const letter=complete(s,4),i=s.district
+ if(!letter&&!openSites(s).includes(i))return
+ s.stock[job[0]]--;s.lastJob=job[0]
+ if(letter){s.letters++;return {job,letter:true}}
+ s.town[i]++
+ return finishDistrict(s,i,job)
+}
+function finishDistrict(s,i,job){
+ const won=complete(s,i),prize=won?districts[i].prize:null
+ let unlocked=false
+ if(prize&&!s.crimson.includes(prize)){
+  Lab.grant(s,prize);s.crimson.push(prize);s.foil[prize]=true;unlocked=true
+ }
+ const options=openSites(s)
+ s.district=!won?i:options.length===1?options[0]:0
+ return {job,won,prize,unlocked,i}
+}
+function lift(s){
+ if(s.stage!==5||!Lab.upgrade(s,'golem'))return
+ s.town[0]=1
+ return finishDistrict(s,0,districts[0].jobs[0])
+}
+Object.assign(Lab,{migrate,districts,letters,openSites,task,route,imprint,useCard,lift,complete,clues,tales})
 })()

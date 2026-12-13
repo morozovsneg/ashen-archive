@@ -235,3 +235,183 @@ h1{font-size:clamp(35px,8.5vw,47px)}
 @media(min-width:681px){.hero .surface{box-shadow:0 16px 35px #020711cd,0 1px 0 #fff8cc,0 0 42px -7px var(--shine)}}
 .card.crimson .foil{background:linear-gradient(120deg,transparent 28%,#ff375577,#f996b0aa,transparent 65%) center/245% 100%;opacity:.8;animation:glisten 4s infinite}
 
+
+/* Путь домой */
+.lesson{gap:clamp(25px,4.8svh,58px);padding:25px 0 32px}
+.lesson .head p,.city .head p{font-size:clamp(16px,1.2vw,19px);max-width:620px;text-wrap:balance;color:#e2e2db;margin:12px auto 0}
+.lesson h1{font-size:clamp(39px,min(5vw,7.2svh),71px)}
+.lesson .hero{width:min(23vw,31svh,305px)}
+.lesson .hero[data-a^="join"]{--edge:#ffcf84}
+.lesson .head{width:min(96%,720px)}
+.coach{max-width:min(91%,660px)}
+.coach p{text-align:center}
+.city{text-align:center;max-width:1030px;margin:auto;padding-top:clamp(12px,2.6vh,30px)}
+.city h1,.free h1{font-size:clamp(36px,3.8vw,56px);margin:6px 0}
+.skyline{display:block;width:100%;height:auto;max-height:23svh;margin:14px auto 10px;mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent),linear-gradient(transparent,#000 18% 84%,transparent);mask-composite:intersect;pointer-events:none}
+.skyline .warm{animation:flicker 2.6s infinite alternate}
+.skyline .beam{animation:flicker 4s infinite alternate}
+@keyframes flicker{0%{opacity:.55}100%{opacity:1}}
+.city .over{font-size:13px}
+.riddle{padding:6px 0 0}
+.riddle h2{font-size:clamp(25px,2.6vw,36px);text-wrap:balance}
+.clue{margin:5px auto 15px;color:#f0d295;max-width:650px;text-wrap:balance}
+.hand{display:flex;justify-content:center;align-items:center;gap:clamp(12px,2vw,28px);padding:7px 4px;flex-wrap:wrap;position:relative}
+.hand .piece{width:min(19vw,21svh,187px);touch-action:none;cursor:grab}
+.hand.h5 .piece{width:min(16vw,21svh,175px)}
+.piece .name,.mini .name{font-size:14.3cqw}
+.card .name.long{font-size:10.9cqw;line-height:1;bottom:9%;overflow-wrap:normal}
+.card .name.twolines{font-size:11.1cqw;bottom:5.8%;line-height:1}
+.card .name.long.twolines{font-size:10.7cqw;bottom:6%}
+.card.ember-spirit .name,.card.fireflower .name,.card.moonflower .name,.card.aurora-spirit .name{font-size:10.3cqw;letter-spacing:-.035em}
+.card:has(.twolines) .rune{bottom:25%}
+.controls,.finish{display:flex;align-items:center;justify-content:center;gap:12px;margin:auto;min-height:45px;flex-wrap:wrap;color:var(--muted)}
+.free .controls{margin:20px auto}
+.controls button,.aboutTown,.replay{min-height:42px}
+.aboutTown{color:#b6c7cf;font-size:14px}
+.city .ready .display{width:min(21vh,45vw,208px)}
+.ready{padding:5px}
+.ready p{font-size:15px}
+.fork,.trial{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px auto;max-width:720px}
+.fork button{display:flex;flex-direction:column;background:linear-gradient(#153537bb,#0a1a24cc);border:1px solid var(--line);border-radius:12px;padding:22px 8px}
+.fork button:last-child{background:linear-gradient(#442b22cc,#101b25aa)}
+.fork button:hover{border-color:#ffd998;transform:translateY(-3px)}
+.fork svg{color:var(--gold)}
+.fork b{font:600 28px/1.04 var(--title)}
+.fork small{color:#c2cdca;font-size:15px}
+.panorama{width:min(94vw,740px);text-align:center}
+.panorama p{max-width:550px;margin:12px auto 16px;text-wrap:balance}
+.panorama .large{max-height:180px}
+.panorama .primary{max-width:370px}
+.panorama .replay{display:flex;margin:auto}
+.aftermath h2{font-size:clamp(34px,4vw,47px)}
+.gift{margin:18px auto;display:flex;align-items:center;text-align:left;gap:20px;max-width:450px;border-block:1px solid var(--line);padding:17px 4px}
+.gift .display{width:min(112px,16svh,32vw);flex-shrink:0;animation:birth .75s both}
+.gift h3{color:#ffbdac;text-wrap:balance}
+.gift p,.aftermath p.muted{font-size:15px;margin:7px auto 12px}
+.aftermath .primary{margin-top:10px}
+.handgrid{padding:8px}
+.handgrid .card{touch-action:pan-y}
+.daily{width:min(96vw,830px)}
+.trial{grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:16px}
+.trial button{max-width:154px;justify-self:center}
+.idea{width:100%;margin-top:9px}
+.detail details{text-align:left;border-top:1px solid var(--line);padding:9px 0}
+.detail summary{padding:6px 0}
+.detail .inStock{margin:2px auto;font-size:15px}
+.turn.back .display,.turn:not(.back) .reverse{pointer-events:none}
+.turn .reverse strong{font-size:clamp(17px,11cqw,24px)}
+.reverse{overflow-wrap:anywhere}
+#modal{scrollbar-width:thin;scrollbar-color:#947d58 #0d1a24}
+dialog:has(.cap){padding-top:0}
+.cap{position:sticky;top:0;background:#142431;padding:16px 0;z-index:6;box-shadow:0 0 0 1px #142431}
+dialog p{color:#d3dce0}
+.reveal{overflow-y:auto}
+.reveal .celebrate h2{font-size:clamp(28px,5.6vw,52px);margin-bottom:15px;overflow-wrap:anywhere}
+.celebrate p{margin:15px auto 13px;max-width:460px}
+.reveal .display{width:min(55vw,31svh,270px)}
+.headerHint{color:var(--muted)}
+@media(min-width:981px){main.table{padding-bottom:20px}}
+@media(max-width:980px){
+ .lesson .hero{width:min(33vw,30svh)}
+ .city .skyline{max-height:19svh}
+ .hand .piece{width:min(23vw,21svh)}
+ .city .head p{margin-top:6px}
+}
+@media(max-width:680px){
+ .lesson .hero{width:min(35.7vw,30svh)}
+ .lesson h1{margin:10px auto 0;font-size:clamp(32px,9.8vw,44px)}
+ .lesson .head p{max-width:380px}
+ .lesson{gap:clamp(27px,6.2svh,46px)}
+ .lesson .over{letter-spacing:.12em}
+ .lesson .coach{width:88%;align-items:center}
+ .lesson .coach p{text-align:left}
+ .city{overflow:hidden}
+ .city h1{font-size:clamp(30px,8.7vw,41px)}
+ .city .over{font-size:12px}
+ .city .head{padding-inline:4px}
+ .city .skyline{width:118%;max-width:none;margin:8px -9% 9px;max-height:none}
+ .clue{margin:6px auto 11px;line-height:1.4}
+ .hand{gap:12px}
+ .hand.h2 .piece{width:min(37vw,23svh)}
+ .hand.h3 .piece,.hand.h5 .piece{width:min(27.6vw,18svh)}
+ .hand.h4{max-width:min(79vw,47svh);margin:auto}
+ .hand.h4 .piece{width:calc(50% - 8px);max-width:18svh}
+ .hand.h5{max-width:min(93vw,60svh);margin:auto}
+ .hand.h5 .piece{width:calc(33.33% - 9px)}
+ .hand .piece{--lean:0deg}
+ .controls,.controls button,.aboutTown{min-height:39px}
+ .gift{gap:12px}
+ .gift h3{font-size:23px}
+ .gift p,.aftermath p.muted{font-size:14px}
+ .fork{grid-template-columns:1fr;margin:15px 8px;gap:12px}
+ .fork button{gap:3px;padding:15px 8px}
+ .finish{flex-direction:column}
+ .prize{flex-wrap:wrap}
+ .prize>div{flex:1;min-width:128px}
+ .prize h2{font-size:25px}
+ .trial{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .trial .mini{width:100%}
+ .turn .reverse{font-size:14px;gap:6px;padding:6px}
+ .turn .reverse svg{width:30px;height:30px}
+ .controls button.sub{font-size:14px}
+}
+@media(max-height:610px){
+ .city .skyline{max-height:90px;width:100%;margin-inline:0}
+ .lesson .hero{width:min(32vw,30svh)}.lesson .head p{font-size:15px;margin-top:6px}.lesson h1{font-size:32px}
+ .lesson{gap:22px;padding:14px 0 20px}
+ .reveal .celebrate h2{margin:2px auto 10px}
+ .reveal .display{width:min(47vw,32svh)}
+ .hand .piece{min-width:90px}
+ .hand.h5,.hand.h4{max-width:100%}
+ .gift .display{width:85px}
+}
+@media(max-height:690px) and (orientation:portrait){
+ .city .head p,.clue{font-size:15px}
+ .city{padding-top:10px}
+ .city .skyline{max-height:70px;width:100%;margin:4px auto}
+ .riddle h2{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){.gift .display,.skyline .warm,.skyline .beam{animation:none}}
+
+/* Keep both rows of the puzzle reachable above the bottom navigation. */
+@media(max-width:680px){
+ .city:has(.h4,.h5) .skyline{display:none}
+ .city:has(.h4,.h5) .riddle{padding-top:14px}
+ .hand.h4 .piece{max-width:clamp(90px,calc(31svh - 135px),142px)}
+ .hand.h5 .piece{max-width:clamp(82px,calc(30svh - 134px),132px)}
+ .city:has(.h4,.h5) .controls{margin-top:4px}
+}
+@media(max-height:780px){
+ .panorama .large{max-height:15svh;margin:7px auto}
+ .aftermath .gift{margin:10px auto;padding:10px 3px}
+ .aftermath p{margin:8px auto}
+ .details .cap,.daily .cap{margin-bottom:7px;padding-block:10px}
+ .details .flip{margin-block:8px}
+ .detail details{padding-block:5px}
+ .detail .turn,.detail .display{width:min(47vw,26svh)}
+ .detail .actions{margin:8px auto}
+ .detail .actions button{margin:0;padding-inline:10px}
+ .daily .trial{margin:8px auto}
+}
+@media(max-height:740px) and (min-width:681px){
+ .city{padding-top:8px}
+ .city .skyline{max-height:16svh;margin:4px auto}
+ .city .head p{margin-top:4px}
+ .city h1{font-size:38px}
+ .riddle h2{font-size:28px}
+ .clue{margin-bottom:6px}
+}
+@media(max-height:720px) and (max-width:680px){
+ .city:has(.h4,.h5) .head p{font-size:14px;line-height:1.37}
+ .city:has(.h4,.h5) .over{display:none}
+ .city:has(.h4,.h5) .riddle{padding-top:8px}
+ .city:has(.h4,.h5) .clue{margin:4px auto}
+ .city:has(.h4,.h5) .hand{gap:8px}
+ .daily p{margin-block:6px;font-size:15px}
+ .trial{gap:8px}
+ .aftermath .gift{gap:10px}
+ .aftermath .gift .display{width:88px}
+ .aftermath .gift h3{font-size:21px}
+ .aftermath .primary{margin-top:4px}
+}
+

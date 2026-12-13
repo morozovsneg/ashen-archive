@@ -117,3 +117,8 @@ WEB RELEASE CANDIDATE 5.7.0
 design/table-lab/vellum.webp — generated blank illustrated folio, converted to WebP. The individual cards, text, rank marks, and page controls are rendered by the game.
 design/table-lab/showcase.webp — home page illustration served from the local project.
 The cards use existing artwork referenced by design/table-lab/art-manifest.js. The build manifest lists the packaged files with SHA-256 values.
+
+WEB 5.9.0 — THE LAST AUTUMN
+design/table-lab/spring.webp — original illustration generated for the final leaf, converted to WebP. The card frame and all text are interface elements.
+design/table-lab/rim.webp, lava.webp, golem.webp and verso.webp — smaller WebP encodings of the archive frame, lava, golem and shared scale pattern. Source art is retained in the repository.
+Card interactions and the final rain, bird and knocks use original synthesis in ui/audio.js alongside the four procedural card samples.

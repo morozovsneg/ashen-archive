@@ -7,7 +7,24 @@
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
     <meta name="theme-color" content="#15120e" />
-    <title>Пепельный архив — играть</title>
+    <title>Пепельный архив · За Завесой</title>
+    <script>
+      // A partial load must not write a save without the expedition extension.
+      window.addEventListener("error", function (event) {
+        if (event.target?.matches?.('script[src],link[rel="stylesheet"]')) window.archiveLoadFailed = true;
+      }, true);
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!window.archiveLoadFailed && window.TableLab) return;
+        const failure = document.createElement("dialog");
+        failure.setAttribute("aria-label", "Не удалось открыть Архив");
+        failure.style.cssText = "background:#191610;color:#eadbb5;padding:28px;border:1px solid #977546;max-width:90vw";
+        failure.innerHTML = "<p>Не все файлы игры загрузились. Проверь подключение.</p><button class='primary'>Повторить загрузку</button>";
+        failure.querySelector("button").onclick = () => location.reload();
+        failure.oncancel = e => e.preventDefault();
+        document.body.append(failure);
+        failure.showModal();
+      });
+    </script>
     <link rel="stylesheet" href="design/table-lab/table.css?build=5.4.6" />
     <link rel="stylesheet" href="design/table-lab/release.css?build=5.4.6" />
     <script defer src="ui/kit.js?build=5.4.6"></script>
@@ -23,10 +40,12 @@
     <link rel="stylesheet" href="design/table-lab/polish.css?build=5.4.6" />
     <script defer src="ui/audio.js?build=5.4.6"></script>
     <script defer src="ui/assets.js?build=5.4.6"></script>
-    <script defer src="design/table-lab/table.js?build=5.4.6"></script>
+    <script defer src="design/table-lab/veil.js?build=5.5.0"></script>
+    <script defer src="design/table-lab/table.js?build=5.5.0"></script>
     <link rel="stylesheet" href="design/table-lab/atlas54.css?build=5.4.6" />
+    <link rel="stylesheet" href="design/table-lab/veil.css?build=5.5.0" />
   </head>
-  <body data-play="true" class="assets-pending">
+  <body data-play="true" data-veil="true" class="assets-pending">
     <div
       id="asset-loader"
       class="asset-loader"
@@ -43,7 +62,7 @@
       <header class="topbar">
         <div class="brand">
           <span class="seal">✧</span
-          ><span>Пепельный архив<small>Игра · автосохранение</small></span>
+          ><span>Пепельный архив<small>За Завесой</small></span>
         </div>
         <button
           id="progress-open"
@@ -78,6 +97,12 @@
             hidden
             aria-label="Открыть отмеченную цель"
           ></button>
+          <svg aria-hidden="true" class="ritual-wheel" viewBox="-160 -160 320 320" fill="none" stroke="currentColor">
+            <circle r="149"/><circle r="143" stroke-width="2" stroke-dasharray="1 9"/>
+            <circle r="135"/><circle r="108"/><circle r="103" stroke-dasharray="3 7"/>
+            <path d="M0 -135 117 67H-117Z M0 135 117 -67H-117Z M0 -135 135 0 0 135 -135 0Z"/>
+            <path d="M0 -155 6 -143 0 -131 -6 -143Z M155 0 143 6 131 0 143 -6Z M0 155 -6 143 0 131 6 143Z M-155 0 -143 -6 -131 0 -143 6Z" fill="currentColor"/>
+          </svg>
           <div id="ingredients" class="ingredients"></div>
           <div id="catalyst-mount"></div>
           <div class="craft-bottom">
@@ -150,7 +175,7 @@
         </section>
       </main>
       <nav class="navigation" aria-label="Разделы">
-        <button class="active" id="nav-table"><span>⌂</span>Стол</button
+        <button id="nav-table"><span>♢</span>Завеса</button
         ><button id="nav-atlas"><span>▥</span>Атлас</button
         ><button id="nav-world"><span>◇</span>Мир</button
         ><button id="nav-business" hidden><span>◇</span>Дела</button

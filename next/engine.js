@@ -292,7 +292,8 @@
         (1 + (s.catalyst?.q || 0) * 0.15) *
         helperScale(s);
     return (
-      (base * [1, 1, 1.05, 1.1][source.q]) / (1 + bonuses(s).speed + boost)
+      (base * [1, 1, 1.05, 1.1][source.q]) / (1 + bonuses(s).speed + boost) /
+      (1 + Math.min(9, s.veil?.cleared || 0) * 0.15)
     );
   }
   const weights = [

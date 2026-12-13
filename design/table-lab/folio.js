@@ -161,7 +161,10 @@ window.ArchiveDesk=function(api){
       else if(run.phase==='lost'){title='Лампа погасла';detail='Смени тактику и начни новый поход.'}
       else detail='Бой приостановлен. Твой ход.';
     }else if(complete){
-      tag='Последний лист';title='Последняя осень';detail='На столе лежит карта без имени.';next='Взять карту';key='ending';art='phoenix';
+      tag=s.springSeen?'История завершена':'Последний лист';
+      title=s.springSeen?'Весна':'Последняя осень';
+      detail=s.springSeen?(v.red.length<ordered.length?'В Отражениях остались багровые воспоминания.':'Все голоса Архива снова слышны.'):'На столе лежит карта без имени.';
+      next=s.springSeen?'Перечитать финал':'Взять карту';key='ending';art='phoenix';
     }else if(s.worldJob){
       const site=E.content.world.find(p=>p.id===s.worldJob.id);
       tag='Восстановление · <span class="world-countdown">'+Math.ceil(s.worldJob.remaining)+' сек.</span>';
@@ -233,7 +236,10 @@ window.ArchiveDesk=function(api){
       api.tone(3,'spring','phoenix');
     }
     if(step===2)api.tone(0,'page');
-    if(step===3)api.tone(3,'knock','phoenix');
+    if(end){
+      api.tone(3,'knock','phoenix');
+      if(!state().springSeen){state().springSeen=true;api.persist();route(state(),state().veil)}
+    }
     const reading=sheet.querySelector('.a-finale');
     sheet.dataset.passage=step;
     reading.innerHTML='<section>'+brow('Последняя осень')+'<h3>'+title+'</h3><p>'+passage+'</p>'+button+'</section>';
@@ -857,7 +863,7 @@ window.ArchiveDesk=function(api){
       '<blockquote>«Всё, что однажды существовало, оставляет след в пепле». </blockquote></div>'+
       copy('Реки остановились. Опустели дома. Последние дети выросли, так и не услышав птиц. Ты можешь вернуть весну. Пройди все три пути, чтобы открыть последний лист.')+
       '<div class="e-journey">'+trail+'</div>'+
-      (complete?btn('ending','Прочесть финал','primary'):'')+
+      (complete?btn('ending',state().springSeen?'Перечитать финал':'Прочесть финал','primary'):'')+
       notes+(story?records('Память стражей',story.guardians,Math.min(v.cleared,9),AshVeil.guardians.map(g=>g[1]))+
         records('Память мест',story.places,s.worldDone.length,E.content.world.map(p=>p.name)):'')+
       '<div class="panel-actions"><button class="secondary" data-close>К столу</button>'+btn('help','Как играть','d-text')+'</div>','e-chronicle');

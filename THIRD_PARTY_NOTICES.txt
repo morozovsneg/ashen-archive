@@ -1,9 +1,4 @@
-Early Access 0.4 uses local web standards and bundled open-source assets.
-
-Python 3.13.2, Python Software Foundation License — licenses/PYTHON-LICENSE.txt.
-https://www.python.org/downloads/release/python-3132/
-PyInstaller 6.22.3 bootloader — GPL with exception for bundled applications.
-https://pyinstaller.org/en/stable/license.html
+Ashen Archive 5.7.0 web build. No Python runtime is bundled.
 
 Fonts — individual SIL OFL license files in assets/fonts.
 Music — congusbongus, Cathedral in the forest, CC0. See ASSET_SOURCES.txt.

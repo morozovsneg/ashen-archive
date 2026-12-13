@@ -112,3 +112,8 @@ Tier audio rebuilt: stone, bronze, silver and gold have different synthesis, spe
 
 EARLY ACCESS 0.8
 Removed inline SVG palette filters. Native CSS saturation is1.10 for Fire/Earth/Water only, with subtle per-element color washes. Original image files unchanged. Compact header and viewport-aware desktop workbench are original HTML/CSS.
+
+WEB RELEASE CANDIDATE 5.7.0
+design/table-lab/vellum.webp — generated blank illustrated folio, converted to WebP. The individual cards, text, rank marks, and page controls are rendered by the game.
+design/table-lab/showcase.webp — home page illustration served from the local project.
+The cards use existing artwork referenced by design/table-lab/art-manifest.js. The build manifest lists the packaged files with SHA-256 values.

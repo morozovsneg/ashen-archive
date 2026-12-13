@@ -1,169 +1,116 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width,initial-scale=1,viewport-fit=cover"
-    />
-    <meta name="theme-color" content="#15120e" />
-    <title>Пепельный архив — создай мир из четырёх стихий</title>
-    <meta
-      name="description"
-      content="Ты просыпаешься в пустоте. Соединяй стихии, открывай карты и создай свой мир. Атмосферная алхимия бесплатно в браузере."
-    />
-    <meta property="og:title" content="Пепельный архив" />
-    <meta
-      property="og:description"
-      content="Четыре стихии в твоих руках. Целый мир впереди."
-    />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:image"
-      content="https://morozovsneg.github.io/ashen-archive/assets/art/lava.webp"
-    />
-    <link rel="icon" href="assets/icon.svg" />
-    <link rel="stylesheet" href="website.css?v=5.4.6" />
-    <script defer src="ui/kit.js?v=5.4.6"></script>
-    <script defer src="website.js?v=5.4.6"></script>
-  </head>
-  <body>
-    <a class="skip" href="#main">К содержимому</a>
-    <div class="site-shell">
-      <header class="masthead">
-        <a class="brand" href="./"
-          ><span class="brand-seal" aria-hidden="true">✧</span
-          ><span>Пепельный архив<small>АЛХИМИЯ ПЕРВОГО МИРА</small></span></a
-        >
-        <div class="header-actions">
-          <button class="about-link" data-about>Об игре</button
-          ><button
-            class="motion-control"
-            id="motion"
-            aria-label="Приостановить мерцание"
-            aria-pressed="false"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 6v12M15 6v12" />
-            </svg>
-          </button>
-        </div>
-      </header>
-      <main id="main" class="portal">
-        <section class="invitation" aria-labelledby="page-title">
-          <p class="eyebrow"><span></span> КОЛЛЕКЦИОННАЯ АЛХИМИЯ</p>
-          <h1 id="page-title">
-            Всё начинается<br /><em>с четырёх стихий.</em>
-          </h1>
-          <p class="intro">
-            Ты просыпаешься в пустоте, не помня своего имени.<br
-              class="wide-only"
-            />
-            Соединяй начала. Открывай карты. Создай мир, которого ещё не было.
-          </p>
-          <a class="play-button" href="game.html?v=5.4.6" id="main-play"
-            ><span>Начать историю</span
-            ><svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 12h15m-6-6 6 6-6 6" /></svg
-          ></a>
-          <p class="quiet">
-            Бесплатно · Без регистрации · Сохранение на устройстве
-          </p>
-        </section>
-        <section class="first-experiment" aria-label="Попробуй алхимию">
-          <div class="card-scene" id="card-scene">
-            <div class="scene-light" aria-hidden="true"></div>
-            <div class="specimen left" id="left-card"></div>
-            <span class="scene-plus" aria-hidden="true">+</span>
-            <div class="specimen right" id="right-card"></div>
-            <div class="specimen result" id="result-card" hidden></div>
-          </div>
-          <div class="experiment-caption">
-            <span class="eyebrow" id="experiment-label"
-              >ТВОЁ ПЕРВОЕ СОЧЕТАНИЕ</span
-            >
-            <p id="formula-label">Огонь + Земля</p>
-          </div>
-          <button class="combine-button" id="combine">
-            <span>Соединить</span><span aria-hidden="true">✧</span>
-          </button>
-          <div
-            class="recipe-choices"
-            role="group"
-            aria-label="Выбрать сочетание"
-          >
-            <button data-recipe="0" aria-pressed="true">Пламя и камень</button
-            ><button data-recipe="1" aria-pressed="false">Дыхание воды</button
-            ><button data-recipe="2" aria-pressed="false">Тепло и вода</button>
-          </div>
-          <span
-            id="experiment-message"
-            class="sr-only"
-            role="status"
-            aria-live="polite"
-          ></span>
-        </section>
-      </main>
-      <footer>
-        <span><b>55</b> карт · Четыре начала · Твой мир</span
-        ><a
-          href="https://github.com/morozovsneg/ashen-archive"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Архив проекта <span aria-hidden="true">↗</span></a
-        >
-      </footer>
-    </div>
-    <dialog id="about-dialog" aria-labelledby="about-title">
-      <button class="dialog-close" data-close aria-label="Закрыть">×</button>
-      <p class="eyebrow">ПЕПЕЛЬНЫЙ АРХИВ</p>
-      <h2 id="about-title">Мир из твоих рук.</h2>
-      <p>
-        Соединяй стихии, открывай новые карты, развивай Кузню и создавай первые
-        места мира. Существа, духи и растения помогут продолжить путь.
-      </p>
-      <p>
-        Прогресс сохраняется в этом браузере. В настройках игры можно скачать
-        сохранение и перенести его на другое устройство.
-      </p>
-      <a class="play-button" href="game.html?v=5.4.6"
-        >Войти в архив <span aria-hidden="true">→</span></a
-      >
-    </dialog>
-    <dialog
-      id="inspect-dialog"
-      class="inspect-dialog"
-      aria-labelledby="inspect-title"
-    >
-      <button class="dialog-close" data-close aria-label="Закрыть осмотр">
-        ×
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0c11">
+  <title>Пепельный архив · За Завесой</title>
+  <meta name="description" content="Карточная алхимия в мире тёмного фэнтези. Создавай карты из стихий, сражайся с девятью стражами и верни своё имя. Играй в браузере.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Пепельный архив · За Завесой">
+  <meta property="og:description" content="Четыре стихии. Девять стражей. Одно утраченное имя.">
+  <meta property="og:image" content="https://morozovsneg.github.io/ashen-archive/design/table-lab/cloister.webp">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="preload" href="assets/runtime/Cormorant-Garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="design/table-lab/cloister.webp" as="image">
+  <link rel="preload" href="design/table-lab/showcase.webp" as="image">
+  <link rel="stylesheet" href="website.css?build=5.7.0">
+  <script defer src="website.js?build=5.7.0"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="star" viewBox="0 0 24 24">
+      <path d="M12 0C14 9 15 10 24 12C15 14 14 15 12 24C10 15 9 14 0 12C9 10 10 9 12 0Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="atlas" viewBox="0 0 24 24"><path d="M3 4Q8 3 12 6Q16 3 21 4V19Q16 18 12 21Q8 18 3 19ZM12 6V21M6 8L9 9M6 12L9 13M15 9L18 8M15 13L18 12"/></symbol>
+    <symbol id="veil" viewBox="0 0 24 24"><path d="M12 1L22 12L12 23L2 12ZM2 12Q12 2 22 12Q12 22 2 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+    <symbol id="alchemy" viewBox="0 0 24 24"><path d="M9 2H15M10 2V9L3.5 18Q2 21 5 21H19Q22 21 20.5 18L14 9V2M6.5 14Q10 12 12 14T17.5 14M10 17H10.1M14 18H14.1"/></symbol>
+    <symbol id="arrow" viewBox="0 0 30 24"><path d="M1 12H28M20 5L28 12L20 19"/></symbol>
+  </svg>
+
+  <div class="page">
+    <header>
+      <div class="brand">
+        <svg class="seal" aria-hidden="true" viewBox="0 0 60 60">
+          <circle cx="30" cy="30" r="22"/><circle cx="30" cy="30" r="18" stroke-dasharray="1 3"/>
+          <path d="M30 1L53 42H7ZM30 59L7 18H53ZM30 4V56M1 30H59M30 17L37 30L30 43L23 30Z"/>
+          <use href="#star" x="21" y="21" width="18" height="18"/>
+        </svg>
+        <span>За Завесой</span>
+      </div>
+      <div class="thread"><svg aria-hidden="true"><use href="#star"/></svg></div>
+      <button id="music" aria-label="Музыка" aria-pressed="false" title="Включить музыку" hidden>
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="music-label">Музыка</span>
       </button>
-      <h2 id="inspect-title" class="sr-only">Осмотр карты</h2>
-      <button
-        class="inspect-stage"
-        id="inspect-stage"
-        aria-label="Вращать карту"
-      >
-        <span class="rotor"
-          ><span
-            class="surface front"
-            id="inspect-front"
-            aria-hidden="true"
-          ></span
-          ><span class="surface back" aria-hidden="true"></span
-        ></span></button
-      ><svg class="rotate-cue" viewBox="0 0 110 25" aria-hidden="true">
-        <path
-          d="M7 7C20 25 90 25 103 7M7 7l1 9M7 7l9 1M103 7l-1 9M103 7l-9 1"
-        />
-      </svg>
-      <p id="card-lore"></p>
-    </dialog>
-    <noscript
-      ><p class="noscript">
-        Для интерактивного опыта нужен JavaScript.
-        <a href="game.html">Открыть игру</a>.
-      </p></noscript
-    >
-  </body>
+    </header>
+    <main>
+      <section class="story" aria-labelledby="name">
+        <div class="kicker">Карточная алхимия</div>
+        <h1 id="name">Пепельный <span>архив</span></h1>
+        <p id="premise" aria-live="polite">Девять стражей отняли твоё имя. Создавай карты из стихий и решай, какие из них сжечь ради победы.</p>
+        <div class="actions">
+          <a class="play" href="game.html?build=5.7.0"><span>Играть</span> <svg aria-hidden="true" viewBox="0 0 30 24"><use href="#arrow"/></svg></a>
+          <a class="practice" href="game.html?learn=1&amp;build=5.7.0"><svg aria-hidden="true"><use href="#atlas"/></svg> Обучение</a>
+        </div>
+        <noscript>Для игры включи JavaScript в браузере.</noscript>
+      </section>
+
+      <section class="stage" aria-label="Карты из игры">
+        <svg class="wheel" aria-hidden="true" viewBox="-250 -250 500 500">
+          <g class="orbit">
+            <circle r="220"/><circle r="213" stroke-width="2.5" stroke-dasharray="1 4"/>
+            <circle r="206"/><circle r="167"/><circle r="150" stroke-dasharray="4 10"/>
+            <path d="M0 -220L190 110H-190ZM0 220L190 -110H-190ZM0 206L206 0L0 -206L-206 0Z"/>
+          </g>
+          <path d="M0 -239V-179M0 239V179M-239 0H-179M239 0H179"/>
+          <path d="M0 -239L8 -220L0 -201L-8 -220ZM0 239L8 220L0 201L-8 220Z"/>
+          <use href="#star" x="-14" y="-234" width="28" height="28"/>
+          <use href="#star" x="-14" y="206" width="28" height="28"/>
+          <use href="#star" x="210" y="-10" width="20" height="20"/>
+          <use href="#star" x="-230" y="-10" width="20" height="20"/>
+        </svg>
+        <div id="fan">
+          <span class="card" data-slot="left" data-rank="III" style="--x:25%;--y:0%" role="img" aria-label="Феникс">
+            <span class="face"><span class="art"></span><span class="frame"></span>
+              <svg class="plate" viewBox="0 0 1000 1820"><defs><path id="label-left" d="M105 1535 Q500 1392 895 1535"/></defs>
+                <text><textPath href="#label-left" startOffset="50%" text-anchor="middle">ФЕНИКС</textPath></text>
+              </svg>
+              <span class="rank">III</span>
+            </span>
+          </span>
+          <span class="card" data-slot="center" data-rank="IV" style="--x:0%;--y:0%" role="img" aria-label="Дракон">
+            <span class="face"><span class="art"></span><span class="frame"></span>
+              <svg class="plate" viewBox="0 0 1000 1820"><defs><path id="label-center" d="M105 1535 Q500 1392 895 1535"/></defs>
+                <text><textPath href="#label-center" startOffset="50%" text-anchor="middle">ДРАКОН</textPath></text>
+              </svg>
+              <span class="rank">IV</span>
+            </span>
+          </span>
+          <span class="card" data-slot="right" data-rank="III" style="--x:50%;--y:0%" role="img" aria-label="Левиафан">
+            <span class="face"><span class="art"></span><span class="frame"></span>
+              <svg class="plate" viewBox="0 0 1000 1820"><defs><path id="label-right" d="M105 1535 Q500 1392 895 1535"/></defs>
+                <text><textPath href="#label-right" startOffset="50%" text-anchor="middle">ЛЕВИАФАН</textPath></text>
+              </svg>
+              <span class="rank">III</span>
+            </span>
+          </span>
+        </div>
+        <div id="embers" aria-hidden="true"></div>
+      </section>
+    </main>
+    <footer>
+      <nav aria-label="Об игре" hidden>
+        <button data-chapter="0" aria-pressed="true"><svg aria-hidden="true"><use href="#veil"/></svg>Стражи</button>
+        <button data-chapter="1" aria-pressed="false"><svg aria-hidden="true"><use href="#alchemy"/></svg>Алхимия</button>
+        <button data-chapter="2" aria-pressed="false"><svg aria-hidden="true"><use href="#atlas"/></svg>Атлас</button>
+      </nav>
+      <div class="journey" title="Прогресс в этом браузере" hidden>
+        <span><svg aria-hidden="true"><use href="#atlas"/></svg><progress id="known" aria-label="Открыто карт" max="55"></progress><small></small></span>
+        <span><svg aria-hidden="true"><use href="#veil"/></svg><progress id="fallen" aria-label="Побеждено стражей" max="9"></progress><small></small></span>
+      </div>
+      <span class="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3H19V21L12 16L5 21Z"/><use href="#star" x="8" y="5" width="8" height="8"/></svg> Прогресс хранится в этом браузере</span>
+    </footer>
+  </div>
+</body>
 </html>

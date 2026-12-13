@@ -1,209 +1,139 @@
 (() => {
-  "use strict";
-  const names = {
-      fire: "Огонь",
-      earth: "Земля",
-      water: "Вода",
-      air: "Воздух",
-      lava: "Лава",
-      mist: "Туман",
-      steam: "Пар",
-    },
-    lore = {
-      fire: "Ты не вспомнил тепло. Ты создал его.",
-      earth: "Первое место, на которое можно опереться.",
-      water: "Даже неподвижное может отправиться в путь.",
-      air: "Пустота впервые сделала вдох.",
-      lava: "Под остывшей коркой рождается новый берег.",
-      mist: "Граница мира ещё не решила, где ей быть.",
-      steam: "Тепло научилось подниматься к небу.",
-    },
-    recipes = [
-      ["fire", "earth", "lava"],
-      ["water", "air", "mist"],
-      ["fire", "water", "steam"],
-    ],
-    ui = ArchiveUI.create({
-      assets: "assets/",
-      cards: names,
-      frame: "runtime/neutral.webp",
-    }),
-    $ = (s) => document.querySelector(s);
-  let current = 0,
-    revealed = false,
-    timer,
-    angle = -12,
-    pitch = -4,
-    point = null;
-  const reduce = () =>
-    matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    document.body.classList.contains("still");
-  function card(id) {
-    return ui
-      .card(id, 0, `data-inspect="${id}"`)
-      .replace(
-        `aria-label="${names[id]}, ранг I"`,
-        `aria-label="${names[id]} I"`,
-      )
-      .replace(
-        '</svg><span class="rank-mark">',
-        '</svg> <span class="rank-mark">',
-      );
-  }
-  function reset(index) {
-    clearTimeout(timer);
-    current = index;
-    revealed = false;
-    $("#card-scene").classList.remove("revealed");
-    $("#result-card").hidden = true;
-    const [a, b] = recipes[index];
-    $("#left-card").innerHTML = card(a);
-    $("#right-card").innerHTML = card(b);
-    $("#formula-label").textContent = names[a] + " + " + names[b];
-    $("#experiment-label").textContent = "ТВОЁ ПЕРВОЕ СОЧЕТАНИЕ";
-    $("#combine").disabled = false;
-    $("#combine span").textContent = "Соединить";
-    document
-      .querySelectorAll("[data-recipe]")
-      .forEach((x) =>
-        x.setAttribute("aria-pressed", String(+x.dataset.recipe === index)),
-      );
-  }
-  $("#combine").addEventListener("click", () => {
-    if (revealed) {
-      reset((current + 1) % recipes.length);
-      return;
+  'use strict';
+  const cards = [
+    ['Дракон','IV','Пожиратель клятв','Чешуя гасит удар. Меняй школу вслед за слабостью стража.'],
+    ['Феникс','III','Последнее светило','Добьёшь его Пламенем или Ветром — он восстанет из пепла.'],
+    ['Левиафан','III','Хозяин отлива','Сыграй две карты одной школы подряд, и страж усилит ответ.'],
+    ['Голем','II','Камень','Защитит лампу от трёх единиц урона при ответе стража.'],
+    ['Дриада','III','Влага','Перед ответным ударом стража карта вернёт лампе два огонька.'],
+    ['Сильф','IV','Ветер','Удар следующей карты станет на три единицы сильнее.'],
+    ['Лава','I','Огонь и Земля','Добавь Воду, и раскалённая порода застынет камнем.'],
+    ['Огонь','I','Стихия','Земля превратит Огонь в Лаву. Вода укротит его и обратится в Пар.'],
+    ['Земля','I','Стихия','Соедини с Водой, чтобы слепить Глину. А с Воздухом поднимется Пыль.']
+  ];
+  const premise = document.querySelector('#premise');
+  const chapters = [
+    [premise.textContent, [1,0,2]],
+    ['Огонь и Земля рождают Лаву. Сыграй её в бою или остуди Водой, чтобы получить Камень.', [7,6,8]],
+    ['Собери Атлас из 55 карт. За две победы в одном походе ты можешь сделать карту багровой.', [3,4,5]]
+  ];
+  const fan = document.querySelector('#fan');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const menu = document.querySelector('nav');
+  const buttons = Array.from(menu.querySelectorAll('button'));
+  const slots = ['left','center','right'];
+  let chapter = 0;
+  let active;
+  function show(index) {
+    chapter = index;
+    const [text, order] = chapters[index];
+    premise.textContent = text;
+    buttons.forEach((b,i) => b.setAttribute('aria-pressed',String(i===index)));
+    fan.replaceChildren();
+    for (const [slot,id] of order.entries()) {
+      const [name,rank,title,description] = cards[id];
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'card';
+      card.dataset.slot = slots[slot];
+      card.style.setProperty('--x', (id % 5 * 25)+'%');
+      card.style.setProperty('--y', id < 5 ? '0%' : '100%');
+      card.dataset.rank = rank;
+      card.innerHTML = '<span class="inner"><span class="face" aria-hidden="true"><span class="art"></span><span class="frame"></span>'+
+        '<svg class="plate" viewBox="0 0 1000 1820"><defs><path id="name'+id+'" d="M105 1535 Q500 1392 895 1535"/></defs>'+
+        '<text><textPath href="#name'+id+'" startOffset="50%" text-anchor="middle">'+name.toUpperCase()+'</textPath></text></svg>'+
+        '<span class="rank">'+rank+'</span><span class="change-face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9Q5 4 12 4T21 9M3 9V4M3 9H8M21 15Q19 20 12 20T3 15M21 15V20M21 15H16"/></svg></span></span>'+
+        '<span class="reverse"><svg><use href="#star"/></svg><strong>'+name+'</strong><b>'+title+'</b><span>'+description+'</span><svg><use href="#star"/></svg></span></span>';
+      const label = () => {
+        const flipped = card.classList.contains('flipped');
+        card.setAttribute('aria-label', name + '. '+(flipped ? title+'. '+description+' Показать лицевую сторону' : 'Ранг '+rank+'. Перевернуть карту'));
+        card.title = flipped ? 'Вернуть карту' : 'Перевернуть карту «'+name+'»';
+      };
+      card.addEventListener('click', () => {
+        if (card !== active) {
+          const previous = active;
+          previous.classList.remove('flipped');
+          previous.dispatchEvent(new Event('restore'));
+          previous.dataset.slot = card.dataset.slot;
+          active = card;
+          card.dataset.slot = 'center';
+        }
+        card.classList.toggle('flipped');
+        label();
+      });
+      card.addEventListener('restore',label);
+      label();
+      if(slot===1) active=card;
+      fan.append(card);
     }
-    const id = recipes[current][2];
-    $("#combine").disabled = true;
-    $("#card-scene").classList.add("revealed");
-    timer = setTimeout(
-      () => {
-        $("#result-card").innerHTML = card(id);
-        $("#result-card").hidden = false;
-        $("#formula-label").textContent = names[id];
-        $("#experiment-label").textContent = "ОТКРЫТА КАРТА";
-        $("#experiment-message").textContent =
-          "Открыта карта " + names[id] + ". Нажми на неё, чтобы осмотреть.";
-        $("#combine").disabled = false;
-        $("#combine span").textContent = "Ещё сочетание";
-        revealed = true;
-      },
-      reduce() ? 0 : 420,
-    );
-  });
-  document
-    .querySelectorAll("[data-recipe]")
-    .forEach((b) =>
-      b.addEventListener("click", () => reset(+b.dataset.recipe)),
-    );
-  document.addEventListener("pointermove", (e) => {
-    if (point) {
-      angle += (e.clientX - point.x) * 0.7;
-      pitch = Math.max(-28, Math.min(28, pitch - (e.clientY - point.y) * 0.25));
-      point = { x: e.clientX, y: e.clientY };
-      draw();
-      return;
+    if (!menu.hidden && !reduced.matches && fan.animate) {
+      fan.animate([{opacity:0,transform:'translateY(12px) scale(.96)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});
     }
-    const c = e.target.closest(".specimen .card");
-    if (!c || reduce()) return;
-    const r = c.getBoundingClientRect();
-    c.style.setProperty(
-      "--rx",
-      (0.5 - (e.clientY - r.y) / r.height) * 12 + "deg",
-    );
-    c.style.setProperty(
-      "--ry",
-      ((e.clientX - r.x) / r.width - 0.5) * 18 + "deg",
-    );
-  });
-  document.addEventListener("pointerout", (e) => {
-    const c = e.target.closest(".specimen .card");
-    if (c && !c.contains(e.relatedTarget)) {
-      c.style.setProperty("--rx", "0deg");
-      c.style.setProperty("--ry", "0deg");
-    }
-  });
-  function draw() {
-    const stage = $("#inspect-stage");
-    stage.querySelector(".rotor").style.transform =
-      `rotateX(${pitch}deg) rotateY(${angle}deg)`;
-    stage.style.setProperty(
-      "--sx",
-      Math.sin((angle * Math.PI) / 180) * 18 + "px",
-    );
-    stage.style.setProperty(
-      "--ss",
-      String(0.18 + 0.82 * Math.abs(Math.cos((angle * Math.PI) / 180))),
-    );
   }
-  function inspect(id) {
-    angle = -12;
-    pitch = -4;
-    $("#inspect-front").innerHTML = card(id)
-      .replace("<button", "<span")
-      .replace("</button>", "</span>");
-    $("#inspect-title").textContent = names[id];
-    $("#inspect-stage").setAttribute(
-      "aria-label",
-      `${names[id]} I, вращать карту`,
-    );
-    $("#card-lore").textContent = lore[id];
-    draw();
-    $("#inspect-dialog").showModal();
-  }
-  document.addEventListener("click", (e) => {
-    const c = e.target.closest("[data-inspect]");
-    if (c && !c.closest("#inspect-dialog")) inspect(c.dataset.inspect);
-    if (e.target.closest("[data-about]")) $("#about-dialog").showModal();
-    if (e.target.closest("[data-close]")) e.target.closest("dialog").close();
-    if (e.target.matches("dialog")) {
-      const r = e.target.getBoundingClientRect();
-      if (
-        e.clientX < r.x ||
-        e.clientX > r.right ||
-        e.clientY < r.y ||
-        e.clientY > r.bottom
-      )
-        e.target.close();
+  show(0);
+  buttons.forEach((b,i) => b.addEventListener('click',()=>{ if (i!==chapter) show(i); }));
+  menu.hidden = false;
+
+  if (!reduced.matches) {
+    const sparks = document.querySelector('#embers');
+    for(let i=0;i<18;i++){
+      const spark = document.createElement('i');
+      spark.style.cssText='left:'+(7+Math.random()*86)+'%;animation-delay:-'+Math.random()*9+'s;animation-duration:'+(5+Math.random()*5)+'s';
+      sparks.append(spark);
     }
+  }
+  // A read-only summary. Validation and restoration belong to the game.
+  const key = 'ashen-archive.next.v1';
+  function showJourney(){
+    const play = document.querySelector('.play');
+    const journey = document.querySelector('.journey');
+    const save = document.querySelector('.save');
+    let stats;
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw && raw.length < 2000000) {
+        const profile = JSON.parse(raw);
+        const state = profile?.core?.data;
+        const cleared = state?.veil?.cleared ?? 0;
+        if (profile?.format === 'ashen-local/1' && profile.core?.format === 'ashen-next/1' &&
+          Array.isArray(state?.seen) && state.seen.length >= 4 && state.seen.length <= 55 &&
+          Number.isSafeInteger(cleared) && cleared >= 0) {
+          stats = {known:state.seen.length,fallen:Math.min(9,cleared)};
+        }
+      }
+    } catch { /* A blocked browser store must not prevent starting a game. */ }
+    play.classList.toggle('continue',!!stats);
+    play.querySelector('span').textContent = stats ? 'Продолжить' : 'Играть';
+    journey.hidden = !stats;
+    save.hidden = !!stats;
+    if (!stats) return;
+    for (const [id,value] of Object.entries(stats)){
+      const bar = document.getElementById(id);
+      bar.value = value;
+      bar.nextElementSibling.textContent = value+' / '+bar.max;
+      bar.parentNode.title = bar.getAttribute('aria-label')+' · '+value+' из '+bar.max;
+    }
+  }
+  window.addEventListener('pageshow',showJourney);
+  window.addEventListener('storage',e=>{if(!e.key||e.key===key)showJourney()});
+
+  const music = document.querySelector('#music');
+  const audio = new Audio();
+  audio.preload = 'none';
+  audio.volume = .35;
+  audio.loop = true;
+  function soundUI() {
+    music.setAttribute('aria-pressed',String(!audio.paused));
+    music.title = audio.paused ? 'Включить музыку' : 'Выключить музыку';
+  }
+  audio.addEventListener('play',soundUI);
+  audio.addEventListener('pause',soundUI);
+  music.addEventListener('click',async () => {
+    if(!audio.paused){audio.pause();return;}
+    if(!audio.src) audio.src = 'assets/audio/forest.mp3';
+    try{await audio.play();}
+    catch{soundUI();document.querySelector('#music-label').textContent='Повторить';}
   });
-  $("#inspect-stage").addEventListener("pointerdown", (e) => {
-    point = { x: e.clientX, y: e.clientY };
-    e.currentTarget.setPointerCapture(e.pointerId);
-  });
-  ["pointerup", "pointercancel", "lostpointercapture"].forEach((type) =>
-    $("#inspect-stage").addEventListener(type, () => (point = null)),
-  );
-  $("#inspect-dialog").addEventListener("close", () => (point = null));
-  $("#inspect-stage").addEventListener("keydown", (e) => {
-    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key))
-      return;
-    e.preventDefault();
-    if (e.key === "ArrowLeft") angle -= 18;
-    if (e.key === "ArrowRight") angle += 18;
-    if (e.key === "ArrowUp") pitch = Math.max(-28, pitch - 5);
-    if (e.key === "ArrowDown") pitch = Math.min(28, pitch + 5);
-    draw();
-  });
-  $("#motion").addEventListener("click", (e) => {
-    const still = document.body.classList.toggle("still");
-    e.currentTarget.setAttribute("aria-pressed", String(still));
-    e.currentTarget.setAttribute(
-      "aria-label",
-      still ? "Включить мерцание" : "Приостановить мерцание",
-    );
-    e.currentTarget
-      .querySelector("path")
-      .setAttribute("d", still ? "M9 6l9 6-9 6Z" : "M9 6v12M15 6v12");
-  });
-  try {
-    if (
-      localStorage.getItem("ashen-archive.next.v1") ||
-      localStorage.getItem("ash-archive.main.e1") ||
-      localStorage.getItem("ash-archive.early-access.v4")
-    )
-      $("#main-play span").textContent = "Продолжить историю";
-  } catch {}
-  reset(0);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause()});
+  music.hidden=false;
 })();

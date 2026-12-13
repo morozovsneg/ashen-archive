@@ -1,6 +1,7 @@
 /* Shared table UI: isolated demo or opt-in local game (?play=1). */
 (() => {
   "use strict";
+  if (document.body.dataset.veil && (window.archiveLoadFailed || !window.LabArt || !window.AshVeil)) return;
   const { names, recipes, lore, hints } = window.LabCatalog;
   const E = window.NextEngine,
     totalCards = Object.keys(names).length;
@@ -287,6 +288,7 @@
     log.push({ at: Math.round(performance.now()), type, ...data });
     if (log.length > 600) log.shift();
   };
+  const veilRules = document.body.dataset.veil && window.AshVeil;
   function fresh(rich = false) {
     generation++;
     $(".ritual").classList.remove("forging");
@@ -352,6 +354,12 @@
       for (const id of ["fire", "earth", "water", "air"])
         model.stock[id][0] = 4;
     }
+    if (veilRules) {
+      model.veil=veilRules.initial();
+      model.tutorial=null;
+      if(!rich) model.sources=[{id:"fire",q:0,bank:0,progress:0},{id:"earth",q:0,bank:0,progress:0}];
+      model.replaced=true;
+    }
     selectedSite = "hearth";
     if (rich) model.xp = 220;
     inputs = [null, null];
@@ -390,7 +398,7 @@
   }
   const card = (id, q, attrs = "") =>
     ui
-      .card(id, q, attrs)
+      .card(id, q, attrs + (model?.veil?.red.includes(id) ? ' data-blood="true"' : ''))
       .replace(
         `aria-label="${names[id]}, ранг ${R[q]}"`,
         `aria-label="${names[id]} ${R[q]}, карта"`,
@@ -421,6 +429,14 @@
     if (sound) window.ArchiveAudio?.play(q, volume);
   }
   function render() {
+    if (veilRules) {
+      const v=model.veil;
+      const nav=$("#nav-table");
+      nav.innerHTML='<span><svg class="v-glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 28 17 16 31 4 17Z M16 6V26M8 17Q16 6 24 17Q16 26 8 17Z"/><circle cx="16" cy="17" r="3"/></svg></span>'+(v.run?.phase==="camp"?"Добыча":v.run?"Поход":"Завеса");
+      nav.classList.toggle("summon",!!v.run||(!v.cleared&&model.seen.size>4));
+      document.body.classList.toggle("first-fusion",model.seen.size===4&&!Object.values(model.records).some(q=>q>0));
+      $("#nav-world").hidden=model.seen.size===4;
+    }
     const scroll = $("#hand-rail").scrollLeft;
     $("#sources").innerHTML = model.sources
       .map(
@@ -619,6 +635,19 @@
     document
       .querySelectorAll(".guided")
       .forEach((n) => n.classList.remove("guided"));
+    if(veilRules){
+      const v=model.veil;
+      g.textContent=model.seen.size===4?"Девять стражей отняли твоё имя. Верни его.":v.run?"Поход за Завесу":veilRules.boss(v).title;
+      if(!inputs.some(Boolean)){
+        $("#recipe-hint").textContent=model.seen.size===4?"Выбери две разные стихии и соедини их.":
+          v.run?"Поход сохранён. Вернись за Завесу.":!v.cleared?"Завеса открыта. Собери руку против стража.":
+          !model.worldDone.length&&!model.worldJob?"Первый очаг в Мире откроет ранг II.":
+          model.worldJob?"Кузня работает. Готовь карты для похода.":"За Завесой · "+veilRules.boss(v).title;
+      } else if(!complete) $("#recipe-hint").textContent="Выбери ещё одну карту.";
+      $("#hand-instruction").textContent="Перетащи карту в Кузню, чтобы получать копии";
+      if(model.seen.size===4&&complete&&max) $("#craft").classList.add("guided");
+      return;
+    }
     if (!model.collected) $("#collect").classList.add("guided");
     else if (!model.replaced) {
       document.querySelector('[data-hand="water"]')?.classList.add("guided");
@@ -907,10 +936,15 @@
         <div class="face front">${card(id, q)}</div><div class="face back" aria-label="Чешуйчатая рубашка"></div>
       </div></div><svg class="rotate-cue" viewBox="0 0 110 25" aria-hidden="true"><path d="M7 7C20 25 90 25 103 7M7 7l1 9M7 7l9 1M103 7l-1 9M103 7l-9 1"/></svg></div>
       <div class="inspect-details">${ranks}
+        ${expedition?'<p class="v-sigil">'+(model.veil.red.includes(id)?'Багрянец · ':'')+expedition.desc({id,q})+'</p>':''}
         <p class="lore">${lore[id]}</p>${LabCatalog.helperIDs.includes(id) ? `<p class="helper-effect">${helperDescription(id)}</p>` : ""}${LabCatalog.helperIDs.includes(id) ? `<button class="secondary" data-use-catalyst="${id}" data-q="${q}" ${qty(id, q) ? "" : "disabled"}>Помочь мастерской</button>` : ""}
         <div class="panel-actions">${'<button class="primary listen-action" data-listen>Прислушаться</button>'}${!discovery ? `<button class="secondary promote-action" data-promote="${id}" data-q="${q}"><span>Повысить карты</span><span class="promotion-price">Выбрать количество и ранг</span></button>` : ""}
-          <button class="secondary" data-close>${back}</button></div>
+          ${expedition&&discovery&&!model.veil.cleared&&!model.veil.run&&model.seen.size===5?'<button class="primary" data-veil="open">Войти за Завесу</button>':''}<button class="secondary" data-close>${back}</button></div>
       </div></section>`);
+    if(expedition && discovery && !model.veil.cleared && !model.veil.run && model.seen.size===5){
+      $(".inspector [data-listen]")?.remove();
+      $(".inspector .lore").textContent="Твой оттиск разбудил стража. Сыграй эту карту в бою или сбереги её для другого рецепта. За победу получишь Огонь и Землю для Первого очага.";
+    }
     viewer = { id, q, discovery, x: -5, y: -12, tx: -5, ty: -12, point: null };
     emit("inspect", { id, q, discovery });
   }
@@ -1514,6 +1548,8 @@
   }
 
   function help() {
+    if(expedition)return openPanel("Путь сквозь пепел",
+      "<p>Девять стражей унесли твоё имя. Их следы ведут за Завесу. Открой новую карту и собери руку для первого боя.</p><p><b>Стол.</b> Нажми на две карты и соедини. Перетащи стихию на место в Кузне, чтобы она производила копии. Перед заменой забери их.</p><p><b>Атлас.</b> Загадки подсказывают рецепты. Открой карту, чтобы повысить её ранг. Каждый ранг усиливает удар на 2.</p><p><b>Мир.</b> Первый очаг, Немой мост и Обсерватория открывают ранги II, III и IV. Оставляй запас для строительства.</p><p><b>Завеса.</b> Разыгранные карты сгорают. Победи двух стражей за поход, чтобы одна карта стала багровой. Первым ходом она получит +1 к удару.</p>","v-guide");
     openPanel(
       "Попробуй один круг",
       `<ol class="help-steps"><li>Забери карты из Кузни сверху.</li><li>Перетащи Воду на Огонь: изменится производство.</li><li>Дважды нажми Огонь и Землю в руке, затем «Соединить».</li><li>Повращай новую карту и вернись к столу.</li></ol><p>Удержание карты открывает её в Атласе. Ранг выбирается рядом со стопкой. После повышения новый ранг появляется там же.</p><p class="smallprint">Управление переключается в настройках. Игра сохраняется только в игровом запуске. Резервную копию можно скачать в настройках.</p><div class="panel-actions"><button class="primary" data-close>Попробовать</button></div>`,
@@ -1765,6 +1801,11 @@
       p.el.releasePointerCapture(e.pointerId);
     if (drag) endDrag(e, cancel);
     else if (p.state === "pending" && !cancel) {
+      if(expedition){
+        if(!inputs.some(x=>x?.id===p.id))choose(p.id,p.q);
+        else toast("Эта карта уже на столе. Выбери другую.");
+        return;
+      }
       if (
         lastTap?.id === p.id &&
         lastTap.q === p.q &&
@@ -1872,6 +1913,14 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
+    if(expedition&&b.dataset.veil){
+      if(saveBlocked||busy||!b.isConnected)return;
+      if(b.dataset.veil==="open")return openVeil();
+      if(b.dataset.veil.startsWith("look:")){
+        const [,id,q]=b.dataset.veil.split(":");return inspect(id,+q);
+      }
+      return expedition.action(b.dataset.veil);
+    }
     if (b.hasAttribute("data-developer-open")) return developerSettings();
     if (b.hasAttribute("data-developer-back")) {
       pendingDeveloperAction = null;
@@ -2117,7 +2166,7 @@
       worldChapter = Math.min(2, Math.floor(model.worldDone.length / 4));
       return world();
     }
-    if (b.id === "nav-table") return close();
+    if (b.id === "nav-table") return expedition ? openVeil() : close();
     if (b.hasAttribute("data-close")) {
       if (tutorialActive()) {
         if (model.tutorial.step === 6) model.tutorial.step = 7;
@@ -2528,6 +2577,14 @@
   function hydrate(loaded) {
     const { state, ui: extras, preferences } = loaded;
     Object.assign(model, state, extras);
+    if(veilRules){
+      model.veil=state.veil||veilRules.initial();
+      model.tutorial=null;
+      model.replaced=true;
+      if(!model.sources.length){
+        for(const id of ["fire","earth"])if(model.stock[id][0]>1)E.replace(model,model.sources.length,id,0);
+      }
+    }
     if (model.tutorial && model.tutorial.step < 5) {
       inputs = model.tutorial.inputs || [null, null];
       batch = model.tutorial.batch || 1;
@@ -2740,6 +2797,10 @@
     if (!playing) return;
     $(".brand small").textContent = "Игра · автосохранение";
     document.title = "Пепельный архив";
+    if(expedition){
+      document.title+=" · За Завесой";
+      $(".brand small").textContent="За Завесой";
+    }
     try {
       saveSession = NextStorage.open(localStorage);
       let loaded = saveSession.read();
@@ -2833,6 +2894,17 @@
     if (e.target.hasAttribute("data-volume")) {
       volume = +e.target.value;
     }
+  });
+  function openVeil(){
+    if (busy||saveBlocked)return;
+    if(model.seen.size===4)return openPanel("Завеса молчит","<p>Девять стражей отняли твоё имя. Чтобы найти первого, создай карту. Соедини любые две разные стихии на столе.</p><div class='panel-actions'><button class='primary' data-close>К столу</button></div>","v-guide");
+    atlasReturn=null;
+    expedition.open();
+  }
+  const expedition=veilRules&&veilRules.mount({
+    state:()=>model,panel:openPanel,card,close,draw:render,save:persist,tone,inspect,
+    reset:()=>{inputs=[null,null];batch=1;},
+    world:()=>{selectedSite="hearth";worldChapter=0;world();}
   });
   boot();
   setInterval(() => persist(), 2000);

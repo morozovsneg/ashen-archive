@@ -18,6 +18,7 @@
       "lifeGuideSeen",
       "formulaSizeSeen",
       "mixedRanksSeen",
+      "springSeen",
     ];
   function preferences(p = {}) {
     return {
